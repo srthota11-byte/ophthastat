@@ -1,6 +1,6 @@
 # Architecture
 
-Phase 0, 23 December 2026. This describes what will be built. Only the documents and the `audit/` scripts exist today.
+Updated 23 December 2026, at the end of Phase 1. The data foundation exists. Models, simulation and scoring are still plans.
 
 ## 1. Decisions
 
@@ -11,7 +11,7 @@ Phase 0, 23 December 2026. This describes what will be built. Only the documents
 | R | Mixed models, Bayesian models, report | `lme4` and `brms` are the most mature free tools for nested random effects |
 | Hand-over between languages | Parquet files with a written schema | Each side runs and is tested alone. No `rpy2` or `reticulate` |
 | Bayesian engine | Stan through `brms`, and `cmdstanr` for custom models | One engine to validate. PyMC is left out |
-| Workflow | One Python command that runs numbered stages | Works on Windows and macOS. `make` is not standard on Windows |
+| Workflow | One command, `ophthastat`, with steps `acquire`, `build`, `explore` or `all` | Works on Windows and macOS. `make` is not standard on Windows |
 | Report | Quarto | Runs both languages and builds HTML and PDF |
 | Dashboard | Deferred | Phase 8 only; static Quarto pages may be enough |
 
@@ -21,22 +21,26 @@ Phase 0, 23 December 2026. This describes what will be built. Only the documents
 
 ```
 README.md
-docs/                 specification, plan, audit and registers
-audit/                Phase 0 scripts and their results
-config/               YAML: datasets, cohorts, split, models, simulation scenarios
-python/ophthastat/    ingest, validate, cohorts, split, simulate, score, cli
-r/ophthastat/         mixed models, Stan wrappers, forecasts
-stan/                 custom Stan programs
+config/               datasets, study rules, protected-access gate
+docs/                 plan, reports, registers
+audit/                Phase 0 scripts and results, kept as they ran
+python/ophthastat/    config, acquire, schema, readers, linkage, split, access,
+                      cohorts, forecasting (interfaces), quality, pipeline, explore, cli
+r/ophthastat/         R package: development data access now, models from Phase 2
+scripts/              planning arithmetic
 report/               Quarto source
-tests/python/         pytest
-tests/r/              testthat
-tests/fixtures/       small synthetic files, clearly named
+tests/python/         pytest, with synthetic raw files made at test time
+.github/workflows/    checks on synthetic fixtures; runs only if hosted
+results/              in Git: aggregates and figures only
+governance/           in Git: protected access log, created at the first attempt
+stan/                 from Phase 3
 data/                 not in Git
   raw/                read-only downloads
-  interim/            one harmonised Parquet file per dataset
-  processed/          analysis cohorts and the split
-artifacts/            not in Git: fits, predictions, logs
-results/              in Git: small final tables and figures
+  interim/            GRAPE and LEI-SFD tables
+  processed/          UWHVF, development patients only
+  protected/          UWHVF, protected patients
+  private/            split list, links, exclusion log, GRAPE labels
+artifacts/            not in Git: fits and predictions, from Phase 2
 ```
 
 Folders are created when a phase first needs them.
@@ -47,25 +51,20 @@ Folders are created when a phase first needs them.
 
 R writes predictions and Python scores them, so every model is judged by the same code.
 
-### Core table: one row per eye-visit
+### Tables
 
-| Column | Meaning |
-|---|---|
-| `dataset`, `patient_id`, `eye_id`, `visit` | Keys, prefixed by dataset so that IDs cannot collide |
-| `is_synthetic` | True for LEI-SFD and all simulated data |
-| `years` | Time since the first field |
-| `age_baseline`, `sex` | Baseline fields |
-| `perimeter`, `metric`, `value_db` | Device, and which summary the value is (MS, MTD or MD) |
-| `iop`, `cct`, `rnfl_mean` | Empty where the dataset has none |
+The [data dictionary](DATA_DICTIONARY.md) defines them. Three choices matter most:
 
-Pointwise sensitivities go in a separate long table with a `censored` flag. **Metrics are never merged into a single "MD" column**, because the datasets measure different things.
+- `mtd_db`, `md_db` and `ms_db` are separate columns, never one "MD".
+- Baseline structure has its own one-row-per-eye table and never appears as a visit measurement.
+- Development and protected UWHVF rows are in separate folders.
 
 ### Storage rules
 
 - Raw files are read-only and checked against recorded checksums.
 - No raw or patient-level derived data enter Git. The user downloads them with a script.
 - Harvard-GDP material is never redistributed in any form.
-- Published tables hold aggregates only, with cells under 5 patients suppressed.
+- Published tables hold aggregates only, with demographic cells under 10 patients suppressed. Data quality and flow counts are shown in full, because they describe records and not personal traits.
 
 ## 4. Configuration and artifacts
 
@@ -81,11 +80,7 @@ Fits are saved as `.rds` files, with posterior draws in Parquet. MLflow and simi
 
 ## 5. Protecting the test set
 
-- The split file is made once and its hash is recorded in Git.
-- Functions that load data return development patients by default.
-- The protected set opens only through one command, which requires a clean Git tag and SAP 1.0 or later, and writes a permanent log line.
-
-This prevents accidents. It does not stop a determined person, because the raw data are public.
+See [leakage prevention](LEAKAGE_PREVENTION.md). In short, the split hash is committed, loaders return development patients only, and one gate controls everything else. This prevents accidents. It does not stop a determined person, because the raw data are public.
 
 ## 6. Testing
 
@@ -100,7 +95,7 @@ This prevents accidents. It does not stop a determined person, because the raw d
 
 Statistical tests use fixed seeds and tolerances set from Monte Carlo error. Quick tests run on every change. Slow simulation checks run on demand.
 
-**GitHub Actions** (from Phase 1, if the repository is hosted on GitHub) runs Python and R quick tests and the end-to-end check on synthetic fixtures. It downloads no patient data.
+**GitHub Actions** is configured but has never run, because the repository is local. If hosted, it runs Python and R quick tests and the end-to-end check on synthetic fixtures. It downloads no patient data.
 
 ## 7. Reproducibility
 

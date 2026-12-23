@@ -1,95 +1,102 @@
 # Implementation roadmap
 
-Phase 0, 23 December 2026. **A phase starts only after the project owner authorises it.** Pass and fail conditions are in [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md).
+Updated 23 December 2026, at the end of Phase 1. **A phase starts only after the project owner authorises it.** Pass and fail conditions are in [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md).
 
-"MVP" shows what the minimum viable study needs from each phase.
+## Order of work
 
-| Phase | Goal | MVP |
-|---|---|---|
-| 0 | Research, audit, plan | Done, awaiting review |
-| 1 | Ingestion, validation, exploration, frozen plan | All |
-| 2 | Frequentist longitudinal models | All |
-| 3 | Bayesian hierarchical models | M3 and M4 |
-| 4 | Structure and function | GRAPE baseline RNFL; synthetic joint model |
-| 5 | Risk stratification | H3 and small GRAPE model |
-| 6 | Trial simulation | All, one factor at a time |
-| 7 | Robustness and validation | R1 to R6 |
-| 8 | Dashboard | Skip |
-| 9 | Report and reproducibility audit | All |
-| 10 | Public release | Optional |
+| Step | Phase | Goal | Status |
+|---|---|---|---|
+| 1 | 0 | Research, audit, plan | Conditionally accepted |
+| 2 | 1 | Data foundation and frozen plan | Done, awaiting review |
+| 3 | 2 | Frequentist longitudinal models | **Not authorised** |
+| 4 | 6A | Core trial simulator and its validation | Not authorised |
+| 5 | 4A | GRAPE baseline RNFL association | Not authorised |
+| 6 | Report 1 | Initial research report | Not authorised |
+| 7 | 3 | Bayesian hierarchical models | Not authorised |
+| 8 | 4B | Joint model on **synthetic** data | Not authorised |
+| 9 | 5 | Risk stratification | Not authorised |
+| 10 | Confirm | One protected run for H1, H2 and H3 | Not authorised |
+| 11 | 6B | Enrichment and advanced simulations | Not authorised |
+| 12 | 7 | Robustness | Not authorised |
+| 13 | 9 | Full report and reproducibility audit | Not authorised |
+| 14 | 8, 10 | Dashboard and public release | Optional |
 
-## Phase 1: data foundation
+**Two consequences of this order**
 
-- **Work:** download script with checksums; readers for UWHVF, GRAPE and LEI-SFD; core table; cohort rules; patient split; exploration of *development* patients only; SAP version 1.0.
-- **Deliverables:** Python package, lock file, interim Parquet, data dictionary, exploration report, frozen split hash.
-- **Tests:** audited counts reproduce; data contracts; leakage tests; end-to-end run on synthetic fixtures.
-- **Limitations to document:** missing diagnosis, mixed test strategies, anomalies and how each was handled.
+- **The initial report has no confirmatory results.** It can show development cross-validation, the GRAPE estimate and validated simulations, each labelled. This keeps the protected test valid even if an application deadline comes first.
+- **The protected run is its own step after Phase 5,** because all three specifications must be frozen first. The owner's order did not list it separately. It could also wait until after Phase 6B.
 
 ## Phase 2: frequentist models
 
-- **Work:** M0 to M3 and M7; forecasts at 3, 4 and 5 history fields; slope reliability; cross-validated comparison.
-- **Deliverables:** R package, comparison table, diagnostics.
+- **Work:** M0 to M3 and M7 on **development** patients; patient-grouped cross-validation; slope reliability; noise-ceiling range; gap-time model for informative visits.
+- **Deliverables:** R model code, comparison table, diagnostics, estimate of the loss-difference SD and what it means for H1's power.
 - **Tests:** parameter recovery; agreement with a second implementation; both eyes handled together.
-- **Limitations:** singular fits, non-normal residuals, eyes that never return.
+- **Limitations:** singular fits, non-normal residuals, people who never return.
+
+## Phase 6A: core simulator
+
+- **Work:** simulator for S1 (endpoints) and S2 (schedules); validation against closed forms and published work; analysis models (S4).
+- **Deliverables:** scenario files; Type I error and power tables with Monte Carlo error.
+- **Tests:** correct Type I error under no effect; agreement with formulas; same results for any number of cores.
+- **Limitations:** every effect is hypothetical.
+
+## Phase 4A: GRAPE baseline RNFL
+
+- **Work:** E1 with all three estimands; E2; floor and category sensitivity analyses.
+- **Deliverables:** estimates with patient-level bootstrap intervals.
+- **Tests:** β\* recovered from simulated data with known baseline confounding.
+- **Limitations:** 128 patients; not causal; nothing about repeated OCT.
+
+## Initial research report
+
+- **Work:** Quarto report of Phases 1, 2, 6A and 4A, with patient data and simulation under separate headings.
+- **Tests:** every number comes from `results/`; a statement that protected data are unopened.
 
 ## Phase 3: Bayesian models
 
-- **Work:** timing test first; M3 and M4 in Stan; prior and posterior checks; then M5, and M6 on a subset. When both are ready, the **single protected test run** for H1 and H2.
-- **Deliverables:** Stan code, prior sensitivity, diagnostics, test-set log and result.
+- **Work:** timing test first; M3 and M4 in Stan; prior and posterior checks; then M5, and M6 on a subset. **Freeze** H1 and H2.
 - **Tests:** simulation-based calibration; recovery; agreement of M3 with Phase 2.
-- **Limitations:** models that failed to converge; individual true rates that cannot be identified.
+- **Limitations:** failed convergence; individual true rates that cannot be identified.
 
-## Phase 4: structure and function
+## Phase 4B: synthetic joint model
 
-- **Work:** E1 on GRAPE; bivariate model on LEI-SFD against a pooled field-only model; stress test with correlated noise.
-- **Deliverables:** effect estimate with interval; synthetic benchmark.
+- **Work:** joint model on LEI-SFD against a pooled field-only model; repeat with correlated noise.
 - **Tests:** recovery with zero and non-zero structure-function correlation.
-- **Limitations:** **no evidence about repeated OCT in patients.** A real joint model starts only if data are obtained.
+- **Limitations:** a method check, not clinical evidence.
 
 ## Phase 5: risk stratification
 
-- **Work:** H3 model; calibration and decision curves; GRAPE exploration; one boosting benchmark. Single protected run for H3.
-- **Deliverables:** model card, calibration plots, TRIPOD+AI checklist.
-- **Tests:** no predictor postdates baseline; performance falls to chance when outcomes are shuffled.
+- **Work:** H3 model on development patients; calibration and decision curves; one boosting benchmark. **Freeze** H3.
+- **Tests:** no predictor postdates the landmark; performance falls to chance when outcomes are shuffled.
 - **Limitations:** noisy outcomes; predictors limited to age and field.
 
-## Phase 6: trial simulation
+## Protected run
 
-- **Work:** simulator; validation against closed forms and published work; S1 to S4.
-- **Deliverables:** scenario files, power and Type I error tables with Monte Carlo error, enrichment accounting.
-- **Tests:** correct Type I error under no effect; agreement with formulas; same results for any number of cores.
-- **Limitations:** every effect is hypothetical; inputs come from other cohorts.
+- **Work:** rehearsal on synthetic data, owner's approval, one run, joint release of all three results.
+- **Limitations:** one clinic; people who returned.
+
+## Phase 6B: enrichment
+
+- **Work:** S3, dropout, learning, two eyes and combined endpoints, using the prediction accuracy actually found.
+- **Tests:** no enrichment gain when prediction is useless.
 
 ## Phase 7: robustness
 
-- **Work:** R1 to R6; direction of effects across datasets; review of claims.
-- **Deliverables:** robustness table showing each conclusion under each variation.
-- **Tests:** each analysis runs from configuration alone.
+- **Work:** R1 to R6; direction across datasets; review of claims.
 - **Limitations:** conclusions that changed.
 
-## Phase 8: dashboard (optional)
+## Phase 9: full report and audit
 
-- **Work:** a viewer of finished results, only if a named audience needs one. No patient upload and no individual predictions.
-- **Tests:** displayed numbers match `results/`.
-- **Limitations:** a visible research-only notice.
+- **Work:** full Quarto report; rebuild from raw data on a second machine; check every claim against its result.
 
-## Phase 9: report and audit
+## Phases 8 and 10 (optional)
 
-- **Work:** Quarto report; rebuild from raw data on the second machine; check every claim against its result.
-- **Deliverables:** report, reproducibility log, deviations from the SAP.
-- **Tests:** clean rebuild within tolerance.
-- **Limitations:** full section, including failures.
-
-## Phase 10: release
-
-- **Work:** licence, citation file, licence check of every included file, archived version.
-- **Tests:** a new user can follow the README with no private files.
-- **Limitations:** no patient-level data in the release.
+- A viewer of finished results, only for a named audience, with no patient input.
+- Public release: licence, citation file, licence check of every file, retraction check of references. Needs separate authorisation.
 
 ## Dependencies
 
-- Phases 2, 4 and 6 can each start after Phase 1. The simulator does not need to wait for the Bayesian models.
-- Phase 5's result feeds the enrichment arm in Phase 6.
-- If **H1 fails**, continue and report it. Simpler models then become the default.
-- If **M4 does not converge**, H2 is reported as not evaluable and M3 is used.
-- If **H3 fails**, simulate enrichment with the poor accuracy actually observed.
+- Phases 2, 6A and 4A depend only on Phase 1.
+- If **H1 fails**, report it. Simpler models become the default.
+- If **M4 does not converge**, H2 enters the family with p = 1.
+- If **H3 fails**, enrichment is simulated with the poor accuracy found.

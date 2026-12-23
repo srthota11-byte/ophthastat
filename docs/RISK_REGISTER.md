@@ -1,6 +1,6 @@
 # Risk register
 
-Phase 0, 23 December 2026. L = likelihood and I = impact (H high, M medium, L low). Review at the start of each phase.
+Updated 23 December 2026, at the end of Phase 1. L = likelihood and I = impact (H high, M medium, L low). Review at the start of each phase.
 
 | ID | Risk | L | I | Response | Trigger |
 |---|---|---|---|---|---|
@@ -11,10 +11,12 @@ Phase 0, 23 December 2026. L = likelihood and I = impact (H high, M medium, L lo
 | D5 | Sicker patients are tested more often | H | M | R3 analysis; simulate | Interval length follows recent change |
 | D6 | Harvard-GDP licence breached | L | H | Excluded from MVP; never redistributed | Any of its files staged in Git |
 | D7 | Hidden data errors | M | M | Contracts, plausibility rules, checksums | Count differs from the audit |
+| D9 | People appear under two UWHVF record numbers | **Happened** (21 pairs) | H | Linked before splitting; one number kept; the rest may be undetected | A further identical exam, or advice from the authors |
+| D10 | Test strategy is mixed and unrecorded in UWHVF | Certain | M | State it; R4 | Step changes shared by many eyes |
 | D8 | A source is moved or changed | L | M | Record versions and checksums; keep a private copy | Checksum mismatch |
 | S1 | Test-retest noise hides real change | H | H | Report reliability and a noise ceiling | Intervals span all plausible slopes |
 | S2 | Patient or time leakage | M | H | Automated tests; a single loading path | Unexpectedly good performance |
-| S3 | Test set reused after seeing results | M | H | Tag, log, amendment | Second protected run |
+| S3 | Test set reused after seeing results | M | H | One joint run; gate refuses a second; log | A refused attempt in the log |
 | S4 | Regression to the mean mistaken for enrichment | H | H | Measure selection and baseline separately | Large gain under no real prediction |
 | S5 | Joint-model gain is only pooling | H | H | Pooled field-only comparator | Comparison lacks that model |
 | S6 | Synthetic data favour the joint model | H | M | Add correlated noise; label | V1 quoted as patient evidence |
@@ -22,18 +24,21 @@ Phase 0, 23 December 2026. L = likelihood and I = impact (H high, M medium, L lo
 | S8 | Bayesian fits too slow | M | M | Timing test first; run a subset | Projected run over 12 hours |
 | S9 | Simulator is wrong | M | H | Closed forms, published results, Type I error first | Type I error outside tolerance |
 | S10 | Results depend on one noise value | H | H | Vary 0.94 to 1.97 dB; always show the range | One sample size quoted alone |
+| S12 | H1 has too little power to show a 0.10 dB gain | M | H | Estimate the loss-difference SD in Phase 2; report power beside any null | SD above 0.8 dB |
+| S13 | E1 depends on how baseline damage is adjusted for | H | M | Three estimands reported together | They disagree in sign |
 | S11 | Too many analyses | M | M | Three confirmatory tests; the rest estimation | New test without amendment |
 | P1 | Scope grows | H | M | MVP; authorisation at each phase | New tools without a question |
 | P2 | R, Stan and Python differ between machines | M | M | Lock files; tolerances; Windows first | Fits differ beyond tolerance |
+| P6 | An application deadline tempts early opening of protected data | M | H | Initial report uses development results only | Request to unlock before all three are frozen |
 | P3 | Work repeats published studies | H | M | State this; focus on comparison and transparency | "Novel" appears in a draft |
 | P4 | Findings read as medical advice | L | H | Research-only notice; no individual predictions | Dashboard request for patient input |
-| P5 | Re-identification | L | H | No linkage; small cells suppressed | Request to join datasets by person |
+| P5 | Re-identification | L | H | No linkage to outside data; demographic cells under 10 suppressed; UWHVF duplicate check uses its own records only | Request to join datasets by person |
 
 ## Blockers
 
 | Blocker | Blocks | Does not block |
 |---|---|---|
 | No paired longitudinal OCT and VF | RQ2 in patients | Everything else |
-| Owner has not confirmed UWHVF as primary | Phase 1 cohort work | Documentation |
+| No Mac or hosted runner available | macOS check, continuous integration | Phase 2 on Linux and Windows |
 
-No blocker prevents the recommended minimum study once Phase 1 is authorised.
+No blocker prevents Phase 2 once it is authorised.

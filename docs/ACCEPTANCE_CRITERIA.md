@@ -1,6 +1,6 @@
 # Acceptance criteria
 
-Phase 0, 23 December 2026. A criterion is met only with the evidence named. **A negative or null scientific result never fails a phase.** Missing, hidden or unreproducible work does.
+Updated 23 December 2026, at the end of Phase 1. A criterion is met only with the evidence named. **A negative or null scientific result never fails a phase.** Missing, hidden or unreproducible work does.
 
 ## Phase 0
 
@@ -16,17 +16,27 @@ Phase 0, 23 December 2026. A criterion is met only with the evidence named. **A 
 | 0.8 | Proposal critically reviewed, with alternatives | **Met** | [Specification](PROJECT_SPEC.md), section 3 |
 | 0.9 | Compute feasibility checked | **Partly met** | Simulation and one mixed model timed; Stan was not |
 | 0.10 | No production model or dashboard built | **Met** | Only audit, planning and timing scripts exist |
-| 0.11 | Owner reviews the plan and authorises Phase 1 | **Pending** | |
+| 0.11 | Owner reviews the plan and authorises Phase 1 | **Met** | Conditional acceptance, 23 December 2026 |
 
 ## Phase 1
 
-1. All audited counts reproduce from raw files with one command.
-2. Every exclusion is counted in a flow table that adds up.
-3. No patient appears in both splits, and the split hash is committed.
-4. Leakage and data contract tests pass on Windows and macOS.
-5. Exploration uses development patients only.
-6. SAP version 1.0 is tagged before any outcome model.
-7. No patient-level data are in Git history.
+| # | Criterion | Result | Evidence |
+|---|---|---|---|
+| 1.1 | Downloads are pinned to full commits and verified; a mismatch stops the run | **Met** | `config/datasets.yaml`, `results/provenance.json`, `test_acquire.py` |
+| 1.2 | Licences are confirmed to cover the data, not only the code | **Met** | [Data sources](DATA_SOURCES.md) |
+| 1.3 | Audited counts reproduce from raw files with one command | **Met** | `ophthastat all`; `results/counts.csv`; `test_audited_counts_are_reproduced` |
+| 1.4 | Every exclusion is counted in a flow table that adds up | **Met** | `results/cohort_flow.csv`; `test_flow_and_exclusion_log_account_for_every_exam` |
+| 1.5 | No person is known to be on both sides; the split hash is committed | **Met**, as far as shared exams reveal | `config/study.yaml`; `test_split_and_access.py` |
+| 1.6 | Injected bad records and leaks are refused | **Met** | `tests/python/`, [leakage prevention](LEAKAGE_PREVENTION.md) |
+| 1.7 | Exploration uses development patients only | **Met** | `test_exploration_ignores_protected_patients` |
+| 1.8 | Plan version 1.0 is tagged before any outcome model | **Met** | Tag `sap-v1.0`; no model code exists |
+| 1.9 | No patient-level data are in Git history | **Met** | `test_no_data_files_are_tracked_by_git`; history scan in the [Phase 1 report](PHASE_1_REPORT.md) |
+| 1.10 | Protected outcomes are unopened | **Met** | `test_protected_data_are_closed_in_this_repository` |
+| 1.11 | Tests pass on Linux | **Met** | [Phase 1 report](PHASE_1_REPORT.md), section 11 |
+| 1.12 | Tests pass on Windows | **Not verified** | [Phase 1 report](PHASE_1_REPORT.md), section 13 |
+| 1.13 | Tests pass on macOS | **Not verified** | No Mac was available |
+| 1.14 | `renv.lock` restores a working R library | **Not verified** | Written, but CRAN could not be reached to test a restore |
+| 1.15 | Continuous integration runs | **Not verified** | Written in `.github/workflows/`; needs hosting, which is not authorised |
 
 ## Phase 2
 
@@ -34,7 +44,8 @@ Phase 0, 23 December 2026. A criterion is met only with the evidence named. **A 
 2. `lme4` and a second implementation agree on the mean slope within 0.01 dB/year on the same model.
 3. M0 to M3 are compared on the same eyes and folds.
 4. Every convergence warning is recorded.
-5. The protected set is unopened.
+5. The SD of patient-level loss differences is reported, with H1's expected power.
+6. The protected set is unopened.
 
 ## Phase 3
 
@@ -43,25 +54,44 @@ Phase 0, 23 December 2026. A criterion is met only with the evidence named. **A 
 3. Simulation-based calibration shows no material departure from uniform ranks.
 4. M3 in Stan and in `lme4` agree on the mean slope within 0.02 dB/year under weak priors.
 5. Prior sensitivity is reported.
-6. The protected run for H1 and H2 happens once, from a tag, with a log.
+6. H1 and H2 specifications are frozen. The protected set is unopened.
 
-## Phase 4
+## Phase 4A
+
+1. All three E1 estimands are reported together, with patient-level bootstrap intervals.
+2. On simulated data with known baseline confounding, the estimate of β\* is unbiased within 2 Monte Carlo standard errors.
+3. Results without floor-affected eyes are shown.
+4. The report says the association is not causal and that repeated OCT in patients was not tested.
+
+## Initial research report
+
+1. Every number comes from `results/`.
+2. Patient data, synthetic verification and simulation have separate headings.
+3. Cross-validated results are labelled as development results, and the report says that no confirmatory test has been run.
+
+## Phase 4B
 
 1. The joint model is compared with a pooled field-only model.
 2. With no built-in structure-function link, the joint model shows no false gain beyond Monte Carlo error.
-3. The E1 estimate has a patient-clustered interval and results without floor-affected eyes.
-4. Every LEI-SFD output is labelled synthetic.
-5. The report states that repeated OCT in patients was not tested.
+3. Every output is labelled synthetic and "not clinical evidence".
 
 ## Phase 5
 
 1. Predictors predate outcomes, as proved by an automated test.
 2. Shuffled outcomes give out-of-sample R² no better than zero.
 3. Calibration is reported, not only discrimination.
-4. GRAPE models have at most three parameters and are labelled exploratory.
-5. The protected run for H3 happens once.
+4. The H3 specification is frozen. The protected set is unopened.
 
-## Phase 6
+## Protected run
+
+1. H1, H2 and H3 specifications are frozen, and the owner's approval is recorded, before anything is opened.
+2. A rehearsal on synthetic data succeeds with the same command.
+3. The access log shows exactly one granted entry.
+4. All three results are released together with Holm-adjusted decisions.
+
+## Phases 6A and 6B
+
+Criterion 4 applies to 6B. The rest apply to both.
 
 1. Type I error is within 4.5% to 5.5%, or the method is flagged.
 2. Simulated power agrees with the closed form within 3 Monte Carlo standard errors where the formula applies.

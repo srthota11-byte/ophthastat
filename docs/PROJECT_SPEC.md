@@ -1,10 +1,20 @@
 # Project specification
 
-Phase 0, 23 December 2026.
+Phase 0, 23 December 2026. Decisions and positioning updated in Phase 1 after the project owner's review.
 
 ## 1. Purpose
 
-OphthaStat is a reproducible computational study of how to measure glaucomatous progression and design trials around it. Its product is a set of tested analyses and a report. The software supports the study, and a dashboard is optional.
+OphthaStat is a computational ophthalmic biostatistics and clinical trial methodology study. The research report is its main product. The software supports the study, and a dashboard is optional.
+
+It has three parts:
+
+1. **Longitudinal visual field progression** modelled on real clinical data (UWHVF).
+2. **Baseline RNFL and later functional change** in GRAPE, estimated with low precision.
+3. **Trial design and power simulation** under explicitly hypothetical treatment effects.
+
+Joint OCT and field modelling on LEI-SFD is **methodological verification on synthetic data, not clinical evidence**.
+
+**Population wording.** UWHVF does not record diagnosis. Its patients are "people with visual fields recorded in one academic eye department", or "people with abnormal visual fields" for the study cohorts. They are not called glaucoma patients anywhere, including later summaries of this work.
 
 ## 2. Research questions, revised
 
@@ -82,9 +92,10 @@ Clinical decision support; treatment efficacy claims; image segmentation or deep
 
 ## 7. Decisions for the project owner
 
-| Decision | Recommendation |
+| Decision | Status, 23 December 2026 |
 |---|---|
-| Make UWHVF the primary dataset | Yes |
-| Leave Harvard-GDP out of the MVP | Yes |
-| Seek paired longitudinal OCT and VF by data request | Start enquiries now if an institutional sponsor is available; do not wait for it |
-| Licence for the project's own code | MIT or BSD 3-Clause, chosen before Phase 10 |
+| UWHVF primary; GRAPE secondary; LEI-SFD for verification | **Approved** |
+| Harvard-GDP outside the MVP | **Approved** |
+| Paired longitudinal OCT and field data | Stays an open question. The MVP does not wait for restricted data |
+| Python, R, Stan, Parquet and Quarto, at zero cost | **Approved** |
+| Licence for the project's own code | **Open.** MIT or BSD 3-Clause, chosen before any public release |
