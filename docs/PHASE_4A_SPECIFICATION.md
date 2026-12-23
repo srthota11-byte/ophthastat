@@ -156,3 +156,4 @@ Residuals against fitted values, normal plots, residual spread by baseline sensi
 | Date | Version | Change | Results seen |
 |---|---|---|---|
 | 2026-12-23 | 1.0 | First version | None from GRAPE outcomes. Speed trials on synthetic data |
+| 2026-12-23 | 1.0 | Settings gained `structure_rule: plan`, which names the version of β\* that section 4 makes primary. The code refuses to fit real outcomes until that version has passed the gate in section 7 | None from GRAPE outcomes |

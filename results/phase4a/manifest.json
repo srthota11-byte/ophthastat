@@ -1,0 +1,22 @@
+{
+  "dataset": "GRAPE, Octopus 900 G1 visual fields and Cirrus baseline RNFL",
+  "machine": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "protected_uwhvf_outcomes": "not opened; this phase reads GRAPE only",
+  "python": "3.13.18",
+  "sap_version": "1.0",
+  "seeds": {
+    "bootstrap": 20270201,
+    "imputation": 20270202,
+    "validation": 20270203
+  },
+  "specification": "1.0",
+  "stages": {
+    "inputs": {
+      "commit": "f7c84956ae7f6033e8de447b89b155d12aafd11e",
+      "scale": 1.0,
+      "seconds": 2,
+      "structure_rule": "plan",
+      "uncommitted_code": true
+    }
+  }
+}

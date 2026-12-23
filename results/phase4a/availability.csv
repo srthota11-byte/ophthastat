@@ -1,0 +1,7 @@
+item,status,extent
+Baseline RNFL,missing,17 of 254 open-angle eyes
+"Age, IOP, corneal thickness",complete,0 of 254 eyes missing
+Locations recorded as not seen,censored,4.3% of locations at the first exam; counted as 0 dB in the mean
+Blind-spot locations,excluded by design,2 of 61 locations
+RNFL after the first visit,never available,not in the dataset
+Treatment during follow-up,never available,not in the dataset

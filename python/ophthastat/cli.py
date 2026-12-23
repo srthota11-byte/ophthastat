@@ -5,9 +5,12 @@ import sys
 
 from . import pipeline
 from .acquire import ChecksumError, acquire
+from .biomarker_inputs import CohortError
 from .config import Project
 from .explore import explore
 from .phase2 import ModelRunError, phase2
+from .phase4a import STAGES as BIOMARKER_STAGES
+from .phase4a import phase4a
 from .phase6a import STAGES, phase6a
 from .schema import SchemaError
 from .split import SplitError
@@ -34,12 +37,21 @@ def main(argv=None) -> int:
     trials.add_argument("--workers", type=int, help="processes; does not change any result")
     trials.add_argument("--scale", type=float, default=1.0, help="share of the replicates, for a quick trial")
     trials.add_argument("--stages", nargs="+", choices=STAGES, default=STAGES)
+    baseline = steps.add_parser("phase4a", help="baseline RNFL and later change in GRAPE (needs R)")
+    baseline.add_argument(
+        "--scale", type=float, default=1.0, help="share of the replicates, for a quick trial"
+    )
+    baseline.add_argument("--stages", nargs="+", choices=BIOMARKER_STAGES, default=BIOMARKER_STAGES)
     args = parser.parse_args(argv)
     try:
         project = Project.load(args.root)
         if args.step == "phase2":
             phase2(project, args.replicates)
             print("phase2: done")
+            return 0
+        if args.step == "phase4a":
+            phase4a(project, args.scale, args.stages)
+            print("phase4a: done")
             return 0
         if args.step == "phase6a":
             phase6a(project, args.workers, args.scale, args.stages)
@@ -53,6 +65,7 @@ def main(argv=None) -> int:
         SchemaError,
         SplitError,
         pipeline.CountMismatchError,
+        CohortError,
         ModelRunError,
         OSError,
     ) as error:

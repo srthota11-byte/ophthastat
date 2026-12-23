@@ -26,6 +26,7 @@ ladder:
   - {level: 1, name: no eye correlation,     patient: "1 + t",     eye: "1 + t || "}
   - {level: 2, name: no patient correlation, patient: "1 + t || ", eye: "1 + t || "}
   - {level: 3, name: no eye slope,           patient: "1 + t || ", eye: "1"}
+structure_rule: plan            # "plan": simplify in the order above. "full": keep the full structure
 fitting:
   reml: true
   optimisers: [bobyqa, nloptwrap]

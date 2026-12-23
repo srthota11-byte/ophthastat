@@ -1,0 +1,8 @@
+step,patients,eyes,exams
+All eyes with follow-up in GRAPE,144,263,
+Open-angle category,139,254,1078
+"of these, no baseline RNFL (left out of E1)",11,17,
+Main cohort of E1,128,237,1021
+Sensitivity: RNFL above 60 um,115,201,864
+Sensitivity: angle-closure eyes added,132,244,1052
+Sensitivity: 10% or fewer unseen locations at baseline,118,204,881

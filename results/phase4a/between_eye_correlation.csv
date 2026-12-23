@@ -1,0 +1,5 @@
+measure,patients_with_two_eyes,correlation
+RNFL,109,0.699969
+corneal thickness,109,0.985475
+IOP,109,0.759826
+mean sensitivity at the first exam,109,0.590549

@@ -41,7 +41,8 @@ def precision_table(design, settings) -> pd.DataFrame:
         d = design.assign(t=design.t * c["followup_multiplier"], rnfl=design.rnfl * c["rnfl_sd_multiplier"])
         se = standard_error(d, c["residual_sd"], c["slope_sd"], c["between_eye_share"], rule["intercept_sd"])
         z = norm.ppf(0.975)
+        power = norm.sf(z - reference / se) + norm.cdf(-z - reference / se)
         rows.append({"varied": varied, **{f: c[f] for f in factors}, "se": se, "interval_width": 2 * z * se,
                      "smallest_with_80_percent_power": (z + norm.ppf(0.8)) * se,
-                     "power_at_reference_size": norm.sf(z - reference / se) + norm.cdf(-z - reference / se)})  # fmt: skip
+                     "power_at_reference_size": power})  # fmt: skip
     return pd.DataFrame(rows)

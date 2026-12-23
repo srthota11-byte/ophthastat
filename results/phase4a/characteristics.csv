@@ -1,0 +1,32 @@
+group,patients,eyes,measure,n,missing,mean,sd,q25,median,q75
+main cohort,128,237,RNFL (um),237,0,79.7,15.9,68,79,92
+main cohort,128,237,central corneal thickness (um),237,0,535.2,33.3,517,541,555
+main cohort,128,237,age (years),237,0,40.8,14.8,28,41,52
+main cohort,128,237,IOP (mmHg),237,0,17.4,4.7,14.5,17,20
+main cohort,128,237,mean sensitivity at the first exam (dB),237,0,20.9,5.7,18.4,22.6,25.1
+main cohort,128,237,unseen locations at the first exam (%),237,0,4,10.7,0,0,0
+main cohort,128,237,exams per eye,237,0,4.3,1.3,3,4,5
+main cohort,128,237,follow-up (years),237,0,2.6,1,1.8,2.4,3.4
+"main cohort, RNFL above 60 um",115,201,RNFL (um),201,0,84,13.2,73,83,93
+"main cohort, RNFL above 60 um",115,201,central corneal thickness (um),201,0,536,33.8,517,541,557
+"main cohort, RNFL above 60 um",115,201,age (years),201,0,40.1,15,28,39,52
+"main cohort, RNFL above 60 um",115,201,IOP (mmHg),201,0,17.6,4.7,14.5,18,20
+"main cohort, RNFL above 60 um",115,201,mean sensitivity at the first exam (dB),201,0,22,4.8,19.8,23.6,25.4
+"main cohort, RNFL above 60 um",115,201,unseen locations at the first exam (%),201,0,2.3,7.1,0,0,0
+"main cohort, RNFL above 60 um",115,201,exams per eye,201,0,4.3,1.3,3,4,5
+"main cohort, RNFL above 60 um",115,201,follow-up (years),201,0,2.6,1,1.8,2.4,3.4
+"main cohort, RNFL 60 um or less",26,36,RNFL (um),36,0,55.8,3.6,53,57,58.2
+"main cohort, RNFL 60 um or less",26,36,central corneal thickness (um),36,0,531.1,30.6,500,538,550.5
+"main cohort, RNFL 60 um or less",26,36,age (years),36,0,44.5,13.2,37,42,57.2
+"main cohort, RNFL 60 um or less",26,36,IOP (mmHg),36,0,16.1,4.4,13.5,15,18.5
+"main cohort, RNFL 60 um or less",26,36,mean sensitivity at the first exam (dB),36,0,14.8,6.3,10.6,14.4,19.7
+"main cohort, RNFL 60 um or less",26,36,unseen locations at the first exam (%),36,0,14,19.3,0,5.1,27.1
+"main cohort, RNFL 60 um or less",26,36,exams per eye,36,0,4.4,1.5,3,4,5
+"main cohort, RNFL 60 um or less",26,36,follow-up (years),36,0,2.7,1,1.9,2.6,3.3
+"open-angle, RNFL missing",11,17,central corneal thickness (um),17,0,531.9,21.2,517,538,546
+"open-angle, RNFL missing",11,17,age (years),17,0,42.4,16.6,29,35,54
+"open-angle, RNFL missing",11,17,IOP (mmHg),17,0,18.9,10.6,12.5,16.5,20
+"open-angle, RNFL missing",11,17,mean sensitivity at the first exam (dB),17,0,19.5,8.1,14,20.7,26.2
+"open-angle, RNFL missing",11,17,unseen locations at the first exam (%),17,0,7.8,17.4,0,0,1.7
+"open-angle, RNFL missing",11,17,exams per eye,17,0,3.4,0.7,3,3,3
+"open-angle, RNFL missing",11,17,follow-up (years),17,0,1.7,0.5,1.3,1.6,2.2

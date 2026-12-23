@@ -30,7 +30,9 @@ def eye_table(visits, baseline) -> pd.DataFrame:
         columns={"ms_db": "baseline_ms_db"}
     )
     structure = baseline[["eye_id", "category", "rnfl_mean_um", "cct_um"]]
-    return eyes.merge(structure, on="eye_id", validate="one_to_one").rename(columns={"rnfl_mean_um": "rnfl_um"})
+    return eyes.merge(structure, on="eye_id", validate="one_to_one").rename(
+        columns={"rnfl_mean_um": "rnfl_um"}
+    )
 
 
 def model_rows(visits, eyes, settings, outcome="ms_db") -> pd.DataFrame:
@@ -69,8 +71,8 @@ def low_assigned_mean(points, value) -> pd.DataFrame:
 def cohorts(project: Project, settings) -> dict:
     """Model rows of every cohort, checked against the sizes in the settings."""
     visits, baseline, points = (load(project, "grape", n) for n in ("visits", "baseline", "points"))
-    visits = visits.merge(low_assigned_mean(points, settings["censoring"]["assigned_db"]), on=["eye_id", "visit"],
-                          validate="one_to_one")  # fmt: skip
+    low = low_assigned_mean(points, settings["censoring"]["assigned_db"])
+    visits = visits.merge(low, on=["eye_id", "visit"], validate="one_to_one")
     eyes = eye_table(visits, baseline)
     wanted = set(load(project, "grape", "association_eyes").eye_id)
     main = eyes[eyes.eye_id.isin(wanted)]
@@ -91,4 +93,7 @@ def cohorts(project: Project, settings) -> dict:
     rows["unseen_as_low"] = model_rows(visits, main, settings, "ms_low_db")
     for name, expected in settings["expected"].items():
         check_size(name, rows[name], expected)
-    return {"eyes": eyes.assign(in_main=eyes.eye_id.isin(wanted), unseen_share=eyes.eye_id.map(unseen)), "rows": rows}
+    return {
+        "eyes": eyes.assign(in_main=eyes.eye_id.isin(wanted), unseen_share=eyes.eye_id.map(unseen)),
+        "rows": rows,
+    }
