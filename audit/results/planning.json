@@ -1,0 +1,56 @@
+{
+ "note": "Planning arithmetic from literature values and GRAPE visit times. Hypothetical effects. Not results.",
+ "grape_slope_precision": {
+  "low": {
+   "median_slope_se_db_per_year": 0.29,
+   "median_slope_detectable_at_80pct_power": 0.81,
+   "median_reliability_of_single_eye_slope": 0.63
+  },
+  "moderate": {
+   "median_slope_se_db_per_year": 0.58,
+   "median_slope_detectable_at_80pct_power": 1.63,
+   "median_reliability_of_single_eye_slope": 0.3
+  },
+  "clinical_1.97": {
+   "median_slope_se_db_per_year": 1.14,
+   "median_slope_detectable_at_80pct_power": 3.21,
+   "median_reliability_of_single_eye_slope": 0.1
+  },
+  "high": {
+   "median_slope_se_db_per_year": 1.16,
+   "median_slope_detectable_at_80pct_power": 3.25,
+   "median_reliability_of_single_eye_slope": 0.1
+  }
+ },
+ "candidate_parameters_supported": {
+  "GRAPE PLR2 (40/263)": 2.6,
+  "GRAPE MD (27/263)": 2.2,
+  "GRAPE PLR3 (14/263)": 1.5,
+  "Harvard MD (44/500)": 3.9,
+  "Harvard TD pointwise (47/500)": 4.0,
+  "Harvard MD fast (10/500)": 1.5
+ },
+ "auc_0.75_95ci_half_width": {
+  "GRAPE PLR2 all eyes": 0.09,
+  "GRAPE PLR3 all eyes": 0.15,
+  "Harvard MD released test split": 0.13,
+  "Harvard MD all labelled": 0.09
+ },
+ "majority_class_accuracy_grape": {
+  "plr2": 0.848,
+  "plr3": 0.947,
+  "md": 0.897
+ },
+ "hypothetical_trial_per_arm_80pct_power_30pct_effect": {
+  "9 visits evenly spaced over 2 years": {
+   "0.0": 130,
+   "1.0": 458,
+   "1.97": 1400
+  },
+  "9 tests clustered at the ends of 2 years": {
+   "0.0": 130,
+   "1.0": 319,
+   "1.97": 863
+  }
+ }
+}

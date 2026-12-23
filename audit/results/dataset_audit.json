@@ -1,0 +1,606 @@
+{
+ "grape": {
+  "md5": "8ae16188a7a5fe5b16582a6bb667d797",
+  "md5_matches_figshare": true,
+  "patients": 144,
+  "eyes": 263,
+  "visit_rows": 1115,
+  "patients_with_two_eyes": 119,
+  "duplicate_eye_visit_rows": 0,
+  "eyes_unmatched_between_sheets": 0,
+  "total_visits_disagrees_with_rows": 0,
+  "visit_1_is_year_0": true,
+  "non_monotone_visit_times": 0,
+  "visit_1_vf_identical_to_baseline_rows": 263,
+  "visits_per_eye": {
+   "3": 100,
+   "4": 75,
+   "5": 38,
+   "6": 32,
+   "7": 13,
+   "8": 3,
+   "9": 2
+  },
+  "visits_per_eye_summary": {
+   "n": 263,
+   "mean": 4.24,
+   "sd": 1.334,
+   "min_q1_median_q3_max": [
+    3.0,
+    3.0,
+    4.0,
+    5.0,
+    9.0
+   ]
+  },
+  "follow_up_years": {
+   "n": 263,
+   "mean": 2.543,
+   "sd": 0.967,
+   "min_q1_median_q3_max": [
+    0.975,
+    1.748,
+    2.343,
+    3.295,
+    4.834
+   ]
+  },
+  "gap_years": {
+   "n": 852,
+   "mean": 0.785,
+   "sd": 0.399,
+   "min_q1_median_q3_max": [
+    0.42,
+    0.515,
+    0.62,
+    0.954,
+    3.409
+   ]
+  },
+  "eyes_followed_at_least_years": {
+   "1": 259,
+   "2": 169,
+   "3": 87,
+   "4": 25,
+   "5": 0
+  },
+  "age": {
+   "n": 144,
+   "mean": 42.486,
+   "sd": 15.454,
+   "min_q1_median_q3_max": [
+    18.0,
+    30.0,
+    42.0,
+    54.25,
+    79.0
+   ]
+  },
+  "patients_with_conflicting_age_or_sex": 3,
+  "sex_patients": {
+   "F": 69,
+   "M": 75
+  },
+  "category_eyes": {
+   "ACG": 9,
+   "OAG": 254
+  },
+  "category_patients": {
+   "ACG": 5,
+   "OAG": 139
+  },
+  "missing_baseline": {
+   "rnfl_mean": 19,
+   "rnfl_s": 19,
+   "rnfl_n": 19,
+   "rnfl_i": 19,
+   "rnfl_t": 19
+  },
+  "missing_follow_up": {
+   "cfp": 484,
+   "device": 484,
+   "resolution": 484
+  },
+  "rnfl_columns_in_follow_up": [],
+  "missing_iop_at_later_visits": 0,
+  "photos_at_later_visits": 368,
+  "later_visits": 852,
+  "vf_missing_cells": 0,
+  "vf_value_range": [
+   -1.0,
+   35.0
+  ],
+  "vf_columns_always_minus_1": [
+   "vf_21",
+   "vf_32"
+  ],
+  "vf_share_minus_1_excluding_those": 0.0416,
+  "iop": {
+   "n": 263,
+   "mean": 17.453,
+   "sd": 5.271,
+   "min_q1_median_q3_max": [
+    8.0,
+    14.0,
+    17.0,
+    20.0,
+    55.0
+   ]
+  },
+  "cct": {
+   "n": 263,
+   "mean": 534.966,
+   "sd": 32.609,
+   "min_q1_median_q3_max": [
+    424.0,
+    517.0,
+    540.0,
+    554.5,
+    610.0
+   ]
+  },
+  "rnfl_mean": {
+   "n": 244,
+   "mean": 79.75,
+   "sd": 16.118,
+   "min_q1_median_q3_max": [
+    46.0,
+    68.0,
+    80.0,
+    92.0,
+    119.0
+   ]
+  },
+  "patients_with_rnfl": 132,
+  "eyes_rnfl_mean_at_or_below": {
+   "57": 21,
+   "60": 38
+  },
+  "label_positive_eyes": {
+   "plr2": 40,
+   "plr3": 14,
+   "md_prog": 27
+  },
+  "label_positive_patients": {
+   "plr2": 35,
+   "plr3": 13,
+   "md_prog": 26
+  },
+  "eyes_with_rnfl_and_label_positive": {
+   "plr2": 38,
+   "plr3": 14,
+   "md_prog": 26
+  },
+  "label_positive_eyes_with_3_visits": {
+   "plr2": 9,
+   "plr3": 2,
+   "md_prog": 9
+  },
+  "slope_se_per_unit_residual_sd": {
+   "n": 263,
+   "mean": 0.613,
+   "sd": 0.281,
+   "min_q1_median_q3_max": [
+    0.212,
+    0.384,
+    0.581,
+    0.795,
+    1.447
+   ]
+  },
+  "devices": {
+   "CR-2 AF Digital Retinal Camera (CANON, Japan)": 113,
+   "CR-2 PLUS AF Digital Retinal Camera (CANON, Japan)": 326,
+   "TRC-NW8 Fundus Camera (TOPCON, Japan)": 192
+  },
+  "eyes_photographed_on_more_than_one_camera": 152
+ },
+ "harvard_gdp": {
+  "sha256": "24fb5c587ffac23d5645b2542352102d4d49f21f457e0832afa215574e1e9f24",
+  "rows": 1000,
+  "unique_files": 1000,
+  "columns": [
+   "filename",
+   "gender",
+   "age",
+   "race",
+   "hispanic",
+   "glaucoma",
+   "progression.md",
+   "progression.vfi",
+   "progression.td_pointwise",
+   "progression.md_fast",
+   "progression.md_fast_no_p_cut",
+   "progression.td_pointwise_no_p_cut",
+   "glaucoma_detection_use",
+   "progression_forecasting_use",
+   "md"
+  ],
+  "td_columns": 52,
+  "has_visit_or_date_column": false,
+  "has_laterality_column": false,
+  "missing": {
+   "hispanic": 31,
+   "progression.md": 500,
+   "progression.vfi": 500,
+   "progression.td_pointwise": 500,
+   "progression.md_fast": 500,
+   "progression.md_fast_no_p_cut": 500,
+   "progression.td_pointwise_no_p_cut": 500,
+   "progression_forecasting_use": 500
+  },
+  "missing_td_cells": 0,
+  "glaucoma": {
+   "0": 557,
+   "1": 443
+  },
+  "gender": {
+   "female": 556,
+   "male": 444
+  },
+  "race": {
+   "asian": 95,
+   "black or african american": 162,
+   "white": 743
+  },
+  "hispanic": {
+   "no": 944,
+   "yes": 25
+  },
+  "age": {
+   "n": 1000,
+   "mean": 63.166,
+   "sd": 13.373,
+   "min_q1_median_q3_max": [
+    22.75,
+    55.732,
+    64.81,
+    72.185,
+    96.85
+   ]
+  },
+  "md": {
+   "n": 1000,
+   "mean": -3.533,
+   "sd": 5.219,
+   "min_q1_median_q3_max": [
+    -31.72,
+    -5.445,
+    -0.85,
+    0.002,
+    1.96
+   ]
+  },
+  "detection_split": {
+   "test": 400,
+   "training": 600
+  },
+  "progression_split": {
+   "test": 200,
+   "training": 300
+  },
+  "labelled_rows": 500,
+  "label_positive": {
+   "progression.md": 44,
+   "progression.vfi": 43,
+   "progression.td_pointwise": 47,
+   "progression.md_fast": 10,
+   "progression.md_fast_no_p_cut": 13,
+   "progression.td_pointwise_no_p_cut": 148
+  },
+  "labelled_rows_without_glaucoma": 276,
+  "label_positive_with_glaucoma": {
+   "progression.md": 28,
+   "progression.vfi": 23,
+   "progression.td_pointwise": 39,
+   "progression.md_fast": 10,
+   "progression.md_fast_no_p_cut": 13,
+   "progression.td_pointwise_no_p_cut": 114
+  },
+  "label_positive_by_split": {
+   "test": {
+    "progression.md": 18,
+    "progression.vfi": 19,
+    "progression.td_pointwise": 18,
+    "progression.md_fast": 4,
+    "progression.md_fast_no_p_cut": 6,
+    "progression.td_pointwise_no_p_cut": 60
+   },
+   "training": {
+    "progression.md": 26,
+    "progression.vfi": 24,
+    "progression.td_pointwise": 29,
+    "progression.md_fast": 6,
+    "progression.md_fast_no_p_cut": 7,
+    "progression.td_pointwise_no_p_cut": 88
+   }
+  }
+ },
+ "uwhvf": {
+  "patients": 3871,
+  "eyes": 7428,
+  "fields": 28943,
+  "columns_series": [
+   "PatID",
+   "Eye",
+   "Gender",
+   "Baseline_Age",
+   "..."
+  ],
+  "has_diagnosis_column": false,
+  "sex_patients": {
+   "F": 1582,
+   "M": 1373,
+   "O": 2,
+   "missing": 914
+  },
+  "fields_per_eye": {
+   "n": 7428,
+   "mean": 3.896,
+   "sd": 2.54,
+   "min_q1_median_q3_max": [
+    1.0,
+    2.0,
+    3.0,
+    5.0,
+    19.0
+   ]
+  },
+  "follow_up_years_all_eyes": {
+   "n": 7428,
+   "mean": 3.922,
+   "sd": 3.936,
+   "min_q1_median_q3_max": [
+    0.0,
+    1.112,
+    2.491,
+    5.034,
+    20.813
+   ]
+  },
+  "eyes_with_one_field": 30,
+  "subsets": {
+   "n_ge_2_and_years_ge_0": {
+    "eyes": 7398,
+    "patients": 3856
+   },
+   "n_ge_3_and_years_ge_1": {
+    "eyes": 4301,
+    "patients": 2259
+   },
+   "n_ge_5_and_years_ge_2": {
+    "eyes": 2017,
+    "patients": 1075
+   },
+   "n_ge_5_and_years_ge_5": {
+    "eyes": 1435,
+    "patients": 755
+   },
+   "n_ge_8_and_years_ge_5": {
+    "eyes": 646,
+    "patients": 353
+   },
+   "n_ge_10_and_years_ge_5": {
+    "eyes": 345,
+    "patients": 193
+   }
+  },
+  "subset_baseline_mtd_le_minus2_n_ge_5_years_ge_2": {
+   "eyes": 1640,
+   "patients": 964
+  },
+  "baseline_age": {
+   "n": 7428,
+   "mean": 61.814,
+   "sd": 14.776,
+   "min_q1_median_q3_max": [
+    0.0,
+    53.659,
+    63.737,
+    72.474,
+    89.9
+   ]
+  },
+  "baseline_mtd": {
+   "n": 7428,
+   "mean": -6.53,
+   "sd": 6.14,
+   "min_q1_median_q3_max": [
+    -32.91,
+    -8.014,
+    -4.512,
+    -2.65,
+    18.053
+   ]
+  },
+  "missing_mtd": 0,
+  "duplicate_eye_time_rows": 0
+ },
+ "uwhvf_candidate_cohorts": {
+  "adults_3_fields": {
+   "eyes": 4418,
+   "patients": 2326
+  },
+  "adults_3_fields_mean_first_two_mtd_le_minus2": {
+   "eyes": 3745,
+   "patients": 2144
+  },
+  "rate_cohort_3_fields_1_year": {
+   "eyes": 3602,
+   "patients": 2060
+  },
+  "forecast_cohort_3_fields_history_1_year_target_1_to_3_years_later": {
+   "eyes": 1769,
+   "patients": 1035
+  },
+  "forecast_cohort_4_fields_history_1_year_target_1_to_3_years_later": {
+   "eyes": 1332,
+   "patients": 787
+  },
+  "forecast_cohort_5_fields_history_1_year_target_1_to_3_years_later": {
+   "eyes": 901,
+   "patients": 541
+  },
+  "risk_cohort_2_baseline_fields_then_4_fields_over_2_years": {
+   "eyes": 1112,
+   "patients": 664
+  }
+ },
+ "lei_sfd": {
+  "person.csv": {
+   "rows": 162,
+   "columns": 5,
+   "names": [
+    "person",
+    "eye",
+    "age",
+    "sex",
+    "oct_scan"
+   ]
+  },
+  "reliable.csv": {
+   "rows": 1620,
+   "columns": 114,
+   "names": [
+    "id",
+    "person",
+    "eye",
+    "visit",
+    "oct.T",
+    "oct.TS",
+    "oct.NS",
+    "oct.N",
+    "oct.NI",
+    "oct.TI"
+   ]
+  },
+  "reliable_gve.csv": {
+   "rows": 1620,
+   "columns": 114,
+   "names": [
+    "id",
+    "person",
+    "eye",
+    "visit",
+    "oct.T",
+    "oct.TS",
+    "oct.NS",
+    "oct.N",
+    "oct.NI",
+    "oct.TI"
+   ]
+  },
+  "stable_reliable.csv": {
+   "rows": 1620,
+   "columns": 114,
+   "names": [
+    "id",
+    "person",
+    "eye",
+    "visit",
+    "oct.T",
+    "oct.TS",
+    "oct.NS",
+    "oct.N",
+    "oct.NI",
+    "oct.TI"
+   ]
+  },
+  "stable_reliable_gve.csv": {
+   "rows": 1620,
+   "columns": 114,
+   "names": [
+    "id",
+    "person",
+    "eye",
+    "visit",
+    "oct.T",
+    "oct.TS",
+    "oct.NS",
+    "oct.N",
+    "oct.NI",
+    "oct.TI"
+   ]
+  },
+  "stable_unreliable.csv": {
+   "rows": 1620,
+   "columns": 114,
+   "names": [
+    "id",
+    "person",
+    "eye",
+    "visit",
+    "oct.T",
+    "oct.TS",
+    "oct.NS",
+    "oct.N",
+    "oct.NI",
+    "oct.TI"
+   ]
+  },
+  "stable_unreliable_gve.csv": {
+   "rows": 1620,
+   "columns": 114,
+   "names": [
+    "id",
+    "person",
+    "eye",
+    "visit",
+    "oct.T",
+    "oct.TS",
+    "oct.NS",
+    "oct.N",
+    "oct.NI",
+    "oct.TI"
+   ]
+  },
+  "true.csv": {
+   "rows": 1620,
+   "columns": 114,
+   "names": [
+    "id",
+    "person",
+    "eye",
+    "visit",
+    "oct.T",
+    "oct.TS",
+    "oct.NS",
+    "oct.N",
+    "oct.NI",
+    "oct.TI"
+   ]
+  },
+  "unreliable.csv": {
+   "rows": 1620,
+   "columns": 114,
+   "names": [
+    "id",
+    "person",
+    "eye",
+    "visit",
+    "oct.T",
+    "oct.TS",
+    "oct.NS",
+    "oct.N",
+    "oct.NI",
+    "oct.TI"
+   ]
+  },
+  "unreliable_gve.csv": {
+   "rows": 1620,
+   "columns": 114,
+   "names": [
+    "id",
+    "person",
+    "eye",
+    "visit",
+    "oct.T",
+    "oct.TS",
+    "oct.NS",
+    "oct.N",
+    "oct.NI",
+    "oct.TI"
+   ]
+  }
+ }
+}

@@ -1,0 +1,15 @@
+# Raw and derived data are never committed (see docs/ARCHITECTURE.md)
+data/
+artifacts/
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.Rproj.user/
+.Rhistory
+.RData
+renv/library/
+renv/staging/
+_quarto/
+.DS_Store
+Thumbs.db
