@@ -1,6 +1,6 @@
 # Phase 6A specification: core trial simulator
 
-**Version 1.0, 23 December 2026. Committed before any production run.** Settings are in [`config/trial_scenarios.yaml`](../config/trial_scenarios.yaml), which is the versioned scenario matrix. The [statistical analysis plan](STATISTICAL_ANALYSIS_PLAN.md) (SAP 1.0, section 13) is unchanged and takes precedence.
+**Version 1.2, 23 December 2026. Version 1.0 was committed before any production run.** Settings are in [`config/trial_scenarios.yaml`](../config/trial_scenarios.yaml), which is the versioned scenario matrix. The [statistical analysis plan](STATISTICAL_ANALYSIS_PLAN.md) (SAP 1.0, section 13) is unchanged and takes precedence.
 
 **Every treatment effect in this phase is hypothetical.** No simulation shows that a treatment works. Every table and figure carries "Simulated: hypothetical treatment effect."
 
@@ -169,8 +169,8 @@ Intervals for proportions are Wilson intervals. Failed fits are always in the de
 ### Sample-size search
 
 1. A closed form gives a planning size for 80% power, allowing for expected dropout.
-2. Trials are simulated at 0.55, 0.75, 0.9, 1.0, 1.15, 1.35 and 1.6 times that size, 2,000 each, with separate streams.
-3. Probit(power) is fitted as a line in √n by maximum likelihood, and solved for 80% and 90%. The 95% interval comes from 2,000 parametric bootstrap draws.
+2. Trials are simulated at 0.55, 0.75, 0.9, 1.0, 1.15, 1.35, 1.6, 2.0, 2.6 and 3.4 times that size, 2,000 each, with separate streams.
+3. Probit(power) is fitted as a line in √n by maximum likelihood to the sizes with simulated power from 30% to 98.5%, and solved for 80% and 90%. The 95% interval comes from 2,000 parametric bootstrap draws.
 4. At the size found for 80% with the mixed model, 2,000 new trials check the power. A check more than 3 MCSE from 80% is reported as a failure of the search.
 5. If a target lies outside the simulated range, the table says so and gives no number.
 
@@ -204,3 +204,5 @@ Python generates and analyses the data in arrays; R with `lme4` is the reference
 | Date | Change | Reason | Results seen |
 |---|---|---|---|
 | 2026-12-23 | Version 1.0 | First version | None. Closed-form planning numbers and the noise calibration only |
+| 2026-12-23 | Version 1.1: three larger sizes in the search grid, and the fit limited to power from 30% to 98.5% | While the code was being written, speed checks with 250 trials per scenario showed that the two-stage and event methods need larger trials than the closed form suggests. The first grid would have left them without a size | Speed checks only, from other random streams. No Type I error result |
+| 2026-12-23 | Version 1.2: closed forms use the mean of the two arms' slope variances; a proportional effect also narrows the spread of rates in the treated arm. Values without a size say whether the size lies below or above the simulated range | A software run with 2.5% of the trials showed simulated power slightly but consistently above the closed form for exponential slopes only. The formula, not the simulator, was wrong. No design, method, threshold or trial generator was changed | Yes: a run with 2.5% of the trials (250 null and 50 power trials per scenario) through all stages, to test the software. The seed was then changed, so the full run uses new random streams |

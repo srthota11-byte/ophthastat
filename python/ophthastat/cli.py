@@ -8,6 +8,7 @@ from .acquire import ChecksumError, acquire
 from .config import Project
 from .explore import explore
 from .phase2 import ModelRunError, phase2
+from .phase6a import STAGES, phase6a
 from .schema import SchemaError
 from .split import SplitError
 
@@ -27,12 +28,22 @@ def main(argv=None) -> int:
     steps.add_parser("all", help="acquire, build and explore")
     models = steps.add_parser("phase2", help="fit, cross-validate and score M0 to M3 and M7 (needs R)")
     models.add_argument("--replicates", type=int, help="fewer simulation replicates, for a quick trial")
+    trials = steps.add_parser(
+        "phase6a", help="simulate trials with hypothetical effects (needs R for one check)"
+    )
+    trials.add_argument("--workers", type=int, help="processes; does not change any result")
+    trials.add_argument("--scale", type=float, default=1.0, help="share of the replicates, for a quick trial")
+    trials.add_argument("--stages", nargs="+", choices=STAGES, default=STAGES)
     args = parser.parse_args(argv)
     try:
         project = Project.load(args.root)
         if args.step == "phase2":
             phase2(project, args.replicates)
             print("phase2: done")
+            return 0
+        if args.step == "phase6a":
+            phase6a(project, args.workers, args.scale, args.stages)
+            print("phase6a: done")
             return 0
         for name in STEPS if args.step == "all" else [args.step]:
             STEPS[name][0](project)

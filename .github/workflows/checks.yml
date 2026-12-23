@@ -54,4 +54,4 @@ jobs:
       - uses: astral-sh/setup-uv@v6
       - run: Rscript -e "pkgload::load_all('r/ophthastat'); testthat::test_dir('r/ophthastat/tests/testthat', load_package = 'none')"
       - run: uv sync --locked
-      - run: uv run pytest tests/python/test_phase2_run.py
+      - run: uv run pytest tests/python/test_phase2_run.py tests/python/test_phase6a_run.py

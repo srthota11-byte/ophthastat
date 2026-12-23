@@ -1,11 +1,11 @@
 # Phase 6A trial scenarios. docs/PHASE_6A_SPECIFICATION.md gives the reasons and sources.
 # Committed before any production run. Every treatment effect here is HYPOTHETICAL.
-version: "1.0"
+version: "1.2"
 sap_version: "1.0"
 label: "Simulated: hypothetical treatment effect."
 
 run:
-  seed: 20261231
+  seed: 20270101                # the software trial run used 20261231
   block: 250                    # replicates handled together; does not change any result
   type_i_replicates: 10000
   type_i_recheck_replicates: 40000   # fresh streams, only for methods outside the band
@@ -18,7 +18,7 @@ run:
 
 sample_size:
   targets: [0.8, 0.9]
-  grid: [0.55, 0.75, 0.9, 1.0, 1.15, 1.35, 1.6]   # multiples of the closed-form size for 80% power
+  grid: [0.55, 0.75, 0.9, 1.0, 1.15, 1.35, 1.6, 2.0, 2.6, 3.4]   # multiples of the closed-form size for 80% power
   verify_replicates: 2000
   bootstrap: 2000
 
