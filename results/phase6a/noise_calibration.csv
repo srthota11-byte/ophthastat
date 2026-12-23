@@ -1,0 +1,4 @@
+noise,correlation_years,link,observed_residual_correlation,if_share_0,if_share_0.2,if_share_0.4,if_share_0.6,if_share_0.8,matching_share
+visit,,"two eyes, same day",0.363923,-0.0468522,0.135461,0.322772,0.517822,0.723831,0.442195
+serial,2,neighbouring exams under 1 year apart,-0.0465249,-0.193533,-0.136068,-0.0648711,0.0264349,0.149358,0.440186
+serial,2,neighbouring exams 1 to 2 years apart,-0.0417775,-0.213438,-0.169542,-0.118462,-0.057855,0.0156276,0.643759

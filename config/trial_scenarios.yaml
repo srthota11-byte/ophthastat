@@ -1,0 +1,184 @@
+# Phase 6A trial scenarios. docs/PHASE_6A_SPECIFICATION.md gives the reasons and sources.
+# Committed before any production run. Every treatment effect here is HYPOTHETICAL.
+version: "1.0"
+sap_version: "1.0"
+label: "Simulated: hypothetical treatment effect."
+
+run:
+  seed: 20261231
+  block: 250                    # replicates handled together; does not change any result
+  type_i_replicates: 10000
+  type_i_recheck_replicates: 40000   # fresh streams, only for methods outside the band
+  type_i_band: [0.045, 0.055]
+  estimation_replicates: 10000
+  power_replicates: 2000
+  alpha: 0.05
+  per_arm: 400                  # fixed size for Type I error, bias and coverage
+  truth_patients: 200000        # for estimands without a closed form
+
+sample_size:
+  targets: [0.8, 0.9]
+  grid: [0.55, 0.75, 0.9, 1.0, 1.15, 1.35, 1.6]   # multiples of the closed-form size for 80% power
+  verify_replicates: 2000
+  bootstrap: 2000
+
+validation:
+  replicates: 10000
+  tolerance_mcse: 3
+  reference_datasets: 40        # also fitted in R with lme4
+
+# Settings shared by a family. A scenario changes only what it lists.
+families:
+  literature:
+    description: Published trial-population parameters (SAP 1.0, section 13)
+    slopes: {shape: exponential, mean: -0.377}
+    baseline: {best: -3.0, worst: -18.0, scale: 5.45, slope_correlation: 0.0}
+    noise: {sd: 0.94, shape: gaussian}
+    effect: {size: 0.30, form: proportional, onset_years: 0.0}
+    visits: {schedule: even_9_24}
+    missing: {dropout: 0.10, mechanism: random}
+  uwhvf:
+    description: UWHVF-informed, one eye. Observational, unrecorded care, not untreated glaucoma
+    slopes: {shape: gaussian, mean: -0.140, sd: 0.470}   # sqrt(0.433^2 + 0.183^2)
+    baseline: {best: -3.0, worst: -18.0, scale: 5.45, slope_correlation: 0.0}
+    noise: {sd: 1.82, shape: gaussian}
+    effect: {size: 0.30, form: shift, onset_years: 0.0}
+    visits: {schedule: even_9_24}
+    missing: {dropout: 0.10, mechanism: random}
+
+# Years from baseline. "clustered" follows the Phase 0 planning calculation.
+schedules:
+  even_9_24: [0, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0]
+  clustered_9_24: [0, 0, 0, 0.5, 1.0, 1.5, 2.0, 2.0, 2.0]
+  even_5_24: [0, 0.5, 1.0, 1.5, 2.0]
+  clustered_5_24: [0, 0, 1.0, 2.0, 2.0]
+  even_9_18: [0, 0.1875, 0.375, 0.5625, 0.75, 0.9375, 1.125, 1.3125, 1.5]
+  clustered_9_18: [0, 0, 0, 0.375, 0.75, 1.125, 1.5, 1.5, 1.5]
+  even_5_18: [0, 0.375, 0.75, 1.125, 1.5]
+  clustered_5_18: [0, 0, 0.75, 1.5, 1.5]
+  ukgts_16_24: [0, 0, 0.1667, 0.1667, 0.3333, 0.5833, 0.8333, 1.0833, 1.3333, 1.3333, 1.5, 1.5, 1.6667, 1.8333, 2.0, 2.0]
+  annual_3_24: [0, 1.0, 2.0]
+
+# Shape of noise against latent MD, from results/phase2/residual_checks.csv (bin centres).
+# Only the shape is used; it is rescaled so that the overall noise SD stays as stated.
+severity_noise: {md: [-32, -21, -15, -9, -4.5, 0], sd: [1.356, 2.340, 2.206, 1.900, 1.129, 0.849]}
+
+# sap: listed in SAP 1.0 section 13. extension: exploratory, added here before any run.
+# size: true means that a sample size is searched, not only checked at the fixed size.
+scenarios:
+  base:              {family: literature, status: sap, group: effect, name: "Base case: 30% slowing", size: true}
+  effect_20:         {family: literature, status: sap, group: effect, name: "20% slowing", size: true, set: {effect: {size: 0.20}}}
+  effect_50:         {family: literature, status: sap, group: effect, name: "50% slowing", size: true, set: {effect: {size: 0.50}}}
+  effect_responders: {family: literature, status: sap, group: effect, name: "30% of patients fully halted, others unchanged", size: true, set: {effect: {form: responders}}}
+  effect_delayed:    {family: literature, status: sap, group: effect, name: "30% slowing after 6 months", size: true, set: {effect: {onset_years: 0.5}}}
+
+  slopes_gaussian:   {family: literature, status: sap, group: slopes, name: "Gaussian slopes, SD 0.416", size: true, set: {slopes: {shape: gaussian, sd: 0.416}, effect: {form: shift}}}
+  slopes_loggamma:   {family: literature, status: sap, group: slopes, name: "Log-gamma slopes, SD 0.416", size: true, set: {slopes: {shape: log-gamma, sd: 0.416, k: 1.0}, effect: {form: shift}}}
+  slopes_cv_050:     {family: literature, status: extension, group: slopes, name: "Gamma slopes, SD half the mean", size: true, set: {slopes: {shape: gamma, sd: 0.1885}}}
+  slopes_cv_071:     {family: literature, status: extension, group: slopes, name: "Gamma slopes, SD 0.71 of the mean", size: true, set: {slopes: {shape: gamma, sd: 0.2666}}}
+  slopes_cv_125:     {family: literature, status: extension, group: slopes, name: "Gamma slopes, SD 1.25 of the mean", size: true, set: {slopes: {shape: gamma, sd: 0.4713}}}
+
+  noise_150:         {family: literature, status: sap, group: noise, name: "Noise SD 1.50 dB", size: true, set: {noise: {sd: 1.5}}}
+  noise_197:         {family: literature, status: sap, group: noise, name: "Noise SD 1.97 dB", size: true, set: {noise: {sd: 1.97}}}
+  noise_severity:    {family: literature, status: sap, group: noise, name: "Noise depends on severity", size: true, set: {noise: {shape: severity}}}
+  noise_severity_corr: {family: literature, status: extension, group: noise, name: "Noise depends on severity, worse eyes progress faster", size: true, set: {noise: {shape: severity}, baseline: {slope_correlation: 0.3}}}
+  noise_heavy:       {family: literature, status: extension, group: noise, name: "Heavy-tailed noise, t with 5 df", size: true, set: {noise: {shape: t, df: 5}}}
+  noise_serial:      {family: literature, status: extension, group: noise, name: "Half of the noise persists between visits", size: true, set: {noise: {serial_share: 0.5, serial_years: 2.0}}}
+
+  visits_clustered_9_24: {family: literature, status: sap, group: visits, name: "9 exams, clustered, 24 months", size: true, set: {visits: {schedule: clustered_9_24}}}
+  visits_even_5_24:      {family: literature, status: sap, group: visits, name: "5 exams, even, 24 months", size: true, set: {visits: {schedule: even_5_24}}}
+  visits_clustered_5_24: {family: literature, status: extension, group: visits, name: "5 exams, clustered, 24 months", size: true, set: {visits: {schedule: clustered_5_24}}}
+  visits_even_9_18:      {family: literature, status: sap, group: visits, name: "9 exams, even, 18 months", size: true, set: {visits: {schedule: even_9_18}}}
+  visits_clustered_9_18: {family: literature, status: extension, group: visits, name: "9 exams, clustered, 18 months", size: true, set: {visits: {schedule: clustered_9_18}}}
+  visits_even_5_18:      {family: literature, status: extension, group: visits, name: "5 exams, even, 18 months", size: true, set: {visits: {schedule: even_5_18}}}
+  visits_clustered_5_18: {family: literature, status: extension, group: visits, name: "5 exams, clustered, 18 months", size: true, set: {visits: {schedule: clustered_5_18}}}
+  visits_ukgts:          {family: literature, status: extension, group: visits, name: "16 exams, UKGTS timing, 24 months", size: true, set: {visits: {schedule: ukgts_16_24}}}
+  visits_windows:        {family: literature, status: extension, group: visits, name: "9 exams, each up to 30 days early or late", size: false, set: {visits: {window_years: 0.0822}}}
+
+  missing_none:         {family: literature, status: sap, group: missing, name: "No dropout", size: true, set: {missing: {dropout: 0.0}}}
+  missing_random_20:    {family: literature, status: sap, group: missing, name: "20% dropout at random", size: true, set: {missing: {dropout: 0.20}}}
+  missing_observed_20:  {family: literature, status: extension, group: missing, name: "20% dropout, more after observed worsening", size: true, set: {missing: {dropout: 0.20, mechanism: observed, log_odds: 0.5}}}
+  missing_latent_10:    {family: literature, status: sap, group: missing, name: "10% dropout, more in true fast progressors", size: true, set: {missing: {mechanism: latent, log_odds: 1.0}}}
+  missing_latent_20:    {family: literature, status: sap, group: missing, name: "20% dropout, more in true fast progressors", size: true, set: {missing: {dropout: 0.20, mechanism: latent, log_odds: 1.0}}}
+  missing_intermittent: {family: literature, status: extension, group: missing, name: "10% dropout and 10% of single visits missed", size: true, set: {missing: {skipped: 0.10}}}
+
+  event_stopping:       {family: literature, status: sap, group: events, name: "15% stop the study drug, stay in follow-up", size: false, set: {events: {stopping: 0.15}}}
+  event_surgery:        {family: literature, status: sap, group: events, name: "Surgery in 10%, more in fast progressors", size: false, set: {events: {surgery: 0.10, surgery_log_odds: 1.0, surgery_slowing: 0.5}}}
+  learning:             {family: literature, status: sap, group: events, name: "Early improvement over the first exams", size: false, set: {learning: {first_exam_db: 0.5, fade: 0.5}}}
+
+  two_eyes_050:         {family: literature, status: sap, group: eyes, name: "Two treated eyes, rates correlated 0.50", size: true, set: {eyes: {number: 2, slope_correlation: 0.547, baseline_correlation: 0.5}}}
+  two_eyes_085:         {family: literature, status: sap, group: eyes, name: "Two treated eyes, rates correlated 0.85", size: true, set: {eyes: {number: 2, slope_correlation: 0.870, baseline_correlation: 0.5}}}
+  two_eyes_visit:       {family: literature, status: extension, group: eyes, name: "Two treated eyes, 44% of noise shared on a day", size: true, set: {eyes: {number: 2, slope_correlation: 0.870, baseline_correlation: 0.5}, noise: {visit_share: 0.44}}}
+
+  combined_adverse:     {family: literature, status: sap, group: combined, name: "Noise 1.50, severity-dependent, 20% latent dropout, 9 even", size: true, set: {noise: {sd: 1.5, shape: severity}, missing: {dropout: 0.20, mechanism: latent, log_odds: 1.0}}}
+  combined_adverse_clustered: {family: literature, status: sap, group: combined, name: "The same with clustered exams", size: true, set: {noise: {sd: 1.5, shape: severity}, missing: {dropout: 0.20, mechanism: latent, log_odds: 1.0}, visits: {schedule: clustered_9_24}}}
+
+  uwhvf:             {family: uwhvf, status: sap, group: uwhvf, name: "UWHVF-informed, 9 even exams", size: true}
+  uwhvf_clustered:   {family: uwhvf, status: extension, group: uwhvf, name: "UWHVF-informed, 9 clustered exams", size: true, set: {visits: {schedule: clustered_9_24}}}
+  uwhvf_slow:        {family: uwhvf, status: extension, group: uwhvf, name: "UWHVF-informed, mean slope at its upper limit", size: false, set: {slopes: {mean: -0.101}}}
+  uwhvf_fast:        {family: uwhvf, status: extension, group: uwhvf, name: "UWHVF-informed, mean slope at its lower limit", size: false, set: {slopes: {mean: -0.174}}}
+  uwhvf_structure:   {family: uwhvf, status: extension, group: uwhvf, name: "UWHVF-informed, severity-dependent and persistent noise", size: false, set: {noise: {shape: severity, serial_share: 0.5, serial_years: 2.0}}}
+  uwhvf_two_eyes:    {family: uwhvf, status: extension, group: uwhvf, name: "UWHVF-informed, two eyes, 44% of noise shared on a day", size: false, set: {eyes: {number: 2, slope_correlation: 0.848, baseline_correlation: 0.55}, noise: {visit_share: 0.44}}}
+  uwhvf_annual:      {family: uwhvf, status: extension, group: uwhvf, name: "UWHVF-informed, yearly exams as in the clinic", size: false, set: {visits: {schedule: annual_3_24}}}
+
+# Synthetic structure-function endpoints. RNFL results are never a clinical benefit.
+# Rates and noise: Montesano 2026 (mean -0.91 um/year, correlation 0.75) and Proudfoot 2021 (error variance 2.18).
+rnfl:
+  slopes: {shape: exponential, mean: -0.91}
+  slope_correlation: 0.782       # latent normal correlation that gives 0.75 between exponential rates
+  noise_sd: 1.476
+  noise_correlation: 0.0
+  baseline: {mean: 75.0, sd: 18.0}
+  floor: null
+structure_function:
+  sf_equal:        {status: sap, name: "Both endpoints slowed 30%", size: true, effect: {md: 0.30, rnfl: 0.30}}
+  sf_correlated:   {status: sap, name: "The same, noise correlated 0.30", size: true, effect: {md: 0.30, rnfl: 0.30}, set: {noise_correlation: 0.30}}
+  sf_md_only:      {status: sap, name: "Only MD slowed", size: true, effect: {md: 0.30, rnfl: 0.0}}
+  sf_rnfl_only:    {status: sap, name: "Only RNFL slowed", size: true, effect: {md: 0.0, rnfl: 0.30}}
+  sf_rnfl_half:    {status: sap, name: "MD slowed 30%, RNFL 15%", size: true, effect: {md: 0.30, rnfl: 0.15}}
+  sf_floor:        {status: sap, name: "Both slowed 30%, RNFL with a floor", size: true, effect: {md: 0.30, rnfl: 0.30}, set: {floor: {mean: 56.7, sd: 12.1}}}
+  sf_low_correlation: {status: extension, name: "Both slowed 30%, rates correlated 0.40", size: true, effect: {md: 0.30, rnfl: 0.30}, set: {slope_correlation: 0.446}}
+  sf_independent:  {status: extension, name: "Both slowed 30%, rates unrelated", size: true, effect: {md: 0.30, rnfl: 0.30}, set: {slope_correlation: 0.0}}
+
+# Published design with complete inputs: Proudfoot et al. 2021, doi 10.1001/jamaophthalmol.2021.1812
+proudfoot:
+  md:   {slope_variance: 0.33, error_variance: 1.10, intercept_variance: 12.89, covariance: 0.69, patient_variance: 18.73}
+  rnfl: {slope_variance: 0.88, error_variance: 2.18, intercept_variance: 107.98, covariance: -0.15, patient_variance: 127.53}
+  detectable:   # per arm, visits, months, power, published detectable difference per year
+    - {endpoint: md, per_arm: 75, visits: 3, months: 22.3, difference: 0.32}
+    - {endpoint: md, per_arm: 75, visits: 9, months: 16.3, difference: 0.32}
+    - {endpoint: rnfl, per_arm: 75, visits: 3, months: 18.1, difference: 0.54}
+    - {endpoint: rnfl, per_arm: 75, visits: 9, months: 13.2, difference: 0.54}
+    - {endpoint: md, per_arm: 150, visits: 3, months: 18, difference: 0.26}
+    - {endpoint: md, per_arm: 150, visits: 5, months: 18, difference: 0.24}
+    - {endpoint: md, per_arm: 150, visits: 7, months: 18, difference: 0.22}
+    - {endpoint: md, per_arm: 150, visits: 9, months: 18, difference: 0.21}
+    - {endpoint: rnfl, per_arm: 150, visits: 3, months: 18, difference: 0.38}
+    - {endpoint: rnfl, per_arm: 150, visits: 5, months: 18, difference: 0.36}
+    - {endpoint: rnfl, per_arm: 150, visits: 7, months: 18, difference: 0.33}
+    - {endpoint: rnfl, per_arm: 150, visits: 9, months: 18, difference: 0.32}
+  sizes:        # 90% power; quarterly exams over 2 years are implied by the paper, not stated
+    - {difference: 0.17, per_arm: 223}
+    - {difference: 0.23, per_arm: 125}
+    - {difference: 0.29, per_arm: 80}
+
+# Partial checks of papers whose inputs are incomplete. Missing inputs are listed, not guessed.
+registry_design:                 # ACTRN12622000414718
+  difference: 0.12
+  slope_sd: 0.3
+  noise_sd: 1.0
+  eye_correlation: 0.5
+  one_eye_share: 0.6
+  visits: [0, 0.3333, 0.6667, 1.0, 1.3333, 1.6667, 2.0]
+  published_per_arm: 180
+  tests_per_visit: [1, 2, 3]     # not stated in the registry
+combined_endpoint_papers:        # per-arm sizes as published; totals or per arm is unstated in Montesano 2026
+  - {paper: "Wu 2019", doi: "10.1038/s41598-019-55345-x", effect: 0.20, power: 0.9, md: 647, rnfl: 669, combined: 449}
+  - {paper: "Wu 2019", doi: "10.1038/s41598-019-55345-x", effect: 0.30, power: 0.9, md: 276, rnfl: 285, combined: 189}
+  - {paper: "Wu 2019", doi: "10.1038/s41598-019-55345-x", effect: 0.40, power: 0.9, md: 146, rnfl: 148, combined: 98}
+  - {paper: "Wu 2019", doi: "10.1038/s41598-019-55345-x", effect: 0.50, power: 0.9, md: 86, rnfl: 91, combined: 59}
+  - {paper: "Montesano 2026", doi: "10.1016/j.ogla.2026.01.010", effect: 0.30, power: 0.8, md: 292, rnfl: 470, combined: 275}
+  - {paper: "Montesano 2026", doi: "10.1016/j.ogla.2026.01.010", effect: 0.30, power: 0.9, md: 386, rnfl: 616, combined: 363}
+matched_arms:                    # exploratory: the same eyes simulated in both arms, as in Wu 2018 and 2019
+  schedules: [even_9_24, clustered_9_24]
+  noise_sd: [0.94, 1.97]
