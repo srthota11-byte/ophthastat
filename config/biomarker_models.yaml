@@ -1,6 +1,6 @@
 # Phase 4A settings. docs/PHASE_4A_SPECIFICATION.md gives the reasons.
 # Fixed in a commit before any association with a GRAPE outcome was examined.
-specification: "1.0"
+specification: "1.1"
 sap_version: "1.0"
 dataset: "GRAPE, Octopus 900 G1 visual fields and Cirrus baseline RNFL"
 
@@ -26,7 +26,8 @@ ladder:
   - {level: 1, name: no eye correlation,     patient: "1 + t",     eye: "1 + t || "}
   - {level: 2, name: no patient correlation, patient: "1 + t || ", eye: "1 + t || "}
   - {level: 3, name: no eye slope,           patient: "1 + t || ", eye: "1"}
-structure_rule: plan            # "plan": simplify in the order above. "full": keep the full structure
+structure_rule: full            # amendment 1 of the plan. "plan": simplify in the order above. "full": keep
+                                # the full structure even if singular
 fitting:
   reml: true
   optimisers: [bobyqa, nloptwrap]

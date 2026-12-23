@@ -60,7 +60,7 @@ def finished(tmp_path_factory):
     pipeline.run(project)
     with pytest.raises(phase4a.ValidationGateError):
         phase4a.phase4a(project, stages=["inputs", "fit"])
-    phase4a.phase4a(project, stages=["inputs", "validate"])
+    phase4a.phase4a(project, stages=["inputs", *phase4a.VALIDATION])
     gate = project.results / "phase4a" / "validation_gate.json"
     found = json.loads(gate.read_text())
     found["structures"]["full"]["passed"] = True  # twelve data sets cannot decide this

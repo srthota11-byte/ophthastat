@@ -1,0 +1,215 @@
+---
+title: "Baseline RNFL and later visual field change in GRAPE"
+subtitle: "OphthaStat Phase 4A. An observational association study. RNFL was measured once, at baseline."
+format:
+  gfm:
+    output-file: PHASE_4A_RESULTS.md
+  html:
+    output-file: PHASE_4A_RESULTS.html
+    embed-resources: true
+    toc: true
+execute:
+  echo: false
+  warning: false
+---
+
+```{r}
+library(knitr)
+options(knitr.kable.NA = "")
+read <- function(name) read.csv(file.path("..", "results", "phase4a", paste0(name, ".csv")), check.names = FALSE, na.strings = "")
+f <- function(x, d = 3) ifelse(is.na(x), "", formatC(as.numeric(x), format = "f", digits = d))
+s <- function(x, d = 3) ifelse(is.na(x), "", formatC(as.numeric(x), format = "f", digits = d, flag = "+"))
+n <- function(x) ifelse(is.na(x), "", format(as.numeric(x), big.mark = ",", trim = TRUE, scientific = FALSE))
+pct <- function(x, d = 1) ifelse(is.na(x), "", paste0(f(100 * as.numeric(x), d), "%"))
+yes <- function(x) toupper(as.character(x)) == "TRUE"
+yn <- function(x) ifelse(yes(x), "yes", "no")
+show <- function(d, ...) asis_output(paste0("\n\n", paste(kable(d, row.names = FALSE, format = "pipe", ...), collapse = "\n"), "\n\n"))
+kind <- c(beta_star = "Equal **true** baseline (β*, primary)", b3 = "Equal age and IOP only (b3)", later = "Later exams, equal **observed** baseline", unadjusted = "Supplement: no adjustment")
+range <- function(d) paste0(s(d$low), " to ", s(d$high))
+est <- read("estimates"); agree <- read("adjustment_agreement"); stable <- read("bootstrap_stability"); steps <- read("estimates_by_step")
+params <- read("model_parameters"); attempts <- read("model_attempts"); imputed <- read("imputation"); trace <- read("imputation_trace")
+rec <- read("validation_recovery"); boot <- read("validation_bootstrap"); vimp <- read("validation_imputation"); simplified <- read("validation_steps")
+precision <- read("precision"); shape <- read("diagnostic_shape"); spread <- read("diagnostic_spread"); influence <- read("diagnostic_influence")
+manifest <- jsonlite::read_json("../results/phase4a/manifest.json")
+gate <- jsonlite::read_json("../results/phase4a/validation_gate.json")
+pick <- function(a, p = "rnfl") { d <- est[est$analysis == a & est$predictor == p, ]; d[match(names(kind), d$estimand, nomatch = 0), ] }
+one <- function(a, k, p = "rnfl") { d <- pick(a, p); d <- d[d$estimand == k, ]; paste0(s(d$estimate), " (", range(d), ")") }
+estimate_table <- function(d) show(data.frame(Estimand = kind[d$estimand], Estimate = s(d$estimate), `95% interval` = range(d), `Bootstrap SE` = f(d$bootstrap_se), `Model SE` = f(d$model_se), check.names = FALSE), align = "lrrrr")
+wide <- function(keep, labels, p = "rnfl") show(data.frame(Analysis = labels, `Patients / eyes` = vapply(keep, function(a) { d <- pick(a, p)[1, ]; paste(d$patients, "/", d$eyes) }, ""), `Equal true baseline` = vapply(keep, one, "", "beta_star", p), `Equal age and IOP` = vapply(keep, one, "", "b3", p), `Later exams` = vapply(keep, one, "", "later", p), check.names = FALSE), align = "lrrrr")
+scenario <- c(confounded = "**Confounded (acceptance)**", null = "Null", positive = "Positive", negative = "Negative", strong_structure_function = "Strong structure-function link", high_noise = "High noise", small_slope_variance = "Small slope variance", many_patients = "1,024 patients", noise_grows_with_damage = "Noise grows with damage*", skewed_slopes = "Skewed slopes*", rnfl_floor = "RNFL floor*", missing_rnfl = "Missing RNFL")
+```
+
+> **What this is.** The association between **one baseline** RNFL measurement and later change of **mean sensitivity** (dB) in 128 people with open-angle glaucoma. It is not causal. No repeated OCT was analysed, because GRAPE has none. Mean sensitivity is not MD.
+
+**Unit of every estimate below:** dB/year of mean sensitivity (Octopus 900, G1, 59 locations) for each 10 µm of thicker baseline RNFL (Cirrus). **Positive means that eyes with thicker RNFL lose sensitivity more slowly.** Intervals are 95% percentile intervals from a patient-level bootstrap.
+
+## Main result: three estimands together
+
+```{r}
+estimate_table(pick("main"))
+```
+
+`r pick("main")$patients[1]` patients, `r pick("main")$eyes[1]` eyes, `r n(pick("main")$exams[1])` exams; `r n(pick("main")$resamples[1])` resamples.
+
+![](../results/phase4a/figures/estimands.png)
+
+```{r}
+a <- agree[agree$analysis == "main" & agree$predictor == "rnfl", ]
+show(data.frame(Check = c("β* minus the later-exams estimate", "SE of β*", "Signs differ", "More than one SE apart", "**Dependent on the adjustment method**"), Result = c(paste0(s(a$difference), " (", s(a$difference_low), " to ", s(a$difference_high), ")"), f(a$se_of_beta_star), yn(a$signs_differ), yn(a$more_than_one_se_apart), yn(a$dependent_on_adjustment))), align = "lr")
+```
+
+**Stability.** The plan calls an estimate unstable when more than 5% of refits fail or are singular.
+
+```{r}
+label <- c(main = "Main", above_floor = "RNFL above 60 µm", with_angle_closure = "Angle closure added", few_unseen = "10% or fewer unseen", unseen_as_low = "Not seen as −5 dB", two_exam_baseline = "Two-exam baseline", e2_all_open_angle = "E2, all open-angle eyes", e2_main_cohort = "E2, main cohort")
+show(data.frame(Analysis = label[stable$analysis], Model = stable$model, Structure = stable$structure_used, `Estimate singular` = yn(stable$estimate_singular), Resamples = n(stable$resamples), Failed = pct(stable$failed, 2), Singular = pct(stable$singular), Unstable = yn(stable$unstable), check.names = FALSE), align = "lllrrrrr")
+```
+
+![](../results/phase4a/figures/slope_by_rnfl.png)
+
+## Cohort
+
+```{r}
+d <- read("cohort_flow"); show(data.frame(Step = d$step, Patients = d$patients, Eyes = d$eyes, Exams = n(d$exams)), align = "lrrr")
+d <- read("characteristics"); d <- d[d$group != "main cohort, RNFL above 60 um", ]
+show(data.frame(Group = paste0(d$group, " (", d$patients, " patients, ", d$eyes, " eyes)"), Measure = d$measure, Mean = f(d$mean, 1), SD = f(d$sd, 1), `Median (quartiles)` = paste0(f(d$median, 1), " (", f(d$q25, 1), " to ", f(d$q75, 1), ")"), check.names = FALSE), align = "llrrr")
+```
+
+**Missing, censored and never collected are different things.**
+
+```{r}
+d <- read("availability"); show(data.frame(Item = d$item, Status = d$status, Extent = d$extent))
+d <- read("between_eye_correlation"); show(data.frame(Measure = d$measure, `Patients with two eyes` = d$patients_with_two_eyes, `Correlation between the eyes` = f(d$correlation, 2), check.names = FALSE), align = "lrr")
+```
+
+![](../results/phase4a/figures/rnfl_distribution.png)
+
+![](../results/phase4a/figures/structure_function.png)
+
+```{r}
+d <- read("baseline_structure_function"); show(data.frame(`Baseline measure` = d[[1]], Eyes = d$eyes, `Correlation with baseline mean sensitivity` = s(d[[3]], 2), check.names = FALSE), align = "lrr")
+```
+
+## Precision, worked out before fitting
+
+![](../results/phase4a/figures/precision.png)
+
+```{r}
+d <- precision[!duplicated(precision[c("residual_sd", "slope_sd", "between_eye_share", "followup_multiplier", "rnfl_sd_multiplier")]), ]
+show(data.frame(`Noise (dB)` = d$residual_sd, `Slope SD` = d$slope_sd, `Shared by the eyes` = pct(d$between_eye_share, 0), `Follow-up` = paste0("×", d$followup_multiplier), `RNFL spread` = paste0("×", d$rnfl_sd_multiplier), `SE of b3` = f(d$se), `Interval width` = f(d$interval_width, 2), `80% power from` = f(d$smallest_with_80_percent_power, 2), `Power at 0.10` = pct(d$power_at_reference_size, 0), check.names = FALSE), align = "rrrrrrrrr")
+```
+
+These are assumptions, not GRAPE estimates. They concern b3; the primary estimand is less precise.
+
+## Synthetic validation
+
+Outcomes and RNFL are random numbers on GRAPE's visit times. *Starred scenarios break the model on purpose.*
+
+![](../results/phase4a/figures/synthetic_recovery.png)
+
+**Primary estimand β\*.**
+
+```{r}
+validation <- function(k, structure) { d <- rec[rec$estimand == k & rec$structure == structure, ]; show(data.frame(Scenario = scenario[d$scenario], `Data sets` = n(d$replicates), Truth = s(d$truth), Mean = s(d$mean_estimate), Bias = s(d$bias, 4), MCSE = f(d$bias_mcse, 4), `Bias / MCSE` = s(d$bias_in_mcse, 1), `Empirical SE` = f(d$empirical_se), Failed = d$failed, Singular = pct(d$singular), check.names = FALSE), align = "lrrrrrrrrr") }
+asis_output("\n\nFull structure, kept even when singular:\n\n")
+validation("beta_star", "full")
+asis_output("\n\nAfter the plan's simplification order:\n\n")
+validation("beta_star", "plan")
+```
+
+**b3 and later exams**, full structure, with coverage of ordinary model-based 95% intervals:
+
+```{r}
+d <- rec[rec$estimand != "beta_star" & rec$structure == "full", ]
+show(data.frame(Scenario = scenario[d$scenario], Estimand = c(b3 = "b3", later = "Later exams")[d$estimand], Truth = s(d$truth), Bias = s(d$bias, 4), MCSE = f(d$bias_mcse, 4), `Empirical SE` = f(d$empirical_se), `Mean model SE` = f(d$mean_model_se), Coverage = pct(d$coverage), check.names = FALSE), align = "llrrrrrr")
+```
+
+The truth for later exams is an approximation. No pass rule applies to it.
+
+**Coverage of the patient-level bootstrap interval:**
+
+```{r}
+show(data.frame(Scenario = scenario[boot$scenario], Estimand = c(beta_star = "β*", b3 = "b3", later = "Later exams")[boot$estimand], `Data sets` = boot$replicates, Coverage = paste0(pct(boot$coverage), " ± ", f(196 * boot$coverage_mcse, 1)), `Mean width` = f(boot$mean_width, 2), `Singular refits` = pct(boot$singular_refits), check.names = FALSE), align = "llrrrr")
+```
+
+**Imputation**, on the same synthetic data sets with missing RNFL:
+
+```{r}
+show(data.frame(Estimand = c(beta_star = "β*", b3 = "b3", later = "Later exams")[vimp$estimand], Method = c(complete_cases = "Complete cases", imputed = "Imputed")[vimp$method], `Data sets` = vimp$replicates, Bias = s(vimp$bias, 4), MCSE = f(vimp$bias_mcse, 4), `Empirical SE` = f(vimp$empirical_se), check.names = FALSE), align = "llrrrr")
+```
+
+## Sensitivity analyses
+
+**RNFL floor**, limit fixed in the plan:
+
+```{r}
+wide(c("main", "above_floor"), c("All RNFL values", "Above 60 µm"))
+```
+
+![](../results/phase4a/figures/floor_sensitivity.png)
+
+**Cohort, unseen locations and baseline definition:**
+
+```{r}
+wide(c("main", "with_angle_closure", "unseen_as_low", "few_unseen", "two_exam_baseline"), c("Main", "Angle-closure eyes added", "Not seen counted as −5 dB", "10% or fewer unseen at baseline", "Baseline is the mean of two exams"))
+```
+
+![](../results/phase4a/figures/cohort_sensitivity.png)
+
+**Missing RNFL**, 20 imputed data sets of 254 eyes:
+
+```{r}
+show(data.frame(Estimand = kind[imputed$estimand], Imputed = paste0(s(imputed$estimate), " (", range(imputed), ")"), `Complete cases` = vapply(imputed$estimand, function(k) one("main", k), ""), `Variance from missing data` = pct(imputed$share_from_missing), `Failed refits` = imputed$failed_refits, check.names = FALSE), align = "lrrrr")
+```
+
+![](../results/phase4a/figures/missing_data.png)
+
+**Every step of the plan's simplification order.** Steps 1 to 3 remove part or all of the link between baseline level and slope, so β\* moves toward b3 by assumption.
+
+```{r}
+show(data.frame(Step = paste(steps$level, steps$step), `b1 (dB per 10 µm)` = s(steps$b1, 2), `γ (per year)` = s(steps$gamma), `β*` = s(steps$beta_star), b3 = s(steps$b3), `Later exams` = s(steps$later), `Singular (all / later)` = paste(yn(steps$star_singular), "/", yn(steps$later_singular)), check.names = FALSE), align = "lrrrrrr")
+```
+
+## E2, exploratory: corneal thickness and IOP
+
+Corneal thickness is per 30 µm, IOP per 5 mmHg. No hypothesis is attached to these numbers.
+
+```{r}
+wide(c("e2_all_open_angle", "e2_main_cohort"), c("Corneal thickness, all open-angle eyes", "Corneal thickness, main cohort"), "cct")
+wide(c("e2_all_open_angle", "e2_main_cohort"), c("IOP, all open-angle eyes", "IOP, main cohort"), "iop")
+```
+
+## Fitted models
+
+```{r}
+names_of <- c("(Intercept)" = "Intercept (dB)", rnfl = "RNFL, per 10 µm (dB)", age = "Age, per 10 years (dB)", iop = "IOP, per 5 mmHg (dB)", t = "Time (dB/year)", y0 = "First-exam sensitivity (per dB)", "rnfl:t" = "RNFL × time", "age:t" = "Age × time", "iop:t" = "IOP × time", "t:y0" = "First-exam sensitivity × time", "y0:t" = "First-exam sensitivity × time", patient_intercept_sd = "Patient intercept SD", patient_slope_sd = "Patient slope SD", patient_correlation = "Patient intercept-slope correlation", eye_intercept_sd = "Eye intercept SD", eye_slope_sd = "Eye slope SD", eye_correlation = "Eye intercept-slope correlation", residual_sd = "Residual SD (dB)")
+d <- params[params$analysis == "main", ]
+all <- d[d$model == "all exams", ]; late <- d[d$model == "later exams", ]
+cell <- function(v, t) { i <- match(t, v$term); ifelse(is.na(i), "", ifelse(is.na(v$se[i]), f(v$estimate[i]), paste0(s(v$estimate[i]), " (", f(v$se[i]), ")"))) }
+terms <- union(all$term, late$term); terms <- terms[order(match(terms, names(names_of)))]
+show(data.frame(Term = names_of[terms], `All exams` = cell(all, terms), `Later exams` = cell(late, terms), check.names = FALSE), align = "lrr")
+```
+
+Model-based standard errors in brackets. `r nrow(attempts)` fits were attempted for the point estimates; `r sum(!yes(attempts$converged))` ended with a warning and `r sum(yes(attempts$singular), na.rm = TRUE)` were singular.
+
+```{r}
+show(data.frame(Analysis = label[attempts$analysis], Model = attempts$model, Step = attempts$step, Optimiser = attempts$optimiser, Converged = yn(attempts$converged), Singular = yn(attempts$singular), Messages = ifelse(is.na(attempts$messages), "", gsub("|", "/", substr(attempts$messages, 1, 120), fixed = TRUE))))
+```
+
+## Diagnostics
+
+![](../results/phase4a/figures/diagnostics.png)
+
+```{r}
+show(data.frame(`Baseline sensitivity (dB)` = paste(spread$baseline_from_db, "to", spread$baseline_to_db), Patients = spread$patients, Eyes = spread$eyes, Exams = spread$exams, `Residual SD (dB)` = f(spread$residual_sd, 2), check.names = FALSE), align = "lrrrr")
+show(data.frame(Quantity = shape$quantity, N = n(shape$n), SD = f(shape$sd), Skewness = s(shape$skewness, 2), `Excess kurtosis` = s(shape$excess_kurtosis, 2), check.names = FALSE), align = "lrrrr")
+show(data.frame(Estimand = kind[influence$estimand], Estimate = s(influence$estimate), `Range when one patient is left out` = paste(s(influence$lowest), "to", s(influence$highest)), `Largest shift, in SEs` = f(influence$largest_shift_in_se, 2), `Patients whose removal changes the sign` = influence$patients_that_change_the_sign, check.names = FALSE), align = "lrrrr")
+```
+
+## Provenance
+
+- Specification `r manifest$specification`; analysis plan `r manifest$sap_version`; structure rule: **`r manifest$stages$fit$structure_rule`**.
+- Gate: scenario `r gate$scenario`. Plan's version: bias `r s(gate$structures$plan$bias, 4)`, `r f(abs(gate$structures$plan$ratio), 1)` MCSE, `r if (gate$structures$plan$passed) "passed" else "**failed**"`. Full structure: `r s(gate$structures$full$bias, 4)`, `r f(abs(gate$structures$full$ratio), 1)` MCSE, `r if (gate$structures$full$passed) "passed" else "**failed**"`.
+- Code that ran the validation: `r substr(manifest$stages$validate$commit, 1, 7)` (three parts, `r round((manifest$stages$validate$seconds + manifest$stages$validate_imputation$seconds + manifest$stages$validate_coverage$seconds) / 60)` minutes). Code that fitted GRAPE: `r substr(manifest$stages$fit$commit, 1, 7)` (`r round(manifest$stages$fit$seconds / 60)` minutes).
+- `r manifest$r_versions$R`, lme4 `r manifest$r_versions$lme4`, Python `r manifest$python`.
+- Protected UWHVF outcomes: `r manifest$protected_uwhvf_outcomes`.

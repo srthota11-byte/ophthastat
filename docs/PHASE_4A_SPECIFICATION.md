@@ -1,6 +1,6 @@
 # Phase 4A specification: baseline RNFL and later field change in GRAPE
 
-**Version 1.0, 23 December 2026. Committed before any link between a baseline measurement and a GRAPE outcome was examined.** It fills in details that the frozen [statistical analysis plan](STATISTICAL_ANALYSIS_PLAN.md) (SAP 1.0, sections 3 to 6, 12 and 14) leaves open. Values are in [`config/biomarker_models.yaml`](../config/biomarker_models.yaml).
+**Version 1.1, 23 December 2026. Version 1.0 was committed before any link between a baseline measurement and a GRAPE outcome was examined; the change log lists what came later.** It fills in details that the frozen [statistical analysis plan](STATISTICAL_ANALYSIS_PLAN.md) (SAP 1.0, sections 3 to 6, 12 and 14) leaves open. Values are in [`config/biomarker_models.yaml`](../config/biomarker_models.yaml).
 
 **This phase estimates associations.** It does not predict, classify, or estimate treatment effects, and it is not causal. RNFL was measured **once**, at baseline. No result here concerns repeated OCT.
 
@@ -157,3 +157,6 @@ Residuals against fitted values, normal plots, residual spread by baseline sensi
 |---|---|---|---|
 | 2026-12-23 | 1.0 | First version | None from GRAPE outcomes. Speed trials on synthetic data |
 | 2026-12-23 | 1.0 | Settings gained `structure_rule: plan`, which names the version of β\* that section 4 makes primary. The code refuses to fit real outcomes until that version has passed the gate in section 7 | None from GRAPE outcomes |
+| 2026-12-23 | 1.0 | **Disclosure.** The baseline table made with the code commit `8af2bdd` lists first-exam mean sensitivity separately for eyes at or below 60 µm (mean 14.8 dB) and above (22.0 dB). That is a baseline structure-function association, seen before the synthetic validation was finished. The commit message says that no baseline measure was related to an outcome, which is wrong for baseline sensitivity. Nothing in this specification or in the settings was changed because of it | Baseline sensitivity by RNFL group. No later exam and no slope |
+| 2026-12-23 | 1.1 | **Section 4 applied.** In the acceptance scenario the plan's version of β\* failed the gate (bias +0.0192, 16.5 MCSE) and the full structure passed (+0.0011, 1.1 MCSE). `structure_rule` is now `full`, under [amendment 1 of the plan](STATISTICAL_ANALYSIS_PLAN.md#17-amendment-log). The plan's version stays in the table of simplification steps | None from GRAPE outcomes over time |
+| 2026-12-23 | 1.1 | **Correction to section 7.** It said that an RNFL floor should shrink the estimate. The simulation shows a small bias **away from** zero (β\* +0.004, b3 +0.009). The floor compresses the RNFL scale among the most damaged eyes, so each recorded micrometre there stands for more loss | None from GRAPE outcomes over time |

@@ -22,7 +22,8 @@ from .config import Project
 from .phase2 import ModelRunError
 from .pipeline import write_csv
 
-STAGES = ["inputs", "validate", "fit", "figures"]
+VALIDATION = ["validate", "validate_imputation", "validate_coverage"]
+STAGES = ["inputs", *VALIDATION, "fit", "figures"]
 NAMES = {
     "beta_star": "At equal true baseline sensitivity (beta-star, primary)",
     "b3": "At equal age and IOP only (b3)",
@@ -76,7 +77,8 @@ def _summary(name, group, x, digits=1) -> dict:
 
 
 def characteristics(eyes, rows, floor) -> pd.DataFrame:
-    """Each baseline measure and the visits, by group. No measure is related to another here."""
+    """Baseline measures and visits by group. The RNFL groups also show how RNFL goes with first-exam
+    sensitivity (see the change log of the specification)."""
     open_angle = eyes[eyes.category == "OAG"]
     groups = {
         "main cohort": eyes[eyes.in_main],
@@ -542,11 +544,16 @@ def phase4a(project: Project, scale: float = 1.0, stages=None) -> None:
     manifest = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"stages": {}}
     for stage in [s for s in STAGES if s in stages]:
         start = time.monotonic()
+        made_by = {
+            "commit": _git(project, "rev-parse", "HEAD"),
+            "uncommitted_code": bool(_git(project, "status", "--porcelain", "--", "python", "r", "config")),
+        }
         if stage == "inputs":
             inputs(project, settings)
-        elif stage == "validate":
-            run_r(project, "validate", scale)
-            validation_tables(project, settings)
+        elif stage in VALIDATION:
+            run_r(project, stage, scale)
+            if stage == VALIDATION[-1]:
+                validation_tables(project, settings)
         elif stage == "fit":
             require_validation(project, settings)
             run_r(project, "fit", scale)
@@ -558,8 +565,7 @@ def phase4a(project: Project, scale: float = 1.0, stages=None) -> None:
         manifest["stages"][stage] = {
             "seconds": round(time.monotonic() - start),
             "scale": scale,
-            "commit": _git(project, "rev-parse", "HEAD"),
-            "uncommitted_code": bool(_git(project, "status", "--porcelain", "--", "python", "r", "config")),
+            **made_by,
             "structure_rule": settings["structure_rule"],
         }
         versions = folder(project) / "r" / "versions.parquet"

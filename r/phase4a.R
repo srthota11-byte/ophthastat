@@ -1,5 +1,5 @@
 # Rscript r/phase4a.R <step> <project folder> [share of the replicates]
-# Steps: validate (synthetic outcomes only) and fit (GRAPE). "ophthastat phase4a" runs them in order.
+# Steps: validate, validate_imputation, validate_coverage (synthetic outcomes only) and fit (GRAPE). "ophthastat phase4a" runs them in order.
 arguments <- commandArgs(trailingOnly = TRUE)
 step <- arguments[1]
 root <- normalizePath(arguments[2])
@@ -26,18 +26,24 @@ packages <- c("lme4", "Matrix", "minqa", "nloptr", "reformulas", "arrow", "yaml"
 write(data.frame(item = c("R", "platform", "BLAS", packages), value = c(R.version.string, R.version$platform,
   basename(sessionInfo()$BLAS), vapply(packages, function(p) as.character(utils::packageVersion(p)), ""))), "versions")
 
-if (step == "validate") {
+if (startsWith(step, "validate")) {
   # Patients, eyes and visit times only. This step never reads an outcome or a predictor.
   design <- read("design")
   stopifnot(identical(sort(names(design)), c("eye_id", "patient_id", "t", "visit")))
   rule <- config$validation
+}
+if (step == "validate") {
   jobs <- do.call(rbind, lapply(names(rule$scenarios), function(s) {
     n <- rule$scenarios[[s]]$replicates
     data.frame(scenario = s, replicate = seq_len(size(if (is.null(n)) rule$replicates else n)))
   }))
   write(in_chunks(jobs, function(s, i) validate_once(s, i, design, config), 20), "validation")
+}
+if (step == "validate_imputation") {
   jobs <- expand.grid(replicate = seq_len(size(rule$imputation$replicates)), scenario = unlist(rule$imputation$scenarios), stringsAsFactors = FALSE)
   write(in_chunks(jobs, function(s, i) validate_imputation(s, i, design, config), 2), "validation_imputation")
+}
+if (step == "validate_coverage") {
   jobs <- expand.grid(replicate = seq_len(size(rule$coverage$replicates)), scenario = unlist(rule$coverage$scenarios), stringsAsFactors = FALSE)
   write(in_chunks(jobs, function(s, i) cover_once(s, i, design, config, rule$coverage$resamples), 2), "validation_coverage")
 }
