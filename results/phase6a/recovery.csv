@@ -1,0 +1,37 @@
+scenario,quantity,setting,found,mcse,within_3_mcse
+base,mean true slope (dB/year),-0.377,-0.376403,0.000766198,True
+base,SD of true slopes (dB/year),0.377,0.375359,0.00106876,True
+base,"extra MD kept at the last visit, treated arm (dB)",0.2262,0.224893,0.00670593,True
+slopes_gaussian,mean true slope (dB/year),-0.377,-0.377449,0.00084951,True
+slopes_gaussian,SD of true slopes (dB/year),0.416,0.416173,0.000602769,True
+slopes_gaussian,"extra MD kept at the last visit, treated arm (dB)",0.2262,0.231634,0.00603692,True
+slopes_loggamma,mean true slope (dB/year),-0.377,-0.376032,0.000847414,True
+slopes_loggamma,SD of true slopes (dB/year),0.416,0.415147,0.000892294,True
+slopes_loggamma,"extra MD kept at the last visit, treated arm (dB)",0.2262,0.222168,0.00629845,True
+slopes_cv_050,mean true slope (dB/year),-0.377,-0.3775,0.000385416,True
+slopes_cv_050,SD of true slopes (dB/year),0.1885,0.188815,0.000358876,True
+slopes_cv_050,"extra MD kept at the last visit, treated arm (dB)",0.2262,0.223877,0.00596782,True
+slopes_cv_125,mean true slope (dB/year),-0.377,-0.377982,0.000965094,True
+slopes_cv_125,SD of true slopes (dB/year),0.4713,0.472798,0.0016381,True
+slopes_cv_125,"extra MD kept at the last visit, treated arm (dB)",0.2262,0.221777,0.00596351,True
+uwhvf,mean true slope (dB/year),-0.14,-0.140461,0.000957703,True
+uwhvf,SD of true slopes (dB/year),0.47,0.469176,0.000676294,True
+uwhvf,"extra MD kept at the last visit, treated arm (dB)",0.084,0.108285,0.0106027,True
+base,share with baseline MD below -6.44 dB,0.5,0.499762,0.00102062,True
+base,noise SD (dB),0.94,0.940245,0.000450926,True
+noise_severity,noise SD (dB),0.94,0.940743,0.000707211,True
+noise_severity,noise SD at true MD -6 to -3 dB,0.686332,0.686446,0.00053277,True
+noise_severity,noise SD at true MD -12 to -6 dB,1.04134,1.04116,0.000888586,True
+noise_severity,noise SD at true MD -18 to -12 dB,1.2818,1.28368,0.00169752,True
+noise_heavy,noise SD (dB),0.94,0.939759,0.000846909,True
+noise_serial,noise SD (dB),0.94,0.939997,0.000634744,True
+noise_serial,noise covariance one year apart (dB^2),0.267965,0.266287,0.00187871,True
+combined_adverse,noise SD (dB),1.5,1.49888,0.00112198,True
+two_eyes_visit,same-day noise covariance of the two eyes (dB^2),0.388784,0.389424,0.000657824,True
+two_eyes_050,correlation of the two eyes' true slopes,0.5,0.502827,0.00355545,True
+two_eyes_085,correlation of the two eyes' true slopes,0.848,0.846605,0.00509226,True
+base,"dropout by the last visit, control arm",0.1,0.0985667,0.000860484,True
+missing_random_20,"dropout by the last visit, control arm",0.2,0.200825,0.00115649,True
+missing_observed_20,"dropout by the last visit, control arm",0.2,0.203675,0.00116259,False
+missing_latent_10,"dropout by the last visit, control arm",0.1,0.100158,0.000866638,True
+missing_latent_20,"dropout by the last visit, control arm",0.2,0.197867,0.00115006,True

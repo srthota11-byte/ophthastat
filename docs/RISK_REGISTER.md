@@ -1,6 +1,6 @@
 # Risk register
 
-Updated 23 December 2026, at the end of Phase 2. L = likelihood and I = impact (H high, M medium, L low). Review at the start of each phase.
+Updated 23 December 2026, at the end of Phase 6A. L = likelihood and I = impact (H high, M medium, L low). Review at the start of each phase.
 
 | ID | Risk | L | I | Response | Trigger |
 |---|---|---|---|---|---|
@@ -22,12 +22,15 @@ Updated 23 December 2026, at the end of Phase 2. L = likelihood and I = impact (
 | S6 | Synthetic data favour the joint model | H | M | Add correlated noise; label | V1 quoted as patient evidence |
 | S7 | Bayesian models do not converge | M | M | Simplification order; report failure | R-hat or divergences |
 | S8 | Bayesian fits too slow | M | M | Timing test first; run a subset | Projected run over 12 hours |
-| S9 | Simulator is wrong | M | H | Closed forms, published results, Type I error first | Type I error outside tolerance |
-| S10 | Results depend on one noise value | H | H | Vary 0.94 to 1.97 dB; always show the range | One sample size quoted alone |
+| S9 | Simulator is wrong | L after Phase 6A | H | Closed forms, published results, `lme4` comparison and Type I error all passed; one wrong planning formula was found and fixed | Any of these checks fails after a change |
+| S10 | Results depend on one noise value | H | H | Vary 0.94 to 1.97 dB; always show the range. **Confirmed** in Phase 6A: the size changes about threefold | One sample size quoted alone |
 | S12 | H1 has too little power to show a 0.10 dB gain | **Confirmed**: joint power is 8% to 10% unadjusted if both true gains are 0.10 dB | H | Report joint power beside the result; any change to H1 needs a plan amendment before opening | A null result read as "no difference" |
-| S14 | M3's noise assumptions fail: both eyes share visit effects, and noise varies with damage | **Happened** | H | M4 to M6 and R4; include both in the simulator | Standard errors or reliability quoted without this caveat |
+| S14 | M3's noise assumptions fail: both eyes share visit effects, and noise varies with damage | **Happened** | H | M4 to M6 and R4; both are in the simulator, where they do not raise Type I error | Standard errors or reliability quoted without this caveat |
 | S15 | Shrinkage understates the fastest decline | **Happened** in synthetic data | M | Report observed and model slopes side by side; skewed-slope model M5 | Model slopes used to count fast progressors |
 | S13 | E1 depends on how baseline damage is adjusted for | H | M | Three estimands reported together | They disagree in sign |
+| S16 | The mixed model is biased when fast progressors drop out | **Confirmed** in simulation: 21% to 28% too small | H | Report two-stage slopes beside it; vary the dropout pattern; plan exams after stopping treatment | A trial size quoted from the mixed model with random dropout only |
+| S17 | Simulated results are read as evidence that a treatment or endpoint works | M | H | Label on every table and figure; effects called hypothetical | A sample size or power quoted without the label |
+| S18 | Assumed values (dropout strength, learning, surgery, 30% slowing) drive conclusions | H | M | Mark them as assumed; show several patterns | An assumed value cited as a finding |
 | S11 | Too many analyses | M | M | Three confirmatory tests; the rest estimation | New test without amendment |
 | P1 | Scope grows | H | M | MVP; authorisation at each phase | New tools without a question |
 | P2 | R, Stan and Python differ between machines | L for R and Python, M for Stan | M | Lock files; tolerances; Windows first | Fits differ beyond tolerance |
@@ -42,4 +45,4 @@ Updated 23 December 2026, at the end of Phase 2. L = likelihood and I = impact (
 |---|---|---|
 | No paired longitudinal OCT and VF | RQ2 in patients | Everything else |
 
-The Phase 1 blocker, missing R and Quarto on the Windows desktop, is resolved. Nothing blocks Phase 6A or 4A except authorisation.
+The Phase 1 blocker, missing R and Quarto on the Windows desktop, is resolved. Nothing blocks Phase 4A except authorisation.

@@ -48,3 +48,7 @@ One exception came earlier. Before the split existed, structural checks printed 
 - Someone who edits the log or the code can defeat the gate. Git history is the only trace.
 - Some repeated people may be undetected (see the [data quality report](DATA_QUALITY_REPORT.md)).
 - Papers on UWHVF may have used patients who are protected here.
+
+## Phase 6A
+
+The trial simulator reads no patient file. It uses published values, assumed values, and aggregate Phase 2 estimates from **development** patients. One optional step, the noise calibration, reads the development visit pattern and stores only aggregate correlations. No simulated patient is a copy or a resample of a real one, and no protected distribution was used.

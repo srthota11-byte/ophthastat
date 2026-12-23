@@ -1,0 +1,45 @@
+scenario,name,status,family,group,per_arm,method,replicates,power,mcse,low,high,failed,singular,target_power,within_3_mcse,label
+base,Base case: 30% slowing,sap,literature,effect,450,mixed,2000,0.777,0.00930782,0.758236,0.794702,0,0,0.8,True,Simulated: hypothetical treatment effect.
+effect_20,20% slowing,sap,literature,effect,1060,mixed,2000,0.815,0.0086826,0.797384,0.831408,0,0,0.8,True,Simulated: hypothetical treatment effect.
+effect_50,50% slowing,sap,literature,effect,155,mixed,2000,0.8055,0.0088507,0.787574,0.822255,0,4,0.8,True,Simulated: hypothetical treatment effect.
+effect_responders,"30% of patients fully halted, others unchanged",sap,literature,effect,490,mixed,2000,0.803,0.00889357,0.784995,0.819843,0,0,0.8,True,Simulated: hypothetical treatment effect.
+effect_delayed,30% slowing after 6 months,sap,literature,effect,690,mixed,2000,0.7865,0.00916291,0.768001,0.803901,0,0,0.8,True,Simulated: hypothetical treatment effect.
+slopes_gaussian,"Gaussian slopes, SD 0.416",sap,literature,slopes,545,mixed,2000,0.792,0.00907568,0.77366,0.80922,0,0,0.8,True,Simulated: hypothetical treatment effect.
+slopes_loggamma,"Log-gamma slopes, SD 0.416",sap,literature,slopes,540,mixed,2000,0.802,0.00891056,0.783964,0.818878,0,0,0.8,True,Simulated: hypothetical treatment effect.
+slopes_cv_050,"Gamma slopes, SD half the mean",extension,literature,slopes,350,mixed,2000,0.8025,0.00890207,0.784479,0.819361,0,93,0.8,True,Simulated: hypothetical treatment effect.
+slopes_cv_071,"Gamma slopes, SD 0.71 of the mean",extension,literature,slopes,390,mixed,2000,0.8055,0.0088507,0.787574,0.822255,0,0,0.8,True,Simulated: hypothetical treatment effect.
+slopes_cv_125,"Gamma slopes, SD 1.25 of the mean",extension,literature,slopes,525,mixed,2000,0.803,0.00889357,0.784995,0.819843,0,0,0.8,True,Simulated: hypothetical treatment effect.
+noise_150,Noise SD 1.50 dB,sap,literature,noise,940,mixed,2000,0.8025,0.00890207,0.784479,0.819361,0,0,0.8,True,Simulated: hypothetical treatment effect.
+noise_197,Noise SD 1.97 dB,sap,literature,noise,1515,mixed,2000,0.8065,0.0088334,0.788606,0.823219,0,0,0.8,True,Simulated: hypothetical treatment effect.
+noise_severity,Noise depends on severity,sap,literature,noise,465,mixed,2000,0.781,0.00924768,0.762346,0.798577,0,0,0.8,True,Simulated: hypothetical treatment effect.
+noise_severity_corr,"Noise depends on severity, worse eyes progress faster",extension,literature,noise,460,mixed,2000,0.8005,0.00893588,0.782417,0.817431,0,0,0.8,True,Simulated: hypothetical treatment effect.
+noise_heavy,"Heavy-tailed noise, t with 5 df",extension,literature,noise,455,mixed,2000,0.8035,0.00888504,0.785511,0.820326,0,0,0.8,True,Simulated: hypothetical treatment effect.
+noise_serial,Half of the noise persists between visits,extension,literature,noise,505,mixed,2000,0.803,0.00889357,0.784995,0.819843,0,0,0.8,True,Simulated: hypothetical treatment effect.
+visits_clustered_9_24,"9 exams, clustered, 24 months",sap,literature,visits,325,mixed,2000,0.801,0.00892746,0.782933,0.817913,0,0,0.8,True,Simulated: hypothetical treatment effect.
+visits_even_5_24,"5 exams, even, 24 months",sap,literature,visits,610,mixed,2000,0.8015,0.00891902,0.783448,0.818396,0,0,0.8,True,Simulated: hypothetical treatment effect.
+visits_clustered_5_24,"5 exams, clustered, 24 months",extension,literature,visits,445,mixed,2000,0.833,0.00833999,0.816019,0.848705,0,0,0.8,False,Simulated: hypothetical treatment effect.
+visits_even_9_18,"9 exams, even, 18 months",sap,literature,visits,700,mixed,2000,0.8025,0.00890207,0.784479,0.819361,0,0,0.8,True,Simulated: hypothetical treatment effect.
+visits_clustered_9_18,"9 exams, clustered, 18 months",extension,literature,visits,470,mixed,2000,0.8,0.00894427,0.781902,0.816948,0,0,0.8,True,Simulated: hypothetical treatment effect.
+visits_even_5_18,"5 exams, even, 18 months",extension,literature,visits,980,mixed,2000,0.7995,0.00895265,0.781386,0.816465,0,0,0.8,True,Simulated: hypothetical treatment effect.
+visits_clustered_5_18,"5 exams, clustered, 18 months",extension,literature,visits,675,mixed,2000,0.8205,0.00858137,0.803071,0.8367,0,0,0.8,True,Simulated: hypothetical treatment effect.
+visits_ukgts,"16 exams, UKGTS timing, 24 months",extension,literature,visits,290,mixed,2000,0.801,0.00892746,0.782933,0.817913,0,0,0.8,True,Simulated: hypothetical treatment effect.
+missing_none,No dropout,sap,literature,missing,425,mixed,2000,0.7995,0.00895265,0.781386,0.816465,0,0,0.8,True,Simulated: hypothetical treatment effect.
+missing_random_20,20% dropout at random,sap,literature,missing,490,mixed,2000,0.795,0.00902704,0.77675,0.812119,0,0,0.8,True,Simulated: hypothetical treatment effect.
+missing_observed_20,"20% dropout, more after observed worsening",extension,literature,missing,515,mixed,2000,0.8145,0.00869166,0.796867,0.830927,0,0,0.8,True,Simulated: hypothetical treatment effect.
+missing_latent_10,"10% dropout, more in true fast progressors",sap,literature,missing,650,mixed,2000,0.803,0.00889357,0.784995,0.819843,0,0,0.8,True,Simulated: hypothetical treatment effect.
+missing_latent_20,"20% dropout, more in true fast progressors",sap,literature,missing,835,mixed,2000,0.807,0.00882471,0.789122,0.823701,0,0,0.8,True,Simulated: hypothetical treatment effect.
+missing_intermittent,10% dropout and 10% of single visits missed,extension,literature,missing,480,mixed,2000,0.802,0.00891056,0.783964,0.818878,0,0,0.8,True,Simulated: hypothetical treatment effect.
+two_eyes_050,"Two treated eyes, rates correlated 0.50",sap,literature,eyes,265,mixed,2000,0.796,0.00901066,0.77778,0.813085,0,0,0.8,True,Simulated: hypothetical treatment effect.
+two_eyes_085,"Two treated eyes, rates correlated 0.85",sap,literature,eyes,285,mixed,2000,0.7955,0.00901886,0.777265,0.812602,0,0,0.8,True,Simulated: hypothetical treatment effect.
+two_eyes_visit,"Two treated eyes, 44% of noise shared on a day",extension,literature,eyes,360,mixed,2000,0.8205,0.00858137,0.803071,0.8367,0,0,0.8,True,Simulated: hypothetical treatment effect.
+combined_adverse,"Noise 1.50, severity-dependent, 20% latent dropout, 9 even",sap,literature,combined,1940,mixed,2000,0.7925,0.00906763,0.774175,0.809703,0,0,0.8,True,Simulated: hypothetical treatment effect.
+combined_adverse_clustered,The same with clustered exams,sap,literature,combined,1405,mixed,2000,0.807,0.00882471,0.789122,0.823701,0,0,0.8,True,Simulated: hypothetical treatment effect.
+uwhvf,"UWHVF-informed, 9 even exams",sap,uwhvf,uwhvf,10635,mixed,2000,0.8025,0.00890207,0.784479,0.819361,0,0,0.8,True,Simulated: hypothetical treatment effect.
+uwhvf_clustered,"UWHVF-informed, 9 clustered exams",extension,uwhvf,uwhvf,7210,mixed,2000,0.8035,0.00888504,0.785511,0.820326,0,0,0.8,True,Simulated: hypothetical treatment effect.
+sf_equal,Both endpoints slowed 30%,sap,structure and function,two endpoints,620,md,2000,0.8,0.00894427,0.781902,0.816948,0,0,0.8,True,Simulated: hypothetical treatment effect.
+sf_correlated,"The same, noise correlated 0.30",sap,structure and function,two endpoints,625,md,2000,0.816,0.00866441,0.798418,0.832371,0,0,0.8,True,Simulated: hypothetical treatment effect.
+sf_md_only,Only MD slowed,sap,structure and function,two endpoints,630,md,2000,0.8105,0.00876327,0.792735,0.827074,0,0,0.8,True,Simulated: hypothetical treatment effect.
+sf_rnfl_half,"MD slowed 30%, RNFL 15%",sap,structure and function,two endpoints,610,md,2000,0.7985,0.00896933,0.780356,0.8155,0,0,0.8,True,Simulated: hypothetical treatment effect.
+sf_floor,"Both slowed 30%, RNFL with a floor",sap,structure and function,two endpoints,605,md,2000,0.8015,0.00891902,0.783448,0.818396,0,0,0.8,True,Simulated: hypothetical treatment effect.
+sf_low_correlation,"Both slowed 30%, rates correlated 0.40",extension,structure and function,two endpoints,620,md,2000,0.811,0.0087544,0.793252,0.827556,0,0,0.8,True,Simulated: hypothetical treatment effect.
+sf_independent,"Both slowed 30%, rates unrelated",extension,structure and function,two endpoints,610,md,2000,0.7855,0.0091785,0.766972,0.802933,0,0,0.8,True,Simulated: hypothetical treatment effect.

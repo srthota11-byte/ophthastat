@@ -1,6 +1,6 @@
 # Implementation roadmap
 
-Updated 23 December 2026, at the end of Phase 2. **A phase starts only after the project owner authorises it.** Pass and fail conditions are in [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md).
+Updated 23 December 2026, at the end of Phase 6A. **A phase starts only after the project owner authorises it.** Pass and fail conditions are in [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md).
 
 ## Order of work
 
@@ -8,8 +8,8 @@ Updated 23 December 2026, at the end of Phase 2. **A phase starts only after the
 |---|---|---|---|
 | 1 | 0 | Research, audit, plan | Conditionally accepted |
 | 2 | 1 | Data foundation and frozen plan | Conditionally accepted; closed in Phase 2 |
-| 3 | 2 | Frequentist longitudinal models | Done, awaiting review |
-| 4 | 6A | Core trial simulator and its validation | Not authorised |
+| 3 | 2 | Frequentist longitudinal models | Accepted |
+| 4 | 6A | Core trial simulator and its validation | Done, awaiting review |
 | 5 | 4A | GRAPE baseline RNFL association | Not authorised |
 | 6 | Report 1 | Initial research report | Not authorised |
 | 7 | 3 | Bayesian hierarchical models | Not authorised |
@@ -39,6 +39,7 @@ Updated 23 December 2026, at the end of Phase 2. **A phase starts only after the
 - **Deliverables:** scenario files; Type I error and power tables with Monte Carlo error.
 - **Tests:** correct Type I error under no effect; agreement with formulas; same results for any number of cores.
 - **Limitations:** every effect is hypothetical.
+- **Moved here from 6B** at the owner's request: dropout, learning, two eyes and combined endpoints.
 
 ## Phase 4A: GRAPE baseline RNFL
 
@@ -77,7 +78,7 @@ Updated 23 December 2026, at the end of Phase 2. **A phase starts only after the
 
 ## Phase 6B: enrichment
 
-- **Work:** S3, dropout, learning, two eyes and combined endpoints, using the prediction accuracy actually found.
+- **Work:** S3, using the prediction accuracy actually found. The mixed model's bias when fast progressors drop out must be examined again, because enrichment selects fast progressors.
 - **Tests:** no enrichment gain when prediction is useless.
 
 ## Phase 7: robustness

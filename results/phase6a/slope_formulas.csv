@@ -1,0 +1,9 @@
+scenario,quantity,setting,found,mcse,within_3_mcse
+9 even,expected slope,-0.5,-0.499766,0.00108778,True
+9 even,sampling variance,0.235627,0.236652,0.00074656,True
+9 clustered,expected slope,-0.5,-0.499684,0.000823974,True
+9 clustered,sampling variance,0.135938,0.135786,0.000427516,True
+irregular,expected slope,-0.5,-0.502191,0.00109263,True
+irregular,sampling variance,0.238489,0.238773,0.000753256,True
+3 exams,expected slope,-0.5,-0.50344,0.0025408,True
+3 exams,sampling variance,1.2868,1.29113,0.00408855,True

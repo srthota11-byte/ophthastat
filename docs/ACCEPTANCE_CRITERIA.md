@@ -1,6 +1,6 @@
 # Acceptance criteria
 
-Updated 23 December 2026, at the end of Phase 2. A criterion is met only with the evidence named. **A negative or null scientific result never fails a phase.** Missing, hidden or unreproducible work does.
+Updated 23 December 2026, at the end of Phase 6A. A criterion is met only with the evidence named. **A negative or null scientific result never fails a phase.** Missing, hidden or unreproducible work does.
 
 ## Phase 0
 
@@ -40,6 +40,8 @@ Updated 23 December 2026, at the end of Phase 2. A criterion is met only with th
 
 ## Phase 2
 
+Accepted by the owner on 23 December 2026, after a review of the documentation.
+
 Planned criteria:
 
 | # | Criterion | Result | Evidence |
@@ -66,7 +68,7 @@ The owner's conditions:
 | 2.15 | Leakage tests pass | **Met** | [Phase 2 report](PHASE_2_REPORT.md), sections 15 and 18 |
 | 2.16 | The protected partition is unopened | **Met** | As 2.6 |
 | 2.17 | Results reproduce from documented commands | **Met** | [Phase 2 report](PHASE_2_REPORT.md), sections 19 and 23 |
-| 2.18 | Conclusions match the results | **Met**, subject to the owner's review | [Results](PHASE_2_RESULTS.md) |
+| 2.18 | Conclusions match the results | **Met** | [Results](PHASE_2_RESULTS.md); owner's acceptance |
 
 Tables are in `results/phase2/`.
 
@@ -112,16 +114,46 @@ Tables are in `results/phase2/`.
 3. The access log shows exactly one granted entry.
 4. All three results are released together with Holm-adjusted decisions.
 
-## Phases 6A and 6B
+## Phase 6A
 
-Criterion 4 applies to 6B. The rest apply to both.
+Awaiting the owner's review. Tables are in `results/phase6a/`.
+
+Planned criteria:
+
+| # | Criterion | Result | Evidence |
+|---|---|---|---|
+| 6A.1 | Type I error is within 4.5% to 5.5%, or the method is flagged | **Met**; one event result was outside once and inside on recheck | `type_i_error.csv` |
+| 6A.2 | Simulated power agrees with the closed form within 3 Monte Carlo standard errors where the formula applies | **Met**, 48 of 48 | `closed_form_power.csv` |
+| 6A.3 | At least one published result with full inputs is reproduced, or the failure is explained | **Met**, 12 of 12 detectable differences | `published_proudfoot.csv` |
+| 6A.4 | Selection and baseline measurements are separate in every enrichment design | **Not applicable**; belongs to Phase 6B | |
+| 6A.5 | Screened, randomised, tests and duration appear together | **Met**; screening is marked "not modelled", because no selection is applied | `sample_size.csv` |
+| 6A.6 | Every table and figure carries the hypothetical-effect label | **Met** | `label` column; figure footers; test in `test_phase6a_run.py` |
+
+The owner's conditions:
+
+| # | Condition | Result | Evidence |
+|---|---|---|---|
+| 6A.7 | Data generation is validated against known parameters | **Met**, 35 of 36; the exception is explained | `recovery.csv`, `slope_formulas.csv` |
+| 6A.8 | Null scenarios are correct | **Met** | `test_trial_simulator.py`; `type_i_error.csv` |
+| 6A.9 | Type I error is evaluated before power | **Met**; the order is fixed in the code | `phase6a.py`; run times in `manifest.json` |
+| 6A.10 | Analytical and simulated results are compared | **Met** | As 6A.2, and `known_sample_sizes.csv` |
+| 6A.11 | A published result is reproduced, or limits are documented | **Met**; three other sources are only partly checkable | [Report](PHASE_6A_REPORT.md), section 10 |
+| 6A.12 | Estimator bias and coverage are evaluated | **Met**; bias is large in some designs, and reported | `estimation.csv` |
+| 6A.13 | Sample sizes include Monte Carlo uncertainty | **Met** | `sample_size.csv`, `sample_size_checks.csv` |
+| 6A.14 | Sensitivity to measurement variability is shown | **Met** | [Results](PHASE_6A_RESULTS.md) |
+| 6A.15 | Exam burden is reported with enrolment and duration | **Met** | [Results](PHASE_6A_RESULTS.md), visit schedules |
+| 6A.16 | Failed fits are accounted for | **Met** | `failed` and `singular` columns; `manifest.json` |
+| 6A.17 | Parallel execution is deterministic | **Met** | `test_workers_do_not_change_results` |
+| 6A.18 | Protected outcomes are unopened | **Met** | `test_protected_data_are_closed_in_this_repository` |
+| 6A.19 | No simulated efficacy is presented as clinical evidence | **Met**, subject to the owner's review | [Report](PHASE_6A_REPORT.md) |
+
+## Phase 6B
 
 1. Type I error is within 4.5% to 5.5%, or the method is flagged.
 2. Simulated power agrees with the closed form within 3 Monte Carlo standard errors where the formula applies.
-3. At least one published result with full inputs is reproduced, or the failure is explained.
-4. Selection and baseline measurements are separate in every enrichment design.
-5. Screened, randomised, tests and duration appear together.
-6. Every table and figure carries the hypothetical-effect label.
+3. Selection and baseline measurements are separate in every enrichment design.
+4. Screened, randomised, tests and duration appear together.
+5. Every table and figure carries the hypothetical-effect label.
 
 ## Phase 7
 

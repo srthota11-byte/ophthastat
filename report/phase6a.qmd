@@ -1,0 +1,253 @@
+---
+title: "Simulated glaucoma trials with hypothetical effects"
+subtitle: "OphthaStat Phase 6A. Simulated: hypothetical treatment effect. No result here shows that a treatment works."
+format:
+  gfm:
+    output-file: PHASE_6A_RESULTS.md
+  html:
+    output-file: PHASE_6A_RESULTS.html
+    embed-resources: true
+    toc: true
+execute:
+  echo: false
+  warning: false
+---
+
+```{r}
+library(knitr)
+options(knitr.kable.NA = "")
+read <- function(name) read.csv(file.path("..", "results", "phase6a", paste0(name, ".csv")), check.names = FALSE)
+f <- function(x, d = 2) ifelse(is.na(x), "", formatC(as.numeric(x), format = "f", digits = d))
+n <- function(x) ifelse(is.na(x), "", format(as.numeric(x), big.mark = ",", trim = TRUE, scientific = FALSE))
+pct <- function(x, d = 1) ifelse(is.na(x), "", paste0(f(100 * as.numeric(x), d), "%"))
+yes <- function(x) toupper(as.character(x)) == "TRUE"
+show <- function(d, ...) asis_output(paste0("\n\n", paste(kable(d, row.names = FALSE, format = "pipe", ...), collapse = "\n"), "\n\n*Simulated: hypothetical treatment effect.*\n\n"))
+method <- c(mixed = "Mixed model", two_stage = "Two-stage slopes", event = "Event, log-rank", mixed_events_set_aside = "Mixed model, later exams set aside", md = "MD slope", rnfl = "RNFL slope", hochberg = "At least one, Hochberg", hochberg_md = "MD claim, Hochberg", hochberg_rnfl = "RNFL claim, Hochberg", both = "Both", joint = "Joint test", pooled_regression = "WRONG: rate differences ignored", eyes_as_patients = "WRONG: eyes counted as patients", either_unadjusted = "WRONG: two tests, no correction")
+errors <- read("type_i_error"); est <- read("estimation"); size <- read("sample_size"); power <- read("power")
+checks <- read("sample_size_checks"); closed <- read("closed_form_power"); recovery <- read("recovery"); lme4 <- read("mixed_model_reference")
+paper <- read("published_proudfoot"); registry <- read("published_registry_design"); combined <- read("published_combined_endpoint"); matched <- read("matched_arms"); again <- read("rechecks"); designs <- read("scenarios")
+manifest <- jsonlite::read_json("../results/phase6a/manifest.json")
+one <- function(d, s, m) d[d$scenario == s & d$method == m, ][1, ]
+need <- function(s, m = "mixed", target = 0.8) { d <- size[size$scenario == s & size$method == m & size$target_power == target, ]; if (is.na(d$per_arm)) d$note else paste0(n(d$per_arm), " (", n(d$per_arm_low), " to ", n(d$per_arm_high), ")") }
+sizes <- function(s, m, target) mapply(need, s, m, target, USE.NAMES = FALSE)
+size_table <- function(keep) show(data.frame(Design = designs$name[match(keep, designs$scenario)], `Mixed, 80%` = sizes(keep, "mixed", 0.8), `Mixed, 90%` = sizes(keep, "mixed", 0.9), `Two-stage, 80%` = sizes(keep, "two_stage", 0.8), `Two-stage, 90%` = sizes(keep, "two_stage", 0.9), check.names = FALSE), align = "lrrrr")
+in_group <- function(g) designs$scenario[designs$group == g & yes(designs$size)]
+fit_table <- function(keep, methods = c("mixed", "two_stage")) { d <- est[est$scenario %in% keep & est$method %in% methods, ]; d <- d[order(match(d$scenario, keep), match(d$method, methods)), ]; show(data.frame(Design = d$name, Method = method[d$method], `True difference` = f(d$truth, 3), `Bias (%)` = paste0(f(d$bias_percent, 1), " ± ", f(196 * d$bias_mcse / d$truth, 1)), `Coverage` = pct(d$coverage), `SE ratio` = f(d$se_ratio, 3), `Power` = pct(d$power), check.names = FALSE), align = "llrrrrr") }
+```
+
+> **Simulated: hypothetical treatment effect.** Every patient below is made of random numbers. Sizes are planning approximations under stated assumptions, not enrolment requirements.
+
+**How to read this.** *Literature-based* designs use published glaucoma rates and test noise. *UWHVF-informed* designs use Phase 2 estimates from an observational clinic population under unrecorded care, without confirmed diagnoses. They are a sensitivity analysis, not untreated natural history. MD is mean deviation in dB. The base case is a true mean decline of 0.377 dB/year, noise SD 0.94 dB, 9 even exams in 24 months, 10% dropout at random, and a hypothetical 30% slowing, which is a difference of 0.113 dB/year.
+
+## Main findings
+
+- **The simulator passes its checks.** All `r nrow(closed)` comparisons with closed-form power are within 3 Monte Carlo standard errors, and the Python mixed model gives the same answers as `lme4` in all `r nrow(lme4)` reference trials.
+- **Type I error is `r pct(min(errors$type_i_error[errors$method %in% c("mixed", "two_stage")]))` to `r pct(max(errors$type_i_error[errors$method %in% c("mixed", "two_stage")]))` for both slope methods in every design.** Deliberately wrong analyses reach `r pct(max(errors$type_i_error[errors$target == "wrong on purpose"]))`.
+- **Twelve of twelve published detectable differences from Proudfoot 2021 are reproduced after rounding.**
+- **The base case needs `r need("base")` patients per arm for 80% power with the mixed model**, and `r need("base", "two_stage")` with two-stage slopes.
+- **Noise matters most.** At 1.97 dB the same trial needs `r need("noise_197")` per arm.
+- **Exams at both ends help.** Nine clustered exams need `r need("visits_clustered_9_24")` per arm.
+- **The mixed model is biased when fast progressors drop out.** With 20% such dropout it finds an effect `r f(-one(est, "missing_latent_20", "mixed")$bias_percent, 0)`% too small. The two-stage method is much less biased there, but needs more patients when dropout is random.
+
+## Checks before any result
+
+**Settings recovered.** `r sum(yes(recovery$within_3_mcse))` of `r nrow(recovery)` generated quantities are within 3 Monte Carlo standard errors (MCSE) of their setting.
+
+```{r}
+d <- recovery[!yes(recovery$within_3_mcse), ]
+if (nrow(d)) show(data.frame(Scenario = d$scenario, Quantity = d$quantity, Setting = f(d$setting, 3), Found = f(d$found, 4), MCSE = f(d$mcse, 4)), align = "llrrr")
+```
+
+The exception is a calibration limit. The starting chance for this kind of dropout was itself set with 20,000 simulated patients, which leaves an error of about 0.3 points that the MCSE above does not include.
+
+**Closed form.** The formula is exact for normal slopes and an approximation for exponential ones.
+
+![](../results/phase6a/figures/closed_form.png)
+
+**Mixed model against lme4.** `r nrow(lme4)` synthetic trials, including `r sum(yes(lme4$singular_lme4))` with a slope variance of zero. The largest difference is `r formatC(max(abs(lme4$estimate_python - lme4$estimate_lme4)), format = "g", digits = 1)` dB/year in the estimate and `r formatC(max(abs(lme4$se_python - lme4$se_lme4)), format = "g", digits = 1)` in its standard error, as stored to 6 digits.
+
+## Published design: Proudfoot 2021
+
+Two eyes per patient, all variance inputs printed in the paper ([doi](https://doi.org/10.1001/jamaophthalmol.2021.1812)).
+
+```{r}
+d <- paper
+digits <- ifelse(d$what == "patients per arm", 0, 3)
+show(data.frame(Endpoint = toupper(d$endpoint), Quantity = d$what, Exams = d$visits, Months = d$months, `Per arm` = d$per_arm, Published = mapply(f, d$published, ifelse(digits == 0, 0, 2)), `Closed form` = mapply(f, d$closed_form, digits), `Intended power` = pct(d$intended_power, 0), `Simulated power` = pct(d$simulated_power_at_published_design), check.names = FALSE), align = "llrrrrrrr")
+```
+
+The three sample sizes differ by up to `r pct(max(abs(paper$relative_difference[paper$what == "patients per arm"])))`. The paper does not state their exam schedule. We used quarterly exams for two years, as its text implies, and did not search for a schedule that fits better.
+
+## Type I error
+
+`r n(errors$replicates[1])` trials with no effect for each design at 400 per arm. The accepted band is 4.5% to 5.5%.
+
+![](../results/phase6a/figures/type_i_error.png)
+
+![](../results/phase6a/figures/type_i_error_other.png)
+
+```{r}
+d <- errors[!errors$verdict %in% c("passes", "wrong on purpose"), ]
+if (nrow(d)) show(data.frame(Design = d$name, Method = method[d$method], First = pct(d$type_i_error, 2), Recheck = pct(d$recheck_error, 2), Verdict = d$verdict), align = "llrrl")
+```
+
+`r nrow(errors[errors$target != "wrong on purpose", ])` checks were made. The base case was also repeated with `r n(max(errors$recheck_replicates, na.rm = TRUE))` separate trials: `r pct(one(errors, "base", "mixed")$recheck_error, 2)` for the mixed model and `r pct(one(errors, "base", "two_stage")$recheck_error, 2)` for two-stage slopes. Under no effect both arms have the same dropout, so this test cannot reveal bias. That is shown under *Missing data*.
+
+## Power and sample size
+
+80% and 90% are target powers. Brackets are 95% intervals for simulation error only. They do not cover uncertainty in the assumptions, which is much larger.
+
+![](../results/phase6a/figures/power_curves.png)
+
+**Size and form of the effect**
+
+```{r}
+size_table(in_group("effect"))
+```
+
+![](../results/phase6a/figures/treatment_effect.png)
+
+**Spread of true rates**
+
+```{r}
+size_table(c("base", in_group("slopes")))
+```
+
+**Measurement noise**
+
+```{r}
+size_table(c("base", in_group("noise")))
+```
+
+![](../results/phase6a/figures/sample_size_noise.png)
+
+**Independent check.** At the size found for 80% power, `r n(checks$replicates[1])` new trials were run for each of `r nrow(checks)` designs. Power was `r pct(min(checks$power))` to `r pct(max(checks$power))`, and `r sum(yes(checks$within_3_mcse))` of `r nrow(checks)` are within 3 MCSE of 80%.
+
+```{r}
+d <- checks[!yes(checks$within_3_mcse), ]
+if (nrow(d)) show(data.frame(Design = d$name, `Per arm` = d$per_arm, Power = pct(d$power), check.names = FALSE), align = "lrr")
+```
+
+**Three results repeated.** After seeing the results we repeated three of them once, with `r n(again$recheck_replicates[1])` new trials each: the only check outside 3 MCSE, the base case because it is quoted most, and one bias estimate that was more than 3 MCSE from zero without a reason in its design. First results stand in all tables.
+
+```{r}
+unit <- ifelse(again$question == "power", 1, 0)
+show(data.frame(Design = designs$name[match(again$scenario, designs$scenario)], Question = again$question, `Per arm` = again$per_arm, Expected = ifelse(unit == 1, pct(again$expected), f(again$expected, 4)), First = ifelse(unit == 1, pct(again$first_result), f(again$first_result, 4)), Repeat = ifelse(unit == 1, pct(again$recheck), f(again$recheck, 4)), `MCSE of repeat` = ifelse(unit == 1, pct(again$recheck_mcse), f(again$recheck_mcse, 4)), check.names = FALSE), align = "llrrrrr")
+```
+
+The bias was chance. The size for 5 clustered exams is slightly too large: the repeat gives 80.8% power, so the size is nearer to 435, inside its interval.
+
+**Event endpoint.** Progression is a significant negative slope at two consecutive exams, as published by Wu 2019. It is not a clinically validated threshold. In the base case it needs `r need("base", "event")` patients per arm.
+
+## Visit schedules and burden
+
+Mixed model, 80% power, 30% slowing, 10% dropout. Patients screened are not modelled in this phase.
+
+```{r}
+keep <- c("base", in_group("visits"))
+d <- size[size$method == "mixed" & size$target_power == 0.8 & size$scenario %in% keep, ]
+d <- d[order(match(d$scenario, keep)), ]
+p400 <- est[est$method == "mixed", ]
+show(data.frame(Design = ifelse(d$scenario == "base", "9 exams, even, 24 months (base)", d$name), Months = d$months, `Per arm` = paste0(n(d$per_arm), " (", n(d$per_arm_low), " to ", n(d$per_arm_high), ")"), `Total randomised` = n(d$total_randomised), `Exams each` = d$exams_per_patient, `Planned exams` = n(d$planned_exams), `Expected completed` = n(d$expected_completed_exams), `Power at 400 per arm` = pct(p400$power[match(d$scenario, p400$scenario)]), check.names = FALSE), align = "lrrrrrrr")
+```
+
+![](../results/phase6a/figures/burden.png)
+
+![](../results/phase6a/figures/schedules.png)
+
+## Missing data
+
+The target is always the difference for **all randomised patients**. At random means missing completely at random (MCAR). Dropout after *observed* worsening is missing at random (MAR). Dropout that follows the *true* rate is missing not at random (MNAR).
+
+```{r}
+order <- c("missing_none", "base", "missing_random_20", "missing_observed_20", "missing_intermittent", "missing_latent_10", "missing_latent_20")
+fit_table(order)
+```
+
+```{r}
+d <- est[est$scenario %in% order & est$method == "two_stage", ]
+d <- d[match(order, d$scenario), ]
+show(data.frame(Design = d$name, `Exams completed` = pct(d$completed_share), `Patients without a usable slope` = pct(d$unused_patients / (d$replicates * 2 * d$per_arm)), check.names = FALSE), align = "lrr")
+```
+
+![](../results/phase6a/figures/dropout.png)
+
+```{r}
+size_table(order)
+```
+
+**Events during the trial.** The treatment-policy target keeps every exam. The hypothetical target asks what would have happened without the event, and sets later exams aside.
+
+```{r}
+fit_table(c("event_stopping", "event_surgery"), c("mixed", "two_stage", "mixed_events_set_aside"))
+```
+
+## Bias and coverage in every design
+
+![](../results/phase6a/figures/bias_coverage.png)
+
+An SE ratio of 1 means that reported standard errors are right on average.
+
+```{r}
+d <- est[est$method %in% c("mixed", "two_stage") & est$family != "structure and function", ]
+show(data.frame(Method = c("Mixed model", "Two-stage slopes"), `Lowest SE ratio` = f(tapply(d$se_ratio, d$method, min)[c("mixed", "two_stage")], 3), `Highest SE ratio` = f(tapply(d$se_ratio, d$method, max)[c("mixed", "two_stage")], 3), `Lowest coverage` = pct(tapply(d$coverage, d$method, min)[c("mixed", "two_stage")]), `Highest coverage` = pct(tapply(d$coverage, d$method, max)[c("mixed", "two_stage")]), check.names = FALSE), align = "lrrrr")
+```
+
+## Two eyes, combined problems and UWHVF-informed designs
+
+```{r}
+size_table(c("base", in_group("eyes"), in_group("combined"), in_group("uwhvf")))
+```
+
+The UWHVF-informed trials need so many patients because the mean decline is small (0.140 dB/year) and the noise is large (1.82 dB). That population had unrecorded treatment. These sizes are not a plan for a glaucoma trial.
+
+```{r}
+fit_table(designs$scenario[designs$group == "uwhvf"], "mixed")
+```
+
+## Structure and function
+
+**Entirely synthetic.** No open dataset has repeated OCT with fields. An RNFL result is not a clinical benefit, and nothing here shows that combined endpoints improve real trials.
+
+![](../results/phase6a/figures/two_endpoints.png)
+
+```{r}
+sf <- designs$scenario[designs$family == "structure and function"]
+cell <- function(s, m) sizes(s, m, 0.8)
+show(data.frame(Design = designs$name[match(sf, designs$scenario)], MD = cell(sf, "md"), RNFL = cell(sf, "rnfl"), `At least one` = cell(sf, "hochberg"), Joint = cell(sf, "joint"), Both = cell(sf, "both"), check.names = FALSE), align = "lrrrrr")
+```
+
+**False claims when only one endpoint responds.** With only MD slowed, Hochberg claims an RNFL effect in `r pct(one(est, "sf_md_only", "hochberg_rnfl")$power)` of trials. With only RNFL slowed, it claims an MD effect in `r pct(one(est, "sf_rnfl_only", "hochberg_md")$power)`.
+
+**Why two papers disagree.** Wu 2019 reports about 30% fewer patients with a combined endpoint, and Montesano 2026 about 6%. Neither gives all inputs. We took each paper's *single-endpoint* sizes and asked what combined size follows for a given correlation between the two tests.
+
+```{r}
+d <- combined[combined$effect == 0.3, ]
+wide <- function(r) f(d$predicted_combined[d$assumed_correlation_of_tests == r], 0)
+u <- d[d$assumed_correlation_of_tests == 0, ]
+show(data.frame(Paper = u$paper, Power = pct(u$power, 0), `MD alone` = u$md, `RNFL alone` = u$rnfl, `Published combined` = u$published_combined, `Predicted, r = 0` = wide(0), `r = 0.25` = wide(0.25), `r = 0.50` = wide(0.5), check.names = FALSE), align = "lrrrrrrr")
+```
+
+Wu's figures are what unrelated tests of equal strength would give. Montesano's fit a correlation near 0.2 and an RNFL test that is weaker than MD. So the size of the benefit depends on how related the endpoints are and how strong each one is. This is an explanation that fits, not a proof.
+
+## Other published numbers
+
+**Nicotinamide trial, ACTRN12622000414718.** The registry gives 180 patients per group but not how many fields are done at each visit. Our formula gives `r f(registry$computed_per_arm[1], 0)`, `r f(registry$computed_per_arm[2], 0)` or `r f(registry$computed_per_arm[3], 0)` for 1, 2 or 3 fields. We did not choose one to match.
+
+**Same eyes in both arms.** Two published simulations used the same eyes in both arms. We tested whether that alone lowers the size.
+
+```{r}
+show(data.frame(Schedule = ifelse(matched$schedule == "even_9_24", "9 even", "9 clustered"), `Noise SD` = matched$noise_sd, `Same eyes` = ifelse(yes(matched$same_eyes_in_both_arms), "yes", "no"), `Per arm` = matched$per_arm, `Type I error` = pct(matched$type_i_error), `Power` = pct(matched$power_at_30_percent), `Needed for 90%` = f(matched$per_arm_for_90_percent, 0), check.names = FALSE), align = "lrlrrrr")
+```
+
+It makes the test too cautious and lowers the size needed by 4% to 18%. It does **not** explain why Wu 2019 needed 277 patients with a mixed model and 652 by formula.
+
+## Failed fits and run details
+
+`r n(manifest$fits$type_i_error$replicates + manifest$fits$estimation$replicates + manifest$fits$power$replicates)` analyses were run in the three main stages, counting each method separately. `r n(manifest$fits$type_i_error$failed + manifest$fits$estimation$failed + manifest$fits$power$failed)` failed. `r n(manifest$fits$type_i_error$singular + manifest$fits$estimation$singular + manifest$fits$power$singular)` mixed-model fits had a slope variance on the boundary. They are kept.
+
+```{r}
+show(data.frame(Stage = names(manifest$seconds), Minutes = f(unlist(manifest$seconds) / 60, 1)), align = "lr")
+```
+
+Code version `r substr(manifest$git_commit, 1, 7)`, seed `r manifest$seed`, `r manifest$workers` processes, up to `r n(manifest$peak_memory_mb_per_process)` MB each. All tables are in `results/phase6a/`, and settings are in `config/trial_scenarios.yaml`.

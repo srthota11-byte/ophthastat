@@ -78,8 +78,9 @@ def type_i(project, settings, t):
     _rows(ax, lit, "type_i_error", "low", "high", METHODS, 100)
     _band(ax, 3.5, 6.5)
     _style(ax, "Literature-based designs", "Type I error (%), 95% interval")
-    _legend_below(ax, drop=-0.05)
-    _save(fig, project, settings, "type_i_error", "Type I error by design and method", note)
+    _legend_below(ax, 2, drop=-0.05)
+    _save(fig, project, settings, "type_i_error", "Type I error by design and method",
+          note.replace("400 per arm. ", "400 per arm.\n"))  # fmt: skip
 
     fig, (a, b, c) = plt.subplots(1, 3, figsize=(15, 5), layout="constrained", width_ratios=[1, 1, 0.8])
     _rows(a, d[(d.family == "uwhvf") & d.method.isin(METHODS)], "type_i_error", "low", "high", METHODS, 100)
@@ -95,12 +96,14 @@ def type_i(project, settings, t):
     wrong = wrong[~wrong.scenario.str.startswith("sf_") | (wrong.scenario == "sf_equal")]
     names = {"pooled_regression": "Rate differences ignored", "eyes_as_patients": "Eyes counted as patients",
              "either_unadjusted": "Two tests, no correction"}  # fmt: skip
+    designs = {"base": "base case", "noise_197": "noise 1.97 dB", "two_eyes_085": "rates correlated 0.85",
+               "two_eyes_visit": "shared visit noise", "sf_equal": "MD and RNFL"}  # fmt: skip
     c.barh(range(len(wrong)), wrong.type_i_error * 100, color="#c9c9c9", height=0.6)
     for i, v in enumerate(wrong.type_i_error * 100):
         c.annotate(
             f"{v:.1f}%", (v, i), (4, 0), textcoords="offset points", va="center", fontsize=8, color=INK
         )
-    c.set_yticks(range(len(wrong)), wrong.method.map(names) + "\n(" + wrong.scenario + ")")
+    c.set_yticks(range(len(wrong)), wrong.method.map(names) + "\n(" + wrong.scenario.map(designs) + ")")
     c.invert_yaxis()
     c.margins(x=0.15)
     c.axvline(5, color=MUTED, linewidth=1)
@@ -340,8 +343,10 @@ def burden(project, settings, t):
             timing = (
                 "UKGTS" if "ukgts" in r.scenario else "clustered" if "clustered" in r.scenario else "even"
             )
+            left = r.scenario in ("base", "visits_even_5_24")  # these two have a neighbour on the right
             a.annotate(f"{int(r.exams_per_patient)} {timing}", (r.total_randomised, r.planned_exams),
-                       (7, 5) if months == 24 else (7, -11), textcoords="offset points", fontsize=8, color=INK)  # fmt: skip
+                       (-7, -3) if left else (7, -3), textcoords="offset points", fontsize=8, color=INK,
+                       ha="right" if left else "left")  # fmt: skip
     a.margins(0.14)
     _legend(a, loc="lower right")
     _style(a, "Designs with 80% power", "patients randomised, both arms", "planned exams, all patients")

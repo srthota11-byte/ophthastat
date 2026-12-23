@@ -2,6 +2,8 @@
 
 Phase 0, 23 December 2026. Titles, authors and locations were taken from PubMed records, or from Crossref for the three entries marked C. No PubMed record carried a retraction notice when checked. Crossref's separate retraction lookup was unavailable for most entries, so that second check is still to be done before publication.
 
+Updated in Phase 6A, 23 December 2026: five papers used by the trial simulator were read further, and one registry entry was added.
+
 **Depth of reading:** **Full** = methods and results read in the paper's own text. **Summary** = full text read through an automatic summary. **Abstract** = abstract only. **Record** = title and bibliographic record only. Papers marked Abstract or Record are flagged "(not read in full)" in the review.
 
 ## Rates of progression and trials
@@ -32,7 +34,7 @@ Phase 0, 23 December 2026. Titles, authors and locations were taken from PubMed 
 | Bryan SR, Vermeer KA, Eilers PH, et al. Robust and censored modeling and prediction of progression in glaucomatous visual fields. *Invest Ophthalmol Vis Sci*. 2013;54(10):6694-700. [10.1167/iovs.12-11185](https://doi.org/10.1167/iovs.12-11185) | Abstract |
 | Bryan SR, Eilers PHC, Rosmalen JV, et al. Bayesian hierarchical modeling of longitudinal glaucomatous visual fields using a two-stage approach. *Stat Med*. 2017;36(11):1735-1753. [10.1002/sim.7235](https://doi.org/10.1002/sim.7235) | Abstract |
 | O'Leary N, Chauhan BC, Artes PH. Visual field progression in glaucoma: estimating the overall significance of deterioration with permutation analyses of pointwise linear regression (PoPLR). *Invest Ophthalmol Vis Sci*. 2012;53(11):6776-84. [10.1167/iovs.12-10049](https://doi.org/10.1167/iovs.12-10049) | Abstract |
-| Swaminathan SS, Berchuck SI, Jammal AA, et al. Rates of Glaucoma Progression Derived from Linear Mixed Models Using Varied Random Effect Distributions. *Transl Vis Sci Technol*. 2022;11(2):16. [10.1167/tvst.11.2.16](https://doi.org/10.1167/tvst.11.2.16) | Abstract |
+| Swaminathan SS, Berchuck SI, Jammal AA, et al. Rates of Glaucoma Progression Derived from Linear Mixed Models Using Varied Random Effect Distributions. *Transl Vis Sci Technol*. 2022;11(2):16. [10.1167/tvst.11.2.16](https://doi.org/10.1167/tvst.11.2.16) | Full |
 | Betz-Stablein BD, Morgan WH, House PH, et al. Spatial modeling of visual field data for assessing glaucoma progression. *Invest Ophthalmol Vis Sci*. 2013;54(2):1544-53. [10.1167/iovs.12-11226](https://doi.org/10.1167/iovs.12-11226) | Abstract |
 | Zhu H, Russell RA, Saunders LJ, et al. Detecting changes in retinal function: Analysis with Non-Stationary Weibull Error Regression and Spatial enhancement (ANSWERS). *PLoS One*. 2014;9(1):e85654. [10.1371/journal.pone.0085654](https://doi.org/10.1371/journal.pone.0085654) | Abstract |
 | Berchuck SI, Mwanza JC, Warren JL. Diagnosing Glaucoma Progression with Visual Field Data Using a Spatiotemporal Boundary Detection Method. *J Am Stat Assoc*. 2019;114(527):1063-1074. [10.1080/01621459.2018.1537911](https://doi.org/10.1080/01621459.2018.1537911) | Abstract |
@@ -58,18 +60,18 @@ Phase 0, 23 December 2026. Titles, authors and locations were taken from PubMed 
 
 | Reference | Read |
 |---|---|
-| Wu Z, Crabb DP, Chauhan BC, et al. Improving the Feasibility of Glaucoma Clinical Trials Using Trend-Based Visual Field Progression Endpoints. *Ophthalmol Glaucoma*. 2019;2(2):72-77. [10.1016/j.ogla.2019.01.004](https://doi.org/10.1016/j.ogla.2019.01.004) | Abstract |
+| Wu Z, Crabb DP, Chauhan BC, et al. Improving the Feasibility of Glaucoma Clinical Trials Using Trend-Based Visual Field Progression Endpoints. *Ophthalmol Glaucoma*. 2019;2(2):72-77. [10.1016/j.ogla.2019.01.004](https://doi.org/10.1016/j.ogla.2019.01.004) | Summary |
 | Wu Z, Medeiros FA. Sample Size Requirements of Glaucoma Clinical Trials When Using Combined Optical Coherence Tomography and Visual Field Endpoints. *Sci Rep*. 2019;9:18886. [10.1038/s41598-019-55345-x](https://doi.org/10.1038/s41598-019-55345-x) | Full |
 | Montesano G, Crabb DP, Ometto G, et al. Comparing the Rate of Retinal Nerve Fiber Layer and Visual Field Loss as Outcomes in Glaucoma Trials. *Ophthalmol Glaucoma*. 2026;9(4):390-400. [10.1016/j.ogla.2026.01.010](https://doi.org/10.1016/j.ogla.2026.01.010) | Summary |
-| Wu Z, Medeiros FA. Impact of Different Visual Field Testing Paradigms on Sample Size Requirements for Glaucoma Clinical Trials. *Sci Rep*. 2018;8(1):4889. [10.1038/s41598-018-23220-w](https://doi.org/10.1038/s41598-018-23220-w) | Abstract |
+| Wu Z, Medeiros FA. Impact of Different Visual Field Testing Paradigms on Sample Size Requirements for Glaucoma Clinical Trials. *Sci Rep*. 2018;8(1):4889. [10.1038/s41598-018-23220-w](https://doi.org/10.1038/s41598-018-23220-w) | Summary |
 | Crabb DP, Garway-Heath DF. Intervals between visual field tests when monitoring the glaucomatous patient: wait-and-see approach. *Invest Ophthalmol Vis Sci*. 2012;53(6):2770-6. [10.1167/iovs.12-9476](https://doi.org/10.1167/iovs.12-9476) | Abstract |
 | De Moraes CG, Lane KJ, Wang X, et al. A potential primary endpoint for clinical trials in glaucoma neuroprotection. *Sci Rep*. 2023;13:7098. [10.1038/s41598-023-34009-x](https://doi.org/10.1038/s41598-023-34009-x) | Full |
 | Medeiros FA. Biomarkers and Surrogate Endpoints: Lessons Learned From Glaucoma. *Invest Ophthalmol Vis Sci*. 2017;58(6):BIO20-BIO26. [10.1167/iovs.17-21987](https://doi.org/10.1167/iovs.17-21987) | Abstract |
 | Weinreb RN, Kaufman PL. Glaucoma research community and FDA look to the future, II. *Invest Ophthalmol Vis Sci*. 2011;52(11):7842-51. [10.1167/iovs.11-7895](https://doi.org/10.1167/iovs.11-7895) | Record |
 | Quigley HA. Clinical trials for glaucoma neuroprotection are not impossible. *Curr Opin Ophthalmol*. 2012;23(2):144-54. [10.1097/ICU.0b013e32834ff490](https://doi.org/10.1097/ICU.0b013e32834ff490) | Abstract |
-| Proudfoot JA, Zangwill LM, Moghimi S, et al. Estimated Utility of the Short-term Assessment of Glaucoma Progression Model in Clinical Practice. *JAMA Ophthalmol*. 2021;139(8):839-846. [10.1001/jamaophthalmol.2021.1812](https://doi.org/10.1001/jamaophthalmol.2021.1812) | Abstract |
+| Proudfoot JA, Zangwill LM, Moghimi S, et al. Estimated Utility of the Short-term Assessment of Glaucoma Progression Model in Clinical Practice. *JAMA Ophthalmol*. 2021;139(8):839-846. [10.1001/jamaophthalmol.2021.1812](https://doi.org/10.1001/jamaophthalmol.2021.1812) | Summary |
 | Chen A, Montesano G, Lu R, et al. Visual Field Endpoints for Neuroprotective Trials: A Case for AI-Driven Patient Enrichment. *Am J Ophthalmol*. 2022;243:118-124. [10.1016/j.ajo.2022.07.013](https://doi.org/10.1016/j.ajo.2022.07.013) | Full |
-| Montesano G, Quigley HA, Crabb DP. Improving the Power of Glaucoma Neuroprotection Trials Using Existing Visual Field Data. *Am J Ophthalmol*. 2021;229:127-136. [10.1016/j.ajo.2021.04.008](https://doi.org/10.1016/j.ajo.2021.04.008) | Abstract |
+| Montesano G, Quigley HA, Crabb DP. Improving the Power of Glaucoma Neuroprotection Trials Using Existing Visual Field Data. *Am J Ophthalmol*. 2021;229:127-136. [10.1016/j.ajo.2021.04.008](https://doi.org/10.1016/j.ajo.2021.04.008) | Summary |
 | Wang R, Bradley C, Herbert P, et al. Opportunities for Improving Glaucoma Clinical Trials via Deep Learning-Based Identification of Patients with Low Visual Field Variability. *Ophthalmol Glaucoma*. 2024;7(3):222-231. [10.1016/j.ogla.2024.01.005](https://doi.org/10.1016/j.ogla.2024.01.005) | Abstract |
 | da Costa DR, Scherer R, Swaminathan S, et al. AI-GUIDED ENDPOINT SELECTION FOR NEUROPROTECTION TRIALS IN GLAUCOMA. *medRxiv*. 2025. [10.1101/2025.08.23.25334286](https://doi.org/10.1101/2025.08.23.25334286) | Abstract |
 
@@ -114,6 +116,7 @@ Phase 0, 23 December 2026. Titles, authors and locations were taken from PubMed 
 | [UWHVF repository](https://github.com/uw-biomedical-ml/uwhvf) | Files, licence |
 | [LEI-SFD repository](https://github.com/Lions-Eye-Institute/LEI_SFD) | Files, licence, generator |
 | [ClinicalTrials.gov NCT05275738](https://clinicaltrials.gov/study/NCT05275738) | Current trial size and endpoint |
+| [ANZCTR ACTRN12622000414718](https://www.anzctr.org.au/ACTRN12622000414718.aspx) | Planned size and assumptions of a nicotinamide trial, used in Phase 6A |
 | [FDA enrichment guidance](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/enrichment-strategies-clinical-trials-support-approval-human-drugs-and-biological-products), March 2019 | Definitions (landing page only) |
 | [Correction to TRIPOD+AI](https://doi.org/10.1136/bmj.q902) | Must be read before the checklist is used |
 | [Montesano sample size application](https://giovannimontesano.shinyapps.io/Sample_size/) | Possible check for the simulator |

@@ -6,9 +6,11 @@ A computational study of visual field progression and clinical trial methodology
 2. **Baseline nerve fibre layer thickness** and later functional change, in a small glaucoma dataset.
 3. **Trial design and power** under explicitly hypothetical treatment effects.
 
-**Status: Phase 2 (frequentist forecasting models) is complete and awaiting review.** Results so far are internal cross-validation on development patients. No hypothesis has been tested, and protected outcomes are unopened.
+**Status: Phase 6A (trial simulator) is complete and awaiting review.** Results on patient data so far are internal cross-validation on development patients. No hypothesis has been tested, and protected outcomes are unopened.
 
-**Main result so far.** A nested mixed model forecast later fields with a mean absolute error of 1.61 dB, against 1.70 dB for the average of an eye's earlier exams. The gain is small, and several of the model's assumptions do not hold. See the [Phase 2 report](docs/PHASE_2_REPORT.md).
+**Trial simulator.** All treatment effects are hypothetical. To detect a 30% slowing over 24 months with 80% power takes about 450 patients per arm if the noise of one exam is 0.94 dB, and about 1,515 if it is 1.97 dB. The simulator matches closed forms and one published design. It does not show that any treatment works. See the [Phase 6A report](docs/PHASE_6A_REPORT.md).
+
+**Forecasting.** A nested mixed model forecast later fields with a mean absolute error of 1.61 dB, against 1.70 dB for the average of an eye's earlier exams. The gain is small, and several of the model's assumptions do not hold. See the [Phase 2 report](docs/PHASE_2_REPORT.md).
 
 > For research only. Not for clinical decisions, and not validated for regulatory use.
 
@@ -39,6 +41,8 @@ Rscript -e "renv::restore(prompt = FALSE)"
 uv run ophthastat phase2
 quarto render report/phase2.qmd --output-dir ../docs
 quarto render report/exploration.qmd --output-dir ../docs
+uv run ophthastat phase6a      # trial simulator, about 40 minutes; needs no data
+quarto render report/phase6a.qmd --output-dir ../docs
 Rscript -e "pkgload::load_all('r/ophthastat'); testthat::test_dir('r/ophthastat/tests/testthat', load_package = 'none')"
 ```
 
@@ -46,6 +50,8 @@ Rscript -e "pkgload::load_all('r/ophthastat'); testthat::test_dir('r/ophthastat/
 
 | Read | For |
 |---|---|
+| [Phase 6A report](docs/PHASE_6A_REPORT.md) and [results](docs/PHASE_6A_RESULTS.md) | Trial simulator: validation, power, sample sizes, limits |
+| [Phase 6A specification](docs/PHASE_6A_SPECIFICATION.md) and [scenarios](config/trial_scenarios.yaml) | Designs and rules fixed before the run |
 | [Phase 2 report](docs/PHASE_2_REPORT.md) and [results](docs/PHASE_2_RESULTS.md) | Forecasting models: results, checks and limits |
 | [Phase 2 specification](docs/PHASE_2_SPECIFICATION.md) | Choices fixed before fitting |
 | [Phase 1 report](docs/PHASE_1_REPORT.md) | What was done, checked and left open |

@@ -1,0 +1,16 @@
+endpoint,what,visits,months,per_arm,difference_per_year,published,closed_form,agrees_after_rounding,relative_difference,intended_power,simulated_power_at_published_design,mcse,replicates
+md,detectable difference,3,22.3,75,0.32,0.32,0.318125,True,-0.00585822,0.8,0.8015,0.00398871,10000
+md,detectable difference,9,16.3,75,0.32,0.32,0.31794,True,-0.00643599,0.8,0.8017,0.00398719,10000
+rnfl,detectable difference,3,18.1,75,0.54,0.54,0.540972,True,0.00180002,0.8,0.7948,0.00403848,10000
+rnfl,detectable difference,9,13.2,75,0.54,0.54,0.541488,True,0.00275573,0.8,0.7935,0.00404793,10000
+md,detectable difference,3,18,150,0.26,0.26,0.261592,True,0.00612476,0.8,0.7909,0.00406666,10000
+md,detectable difference,5,18,150,0.24,0.24,0.241243,True,0.00517748,0.8,0.7927,0.00405372,10000
+md,detectable difference,7,18,150,0.22,0.22,0.22396,True,0.018,0.8,0.7835,0.00411859,10000
+md,detectable difference,9,18,150,0.21,0.21,0.211079,True,0.00513991,0.8,0.7944,0.00404139,10000
+rnfl,detectable difference,3,18,150,0.38,0.38,0.383983,True,0.0104806,0.8,0.7944,0.00404139,10000
+rnfl,detectable difference,5,18,150,0.36,0.36,0.3566,True,-0.00944476,0.8,0.8039,0.00397045,10000
+rnfl,detectable difference,7,18,150,0.33,0.33,0.333511,True,0.0106405,0.8,0.7907,0.00406809,10000
+rnfl,detectable difference,9,18,150,0.32,0.32,0.316425,True,-0.0111729,0.8,0.8033,0.00397504,10000
+md,patients per arm,9,24,223,0.17,223,226.631,False,0.0162811,0.9,0.8929,0.0030924,10000
+md,patients per arm,9,24,125,0.23,125,123.811,False,-0.0095082,0.9,0.902,0.00297315,10000
+md,patients per arm,9,24,80,0.29,80,77.879,False,-0.026512,0.9,0.9029,0.00296094,10000

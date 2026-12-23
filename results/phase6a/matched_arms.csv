@@ -1,0 +1,9 @@
+schedule,noise_sd,same_eyes_in_both_arms,per_arm,type_i_error,power_at_30_percent,per_arm_for_90_percent,replicates
+even_9_24,0.94,False,563,0.051,0.89875,563,4000
+even_9_24,0.94,True,563,0.01675,0.933,493.082,4000
+even_9_24,1.97,False,1876,0.04275,0.903,1876,4000
+even_9_24,1.97,True,1876,0.03725,0.91175,1808.65,4000
+clustered_9_24,0.94,False,399,0.04975,0.9095,399,4000
+clustered_9_24,0.94,True,399,0.00725,0.9505,327.517,4000
+clustered_9_24,1.97,False,1156,0.04525,0.9035,1156,4000
+clustered_9_24,1.97,True,1156,0.034,0.92275,1088.74,4000

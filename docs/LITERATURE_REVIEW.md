@@ -40,7 +40,7 @@ Treatment slows progression. In the Early Manifest Glaucoma Trial ([Heijl 2002](
 |---|---|---|---|
 | Regression per eye | Simple and transparent | Very imprecise with few visits | Baseline in most papers |
 | Pointwise regression with permutation (PoPLR) | Controls false positives within an eye | Tests change; does not forecast | [O'Leary 2012](https://doi.org/10.1167/iovs.12-10049) (not read in full) |
-| Gaussian mixed model | Pools across eyes; handles unequal visits | Shrinks the fastest eyes too far | [Laird 1982](https://doi.org/10.2307/2529876), [Swaminathan 2022](https://doi.org/10.1167/tvst.11.2.16) (both not read in full) |
+| Gaussian mixed model | Pools across eyes; handles unequal visits | Shrinks the fastest eyes too far | [Laird 1982](https://doi.org/10.2307/2529876) (not read in full), [Swaminathan 2022](https://doi.org/10.1167/tvst.11.2.16) |
 | Mixed model with skewed slopes | Better fit; less underestimation of fast eyes | More assumptions; individual "true" rates may not be identifiable | Swaminathan 2022 (log-gamma), Montesano 2024 (exponential plus Gaussian) |
 | Censored, robust or hierarchical pointwise Bayesian | Handles floor and spatial grouping | Expensive; forecast gain may be small | [Bryan 2013](https://doi.org/10.1167/iovs.12-11185), [Bryan 2017](https://doi.org/10.1002/sim.7235), Montesano 2021a (all not read in full) |
 | Spatial and spatiotemporal | Borrows strength across locations | Complex; mostly aimed at detection | [Betz-Stablein 2013](https://doi.org/10.1167/iovs.12-11226), [Zhu 2014](https://doi.org/10.1371/journal.pone.0085654), [Berchuck 2019](https://doi.org/10.1080/01621459.2018.1537911) (all not read in full) |
@@ -68,11 +68,11 @@ OCT detects change more often in early disease and visual fields catch up or lea
 
 ## 6. Trial endpoints, sample size and schedules
 
-- Slope endpoints need far fewer participants than event endpoints: 277 against 1,924 per group for a 30% effect at 90% power ([Wu 2019a](https://doi.org/10.1016/j.ogla.2019.01.004), not read in full).
-- Tests clustered at the start and end beat even spacing. [Wu 2018](https://doi.org/10.1038/s41598-018-23220-w) (not read in full) reports 39 to 40% smaller samples. [Crabb 2012](https://doi.org/10.1167/iovs.12-9476) (not read in full) reports more detections and fewer false positives over two years. This only works if change is linear, because clustering cannot detect curvature.
+- Slope endpoints need far fewer participants than event endpoints: 277 against 1,924 per group for a 30% effect at 90% power ([Wu 2019a](https://doi.org/10.1016/j.ogla.2019.01.004)).
+- Tests clustered at the start and end beat even spacing. [Wu 2018](https://doi.org/10.1038/s41598-018-23220-w) reports 39 to 40% smaller samples. [Crabb 2012](https://doi.org/10.1167/iovs.12-9476) (not read in full) reports more detections and fewer false positives over two years. This only works if change is linear, because clustering cannot detect curvature.
 - MD slope over two years was strongly associated with reaching FDA-type field endpoints ([De Moraes 2023](https://doi.org/10.1038/s41598-023-34009-x)). Association at the eye level is not validation of a surrogate.
 - Imaging is not accepted as a validated surrogate for vision ([Medeiros 2017](https://doi.org/10.1167/iovs.17-21987), not read in full; design background in [Weinreb 2011](https://doi.org/10.1167/iovs.11-7895) and [Quigley 2012](https://doi.org/10.1097/ICU.0b013e32834ff490), both not read in full).
-- A short, dense design (STAGE) was estimated to need fewer than 300 participants over 18 to 24 months ([Proudfoot 2021](https://doi.org/10.1001/jamaophthalmol.2021.1812), not read in full).
+- A short, dense design (STAGE) was estimated to need fewer than 300 participants over 18 to 24 months ([Proudfoot 2021](https://doi.org/10.1001/jamaophthalmol.2021.1812)).
 
 ### The combined-endpoint conflict
 
@@ -93,7 +93,7 @@ The Glaucoma Nicotinamide Trial ([NCT05275738](https://clinicaltrials.gov/study/
 ## 7. Enrichment and risk stratification
 
 - [Chen 2022](https://doi.org/10.1016/j.ajo.2022.07.013) **already used UWHVF** to simulate model-based enrichment: 1,656 participants without selection against 636 with it, for a 30% effect over three years. The endpoint was event-based. The first field served as both predictor and baseline, which invites regression to the mean, and the extra people screened were not counted.
-- Selecting low-variability patients reduced sample sizes by 38% ([Montesano 2021b](https://doi.org/10.1016/j.ajo.2021.04.008)) and 30 to 38% ([Wang 2024](https://doi.org/10.1016/j.ogla.2024.01.005)); both not read in full.
+- Selecting low-variability patients reduced sample sizes by 38% ([Montesano 2021b](https://doi.org/10.1016/j.ajo.2021.04.008)) and 30 to 38% ([Wang 2024](https://doi.org/10.1016/j.ogla.2024.01.005), not read in full).
 - Selecting visual field *locations* reduced them by 42% in a preprint that also used UWHVF ([da Costa 2025](https://doi.org/10.1101/2025.08.23.25334286), not read in full, not peer reviewed).
 - Selection by observed slope is weak: Montesano 2024 argues that with 4 to 6 tests the selected group's true rates barely differ from everyone else's.
 - FDA's [enrichment guidance](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/enrichment-strategies-clinical-trials-support-approval-human-drugs-and-biological-products) (only the landing page was read) separates noise reduction, prognostic enrichment and predictive enrichment. Observational data can inform the first two. Predictive enrichment needs treatment-response data that this project does not have.

@@ -1,0 +1,51 @@
+{
+ "status": "complete",
+ "label": "Simulated: hypothetical treatment effect.",
+ "git_commit": "ce23a0bd3f9cd3fd160bd7bde7603a356002fd2a",
+ "uncommitted_code": false,
+ "scenario_version": "1.2",
+ "sap_version": "1.0",
+ "scenario_settings_sha256": "bbc0b2dd4a69c217bcac36705f7403bc607750c14cb94b80f3b6de5c611738de",
+ "seed": 20270101,
+ "protected_access_log_exists": false,
+ "fits": {
+  "type_i_error": {
+   "replicates": 1520000,
+   "failed": 0,
+   "singular": 1160
+  },
+  "estimation": {
+   "replicates": 1490000,
+   "failed": 0,
+   "singular": 2263
+  },
+  "power": {
+   "replicates": 2460000,
+   "failed": 0,
+   "singular": 997
+  }
+ },
+ "seconds": {
+  "validation": 143,
+  "type_i": 381,
+  "estimation": 361,
+  "power": 1443,
+  "designs": 6,
+  "figures": 5
+ },
+ "workers": 4,
+ "processors": 4,
+ "peak_memory_mb_per_process": 816,
+ "software": {
+  "Python": "3.13.18",
+  "system": "Linux",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "scipy": "1.18.1",
+  "matplotlib": "3.11.2",
+  "R": "R version 4.6.2 (2026-10-29)",
+  "lme4": "2.1.0",
+  "Matrix": "1.7.8",
+  "arrow": "26.0.1"
+ }
+}
