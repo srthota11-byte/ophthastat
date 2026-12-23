@@ -1,0 +1,90 @@
+# Phase 4A settings. docs/PHASE_4A_SPECIFICATION.md gives the reasons.
+# Fixed in a commit before any association with a GRAPE outcome was examined.
+specification: "1.0"
+sap_version: "1.0"
+dataset: "GRAPE, Octopus 900 G1 visual fields and Cirrus baseline RNFL"
+
+outcome: {column: ms_db, name: mean sensitivity, unit: dB, locations: 59, device: Octopus 900 G1}
+
+units:                          # one unit of each predictor in the models
+  rnfl_um: 10
+  cct_um: 30
+  age_years: 10
+  iop_mmhg: 5
+
+expected:                       # the run stops if the pipeline gives anything else
+  main: {patients: 128, eyes: 237, exams: 1021}
+  above_floor: {patients: 115, eyes: 201}
+  with_angle_closure: {patients: 132, eyes: 244}
+  open_angle_all: {patients: 139, eyes: 254}
+
+reference_size: 0.10            # dB/year per 10 um. Pragmatic, NOT clinically validated
+
+# The plan's order. A step is taken only if a fit is singular or does not converge.
+ladder:
+  - {level: 0, name: full,                   patient: "1 + t",     eye: "1 + t"}
+  - {level: 1, name: no eye correlation,     patient: "1 + t",     eye: "1 + t || "}
+  - {level: 2, name: no patient correlation, patient: "1 + t || ", eye: "1 + t || "}
+  - {level: 3, name: no eye slope,           patient: "1 + t || ", eye: "1"}
+fitting:
+  reml: true
+  optimisers: [bobyqa, nloptwrap]
+  singular_tolerance: 0.0001
+
+bootstrap:
+  seed: 20270201
+  main: 10000                   # the three estimands in the main cohort
+  sensitivity: 2000             # every other cohort, model and E2
+  unstable_above: 0.05          # the plan's limit for failed or singular refits
+
+imputation: {datasets: 20, iterations: 20, seed: 20270202, resamples_per_dataset: 200}
+
+censoring:
+  assigned_db: -5               # value given to "not seen" instead of 0
+  maximum_unseen_share: 0.10    # eyes above this at baseline are left out in one check
+
+precision:                      # assumed values, no outcome used
+  residual_sd: [1.0, 1.5, 2.0]
+  slope_sd: [0.3, 0.45, 0.6]
+  between_eye_share: [0.2, 0.5, 0.8]
+  followup_multiplier: [0.5, 1.0, 1.5, 2.0]
+  rnfl_sd_multiplier: [0.75, 1.0, 1.25]
+  base: {residual_sd: 1.5, slope_sd: 0.45, between_eye_share: 0.5, followup_multiplier: 1.0, rnfl_sd_multiplier: 1.0}
+  intercept_sd: 4.0
+
+# Synthetic data on GRAPE's own visit times. Outcomes, RNFL, age and IOP are random numbers.
+validation:
+  seed: 20270203
+  replicates: 2000
+  coverage: {scenarios: ["null", confounded], replicates: 250, resamples: 200}
+  imputation: {scenarios: [missing_rnfl], replicates: 200, datasets: 20, iterations: 10}
+  acceptance: confounded        # beta-star must be within 2 Monte Carlo standard errors here
+  base:
+    beta_star: 0.0              # dB/year per 10 um at equal true baseline
+    b1: 1.5                     # dB of baseline sensitivity per 10 um
+    correlation: 0.5            # of true intercept and true slope, given the covariates
+    intercept_sd: 4.0
+    slope_sd: 0.45
+    patient_share: 0.5          # of intercept and slope variance
+    residual_sd: 1.5
+    rnfl_sd: 1.6                # in units of 10 um
+    rnfl_patient_share: 0.7
+    mean_slope: -0.3
+    patients: 128
+    slope_shape: normal
+    noise: constant
+    floor: false
+    missing: 0.0
+  scenarios:
+    confounded: {}
+    "null": {correlation: 0.0}
+    positive: {beta_star: 0.10, correlation: 0.3}
+    negative: {beta_star: -0.10, correlation: 0.3}
+    strong_structure_function: {b1: 2.5}
+    high_noise: {residual_sd: 2.5}
+    small_slope_variance: {slope_sd: 0.10}
+    many_patients: {patients: 1024, replicates: 300}
+    noise_grows_with_damage: {noise: level}
+    skewed_slopes: {slope_shape: exponential}
+    rnfl_floor: {beta_star: 0.10, floor: true}
+    missing_rnfl: {beta_star: 0.10, missing: 0.07}

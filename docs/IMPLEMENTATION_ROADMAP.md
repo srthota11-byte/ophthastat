@@ -9,8 +9,8 @@ Updated 23 December 2026, at the end of Phase 6A. **A phase starts only after th
 | 1 | 0 | Research, audit, plan | Conditionally accepted |
 | 2 | 1 | Data foundation and frozen plan | Conditionally accepted; closed in Phase 2 |
 | 3 | 2 | Frequentist longitudinal models | Accepted |
-| 4 | 6A | Core trial simulator and its validation | Done, awaiting review |
-| 5 | 4A | GRAPE baseline RNFL association | Not authorised |
+| 4 | 6A | Core trial simulator and its validation | Conditionally accepted; completion commit `1269633`, CI passed |
+| 5 | 4A | GRAPE baseline RNFL association | In progress |
 | 6 | Report 1 | Initial research report | Not authorised |
 | 7 | 3 | Bayesian hierarchical models | Not authorised |
 | 8 | 4B | Joint model on **synthetic** data | Not authorised |
@@ -84,6 +84,12 @@ Updated 23 December 2026, at the end of Phase 6A. **A phase starts only after th
 ## Phase 7: robustness
 
 - **Work:** R1 to R6; direction across datasets; review of claims.
+- **Simulator questions left open by Phase 6A,** recorded at the owner's request and not started:
+  1. combined endpoint procedures when only one endpoint responds;
+  2. clustered exams with persistent noise and curved progression;
+  3. informative dropout and other estimators;
+  4. dropout that differs between arms;
+  5. sample-size intervals cover simulation error only, not uncertainty in the clinical assumptions.
 - **Limitations:** conclusions that changed.
 
 ## Phase 9: full report and audit

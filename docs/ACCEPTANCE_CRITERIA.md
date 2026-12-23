@@ -116,7 +116,7 @@ Tables are in `results/phase2/`.
 
 ## Phase 6A
 
-Awaiting the owner's review. Tables are in `results/phase6a/`.
+**Conditionally accepted by the owner on 23 December 2026, after a review of the documentation.** Completion commit `1269633`; all five CI jobs passed. Tables are in `results/phase6a/`.
 
 Planned criteria:
 
