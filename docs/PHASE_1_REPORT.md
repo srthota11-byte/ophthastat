@@ -113,7 +113,7 @@ The plan is **not** externally preregistered.
 | GitHub Actions: Linux, Windows, macOS | pytest, synthetic fixtures only | 105 each | 105 each | 0 | 0 |
 | GitHub Actions: Linux | testthat checks | 4 | 4 | 0 | 1 test that needs real data |
 
-These runs are of commit `656bf0c`. The two fixes made afterwards (line endings and figure font) came with one more test. That version passes all 109 tests on Linux.
+These runs are of commit `656bf0c`. The two fixes made afterwards (line endings and figure font) came with one more test. That version passes all 109 tests on Linux and on the Windows desktop.
 
 Three of the Python tests need the downloaded data. The others use synthetic files. Faults were planted on purpose: altered files, bad ages, swapped times, duplicate exams, wrong laterality, future exams, protected rows and more. All were refused.
 
@@ -136,7 +136,7 @@ Data steps take under a minute. The tests take about one more.
 | Platform | Status |
 |---|---|
 | Linux, 4 CPU cores | Verified, including a clean copy |
-| Windows 11 desktop | Python verified on real data. All result tables matched the Linux ones. Two JSON files differed in line endings and three figures in font; both causes are fixed. **R and Quarto are not installed there, so the R code and the report were not run** |
+| Windows 11 desktop | Python verified on real data. All result tables matched the Linux ones. Two JSON files first differed in line endings, which is fixed. The three figures show the same content but are not pixel-identical across systems, because text is placed a few pixels apart. **R and Quarto are not installed there, so the R code and the report were not run** |
 | macOS | Python verified on synthetic fixtures by GitHub Actions. Not run on real data or on the project's MacBook |
 | Continuous integration | Runs on every push to `main` and passes |
 | `renv.lock` | Written from the working R library. **Restoring from it is not tested**, because CRAN could not be reached |
