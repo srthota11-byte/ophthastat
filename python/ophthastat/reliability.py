@@ -133,7 +133,11 @@ def residual_checks(residuals: pd.DataFrame) -> pd.DataFrame:
     d["gap"] = d.groupby("eye_id").t.diff()
     groups = {
         "fitted level (dB)": pd.cut(d.fitted, [-40, -24, -18, -12, -6, -3, 10]),
-        "years since first exam": pd.cut(d.t, [-1, 0, 1, 2, 4, 8, 40]),
+        "years since first exam": pd.cut(
+            d.t,
+            [-1, 0, 1, 2, 4, 8, 40],
+            labels=["first exam", "0 to 1", "1 to 2", "2 to 4", "4 to 8", "over 8"],
+        ),
         "exam number": pd.cut(
             d.position, [0, 1, 2, 3, 5, 10, 40], labels=["1", "2", "3", "4-5", "6-10", ">10"]
         ),
@@ -146,7 +150,7 @@ def residual_checks(residuals: pd.DataFrame) -> pd.DataFrame:
             rows.append(
                 {
                     "by": name,
-                    "group": str(label),
+                    "group": label if isinstance(label, str) else f"{label.left:g} to {label.right:g}",
                     "patients": len(means),
                     "exams": len(part),
                     "residual_mean": part.residual.mean(),
@@ -156,6 +160,59 @@ def residual_checks(residuals: pd.DataFrame) -> pd.DataFrame:
                 }
             )
     return pd.DataFrame(rows)
+
+
+def residual_links(exams: pd.DataFrame, p, seed: int, simulations: int = 50) -> pd.DataFrame:
+    """Do residuals of the two eyes on one day, or of neighbouring exams, move together?
+
+    M3 says that they do not. Fitted residuals are slightly correlated even when M3 is
+    true, so the observed values are set against data simulated from M3 on the same visits.
+    """
+    patient_g, eye_g = covariances(p)
+    d = exams.sort_values(["patient_id", "eye_id", "t"]).reset_index(drop=True)
+    x = np.column_stack([np.ones(len(d)), d.t])
+    centre = x @ [p.intercept_db, p.slope_db_per_year]
+    solved = []
+    for index in d.groupby("patient_id", sort=False).indices.values():
+        z, eye = x[index], d.eye_id.to_numpy()[index]
+        v = z @ patient_g @ z.T + (eye[:, None] == eye) * (z @ eye_g @ z.T)
+        v += p.residual_sd**2 * np.eye(len(index))
+        solved.append((index, np.linalg.cholesky(v), p.residual_sd**2 * np.linalg.inv(v)))
+
+    day = d.assign(row=d.index, day=(d.age_years * 365.25).round())
+    pairs = day.merge(day, on=["patient_id", "day"], suffixes=("", "_other"))
+    pairs = pairs[pairs.eye_id < pairs.eye_id_other]
+    size, following = d.groupby("eye_id").eye_id.transform("size"), d.eye_id.shift(-1) == d.eye_id
+    gap = d.t.shift(-1) - d.t
+    links = {"two eyes, same day": (pairs.row.to_numpy(), pairs.row_other.to_numpy())}
+    for label, low, high in (("under 1 year", 0, 1), ("1 to 2 years", 1, 2)):
+        rows = d.index[following & (size >= 6) & (gap >= low) & (gap < high)].to_numpy()
+        links[f"neighbouring exams {label} apart, eyes with 6+ exams"] = (rows, rows + 1)
+
+    def correlations(y):
+        residual = np.empty(len(d))
+        for index, _, shrink in solved:
+            residual[index] = shrink @ (y[index] - centre[index])
+        return [pd.Series(residual[a]).corr(pd.Series(residual[b]), "spearman") for a, b in links.values()]
+
+    rng = np.random.default_rng(seed)
+    expected = []
+    for _ in range(simulations):
+        y = centre.copy()
+        for index, root, _ in solved:
+            y[index] += root @ rng.standard_normal(len(index))
+        expected.append(correlations(y))
+    expected = np.array(expected)
+    return pd.DataFrame(
+        {
+            "link": list(links),
+            "pairs": [len(a) for a, _ in links.values()],
+            "observed_spearman": correlations(d.y.to_numpy()),
+            "expected_if_m3_true": expected.mean(axis=0),
+            "expected_low": np.percentile(expected, 2.5, axis=0),
+            "expected_high": np.percentile(expected, 97.5, axis=0),
+        }
+    )
 
 
 def shapes(residuals, effects, exams) -> pd.DataFrame:

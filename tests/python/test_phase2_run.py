@@ -14,7 +14,10 @@ from ophthastat import phase2, pipeline
 from ophthastat.forecast_inputs import folder, prepare
 
 RSCRIPT = shlex.split(os.environ.get("OPHTHASTAT_RSCRIPT", "Rscript"), posix=os.name != "nt")[0]
-pytestmark = pytest.mark.skipif(shutil.which(RSCRIPT) is None, reason="R is not installed here")
+pytestmark = [
+    pytest.mark.needs_r,
+    pytest.mark.skipif(shutil.which(RSCRIPT) is None, reason="R is not installed here"),
+]
 
 
 @pytest.fixture(scope="module")

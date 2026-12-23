@@ -30,7 +30,10 @@ packages = ["python/ophthastat"]
 [tool.pytest.ini_options]
 testpaths = ["tests/python"]
 addopts = "-q"
-markers = ["real_data: needs the downloaded datasets; skipped when they are absent"]
+markers = [
+  "real_data: needs the downloaded datasets; skipped when they are absent",
+  "needs_r: needs R with the packages of renv.lock",
+]
 
 [tool.ruff]
 line-length = 110

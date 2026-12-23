@@ -108,3 +108,13 @@ If the interval for last MTD or last change excludes no association, visit timin
 ## 9. Suspected repeated people (R5)
 
 The main analysis keeps one record number for each of the 21 suspected repeated people. The sensitivity analysis removes **all** 42 record numbers, from training and scoring, and repeats the main cross-validation. No further linkage is attempted. These are *suspected* repeats: the dataset's authors have not confirmed them. Counts of "patients" mean record numbers after this rule, not verified unique people.
+
+## 10. Added after the first results were seen
+
+These are descriptive. None changes a model, cohort, fold, loss or hypothesis.
+
+| Addition | Why |
+|---|---|
+| Correlation of M3 residuals between the two eyes on one day, and between neighbouring exams, set against data simulated from M3 | The other eye's exams did not improve forecasts, which M3 says they should. This checks one possible reason |
+| Paired differences between histories of 3, 4 and 5 exams with the target held fixed | The comparison was planned in section 1; its interval was not |
+| "Both eyes" rows removed for the truncated-history tasks | Those tasks hold no exams of the other eye, so the rows repeated "own eye" |

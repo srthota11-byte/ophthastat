@@ -264,6 +264,7 @@ def history(project, tables):
         _style(
             ax, f"{design[0].upper()}{design[1:]}", "exams in history", "MAE (dB)" if ax is axes[0] else ""
         )
+    axes[0].set_ylim(0, 1.05 * d.mae_high.max())
     axes[0].legend(fontsize=8, frameon=False, ncols=2, loc="lower right")
     _save(fig, project, "history_length", "Does more history help? Secondary analyses",
           "Left: patients, landmarks and targets all differ. Centre: same patients, but landmarks and targets "

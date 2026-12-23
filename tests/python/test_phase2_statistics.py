@@ -6,7 +6,7 @@ from scipy import integrate, stats
 from ophthastat import scoring
 from ophthastat.forecasting import ForecastTask, PopulationParameters, forecast_new_patients
 from ophthastat.reference_model import NestedGaussian, covariances, fit_reml
-from ophthastat.reliability import lines, slope_reliability
+from ophthastat.reliability import lines, residual_links, slope_reliability
 from ophthastat.visit_timing import PREDICTORS, clustered_ols, timing_rows
 
 VALUES = {
@@ -171,3 +171,21 @@ def test_clustered_errors_match_a_direct_calculation():
     meat = sum(np.outer(s, s) for s in (x[i : i + 2].T @ r[i : i + 2] for i in range(0, 8, 2)))
     v = bread @ meat @ bread * (4 / 3) * (7 / 6)
     assert out.estimate["x"] == pytest.approx(b[1]) and out.se["x"] == pytest.approx(np.sqrt(v[1, 1]))
+
+
+def test_shared_visit_effects_are_detected_only_when_present():
+    rng, p = np.random.default_rng(2), pd.Series(VALUES)
+    gp, ge = covariances(VALUES)
+    for shared in (0.0, 1.0):
+        rows = []
+        for i in range(250):
+            t, u = np.arange(6) * 0.9, rng.multivariate_normal([0, 0], gp)
+            visit = rng.normal(0, shared, 6)
+            for eye in "RL":
+                a, b = u + rng.multivariate_normal([0, 0], ge) + [-6.0, -0.3]
+                y = a + b * t + visit + rng.normal(0, 1.3, 6)
+                rows += [(f"p{i}", f"p{i}:{eye}", s, 60 + s, v) for s, v in zip(t, y, strict=True)]
+        d = pd.DataFrame(rows, columns=["patient_id", "eye_id", "t", "age_years", "y"])
+        same_day = residual_links(d, p, 1, 20).iloc[0]
+        assert same_day.pairs == 1500
+        assert (same_day.observed_spearman > same_day.expected_high + 0.1) == (shared > 0)

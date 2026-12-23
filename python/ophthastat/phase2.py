@@ -249,6 +249,18 @@ def history_lengths(rows, tasks, boot) -> pd.DataFrame:
     return pd.DataFrame(out)
 
 
+def value_of_older_exams(rows, boot) -> pd.DataFrame:
+    """Same eyes, landmark and target: error with the last 3 exams minus error with more."""
+    out = []
+    for model in ("M0", "M1", "M2", "M3"):
+        d = rows[(rows.model == model) & (rows.use == OWN)]
+        loss = {k: scoring.by_patient(d[d.task == f"min5_last{k}"], ["absolute"]).absolute for k in (3, 4, 5)}
+        for k in (4, 5):
+            gain = scoring.difference(loss[3] - loss[k], boot)
+            out.append({"model": model, "comparison": f"last {k} exams instead of last 3", **gain})
+    return pd.DataFrame(out)
+
+
 def crossval_tables(project: Project) -> None:
     out, settings = results(project), model_settings(project)
     levels = settings["intervals"]
@@ -260,6 +272,9 @@ def crossval_tables(project: Project) -> None:
     tasks, histories = read(project, "inputs/tasks"), read(project, "inputs/histories")
 
     first = predictions[(predictions.repeat_id == 1) & (predictions.variant == "main")]
+    # Truncated histories hold no exams of the other eye, so "both eyes" would only repeat "own eye".
+    with_other = set(histories.task[~histories.same_eye])
+    first = first[(first.use != "both_eyes") | first.task.isin(with_other)]
     write_csv(
         check_forecasts(
             project, first, parameters[(parameters.repeat_id == 1) & (parameters.variant == "main")]
@@ -275,6 +290,8 @@ def crossval_tables(project: Project) -> None:
     main = rows[rows.task == MAIN]
     write_csv(subgroup_tables(main, tasks, histories, boot, settings), out / "cv_subgroups.csv")
     write_csv(history_lengths(rows, tasks, boot), out / "cv_history_length.csv")
+
+    write_csv(value_of_older_exams(rows, boot), out / "cv_older_exams.csv")
 
     m3 = ("M3", OWN)
     spread, power = scoring.h1_power(
@@ -330,6 +347,9 @@ def full_tables(project: Project) -> None:
     write_csv(reliability.observed_reliability(exams, effects, fit), out / "slope_reliability_observed.csv")
     write_csv(reliability.split_half(exams, settings["bootstrap"]["seed"]), out / "slope_split_half.csv")
     write_csv(reliability.residual_checks(residuals), out / "residual_checks.csv")
+    write_csv(
+        reliability.residual_links(exams, fit, settings["bootstrap"]["seed"]), out / "residual_links.csv"
+    )
     write_csv(reliability.shapes(residuals, effects, exams), out / "distribution_shapes.csv")
     model, plain = visit_timing(read(project, "timing"), settings["visit_timing"]["mtd_unit_db"])
     write_csv(model, out / "visit_timing_model.csv")
