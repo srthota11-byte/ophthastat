@@ -6,7 +6,9 @@ A computational study of visual field progression and clinical trial methodology
 2. **Baseline nerve fibre layer thickness** and later functional change, in a small glaucoma dataset.
 3. **Trial design and power** under explicitly hypothetical treatment effects.
 
-**Status: Phase 1 (data foundation) is complete and awaiting review.** No model has been fitted to patient outcomes, protected outcomes are unopened, and there are no study findings yet.
+**Status: Phase 2 (frequentist forecasting models) is complete and awaiting review.** Results so far are internal cross-validation on development patients. No hypothesis has been tested, and protected outcomes are unopened.
+
+**Main result so far.** A nested mixed model forecast later fields with a mean absolute error of 1.61 dB, against 1.70 dB for the average of an eye's earlier exams. The gain is small, and several of the model's assumptions do not hold. See the [Phase 2 report](docs/PHASE_2_REPORT.md).
 
 > For research only. Not for clinical decisions, and not validated for regulatory use.
 
@@ -30,9 +32,12 @@ uv run ophthastat all      # download, verify, build cohorts, explore
 uv run pytest              # tests; most use synthetic files
 ```
 
-The report needs R 4.4 or later and Quarto:
+The models and reports need R 4.6 and Quarto. Phase 2 takes about 30 minutes on 4 processor cores:
 
 ```
+Rscript -e "renv::restore(prompt = FALSE)"
+uv run ophthastat phase2
+quarto render report/phase2.qmd --output-dir ../docs
 quarto render report/exploration.qmd --output-dir ../docs
 Rscript -e "pkgload::load_all('r/ophthastat'); testthat::test_dir('r/ophthastat/tests/testthat', load_package = 'none')"
 ```
@@ -41,6 +46,8 @@ Rscript -e "pkgload::load_all('r/ophthastat'); testthat::test_dir('r/ophthastat/
 
 | Read | For |
 |---|---|
+| [Phase 2 report](docs/PHASE_2_REPORT.md) and [results](docs/PHASE_2_RESULTS.md) | Forecasting models: results, checks and limits |
+| [Phase 2 specification](docs/PHASE_2_SPECIFICATION.md) | Choices fixed before fitting |
 | [Phase 1 report](docs/PHASE_1_REPORT.md) | What was done, checked and left open |
 | [Exploration report](docs/EXPLORATION_REPORT.md) | Development-only descriptive results |
 | [Statistical analysis plan 1.0](docs/STATISTICAL_ANALYSIS_PLAN.md) | Hypotheses, cohorts, models, protected run |

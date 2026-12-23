@@ -1,14 +1,14 @@
 # Implementation roadmap
 
-Updated 23 December 2026, at the end of Phase 1. **A phase starts only after the project owner authorises it.** Pass and fail conditions are in [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md).
+Updated 23 December 2026, at the end of Phase 2. **A phase starts only after the project owner authorises it.** Pass and fail conditions are in [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md).
 
 ## Order of work
 
 | Step | Phase | Goal | Status |
 |---|---|---|---|
 | 1 | 0 | Research, audit, plan | Conditionally accepted |
-| 2 | 1 | Data foundation and frozen plan | Done, awaiting review |
-| 3 | 2 | Frequentist longitudinal models | **Not authorised** |
+| 2 | 1 | Data foundation and frozen plan | Conditionally accepted; closed in Phase 2 |
+| 3 | 2 | Frequentist longitudinal models | Done, awaiting review |
 | 4 | 6A | Core trial simulator and its validation | Not authorised |
 | 5 | 4A | GRAPE baseline RNFL association | Not authorised |
 | 6 | Report 1 | Initial research report | Not authorised |

@@ -1,0 +1,27 @@
+model,step,quantity,min,median,max
+M2,eye intercept only,intercept_db,-7.03512,-6.92972,-6.8595
+M2,eye intercept only,slope_db_per_year,-0.184572,-0.176402,-0.165463
+M2,eye intercept only,patient_intercept_sd,0,0,0
+M2,eye intercept only,patient_slope_sd,0,0,0
+M2,eye intercept only,eye_intercept_sd,5.49384,5.58354,5.70054
+M2,eye intercept only,eye_slope_sd,0,0,0
+M2,eye intercept only,residual_sd,2.11198,2.15326,2.18521
+M3,full,intercept_db,-7.03646,-6.93064,-6.8424
+M3,full,slope_db_per_year,-0.151248,-0.139592,-0.125581
+M3,full,patient_intercept_sd,3.85352,4.01865,4.15338
+M3,full,patient_slope_sd,0.393271,0.435653,0.455427
+M3,full,patient_correlation,-0.0579823,0.00231177,0.0768278
+M3,full,eye_intercept_sd,3.47324,3.64098,3.71902
+M3,full,eye_slope_sd,0.149477,0.185672,0.198307
+M3,full,eye_correlation,-0.0107115,0.110067,0.236957
+M3,full,residual_sd,1.78573,1.81978,1.84264
+M7,full,intercept_db,-7.13081,-7.01541,-6.96845
+M7,full,slope_db_per_year,-0.0642114,-0.0514627,-0.0350977
+M7,full,curvature_db_per_year2,-0.0130748,-0.0117189,-0.0107434
+M7,full,patient_intercept_sd,3.86631,4.00464,4.11225
+M7,full,patient_slope_sd,0.393704,0.435354,0.453193
+M7,full,patient_correlation,-0.00171918,0.0205651,0.0947349
+M7,full,eye_intercept_sd,3.49706,3.63572,3.68803
+M7,full,eye_slope_sd,0.175388,0.185746,0.194218
+M7,full,eye_correlation,0.0628049,0.104174,0.24019
+M7,full,residual_sd,1.78308,1.81211,1.83732

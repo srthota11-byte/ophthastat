@@ -1,0 +1,46 @@
+design,held_fixed,task,model,patients,eyes,median_exams,median_landmark_years,median_horizon_years,mae,mae_low,mae_high
+each rule's own eyes,nothing,min3,M0,752,1301,3,2.256,1.3608,1.70366,1.58478,1.83143
+each rule's own eyes,nothing,min3,M1,752,1301,3,2.256,1.3608,2.31457,2.15305,2.48561
+each rule's own eyes,nothing,min3,M2,752,1301,3,2.256,1.3608,1.76527,1.65291,1.88517
+each rule's own eyes,nothing,min3,M3,752,1301,3,2.256,1.3608,1.60813,1.4991,1.72393
+each rule's own eyes,nothing,min3,M7,752,1301,3,2.256,1.3608,1.60961,1.501,1.72603
+each rule's own eyes,nothing,min4,M0,548,934,4,3.4798,1.23065,1.57489,1.45615,1.7021
+each rule's own eyes,nothing,min4,M1,548,934,4,3.4798,1.23065,2.01725,1.86768,2.16685
+each rule's own eyes,nothing,min4,M2,548,934,4,3.4798,1.23065,1.638,1.53101,1.75142
+each rule's own eyes,nothing,min4,M3,548,934,4,3.4798,1.23065,1.47552,1.37038,1.58656
+each rule's own eyes,nothing,min4,M7,548,934,4,3.4798,1.23065,1.48261,1.3762,1.59464
+each rule's own eyes,nothing,min5,M0,370,623,5,4.8871,1.2156,1.71477,1.55253,1.88305
+each rule's own eyes,nothing,min5,M1,370,623,5,4.8871,1.2156,1.82609,1.67053,1.99568
+each rule's own eyes,nothing,min5,M2,370,623,5,4.8871,1.2156,1.69083,1.54666,1.84033
+each rule's own eyes,nothing,min5,M3,370,623,5,4.8871,1.2156,1.49716,1.36042,1.63782
+each rule's own eyes,nothing,min5,M7,370,623,5,4.8871,1.2156,1.49116,1.35638,1.63079
+eyes present under all three rules,eyes,min3,M0,298,501,3,2.2533,1.4456,1.7548,1.56726,1.9561
+eyes present under all three rules,eyes,min3,M1,298,501,3,2.2533,1.4456,2.25785,2.02018,2.52112
+eyes present under all three rules,eyes,min3,M2,298,501,3,2.2533,1.4456,1.80955,1.6352,1.99685
+eyes present under all three rules,eyes,min3,M3,298,501,3,2.2533,1.4456,1.66579,1.4897,1.85618
+eyes present under all three rules,eyes,min3,M7,298,501,3,2.2533,1.4456,1.66918,1.49176,1.86036
+eyes present under all three rules,eyes,min4,M0,298,501,4,3.3347,1.2868,1.56981,1.40786,1.74183
+eyes present under all three rules,eyes,min4,M1,298,501,4,3.3347,1.2868,2.16062,1.95536,2.37479
+eyes present under all three rules,eyes,min4,M2,298,501,4,3.3347,1.2868,1.64138,1.49498,1.79714
+eyes present under all three rules,eyes,min4,M3,298,501,4,3.3347,1.2868,1.52561,1.37872,1.68236
+eyes present under all three rules,eyes,min4,M7,298,501,4,3.3347,1.2868,1.53242,1.38544,1.6901
+eyes present under all three rules,eyes,min5,M0,298,501,5,4.4654,1.2074,1.67975,1.50891,1.85814
+eyes present under all three rules,eyes,min5,M1,298,501,5,4.4654,1.2074,1.84339,1.67227,2.02798
+eyes present under all three rules,eyes,min5,M2,298,501,5,4.4654,1.2074,1.639,1.48825,1.79773
+eyes present under all three rules,eyes,min5,M3,298,501,5,4.4654,1.2074,1.47583,1.33216,1.62526
+eyes present under all three rules,eyes,min5,M7,298,501,5,4.4654,1.2074,1.4724,1.32995,1.62006
+"last 3, 4 or 5 exams only","eyes, landmark, target, horizon",min5_last3,M0,370,623,3,4.8871,1.2156,1.57757,1.42787,1.73092
+"last 3, 4 or 5 exams only","eyes, landmark, target, horizon",min5_last3,M1,370,623,3,4.8871,1.2156,2.6141,2.21013,3.16484
+"last 3, 4 or 5 exams only","eyes, landmark, target, horizon",min5_last3,M2,370,623,3,4.8871,1.2156,1.55736,1.41926,1.69764
+"last 3, 4 or 5 exams only","eyes, landmark, target, horizon",min5_last3,M3,370,623,3,4.8871,1.2156,1.47291,1.33492,1.61433
+"last 3, 4 or 5 exams only","eyes, landmark, target, horizon",min5_last3,M7,370,623,3,4.8871,1.2156,1.46042,1.32295,1.60074
+"last 3, 4 or 5 exams only","eyes, landmark, target, horizon",min5_last4,M0,370,623,4,4.8871,1.2156,1.64553,1.49297,1.80577
+"last 3, 4 or 5 exams only","eyes, landmark, target, horizon",min5_last4,M1,370,623,4,4.8871,1.2156,2.02131,1.82298,2.24336
+"last 3, 4 or 5 exams only","eyes, landmark, target, horizon",min5_last4,M2,370,623,4,4.8871,1.2156,1.62729,1.48683,1.77025
+"last 3, 4 or 5 exams only","eyes, landmark, target, horizon",min5_last4,M3,370,623,4,4.8871,1.2156,1.49288,1.35489,1.63489
+"last 3, 4 or 5 exams only","eyes, landmark, target, horizon",min5_last4,M7,370,623,4,4.8871,1.2156,1.48007,1.34416,1.62117
+"last 3, 4 or 5 exams only","eyes, landmark, target, horizon",min5_last5,M0,370,623,5,4.8871,1.2156,1.71424,1.5522,1.88274
+"last 3, 4 or 5 exams only","eyes, landmark, target, horizon",min5_last5,M1,370,623,5,4.8871,1.2156,1.82929,1.67359,1.9992
+"last 3, 4 or 5 exams only","eyes, landmark, target, horizon",min5_last5,M2,370,623,5,4.8871,1.2156,1.69032,1.54622,1.84039
+"last 3, 4 or 5 exams only","eyes, landmark, target, horizon",min5_last5,M3,370,623,5,4.8871,1.2156,1.49698,1.36023,1.63772
+"last 3, 4 or 5 exams only","eyes, landmark, target, horizon",min5_last5,M7,370,623,5,4.8871,1.2156,1.49094,1.3562,1.63041

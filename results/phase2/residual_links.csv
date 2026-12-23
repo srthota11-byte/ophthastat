@@ -1,0 +1,4 @@
+link,pairs,observed_spearman,expected_if_m3_true,expected_low,expected_high
+"two eyes, same day",5416,0.363923,-0.0577579,-0.0847669,-0.0325072
+"neighbouring exams under 1 year apart, eyes with 6+ exams",2379,-0.0465249,-0.198593,-0.231214,-0.164919
+"neighbouring exams 1 to 2 years apart, eyes with 6+ exams",2756,-0.0417775,-0.209392,-0.235993,-0.174145

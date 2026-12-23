@@ -171,7 +171,8 @@ def diagnostics(project, tables, residuals):
         part = checks[checks.by == name].reset_index()
         bars = part.residual_mean if name == "exam number" else part.residual_sd
         ax.bar(part.index, bars, color=BLUE, width=0.7)
-        ax.set_xticks(part.index, part.group, fontsize=7.5)
+        labels = part.group.str.replace(" to ", " to\n") if name == "fitted level (dB)" else part.group
+        ax.set_xticks(part.index, labels, fontsize=7.5)
         if name == "exam number":
             se = 1.96 * part.residual_mean_se_by_patient
             ax.vlines(part.index, bars - se, bars + se, color=INK, linewidth=1.2)

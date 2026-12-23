@@ -17,6 +17,9 @@
 | Predictor measured after the landmark | Each predictor has a time, checked against the landmark | `forecasting.py`, `cohorts.py` | `test_forecasting.py`, `test_cohorts.py` |
 | Baseline OCT treated as repeated | Separate table and `baseline_` names | `schema.py` | `test_readers_and_schema.py` |
 | Published labels or slopes used as inputs | Slope files are not downloaded; GRAPE labels sit in a private file no loader offers | `datasets.yaml`, `readers.py` | `test_acquire.py`, `test_readers_and_schema.py` |
+| Target value reaching the R models | Targets are written to a separate file. R receives dates only and refuses a target column | `forecast_inputs.py`, `forecast.R` | `test_phase2_inputs.py`, `test-leakage.R` |
+| Validation patients influencing a fit | Folds are by patient, and simplification is chosen inside each training fold | `crossval.R`, `population.R` | `test-leakage.R` |
+| Other eye's later exams | Only exams dated on or before the landmark are allowed | `forecast_inputs.py` | `test_phase2_inputs.py` |
 | Exploration seeing protected data | It uses only `load`. Deleting the protected folder leaves every output identical | `explore.py` | `test_pipeline.py` |
 
 The tests plant each fault and pass only if the code refuses it.
@@ -33,7 +36,7 @@ The tests plant each fault and pass only if the code refuses it.
 
 Every attempt is added to `governance/protected_access_log.jsonl`, whether granted or refused. That file does not exist yet, because nobody has tried on this project. Tests use throwaway repositories.
 
-## What touches protected rows in Phase 1
+## What touches protected rows
 
 Reading, validation, splitting and cohort building run on the whole dataset, because the rules must be the same on both sides. Those steps publish **counts only**: patients, eyes, exams and anomalies. They publish no distribution of a protected outcome.
 

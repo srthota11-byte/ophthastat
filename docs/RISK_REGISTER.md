@@ -1,6 +1,6 @@
 # Risk register
 
-Updated 23 December 2026, at the end of Phase 1. L = likelihood and I = impact (H high, M medium, L low). Review at the start of each phase.
+Updated 23 December 2026, at the end of Phase 2. L = likelihood and I = impact (H high, M medium, L low). Review at the start of each phase.
 
 | ID | Risk | L | I | Response | Trigger |
 |---|---|---|---|---|---|
@@ -8,7 +8,7 @@ Updated 23 December 2026, at the end of Phase 1. L = likelihood and I = impact (
 | D2 | UWHVF has no diagnosis; results may not reflect glaucoma | Certain | H | Restrict to abnormal fields; word claims carefully; compare direction with GRAPE | Text says "glaucoma patients" for UWHVF |
 | D3 | GRAPE is too small for prediction | Certain | H | At most three parameters; intervals first; no hold-out | Unstable coefficients across folds |
 | D4 | Treatment is unrecorded and confounds progression | Certain | H | No causal claims; vary rates in simulation | Observational slopes called "natural history" |
-| D5 | Sicker patients are tested more often | H | M | R3 analysis; simulate | Interval length follows recent change |
+| D5 | Sicker patients are tested more often | **Happened**: waits are about 14% shorter after a 5 dB drop | M | Slopes described as possibly biased; R3 weighting in Phase 7; simulate | Slopes quoted without this caveat |
 | D6 | Harvard-GDP licence breached | L | H | Excluded from MVP; never redistributed | Any of its files staged in Git |
 | D7 | Hidden data errors | M | M | Contracts, plausibility rules, checksums | Count differs from the audit |
 | D9 | People appear under two UWHVF record numbers | **Happened** (21 pairs) | H | Linked before splitting; one number kept; the rest may be undetected | A further identical exam, or advice from the authors |
@@ -24,11 +24,13 @@ Updated 23 December 2026, at the end of Phase 1. L = likelihood and I = impact (
 | S8 | Bayesian fits too slow | M | M | Timing test first; run a subset | Projected run over 12 hours |
 | S9 | Simulator is wrong | M | H | Closed forms, published results, Type I error first | Type I error outside tolerance |
 | S10 | Results depend on one noise value | H | H | Vary 0.94 to 1.97 dB; always show the range | One sample size quoted alone |
-| S12 | H1 has too little power to show a 0.10 dB gain | M | H | Estimate the loss-difference SD in Phase 2; report power beside any null | SD above 0.8 dB |
+| S12 | H1 has too little power to show a 0.10 dB gain | **Confirmed**: joint power is 8% to 10% unadjusted if both true gains are 0.10 dB | H | Report joint power beside the result; any change to H1 needs a plan amendment before opening | A null result read as "no difference" |
+| S14 | M3's noise assumptions fail: both eyes share visit effects, and noise varies with damage | **Happened** | H | M4 to M6 and R4; include both in the simulator | Standard errors or reliability quoted without this caveat |
+| S15 | Shrinkage understates the fastest decline | **Happened** in synthetic data | M | Report observed and model slopes side by side; skewed-slope model M5 | Model slopes used to count fast progressors |
 | S13 | E1 depends on how baseline damage is adjusted for | H | M | Three estimands reported together | They disagree in sign |
 | S11 | Too many analyses | M | M | Three confirmatory tests; the rest estimation | New test without amendment |
 | P1 | Scope grows | H | M | MVP; authorisation at each phase | New tools without a question |
-| P2 | R, Stan and Python differ between machines | M | M | Lock files; tolerances; Windows first | Fits differ beyond tolerance |
+| P2 | R, Stan and Python differ between machines | L for R and Python, M for Stan | M | Lock files; tolerances; Windows first | Fits differ beyond tolerance |
 | P6 | An application deadline tempts early opening of protected data | M | H | Initial report uses development results only | Request to unlock before all three are frozen |
 | P3 | Work repeats published studies | H | M | State this; focus on comparison and transparency | "Novel" appears in a draft |
 | P4 | Findings read as medical advice | L | H | Research-only notice; no individual predictions | Dashboard request for patient input |
@@ -39,6 +41,5 @@ Updated 23 December 2026, at the end of Phase 1. L = likelihood and I = impact (
 | Blocker | Blocks | Does not block |
 |---|---|---|
 | No paired longitudinal OCT and VF | RQ2 in patients | Everything else |
-| R and Quarto are not installed on the Windows desktop | R work and reports there | Phase 2 on Linux |
 
-No blocker prevents Phase 2 once it is authorised.
+The Phase 1 blocker, missing R and Quarto on the Windows desktop, is resolved. Nothing blocks Phase 6A or 4A except authorisation.

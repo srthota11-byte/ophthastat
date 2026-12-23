@@ -1,0 +1,265 @@
+---
+title: "Forecasting visual fields with frequentist models"
+subtitle: "OphthaStat Phase 2. Internal cross-validation on development patients. No hypothesis is confirmed or rejected here."
+format:
+  gfm:
+    output-file: PHASE_2_RESULTS.md
+  html:
+    output-file: PHASE_2_RESULTS.html
+    embed-resources: true
+    toc: true
+execute:
+  echo: false
+  warning: false
+---
+
+```{r}
+library(knitr)
+options(knitr.kable.NA = "")
+read <- function(name) read.csv(file.path("..", "results", "phase2", paste0(name, ".csv")), check.names = FALSE)
+f <- function(x, d = 2) ifelse(is.na(x), "", formatC(as.numeric(x), format = "f", digits = d))
+n <- function(x) ifelse(is.na(x), "", format(as.numeric(x), big.mark = ",", trim = TRUE))
+pct <- function(x, d = 0) ifelse(is.na(x), "", paste0(f(100 * as.numeric(x), d), "%"))
+ci <- function(d, name, digits = 2) paste0(f(d[[name]], digits), " (", f(d[[paste0(name, "_low")]], digits), " to ", f(d[[paste0(name, "_high")]], digits), ")")
+range_of <- function(d, digits = 2) paste0(f(d$estimate, digits), " (", f(d$low, digits), " to ", f(d$high, digits), ")")
+show <- function(d, ...) kable(d, row.names = FALSE, ...)
+label <- c(M0 = "M0 mean of history", M1 = "M1 line per eye", M2 = "M2 common slope", M3 = "M3 nested mixed model", M7 = "M7 curved time")
+perf <- read("cv_performance")
+main <- perf[perf$task == "min3" & perf$use == "own_eye", ]
+rownames(main) <- main$model
+gain <- read("cv_differences")
+gain3 <- function(comparator, loss = "MAE", task = "min3") gain[gain$task == task & gain$loss == loss & gain$comparator == comparator, ]
+fit <- read("population_parameters"); m3 <- fit[fit$model == "M3", ]
+sim <- read("simulation_recovery"); base <- sim[sim$scenario == "base", ]
+spread <- read("h1_loss_differences"); power <- read("h1_power")
+links <- read("residual_links"); older <- read("cv_older_exams"); shape <- read("distribution_shapes")
+timing <- read("visit_timing_model"); wait <- timing[timing$outcome == "wait for next exam", ]; rownames(wait) <- wait$term
+slopes <- read("slope_reliability_observed"); halves <- read("slope_split_half"); shrink <- read("simulation_slope_shrinkage")
+size <- read("cohorts"); groups <- read("cv_subgroups")
+manifest <- jsonlite::read_json("../results/phase2/manifest.json")
+export <- jsonlite::read_json("../results/phase2/trial_simulation_parameters.json")
+joint <- function(threshold, method = "resampled", as = "true gain 0.10 dB in both") power[power$assumption == as & power$threshold == threshold & power$method == method, ]
+```
+
+**Who these results describe.** People with abnormal visual fields tested in one academic eye department. Diagnosis and treatment are not recorded, so they are not called glaucoma patients. "Patient" means a record number after suspected repeats are set aside, not a verified person. MTD is mean total deviation in dB; lower is worse.
+
+## Main findings
+
+- **The nested mixed model (M3) had the lowest error of the four planned models.** Its mean absolute error was `r f(main["M3", "mae"])` dB, against `r f(main["M0", "mae"])` for the eye's own mean (M0) and `r f(main["M1", "mae"])` for a line through the eye's own exams (M1).
+- **The gain over M0 is small:** `r ci(gain3("M0 own_eye"), "gain")` dB. The estimate is about the size of the plan's 0.10 dB practical threshold, and the interval reaches well below it.
+- **A line fitted to three exams of one eye forecasts badly.** It did worse than assuming no change.
+- **M3's 95% intervals have the right coverage on average (`r pct(main["M3", "coverage95"], 1)`), but not in every group.** They are too wide for mild damage and too narrow for worse damage.
+- **Short follow-up says little about one eye's rate.** With 2 to 3 years of follow-up, M3 attributes about `r pct(slopes$median_reliability[slopes$group == "2-3"])` of the variance of observed slopes to real differences.
+- **Three findings limit how far M3 can be trusted:** both eyes share good and bad test days, noise depends on the level of damage, and people with worse or worsening fields return sooner.
+- **H1 may still fail in the protected run.** If the true gain were 0.10 dB over both M0 and M1, the chance that *both* comparisons succeed would be only `r pct(joint("unadjusted")$joint_power_H1)` to `r pct(joint("unadjusted", "normal")$joint_power_H1)`, before adjustment for multiple tests.
+
+## Data
+
+```{r}
+names <- c("training exams (rate cohort)" = "Training exams (rate cohort)", min3 = "Main forecasts: 3 or more earlier exams", min4 = "4 or more earlier exams", min5 = "5 or more earlier exams")
+d <- size[size$data %in% names(names), ]
+show(data.frame(Set = names[d$data], Patients = n(d$patients), Eyes = n(d$eyes), Exams = n(d$exams)), align = "lrrr")
+```
+
+Exams in the forecast rows are the *earlier* exams supplied to the models. Each eye gives one forecast, 1 to 3 years after its landmark. Fold assignment is by patient, in 10 folds.
+
+## Synthetic checks
+
+**Synthetic data, not patients.** `r n(base$replicates)` made-up studies per scenario, with known true values.
+
+```{r}
+scenario <- c(base = "Base", high_noise = "High noise", strong_progression = "Strong progression", zero_progression = "No progression", small_variances = "Small variances", few_patients_and_visits = "Few patients and visits", noise_grows_with_damage = "Noise grows with damage (wrong model)", skewed_slopes = "Skewed slopes (wrong model)")
+show(data.frame(
+  Scenario = scenario[sim$scenario], `True slope` = f(sim$true_slope), `Bias (MC error)` = paste0(f(sim$slope_bias, 4), " (", f(sim$slope_bias_mcse, 4), ")"),
+  `Empirical / model SE` = paste(f(sim$slope_empirical_se, 4), "/", f(sim$slope_mean_model_se, 4)),
+  `95% CI coverage (MC error)` = paste0(pct(sim$slope_coverage, 1), " (", f(100 * sim$slope_coverage_mcse, 1), ")"),
+  `Forecast interval coverage` = pct(sim$prediction_coverage, 1), `Simplified fits` = pct(sim$simplified, 1), `Failed` = sim$failed_fits, check.names = FALSE
+), align = "lrrrrrrr")
+```
+
+- **Slope recovery meets the criterion.** In the base scenario, bias is `r f(abs(base$slope_bias / base$slope_bias_mcse), 1)` Monte Carlo standard errors, inside the limit of 2 but not by much. It equals `r f(abs(base$slope_bias), 4)` dB/year, which is negligible.
+- **Forecasts for new patients behave as the formula says.** M3's error in the base scenario is `r f(base$mae_m3, 3)` dB, against `r f(base$mae_oracle, 3)` for a forecaster that knows the true parameters.
+- **Small variances are hard to estimate.** The between-eye slope SD was estimated as exactly zero in `r pct(with(read("simulation_variances"), estimated_as_zero[scenario == "small_variances" & quantity == "eye_slope_sd"]))` of studies when it was truly 0.03. Intervals for one eye's *true slope* then cover only `r pct(sim$conditional_slope_coverage[sim$scenario == "small_variances"])`, although intervals for its next exam stay correct.
+- **Noise that grows with damage** lowers forecast interval coverage to `r pct(sim$prediction_coverage[sim$scenario == "noise_grows_with_damage"], 1)`.
+
+## Independent implementations
+
+```{r}
+two <- function(name) { d <- read(name); d[d$quantity %in% c("slope_db_per_year", "slope_se", "patient_slope_sd", "eye_slope_sd", "residual_sd", "reml_log_likelihood"), ] }
+a <- two("implementations_synthetic"); b <- two("implementations_development")
+words <- c(slope_db_per_year = "Mean slope (dB/year)", slope_se = "Its standard error", patient_slope_sd = "Patient slope SD", eye_slope_sd = "Eye slope SD", residual_sd = "Residual SD (dB)", reml_log_likelihood = "REML log-likelihood")
+show(data.frame(Quantity = words[b$quantity], lme4 = f(b$lme4, 5), nlme = f(b$nlme, 5), Python = f(b$python, 5), `Largest difference, patients` = formatC(b$largest_difference, format = "e", digits = 1), `Largest difference, synthetic` = formatC(a$largest_difference, format = "e", digits = 1), check.names = FALSE), align = "lrrrrr")
+check <- read("implementations_forecasts")
+```
+
+All three fit the same model by REML. The mean slope agrees far more closely than the target of 0.01 dB/year. A separate Python calculation repeated every M2 and M3 forecast from the same parameters. The largest difference was `r formatC(max(check$largest_mean_difference), format = "e", digits = 0)` dB.
+
+## Forecast error
+
+```{r}
+show(data.frame(
+  Model = label[main$model], `MAE` = ci(main, "mae"), RMSE = ci(main, "rmse"), Bias = ci(main, "bias"), CRPS = ci(main, "crps"), check.names = FALSE
+), align = "lrrrr")
+```
+
+`r n(main["M3", "patients"])` patients, `r n(main["M3", "eyes"])` eyes. All values in dB with 95% intervals from 10,000 resamples of patients. Bias is predicted minus observed. Intervals hold the fitted models fixed.
+
+![](../results/phase2/figures/forecast_error.png)
+
+```{r}
+rows <- rbind(gain3("M0 own_eye"), gain3("M1 own_eye"), gain3("M2 own_eye"), gain3("M7 own_eye"), gain3("M3 population"))
+crps <- do.call(rbind, lapply(rows$comparator, gain3, loss = "CRPS"))
+show(data.frame(`M3 compared with` = c("M0 mean of history", "M1 line per eye", "M2 common slope", "M7 curved time", "M3 without the patient's history"), `Gain in MAE` = ci(rows, "gain", 3), `SD across patients` = f(rows$sd), `Gain in CRPS` = ci(crps, "gain", 3), check.names = FALSE), align = "lrrr")
+both <- gain[gain$task == "min3" & gain$loss == "MAE" & gain$model == "M3 both_eyes", ]
+repeats <- read("cv_repeats_and_linked"); five <- repeats[repeats$variant == "main" & repeats$model == "M0", ]
+none <- repeats[repeats$variant == "linked_removed", ]
+```
+
+- **Curved time (M7) adds nothing** to these forecasts.
+- **The patient's own history is what matters.** Without it, the error is `r f(perf$mae[perf$task == "min3" & perf$use == "population"])` dB.
+- **The other eye did not help.** Adding its earlier exams changed the error by `r f(-both$gain, 3)` dB (gain `r ci(both, "gain", 3)`), so if anything it hurt. [Assumptions](#assumptions) gives a likely reason.
+- **Fold assignment hardly matters.** Across five assignments, the gain over M0 ran from `r f(min(five$m3_gain), 3)` to `r f(max(five$m3_gain), 3)` dB.
+- **Suspected repeated people do not drive the result.** With all of their record numbers removed (`r n(none$patients[none$model == "M3"])` patients left), the gain over M0 is `r with(none[none$model == "M0", ], paste0(f(m3_gain, 3), " (", f(m3_gain_low, 3), " to ", f(m3_gain_high, 3), ")"))` dB.
+
+## Interval coverage
+
+```{r}
+show(data.frame(Model = label[main$model], `50%` = pct(main$coverage50), `80%` = pct(main$coverage80), `95%` = pct(main$coverage95, 1), `Mean 95% width (dB)` = f(main$width95, 1), `95%, own variance` = pct(main$coverage95_own, 1), `Median width, own variance (dB)` = f(main$width95_own_median, 1), check.names = FALSE), align = "lrrrrrr")
+```
+
+M3's middle intervals are too wide: the 50% interval holds `r pct(main["M3", "coverage50"])` of outcomes. Its 95% interval is right on average because a few very large errors balance many small ones. These intervals include test noise and uncertainty about the patient. They treat the population parameters as known. Adding uncertainty in the fixed effects changes 95% coverage by `r f(100 * abs(main["M3", "coverage95_with_beta"] - main["M3", "coverage95"]), 1)` percentage points. Uncertainty in the variances is not included.
+
+"Own variance" uses only the eye's own scatter. With three exams, that makes M1's interval about `r f(main["M1", "width95_own_median"], 0)` dB wide, which is of no practical use.
+
+![](../results/phase2/figures/forecast_calibration.png)
+
+## Results by situation
+
+```{r}
+g <- groups[groups$use == "own_eye" & groups$model %in% c("M0", "M1", "M3"), ]
+wide <- reshape(g[c("by", "group", "model", "patients", "mae", "coverage95")], idvar = c("by", "group", "patients"), timevar = "model", direction = "wide")
+show(data.frame(By = wide$by, Group = wide$group, Patients = wide$patients, `M0 MAE` = f(wide$mae.M0), `M1 MAE` = f(wide$mae.M1), `M3 MAE` = f(wide$mae.M3), `M3 95% coverage` = pct(wide$coverage95.M3), check.names = FALSE), align = "llrrrrr")
+```
+
+Error grows with the forecast horizon and is much larger when early damage is worse than −6 dB. A patient can appear in two groups, once for each eye.
+
+![](../results/phase2/figures/forecast_subgroups.png)
+
+## Does more history help?
+
+These are secondary analyses. The three designs answer different questions.
+
+```{r}
+h <- read("cv_history_length"); h <- h[h$model %in% c("M0", "M1", "M3"), ]
+w <- reshape(h[c("design", "held_fixed", "task", "patients", "median_horizon_years", "median_landmark_years", "model", "mae")], idvar = c("design", "held_fixed", "task", "patients", "median_horizon_years", "median_landmark_years"), timevar = "model", direction = "wide")
+show(data.frame(Design = w$design, `Held fixed` = w$held_fixed, Exams = sub("min5_last", "last ", sub("^min([345])$", "at least \\1", w$task)), Patients = w$patients, `Median landmark (years)` = f(w$median_landmark_years, 1), `Median horizon (years)` = f(w$median_horizon_years, 1), M0 = f(w$mae.M0), M1 = f(w$mae.M1), M3 = f(w$mae.M3), check.names = FALSE), align = "lllrrrrrr")
+o <- function(model, k) older[older$model == model & grepl(paste("last", k, "exams instead"), older$comparison), ]
+```
+
+- In the first two designs, landmarks, target dates and horizons all move, so differences between rows are not the effect of extra exams.
+- Only the third design isolates extra exams. Going from the last 3 exams to the last 5 cut M1's error by `r ci(o("M1", 5), "gain")` dB.
+- **M3 gained nothing from the older exams:** `r ci(o("M3", 5), "gain", 3)` dB. If M3 were right, more exams should help. Possible reasons are that eyes do not follow one straight line for years, or that errors in nearby exams are related. These data do not separate the two.
+
+![](../results/phase2/figures/history_length.png)
+
+## H1 power
+
+H1 needs M3 to beat **both** M0 and M1. It is tested once, on 323 protected patients.
+
+```{r}
+show(data.frame(Quantity = spread$quantity, `Estimate (95% interval)` = range_of(spread), check.names = FALSE), align = "lr")
+p <- power[power$assumption == "true gain 0.10 dB in both", ]
+step <- c(unadjusted = "0.05, unadjusted", holm_second_step = "0.025, second Holm step", holm_strictest_step = "0.0167, strictest Holm step")
+show(data.frame(Threshold = step[p$threshold], Method = c(normal = "Bivariate normal", resampled = "Resampled patients")[p$method], `M3 beats M0` = pct(p$power_vs_M0), `M3 beats M1` = pct(p$power_vs_M1), `Both: H1 succeeds` = pct(p$joint_power_H1, 1), check.names = FALSE), align = "llrrr", caption = "Assuming a true gain of exactly 0.10 dB over each comparator")
+o2 <- power[power$assumption != "true gain 0.10 dB in both" & power$method == "resampled", ]
+show(data.frame(Threshold = step[o2$threshold], `M3 beats M0` = pct(o2$power_vs_M0), `M3 beats M1` = pct(o2$power_vs_M1), `Both: H1 succeeds` = pct(o2$joint_power_H1), check.names = FALSE), align = "lrrr", caption = "Assuming the gains seen in cross-validation. Optimistic, because these estimates come from the same data")
+```
+
+- The two comparisons are negatively correlated, so joint power is well below either single power.
+- The M1 comparison is noisy because M1 sometimes misses by many dB. A gain of only 0.10 dB over M1 would rarely be detected. The observed gain over M1 is about seven times larger, so M0 is the comparison that decides H1.
+- These figures assume that protected patients resemble development patients and that the models are fixed. The test set, the threshold and the significance level are unchanged.
+
+![](../results/phase2/figures/loss_differences.png)
+
+## Population parameters
+
+```{r}
+q <- c(intercept_db = "Level at first exam (dB)", slope_db_per_year = "Mean slope (dB/year)", patient_intercept_sd = "Patient level SD (dB)", patient_slope_sd = "Patient slope SD (dB/year)", patient_correlation = "Patient level-slope correlation", eye_intercept_sd = "Eye level SD (dB)", eye_slope_sd = "Eye slope SD (dB/year)", eye_correlation = "Eye level-slope correlation", residual_sd = "Residual SD (dB)")
+e <- export$parameters[names(q)]
+show(data.frame(Parameter = q, `Estimate (95% interval)` = vapply(e, function(x) paste0(f(x$estimate, 3), " (", f(x$low, 3), " to ", f(x$high, 3), ")"), ""), check.names = FALSE), align = "lr")
+```
+
+M3 fitted to `r n(export$population$patients)` development patients. Intervals come from refitting on `r export$bootstrap$resamples` resamples of patients. `r export$bootstrap$failed` refits failed and `r export$bootstrap$singular` were singular.
+
+These describe a clinic population under unrecorded care. **They are not untreated natural history, and they say nothing about treatment.** The same numbers, with covariances and visit spacing, are in `results/phase2/trial_simulation_parameters.json` for later simulation work.
+
+**Convergence.** `r sum(read("cv_convergence")$fits)` cross-validation fits and `r nrow(read("population_convergence"))` full fits ran. All converged at the first attempt with the full structure. None was singular, simplified or failed.
+
+## How far can one eye's slope be trusted?
+
+Three different things are compared. *Observed* slopes are least-squares lines. *Model* slopes come from M3, which pulls uncertain eyes towards the average. *True* slopes exist only in synthetic data.
+
+```{r}
+s <- slopes[slopes$by != "all", ]
+show(data.frame(By = c(exams = "Exams", years = "Years of follow-up")[s$by], Group = s$group, Eyes = n(s$eyes), `Observed slope SD` = f(s$observed_slope_sd), `Model slope SD` = f(s$model_slope_sd), `Typical standard error` = f(s$median_standard_error), `Reliability under M3` = pct(s$median_reliability), `Observed below -1 dB/year` = pct(s$observed_faster_than_1, 1), `Model below -1 dB/year` = pct(s$model_faster_than_1, 1), check.names = FALSE), align = "llrrrrrrr")
+fast <- shrink[shrink$group == "fastest 5% by true slope", ]; rownames(fast) <- fast$scenario
+```
+
+- **Agreement between halves.** Slopes from odd and even exams of the same eye had a rank correlation of `r paste0(f(halves$spearman[1]), " (", f(halves$low[1]), " to ", f(halves$high[1]), ")")` with 6 or more exams, and `r paste0(f(halves$spearman[3]), " (", f(halves$low[3]), " to ", f(halves$high[3]), ")")` with 10 or more. Each half has only half of the exams, so this understates the reliability of the full series. Shared visit effects could raise it.
+- **Pooling reduces error overall but hides the fastest eyes.** *Synthetic data:* among the 5% of eyes that truly declined fastest, the true mean slope was `r f(fast["base", "true_mean"])` dB/year and M3's mean was `r f(fast["base", "model_mean"])`. With skewed slopes the gap was wider: `r f(fast["skewed_slopes", "true_mean"])` against `r f(fast["skewed_slopes", "model_mean"])`.
+- Reliability assumes M3 is right. `results/phase2/slope_reliability_design.csv` shows how it changes with exams, follow-up, noise and slope spread.
+
+![](../results/phase2/figures/slope_reliability.png)
+
+## Assumptions
+
+```{r}
+r <- read("residual_checks"); res <- shape[shape$quantity == "residuals", ]
+at <- function(g) r[r$group == g, ]
+show(data.frame(`Pair of residuals` = links$link, Pairs = n(links$pairs), Observed = f(links$observed_spearman), `Expected if M3 were true` = paste0(f(links$expected_if_m3_true), " (", f(links$expected_low), " to ", f(links$expected_high), ")"), check.names = FALSE), align = "lrrr")
+```
+
+| Assumption | Finding | Challenged? |
+|---|---|---|
+| Equal noise at every level | Residual SD is `r f(at("-3 to 10")$residual_sd)` dB near normal and `r f(at("-24 to -18")$residual_sd)` dB between −24 and −18 dB. It falls again below −24 dB, near the floor of the scale | **Yes** |
+| Normal noise | Heavy tails: excess kurtosis `r f(res$excess_kurtosis, 1)`, skewness `r f(res$skewness, 1)` | **Yes** |
+| The two eyes' noise is independent | Same-day residuals correlate at `r f(links$observed_spearman[1])` | **Yes** |
+| Neighbouring exams' noise is independent | More alike than M3 allows | **Yes** |
+| Normal slopes | Observed slopes of well-followed eyes have skewness `r f(shape$skewness[6], 1)`, towards fast decline | **Yes**, but noise contributes too |
+| Normal levels | Skewed towards severe damage, partly because eyes were selected for abnormal fields | **Yes** |
+| No learning | First exams sit `r f(-at("1")$residual_mean)` dB below the fitted line | Possible. Selecting eyes on their first two exams would also cause this |
+| Visit timing carries no extra information | See the next section | Possible |
+
+**Why this matters.** If both eyes have a bad day together, M3 mistakes the shared bad day for information about the patient. That is a likely reason why adding the other eye did not help. This check was added after the results were seen, so it is a lead and not a finding. The plan already covers noise that varies with level, skewed slopes and visit effects (M4 to M6, R4).
+
+![](../results/phase2/figures/residual_diagnostics.png)
+
+![](../results/phase2/figures/random_effects.png)
+
+## Visit timing
+
+```{r}
+t5 <- wait[c("last_mtd", "last_change", "log_previous_wait"), ]
+show(data.frame(`Known at the exam` = c("Last MTD, 5 dB better", "Change since the previous exam, 5 dB better", "Previous wait, 2.7 times longer"), `Ratio of waiting time (95% interval)` = paste0(f(t5$ratio_estimate), " (", f(t5$ratio_low), " to ", f(t5$ratio_high), ")"), check.names = FALSE), align = "lr")
+gone <- timing[timing$outcome != "wait for next exam", ]; rownames(gone) <- gone$term
+```
+
+`r n(wait$rows[1])` waits, `r n(wait$patients[1])` patients, standard errors clustered by patient.
+
+- **People with worse or worsening fields came back sooner.** A drop of 5 dB since the previous exam went with a wait about `r pct(1 - 1 / wait["last_change", "ratio_estimate"])` shorter, and a level 5 dB worse with one about `r pct(1 - 1 / wait["last_mtd", "ratio_estimate"])` shorter.
+- **There was no clear link with whether any later exam exists:** `r f(100 * gone["last_change", "estimate"], 1)` percentage points per 5 dB of change (`r f(100 * gone["last_change", "low"], 1)` to `r f(100 * gone["last_change", "high"], 1)`).
+- This is an association. It does not show why people returned sooner. Clinicians confirming a suspicious field is one explanation.
+- **Consequence.** Under the rule fixed beforehand, visit timing counts as possibly informative. M3's slopes may be biased by it, and weighting by visit intensity goes into robustness analysis R3. A likelihood model such as M3 remains valid if timing depends only on fields already in the data and M3 is otherwise right. The checks above show that it is not entirely right.
+
+## Limits
+
+1. These are development results. H1 is neither confirmed nor rejected.
+2. One clinic, with no diagnosis, treatment, pressure or test strategy recorded.
+3. Forecasts are scored only for people who returned 1 to 3 years later.
+4. Bootstrap intervals do not include refitting the models.
+5. Suspected repeated people are inferred from identical exams and are not confirmed by the dataset's authors. Others may remain.
+6. No threshold here is clinically validated, and nothing here is for clinical use.
+
+## Where the numbers come from
+
+Every number is read from `results/phase2/`. Run: commit `r substr(manifest$git_commit, 1, 7)`, plan `r manifest$sap_version`, specification `r manifest$specification`, split `r substr(manifest$split_membership_sha256, 1, 12)`, `r manifest$software$R`, lme4 `r manifest$software$lme4`, Python `r manifest$software$Python`. Seeds, data checksums and package versions are in `results/phase2/manifest.json`.

@@ -1,0 +1,53 @@
+{
+ "status": "complete",
+ "git_commit": "5092eaaa3fb057e1e0208883edabc75441b8ddb7",
+ "uncommitted_code": false,
+ "sap_version": "1.0",
+ "specification": "2.1",
+ "split_membership_sha256": "7cee8496f378ecd34dd71f2d2de55bc34ce51d2618e112968115359b6776637a",
+ "model_settings_sha256": "55d0f05d3ea8b9686505a18f78a81950efd474c49e8b91fea9cebe9be662401f",
+ "dataset_files": {
+  "LICENSE": "953113deef0b0fc10c89cf224e0743596677f5ff4c0a03b84ff12802ddab9d16",
+  "README.md": "aad48a767d06cb8846ff381a3597298217ec6e2ad8164c90a62d28739dfa8bb8",
+  "datasheet.md": "5e19f0b42c10449059edbd0d2b29258675c28a558dcb0b476ea6f0f6657f6f6f",
+  "CSV/README.md": "3adae60bb9e38df22e9dc34b5573d4eaa1f0dcb7a72d06c160fb4fd9ce33c67d",
+  "CSV/Coord_242.csv": "33a53a4383fd44367d9a840a3e3b48a27770be25c40aebfabe02dab0aff5b467",
+  "CSV/VF_Data.csv": "5b6999ca0ca229a93b1aacc44bbac7f68eb28962ace0aa9ef31e7fca28fb6b0e"
+ },
+ "seeds": {
+  "cross_validation": 20261224,
+  "bootstrap": 20261225,
+  "parameter_bootstrap": 20261226,
+  "simulation": 20261227,
+  "h1_power": 20261228
+ },
+ "protected_access_log_exists": false,
+ "software": {
+  "R": "R version 4.6.2 (2026-10-29)",
+  "platform": "x86_64-conda-linux-gnu",
+  "BLAS": "libopenblasp-r0.3.34.so",
+  "lme4": "2.1.0",
+  "nlme": "3.1.173",
+  "Matrix": "1.7.8",
+  "minqa": "1.2.8",
+  "nloptr": "2.2.1",
+  "reformulas": "0.4.4",
+  "arrow": "26.0.1",
+  "yaml": "2.3.12",
+  "Python": "3.13.18",
+  "system": "Linux",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "scipy": "1.18.1",
+  "pyarrow": "27.0.0",
+  "matplotlib": "3.11.2"
+ },
+ "seconds": {
+  "synthetic validation": 1405,
+  "inputs": 2,
+  "cross-validation": 67,
+  "fit on all development patients": 210,
+  "figures": 2
+ },
+ "processors": 4
+}

@@ -1,0 +1,6 @@
+variant,model,level,step,optimiser,converged,singular,messages,fits
+linked_removed,M2,0,eye intercept only,bobyqa,True,False,,10
+linked_removed,M3,0,full,bobyqa,True,False,,10
+main,M2,0,eye intercept only,bobyqa,True,False,,50
+main,M3,0,full,bobyqa,True,False,,50
+main,M7,0,full,bobyqa,True,False,,10

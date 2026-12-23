@@ -1,6 +1,6 @@
 # Architecture
 
-Updated 23 December 2026, at the end of Phase 1. The data foundation exists. Models, simulation and scoring are still plans.
+Updated 23 December 2026, at the end of Phase 2. The data foundation, frequentist models and scoring exist. Bayesian models and the trial simulator are still plans.
 
 ## 1. Decisions
 
@@ -11,7 +11,7 @@ Updated 23 December 2026, at the end of Phase 1. The data foundation exists. Mod
 | R | Mixed models, Bayesian models, report | `lme4` and `brms` are the most mature free tools for nested random effects |
 | Hand-over between languages | Parquet files with a written schema | Each side runs and is tested alone. No `rpy2` or `reticulate` |
 | Bayesian engine | Stan through `brms`, and `cmdstanr` for custom models | One engine to validate. PyMC is left out |
-| Workflow | One command, `ophthastat`, with steps `acquire`, `build`, `explore` or `all` | Works on Windows and macOS. `make` is not standard on Windows |
+| Workflow | One command, `ophthastat`, with steps `acquire`, `build`, `explore`, `all` or `phase2` | Works on Windows and macOS. `make` is not standard on Windows |
 | Report | Quarto | Runs both languages and builds HTML and PDF |
 | Dashboard | Deferred | Phase 8 only; static Quarto pages may be enough |
 
@@ -25,8 +25,11 @@ config/               datasets, study rules, protected-access gate
 docs/                 plan, reports, registers
 audit/                Phase 0 scripts and results, kept as they ran
 python/ophthastat/    config, acquire, schema, readers, linkage, split, access,
-                      cohorts, forecasting (interfaces), quality, pipeline, explore, cli
-r/ophthastat/         R package: development data access now, models from Phase 2
+                      cohorts, forecasting (interfaces), quality, pipeline, explore, cli;
+                      Phase 2: forecast_inputs, reference_model, scoring,
+                      visit_timing, reliability, phase2, phase2_figures
+r/ophthastat/         R package: development data access, models, forecasts, folds
+r/phase2.R            fits and forecasts, called by the Python command
 scripts/              planning arithmetic
 report/               Quarto source
 tests/python/         pytest, with synthetic raw files made at test time

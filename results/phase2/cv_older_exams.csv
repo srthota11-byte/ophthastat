@@ -1,0 +1,9 @@
+model,comparison,patients,gain,gain_low,gain_high,sd
+M0,last 4 exams instead of last 3,370,-0.0679619,-0.11638,-0.0197067,0.474591
+M0,last 5 exams instead of last 3,370,-0.136666,-0.208117,-0.0658008,0.698622
+M1,last 4 exams instead of last 3,370,0.592796,0.305708,0.988029,3.39692
+M1,last 5 exams instead of last 3,370,0.784816,0.439811,1.27057,4.15862
+M2,last 4 exams instead of last 3,370,-0.0699337,-0.11672,-0.0240823,0.450777
+M2,last 5 exams instead of last 3,370,-0.132965,-0.200732,-0.0665528,0.658804
+M3,last 4 exams instead of last 3,370,-0.019971,-0.0400363,-0.000887505,0.194218
+M3,last 5 exams instead of last 3,370,-0.0240689,-0.0528103,0.00452602,0.282847

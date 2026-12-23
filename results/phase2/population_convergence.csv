@@ -1,0 +1,4 @@
+model,level,step,optimiser,converged,singular,code,messages
+M2,0,eye intercept only,bobyqa,True,False,0,
+M3,0,full,bobyqa,True,False,0,
+M7,0,full,bobyqa,True,False,0,

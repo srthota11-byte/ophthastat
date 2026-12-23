@@ -1,0 +1,4 @@
+quantity,estimate,low,high
+"SD of loss difference, M0 minus M3 (dB)",0.685892,0.573568,0.817263
+"SD of loss difference, M1 minus M3 (dB)",1.83164,1.59469,2.08235
+Correlation,-0.267659,-0.372253,-0.168773

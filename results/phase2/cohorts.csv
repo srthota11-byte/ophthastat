@@ -1,0 +1,10 @@
+data,patients,eyes,exams,eyes_with_other_eye_history
+training exams (rate cohort),1423,2486,12992,
+min3,752,1301,3974,1133
+min4,548,934,3749,817
+min5,370,623,3118,545
+min5_last3,370,623,1869,0
+min5_last4,370,623,2492,0
+min5_last5,370,623,3115,0
+"suspected repeated record numbers, development side",26,,,
+"of those, already set aside in the main analysis",13,,,

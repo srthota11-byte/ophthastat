@@ -1,6 +1,6 @@
 # Acceptance criteria
 
-Updated 23 December 2026, at the end of Phase 1. A criterion is met only with the evidence named. **A negative or null scientific result never fails a phase.** Missing, hidden or unreproducible work does.
+Updated 23 December 2026, at the end of Phase 2. A criterion is met only with the evidence named. **A negative or null scientific result never fails a phase.** Missing, hidden or unreproducible work does.
 
 ## Phase 0
 
@@ -29,23 +29,46 @@ Updated 23 December 2026, at the end of Phase 1. A criterion is met only with th
 | 1.5 | No person is known to be on both sides; the split hash is committed | **Met**, as far as shared exams reveal | `config/study.yaml`; `test_split_and_access.py` |
 | 1.6 | Injected bad records and leaks are refused | **Met** | `tests/python/`, [leakage prevention](LEAKAGE_PREVENTION.md) |
 | 1.7 | Exploration uses development patients only | **Met** | `test_exploration_ignores_protected_patients` |
-| 1.8 | Plan version 1.0 is tagged before any outcome model | **Met** | Tag `sap-v1.0`; no model code exists |
+| 1.8 | Plan version 1.0 is tagged before any outcome model | **Met** | Tag `sap-v1.0`; no model code existed at that tag |
 | 1.9 | No patient-level data are in Git history | **Met** | `test_no_data_files_are_tracked_by_git`; history scan in the [Phase 1 report](PHASE_1_REPORT.md) |
 | 1.10 | Protected outcomes are unopened | **Met** | `test_protected_data_are_closed_in_this_repository` |
 | 1.11 | Tests pass on Linux | **Met** | [Phase 1 report](PHASE_1_REPORT.md), section 11 |
 | 1.12 | Tests pass on Windows | **Met** | [Phase 1 report](PHASE_1_REPORT.md), section 13 |
 | 1.13 | Tests pass on macOS | **Met** for synthetic fixtures; real-data run not done on a Mac | GitHub Actions, [Phase 1 report](PHASE_1_REPORT.md), section 11 |
-| 1.14 | `renv.lock` restores a working R library | **Not verified** | Written, but CRAN could not be reached to test a restore |
+| 1.14 | `renv.lock` restores a working R library | **Met** in Phase 2, on Windows. The first attempt failed and the lock's sources were fixed | [Log](evidence/r-environment-windows.txt); CI job `locked_r` |
 | 1.15 | Continuous integration runs | **Met** | `.github/workflows/checks.yml` passes on Linux, Windows and macOS |
 
 ## Phase 2
 
-1. On simulated data, bias in the mean slope is within 2 Monte Carlo standard errors of zero, and 95% interval coverage is between 93% and 97%.
-2. `lme4` and a second implementation agree on the mean slope within 0.01 dB/year on the same model.
-3. M0 to M3 are compared on the same eyes and folds.
-4. Every convergence warning is recorded.
-5. The SD of patient-level loss differences is reported, with H1's expected power.
-6. The protected set is unopened.
+Planned criteria:
+
+| # | Criterion | Result | Evidence |
+|---|---|---|---|
+| 2.1 | On simulated data, bias in the mean slope is within 2 Monte Carlo standard errors of zero, and 95% interval coverage is between 93% and 97% | **Met**, narrowly for bias: 1.9 standard errors; coverage 93.9% | `simulation_recovery.csv` |
+| 2.2 | `lme4` and a second implementation agree on the mean slope within 0.01 dB/year | **Met**, with two others | `implementations_*.csv` |
+| 2.3 | M0 to M3 are compared on the same eyes and folds | **Met**; scoring stops if eyes differ | `scoring.py`, `test_phase2_statistics.py` |
+| 2.4 | Every convergence warning is recorded | **Met**; none on patient data | `cv_convergence.csv`, `population_convergence.csv` |
+| 2.5 | The SD of patient-level loss differences is reported, with H1's expected power | **Met**, including joint power | `h1_loss_differences.csv`, `h1_power.csv` |
+| 2.6 | The protected set is unopened | **Met** | `test_protected_data_are_closed_in_this_repository` |
+
+The owner's conditions:
+
+| # | Condition | Result | Evidence |
+|---|---|---|---|
+| 2.7 | The R environment restores | **Met** on Windows | [Log](evidence/r-environment-windows.txt) |
+| 2.8 | M0 to M3 are implemented | **Met** | `r/ophthastat/R/` |
+| 2.9 | Synthetic recovery is tested | **Met**, 8 scenarios of 1,000 studies | `simulation_*.csv` |
+| 2.10 | Slope agreement is evaluated | **Met** | `implementations_*.csv` |
+| 2.11 | All models use identical folds | **Met** | `test-leakage.R`, `test_phase2_inputs.py` |
+| 2.12 | Conditioning on a new patient's history is justified and tested | **Met** | [Specification](PHASE_2_SPECIFICATION.md), section 2; `test-forecast.R`; `implementations_forecasts.csv` |
+| 2.13 | Uncertainty and calibration are evaluated | **Met** | `cv_performance.csv`, `cv_calibration.csv`, `cv_subgroups.csv` |
+| 2.14 | Every convergence failure is recorded | **Met** | As 2.4, and `simulation_recovery.csv` |
+| 2.15 | Leakage tests pass | **Met** | [Phase 2 report](PHASE_2_REPORT.md), sections 15 and 18 |
+| 2.16 | The protected partition is unopened | **Met** | As 2.6 |
+| 2.17 | Results reproduce from documented commands | **Met** | [Phase 2 report](PHASE_2_REPORT.md), sections 19 and 23 |
+| 2.18 | Conclusions match the results | **Met**, subject to the owner's review | [Results](PHASE_2_RESULTS.md) |
+
+Tables are in `results/phase2/`.
 
 ## Phase 3
 

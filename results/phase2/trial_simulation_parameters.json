@@ -1,0 +1,143 @@
+{
+ "label": "Estimates from an observational clinic population under unrecorded care (UWHVF development patients). Not untreated natural history, not confirmed glaucoma, and not treatment effects.",
+ "source_model": "M3, full, REML",
+ "population": {
+  "patients": 1423,
+  "eyes": 2486,
+  "exams": 12992
+ },
+ "parameters": {
+  "intercept_db": {
+   "estimate": -6.93735,
+   "bootstrap_se": 0.1301,
+   "low": -7.20134,
+   "high": -6.70149
+  },
+  "slope_db_per_year": {
+   "estimate": -0.139808,
+   "bootstrap_se": 0.0183284,
+   "low": -0.173934,
+   "high": -0.100716
+  },
+  "patient_intercept_sd": {
+   "estimate": 4.01969,
+   "bootstrap_se": 0.178682,
+   "low": 3.66252,
+   "high": 4.33519
+  },
+  "patient_slope_sd": {
+   "estimate": 0.432707,
+   "bootstrap_se": 0.0375522,
+   "low": 0.364397,
+   "high": 0.513217
+  },
+  "patient_correlation": {
+   "estimate": 0.0074699,
+   "bootstrap_se": 0.0794419,
+   "low": -0.147886,
+   "high": 0.160493
+  },
+  "eye_intercept_sd": {
+   "estimate": 3.62658,
+   "bootstrap_se": 0.144841,
+   "low": 3.35384,
+   "high": 3.9192
+  },
+  "eye_slope_sd": {
+   "estimate": 0.183144,
+   "bootstrap_se": 0.0323121,
+   "low": 0.121304,
+   "high": 0.245392
+  },
+  "eye_correlation": {
+   "estimate": 0.117049,
+   "bootstrap_se": 0.131777,
+   "low": -0.134197,
+   "high": 0.37961
+  },
+  "residual_sd": {
+   "estimate": 1.819,
+   "bootstrap_se": 0.0480957,
+   "low": 1.73537,
+   "high": 1.91534
+  }
+ },
+ "covariance_patient_intercept_slope": [
+  [
+   16.1579,
+   0.0129927
+  ],
+  [
+   0.0129927,
+   0.187235
+  ]
+ ],
+ "covariance_eye_intercept_slope": [
+  [
+   13.1521,
+   0.0777421
+  ],
+  [
+   0.0777421,
+   0.0335416
+  ]
+ ],
+ "covariance_units": [
+  [
+   "dB^2",
+   "dB^2/year"
+  ],
+  [
+   "dB^2/year",
+   "dB^2/year^2"
+  ]
+ ],
+ "correlation_of_the_two_eyes_true_slopes": 0.848074,
+ "bootstrap": {
+  "resamples": 500,
+  "failed": 0,
+  "singular": 0
+ },
+ "visit_spacing_years": {
+  "p05": 0.2683,
+  "p25": 0.8679,
+  "p50": 1.0349,
+  "p75": 1.37643,
+  "p95": 3.4497
+ },
+ "exams_per_eye": {
+  "p05": 3.0,
+  "p25": 3.0,
+  "p50": 4.0,
+  "p75": 6.0,
+  "p95": 11.0
+ },
+ "followup_years": {
+  "p05": 1.4216,
+  "p25": 2.5681,
+  "p50": 4.1588,
+  "p75": 7.05,
+  "p95": 14.601
+ },
+ "prespecified_ranges": {
+  "source": "SAP 1.0, section 13",
+  "residual_sd_db": [
+   0.94,
+   1.5,
+   1.97
+  ],
+  "mean_slope_db_per_year": -0.377,
+  "slope_shapes": [
+   "exponential",
+   "gaussian",
+   "log-gamma"
+  ]
+ },
+ "limitations": [
+  "Diagnosis, treatment, pressure, test strategy and reliability are not recorded.",
+  "Eyes were selected for abnormal early fields and for returning for at least a year.",
+  "Mean total deviation here is not the instrument's mean deviation.",
+  "Residual SD includes real short-term change and lack of fit, so it exceeds test-retest noise.",
+  "Slopes are assumed normal and residuals constant; see the Phase 2 diagnostics."
+ ]
+}
