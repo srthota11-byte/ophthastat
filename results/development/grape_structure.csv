@@ -1,0 +1,9 @@
+group,patients,eyes,exams
+All eyes,144,263,1115
+Open-angle glaucoma,139,254,1078
+Angle-closure glaucoma,5,9,37
+Baseline RNFL recorded,132,244,1052
+Baseline RNFL missing,12,19,63
+RNFL at or below 60 um (possible floor),27,38,169
+Open-angle with RNFL (E1 cohort),128,237,1021
+Open-angle with RNFL above 60 um (E1 sensitivity),115,201,864

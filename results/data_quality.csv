@@ -1,0 +1,20 @@
+dataset,check,records,eyes,patients,action
+uwhvf,Patient first recorded before age 18,228,56,30,Patient excluded from cohorts
+uwhvf,Patient first recorded before age 5,20,5,3,Included in the row above
+uwhvf,Exam MTD above +5 dB,56,49,40,"Exam excluded, eye kept"
+uwhvf,Same-day repeat of the same eye,0,0,0,First exam kept
+uwhvf,Exam within 7 days of the previous one,42,29,19,Kept as a separate exam
+uwhvf,Sex not recorded,5529,1734,914,Kept as missing
+uwhvf,Every location at the 0 dB limit,11,11,10,Kept as censored
+uwhvf,"Identical to another exam, 20 or more locations above 0 dB",110,78,42,Record numbers linked as one person
+uwhvf,"Identical to another exam, 1 to 19 locations above 0 dB",4,2,2,Kept; can happen by chance in very damaged eyes
+uwhvf,Record number linked to another,432,81,42,Same side of the split
+uwhvf,Second record number of a linked person,116,40,21,Excluded from cohorts
+grape,Two eyes of a patient have different ages,6,6,3,Each eye keeps its recorded age
+grape,Baseline RNFL missing,19,19,12,Excluded from the RNFL association
+grape,Baseline mean RNFL at or below 60 um,38,38,27,Kept; sensitivity analysis
+grape,Baseline mean RNFL at or below 57 um,21,21,17,Included in the row above
+grape,IOP above 40 mmHg,10,6,5,Kept; plausible in glaucoma but influential
+grape,Eye photographed on more than one camera,152,152,83,Images are not used
+lei_sfd,SYNTHETIC: true sensitivity below 0 dB,1659,39,31,Stored at the 0 dB limit as censored
+lei_sfd,SYNTHETIC: age has no stated visit,162,162,114,No age per visit is derived

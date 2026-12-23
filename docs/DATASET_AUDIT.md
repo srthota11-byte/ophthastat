@@ -102,6 +102,8 @@ The 0.2 MB summary table was downloaded and inspected. The 9.54 GB archive of ma
 | ≥5 fields and ≥5 years | 1,435 | 755 |
 | ≥10 fields and ≥5 years | 345 | 193 |
 
+> **Updated in Phase 1.** 42 UWHVF record numbers turned out to share exams with another number, so the dataset holds at most 3,850 different people. The cohort counts below were provisional. Final counts are in the [analysis plan](STATISTICAL_ANALYSIS_PLAN.md) and the [data quality report](DATA_QUALITY_REPORT.md).
+
 Cohorts proposed in the analysis plan (adults whose first two fields average −2 dB or worse):
 
 | Cohort | Eyes | Patients |

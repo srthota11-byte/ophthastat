@@ -1,0 +1,46 @@
+# Rules that define the analysis data. Changing any value here changes the study:
+# after SAP 1.0 it needs an entry in the plan's amendment log.
+sap_version: "1.0"
+
+split:
+  algorithm: sha256-rank-person-v1     # see python/ophthastat/split.py
+  seed: 20261223
+  protected_fraction: 0.30
+  # SHA-256 of the sorted "patient_id,partition" lines. Filled once, then fixed.
+  membership_sha256: 7cee8496f378ecd34dd71f2d2de55bc34ce51d2618e112968115359b6776637a
+
+linkage:
+  # Record numbers sharing an exam with identical sensitivities, and at least
+  # this many of the 52 above 0 dB, are treated as one person.
+  minimum_nonzero_locations: 20
+
+exams:
+  minimum_age_years: 18         # at the patient's first recorded exam
+  maximum_mtd_db: 5.0           # exams above this are removed one by one
+  same_day_tolerance_years: 0.00137   # half a day; recorded ages resolve to one day
+
+baseline:
+  fields: 2
+  maximum_mean_mtd_db: -2.0     # inclusive
+
+rate:
+  minimum_fields: 3
+  minimum_years: 1.0            # inclusive
+
+forecast:
+  minimum_history_fields: 3
+  minimum_history_years: 1.0    # inclusive
+  target_window_years: [1.0, 3.0]     # after the landmark, both ends inclusive
+
+risk:
+  minimum_later_fields: 4
+  minimum_later_years: 2.0      # first to last later field, inclusive
+
+grape:
+  categories: [OAG]
+  rnfl_floor_um: 60             # sensitivity cohort keeps eyes above this value
+
+expected_counts:
+  uwhvf: {patients: 3871, eyes: 7428, exams: 28943}
+  grape: {patients: 144, eyes: 263, exams: 1115}
+  lei_sfd: {patients: 114, eyes: 162, exams: 14580}   # 162 eyes x 10 visits x 9 variants

@@ -1,0 +1,33 @@
+cohort,step,rule,patients,eyes,exams,patients_removed,eyes_removed,exams_removed
+rate,0,All recorded exams,3871,7428,28943,0,0,0
+rate,1,One record number per person (the one with most exams),3850,7388,28827,21,40,116
+rate,2,Patient aged 18 or over at first recorded exam,3820,7332,28599,30,56,228
+rate,3,"Exam MTD not above +5 dB (exam removed, eye kept)",3820,7331,28544,0,1,55
+rate,4,Not a same-day repeat (lowest exam number kept),3820,7331,28544,0,0,0
+rate,5,Eye has 2 or more retained fields,3800,7287,28500,20,44,44
+rate,6,Mean MTD of first 2 fields at or below -2 dB,3501,6226,24232,299,1061,4268
+rate,7,3 or more fields,2137,3736,19252,1364,2490,4980
+rate,8,Follow-up of 1 year or more,2053,3593,18748,84,143,504
+forecast,0,All recorded exams,3871,7428,28943,0,0,0
+forecast,1,One record number per person (the one with most exams),3850,7388,28827,21,40,116
+forecast,2,Patient aged 18 or over at first recorded exam,3820,7332,28599,30,56,228
+forecast,3,"Exam MTD not above +5 dB (exam removed, eye kept)",3820,7331,28544,0,1,55
+forecast,4,Not a same-day repeat (lowest exam number kept),3820,7331,28544,0,0,0
+forecast,5,Eye has 2 or more retained fields,3800,7287,28500,20,44,44
+forecast,6,Mean MTD of first 2 fields at or below -2 dB,3501,6226,24232,299,1061,4268
+forecast,7,Landmark exists: 3 or more fields spanning 1 year or more,2053,3593,18748,1448,2633,5484
+forecast,8,A field 1 to 3 years after the landmark,1075,1857,12143,978,1736,6605
+forecast,9,Exam is history or target (others unused),1075,1857,7562,0,0,4581
+risk,0,All recorded exams,3871,7428,28943,0,0,0
+risk,1,One record number per person (the one with most exams),3850,7388,28827,21,40,116
+risk,2,Patient aged 18 or over at first recorded exam,3820,7332,28599,30,56,228
+risk,3,"Exam MTD not above +5 dB (exam removed, eye kept)",3820,7331,28544,0,1,55
+risk,4,Not a same-day repeat (lowest exam number kept),3820,7331,28544,0,0,0
+risk,5,Eye has 2 or more retained fields,3800,7287,28500,20,44,44
+risk,6,Mean MTD of first 2 fields at or below -2 dB,3501,6226,24232,299,1061,4268
+risk,7,4 or more fields after the 2 baseline fields,716,1193,9791,2785,5033,14441
+risk,8,Those later fields span 2 years or more,661,1106,9217,55,87,574
+grape_association,0,All recorded exams,144,263,1115,0,0,0
+grape_association,1,Open-angle glaucoma,139,254,1078,5,9,37
+grape_association,2,Baseline mean RNFL recorded,128,237,1021,11,17,57
+grape_association,3,Sensitivity cohort: mean RNFL above 60 um,115,201,864,13,36,157

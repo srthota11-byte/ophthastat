@@ -1,0 +1,137 @@
+---
+title: "Development-only exploration"
+subtitle: "OphthaStat Phase 1. Descriptive results. No hypothesis is tested here."
+format:
+  gfm:
+    output-file: EXPLORATION_REPORT.md
+  html:
+    output-file: EXPLORATION_REPORT.html
+    embed-resources: true
+    toc: true
+execute:
+  echo: false
+  warning: false
+---
+
+```{r}
+library(knitr)
+read <- function(...) read.csv(file.path("..", "results", ...), check.names = FALSE)
+n <- function(x) format(as.numeric(x), big.mark = ",", trim = TRUE)
+who <- read("development", "characteristics.csv")
+dist <- read("development", "distributions.csv")
+grape <- read("development", "grape_structure.csv")
+parts <- read("partition_counts.csv")
+flow <- read("cohort_flow.csv")
+quality <- read("data_quality.csv")
+status <- read("development", "pointwise_status.csv")
+landmark <- read("development", "forecast_history.csv")
+available <- read("variable_availability.csv")
+options(knitr.kable.NA = "")
+cell <- function(d, m) d[d$source == m, ]
+part <- function(cohort, side, unit) n(parts[parts$cohort == cohort & parts$partition == side, unit])
+g <- function(group, unit) n(grape[grape$group == group, unit])
+```
+
+**What this covers.** UWHVF tables describe *development* patients only. Protected patients appear only inside counts. GRAPE has no protected part. LEI-SFD is **simulated** and is labelled so everywhere.
+
+**What this leaves out on purpose.** No rate of change was calculated. No predictor was compared with a later value.
+
+**Who the UWHVF patients are.** People who had visual field tests in one academic eye department. Their diagnosis is not recorded, so they are not described as glaucoma patients.
+
+## Main points
+
+- The UWHVF rate cohort has `r part("rate", "development", "eyes")` development eyes from `r part("rate", "development", "patients")` patients. Half of the eyes have four exams or fewer, about a year apart, so many single-eye trends will be imprecise.
+- In the forecast cohort, the median landmark has `r landmark$median[1]` earlier exams spanning `r sprintf("%.1f", landmark$median[2])` years.
+- GRAPE has a baseline RNFL value for `r g("Baseline RNFL recorded", "eyes")` of `r g("All eyes", "eyes")` eyes. In `r grape$eyes[grepl("floor", grape$group)]` of them the mean is 60 µm or less, where thickness can barely fall further and carries little information.
+- Some UWHVF people appear under two record numbers. They were linked before the split. See [Anomalies](#anomalies).
+
+## Sample sizes for the planned analyses
+
+```{r}
+kable(parts[, c("cohort", "partition", "patients", "eyes", "exams")], format.args = list(big.mark = ","), row.names = FALSE)
+```
+
+Cohorts overlap. A patient is on the same side in all of them.
+
+```{r}
+kable(read("cohort_overlap_eyes.csv"), caption = "Eyes shared between UWHVF cohorts, both sides", format.args = list(big.mark = ","))
+```
+
+## Cohort flow
+
+Counts left after each rule, both sides of the split together. What each rule removed is in `results/cohort_flow.csv`.
+
+```{r}
+#| results: asis
+for (name in unique(flow$cohort)) {
+  rows <- flow[flow$cohort == name, c("rule", "patients", "eyes", "exams", "exams_removed")]
+  title <- c(rate = "UWHVF rate", forecast = "UWHVF forecast (H1, H2)", risk = "UWHVF risk (H3)", grape_association = "GRAPE association (E1)")[[name]]
+  cat("\n\n**", title, "**\n\n", sep = "")
+  print(kable(rows, row.names = FALSE, format.args = list(big.mark = ","), col.names = c("Rule", "Patients", "Eyes", "Exams", "Exams removed")))
+}
+```
+
+## Characteristics
+
+```{r}
+tidy <- function(x) {
+  v <- suppressWarnings(as.numeric(x))
+  ifelse(is.na(x) | x == "", "", ifelse(is.na(v), x, ifelse(v == round(v), n(round(v)), sprintf("%.2f", v))))
+}
+shown <- who
+shown[-1] <- lapply(who[-1], tidy)
+shown$measure <- gsub("_", " ", shown$measure)
+kable(shown, align = "lrrrr")
+```
+
+Sex counts under 10 would be shown as "<10". For GRAPE the first field value is mean sensitivity, because the dataset has no mean deviation.
+
+![UWHVF rate cohort. Dashed lines mark medians.](../results/figures/uwhvf_rate_cohort.png)
+
+![GRAPE baseline and follow-up. Orange bars mark RNFL of 60 µm or less.](../results/figures/grape_baseline.png)
+
+## Clustering
+
+`r n(who[who$measure == "patients_with_both_eyes", 3])` of the `r part("rate", "development", "patients")` development patients in the rate cohort contribute both eyes, and `r n(who[who$measure == "patients_with_both_eyes", 4])` of 144 do in GRAPE. Eyes of one person are not independent, so models and intervals must work at the patient level.
+
+## Measurements by source
+
+```{r}
+kable(dist[, c("source", "measure", "n", "minimum", "q1", "median", "q3", "maximum")], digits = 1, format.args = list(big.mark = ","))
+```
+
+![Each source and metric shown separately.](../results/figures/metrics_by_source.png)
+
+UWHVF comes from a Humphrey 24-2 grid and reports mean total deviation. GRAPE comes from an Octopus G1 grid and reports only sensitivity. Their decibel scales and test points differ, so the code refuses to stack them. UWHVF mixes test strategies and does not say which was used for each exam, so that difference cannot be adjusted for.
+
+## Values at the measurement limit
+
+```{r}
+kable(status, digits = 1, format.args = list(big.mark = ","), col.names = c("Source", "Location values", "At the limit", "Missing", "At the limit (%)"))
+```
+
+These are stored as censored: the true sensitivity is at or below the lowest measurable value.
+
+## Baseline RNFL in GRAPE
+
+```{r}
+kable(grape, format.args = list(big.mark = ","))
+```
+
+## What each dataset records
+
+```{r}
+kable(available, format.args = list(big.mark = ","))
+```
+
+"Not collected" means the dataset never has the variable. It is never imputed. The LEI-SFD age has no stated visit, so no age per visit is derived.
+
+## Anomalies
+
+These counts cover whole datasets, because they check data integrity and describe no outcome.
+
+```{r}
+kable(quality, format.args = list(big.mark = ","))
+```
+
+Details are in the [data quality report](DATA_QUALITY_REPORT.md).

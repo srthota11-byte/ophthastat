@@ -1,0 +1,14 @@
+source,measure,n,minimum,q1,median,q3,maximum,mean,sd
+"UWHVF development, Humphrey 24-2",mtd_db,20072,-32.9102,-8.60784,-4.60365,-2.65481,18.1492,-6.65328,6.05187
+"UWHVF development, Humphrey 24-2",ms_db,20072,0,23.0199,27.0619,29.2353,49.4062,25.1262,6.1641
+"UWHVF development, Humphrey 24-2",psd_db,20072,0.83146,1.76376,2.58271,5.90002,16.3228,4.10489,3.10268
+"GRAPE, Octopus G1",ms_db,1115,1.44068,17.9915,22.5763,25.0508,29.678,20.748,5.81689
+"GRAPE, Octopus G1",iop_mmhg,1115,7,13.5,16.5,19.4,55,17.0702,5.26418
+"GRAPE, baseline only",cct_um,263,424,517,540,554.5,610,534.966,32.6088
+"GRAPE, baseline only",rnfl_mean_um,244,46,68,80,92,119,79.75,16.1184
+"GRAPE, baseline only",rnfl_superior_um,244,46,75.75,92,108,157,92.9836,23.0976
+"GRAPE, baseline only",rnfl_nasal_um,244,38,62,68,77,117,69.0738,11.6941
+"GRAPE, baseline only",rnfl_inferior_um,244,41,67.75,87,108.25,174,89.5328,26.3929
+"GRAPE, baseline only",rnfl_temporal_um,244,29,51,65,78,133,67.25,19.9388
+"SYNTHETIC LEI-SFD, reliable variant",mtd_db,1620,-21.75,-4.87019,-2.57692,-1.36538,1.03846,-4.05887,4.16869
+"SYNTHETIC LEI-SFD, reliable variant",ms_db,1620,7.78846,24.5337,26.8654,28.2692,31.0769,25.4673,4.33717

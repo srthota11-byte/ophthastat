@@ -1,0 +1,8 @@
+# The gate for protected outcomes. Phase 1 does not authorise any access.
+# Opening it needs the project owner's written approval, recorded in a commit.
+authorised: false
+authorised_by: null
+required_plan_tag: sap-v1.0
+required_run_tag: confirm-v1
+# All three must be frozen before any of them is evaluated (SAP section 9).
+frozen_specifications: {H1: null, H2: null, H3: null}

@@ -1,0 +1,9 @@
+{
+ "algorithm": "sha256-rank-person-v1",
+ "seed": 20261223,
+ "protected_fraction": 0.3,
+ "membership_sha256": "7cee8496f378ecd34dd71f2d2de55bc34ce51d2618e112968115359b6776637a",
+ "unit": "person",
+ "dataset": "uwhvf",
+ "input": "record numbers, and links between record numbers that share an exam"
+}

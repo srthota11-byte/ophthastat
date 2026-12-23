@@ -1,0 +1,132 @@
+# Pinned sources. A download whose size or SHA-256 differs from this file is rejected.
+# UWHVF's ready-made slope files are deliberately absent: they hold outcomes for
+# every patient, including the protected ones.
+datasets:
+  uwhvf:
+    title: "UWHVF: real-world Humphrey visual fields, University of Washington"
+    role: primary
+    is_synthetic: false
+    population: "People tested in one academic ophthalmology department. Diagnosis is not recorded."
+    source: https://github.com/uw-biomedical-ml/uwhvf
+    version: "Repository commit of 2022-01-03"
+    commit: 0c07384b1345aca702f503a959d8815ff0bfa17a
+    data_license: BSD-3-Clause
+    license_evidence: "datasheet.md, section Distribution, applies the 3-clause BSD licence to the dataset itself"
+    permitted_use: "Use, modification and redistribution with the copyright notice retained; no endorsement implied"
+    redistribution: "Permitted by the licence. Project policy is stricter: no patient-level rows in Git."
+    citation: "Montesano G, Chen A, Lu R, Lee CS, Lee AY. Transl Vis Sci Technol. 2022;11(1):2. doi:10.1167/tvst.11.1.1"
+    files:
+      - path: LICENSE
+        url: https://raw.githubusercontent.com/uw-biomedical-ml/uwhvf/0c07384b1345aca702f503a959d8815ff0bfa17a/LICENSE
+        bytes: 1524
+        sha256: 953113deef0b0fc10c89cf224e0743596677f5ff4c0a03b84ff12802ddab9d16
+      - path: README.md
+        url: https://raw.githubusercontent.com/uw-biomedical-ml/uwhvf/0c07384b1345aca702f503a959d8815ff0bfa17a/README.md
+        bytes: 4104
+        sha256: aad48a767d06cb8846ff381a3597298217ec6e2ad8164c90a62d28739dfa8bb8
+      - path: datasheet.md
+        url: https://raw.githubusercontent.com/uw-biomedical-ml/uwhvf/0c07384b1345aca702f503a959d8815ff0bfa17a/datasheet.md
+        bytes: 8602
+        sha256: 5e19f0b42c10449059edbd0d2b29258675c28a558dcb0b476ea6f0f6657f6f6f
+      - path: CSV/README.md
+        url: https://raw.githubusercontent.com/uw-biomedical-ml/uwhvf/0c07384b1345aca702f503a959d8815ff0bfa17a/CSV/README.md
+        bytes: 3697
+        sha256: 3adae60bb9e38df22e9dc34b5573d4eaa1f0dcb7a72d06c160fb4fd9ce33c67d
+      - path: CSV/Coord_242.csv
+        url: https://raw.githubusercontent.com/uw-biomedical-ml/uwhvf/0c07384b1345aca702f503a959d8815ff0bfa17a/CSV/Coord_242.csv
+        bytes: 600
+        sha256: 33a53a4383fd44367d9a840a3e3b48a27770be25c40aebfabe02dab0aff5b467
+      - path: CSV/VF_Data.csv
+        url: https://raw.githubusercontent.com/uw-biomedical-ml/uwhvf/0c07384b1345aca702f503a959d8815ff0bfa17a/CSV/VF_Data.csv
+        bytes: 33735723
+        sha256: 5b6999ca0ca229a93b1aacc44bbac7f68eb28962ace0aa9ef31e7fca28fb6b0e
+
+  grape:
+    title: "GRAPE clinical workbook"
+    role: secondary
+    is_synthetic: false
+    population: "People with open-angle or angle-closure glaucoma at one centre in China"
+    source: https://doi.org/10.6084/m9.figshare.c.6406319.v1
+    version: "figshare collection 6406319 version 1; article 23674350 version 1"
+    commit: null
+    data_license: CC0-1.0
+    license_evidence: "Licence field of the figshare article that holds the workbook"
+    permitted_use: "Unrestricted under CC0; the authors ask for citation"
+    redistribution: "Permitted by CC0. Project policy is stricter: no patient-level rows in Git."
+    citation: "Huang X, Kong X, Shen Z, et al. Sci Data. 2023;10:520. doi:10.1038/s41597-023-02424-4"
+    files:
+      - path: VF and clinical information.xlsx
+        url: https://ndownloader.figshare.com/files/41670009
+        bytes: 444929
+        sha256: 40dcce24b54974373a60950c45cff0b530c37d2655befe36a92103b8ecbd32ae
+
+  lei_sfd:
+    title: "Lions Eye Institute Structure-Function Dataset (SYNTHETIC)"
+    role: synthetic_verification
+    is_synthetic: true
+    population: "Simulated eye series seeded from real eyes"
+    source: https://github.com/Lions-Eye-Institute/LEI_SFD
+    version: "LEI_SFD1; repository commit of 2026-04-23"
+    commit: 65e41aad77ec352ef93ac317146ae7768889aa47
+    data_license: BSD-3-Clause
+    license_evidence: "datasheet.md, section Distribution, applies the 3-clause BSD licence to the dataset itself"
+    permitted_use: "Use, modification and redistribution with the copyright notice retained; no endorsement implied"
+    redistribution: "Permitted by the licence. Kept out of Git for consistency."
+    citation: "Turpin A, Muthusamy V, Raviselvan M, McKendrick AM. Transl Vis Sci Technol. 2026;15(2):28. doi:10.1167/tvst.15.2.28"
+    files:
+      - path: LICENSE
+        url: https://raw.githubusercontent.com/Lions-Eye-Institute/LEI_SFD/65e41aad77ec352ef93ac317146ae7768889aa47/LICENSE
+        bytes: 1506
+        sha256: c817880096cc8abf9a8accc99c96766efd7aea6156d6b73f1893bdc86434bbf1
+      - path: README.md
+        url: https://raw.githubusercontent.com/Lions-Eye-Institute/LEI_SFD/65e41aad77ec352ef93ac317146ae7768889aa47/README.md
+        bytes: 2691
+        sha256: 7c5b62e8d3325b04af6527feeacf5747b2d3ca4bef690bee23157bddb12cc916
+      - path: datasheet.md
+        url: https://raw.githubusercontent.com/Lions-Eye-Institute/LEI_SFD/65e41aad77ec352ef93ac317146ae7768889aa47/datasheet.md
+        bytes: 13554
+        sha256: cbca608148c0b4f0d3658ab7f1e08c07ca4824966be4b86a7d4836902e7c213a
+      - path: LEI_SFD1/generate.r
+        url: https://raw.githubusercontent.com/Lions-Eye-Institute/LEI_SFD/65e41aad77ec352ef93ac317146ae7768889aa47/LEI_SFD1/generate.r
+        bytes: 8051
+        sha256: a493e8d4e3684cbece41d2e078d96e31f79cf8099c7f29388b6acc5fb6c8e6c2
+      - path: LEI_SFD1/person.csv
+        url: https://raw.githubusercontent.com/Lions-Eye-Institute/LEI_SFD/65e41aad77ec352ef93ac317146ae7768889aa47/LEI_SFD1/person.csv
+        bytes: 6582
+        sha256: d331f18d8a0c53a7e8d874f0c2bd2d3c64042d5022c8a04826ac483e4b1730f6
+      - path: LEI_SFD1/true.csv
+        url: https://raw.githubusercontent.com/Lions-Eye-Institute/LEI_SFD/65e41aad77ec352ef93ac317146ae7768889aa47/LEI_SFD1/true.csv
+        bytes: 1868105
+        sha256: b7cc951ee8770a707243015cd874d302faaebc79eec4287e133341eae8439f89
+      - path: LEI_SFD1/reliable.csv
+        url: https://raw.githubusercontent.com/Lions-Eye-Institute/LEI_SFD/65e41aad77ec352ef93ac317146ae7768889aa47/LEI_SFD1/reliable.csv
+        bytes: 543726
+        sha256: 18c2a95f3410798928b6c89149da0c4cf29cce4253c45bd4cf0096065211b663
+      - path: LEI_SFD1/reliable_gve.csv
+        url: https://raw.githubusercontent.com/Lions-Eye-Institute/LEI_SFD/65e41aad77ec352ef93ac317146ae7768889aa47/LEI_SFD1/reliable_gve.csv
+        bytes: 543380
+        sha256: 976898544b6eee4f2c8cd1379310dfb3379c392398df8e86f731d02e4f5d6b0a
+      - path: LEI_SFD1/unreliable.csv
+        url: https://raw.githubusercontent.com/Lions-Eye-Institute/LEI_SFD/65e41aad77ec352ef93ac317146ae7768889aa47/LEI_SFD1/unreliable.csv
+        bytes: 538103
+        sha256: f0e64067e08e9737eaa96cb989ad6abc17a5cbf013d96874468367d8c3267931
+      - path: LEI_SFD1/unreliable_gve.csv
+        url: https://raw.githubusercontent.com/Lions-Eye-Institute/LEI_SFD/65e41aad77ec352ef93ac317146ae7768889aa47/LEI_SFD1/unreliable_gve.csv
+        bytes: 537761
+        sha256: d15322420dad23ef58f8211ea4b43bd4e59ef5b3c598aa8816787b9adf796591
+      - path: LEI_SFD1/stable_reliable.csv
+        url: https://raw.githubusercontent.com/Lions-Eye-Institute/LEI_SFD/65e41aad77ec352ef93ac317146ae7768889aa47/LEI_SFD1/stable_reliable.csv
+        bytes: 546371
+        sha256: 72f86f84b900634f120f8a89438fa4470d90dd913df23197bd83b833a6a020d6
+      - path: LEI_SFD1/stable_reliable_gve.csv
+        url: https://raw.githubusercontent.com/Lions-Eye-Institute/LEI_SFD/65e41aad77ec352ef93ac317146ae7768889aa47/LEI_SFD1/stable_reliable_gve.csv
+        bytes: 546007
+        sha256: cf094c69d3396c4cf02fbc140b7706ad5365853e8603acccf9ae1a4b019ac633
+      - path: LEI_SFD1/stable_unreliable.csv
+        url: https://raw.githubusercontent.com/Lions-Eye-Institute/LEI_SFD/65e41aad77ec352ef93ac317146ae7768889aa47/LEI_SFD1/stable_unreliable.csv
+        bytes: 541016
+        sha256: 8c6c5aa9f3b4381e0dd4b8094103dd84301e9a56f8b854901ff6d437b5cf45f2
+      - path: LEI_SFD1/stable_unreliable_gve.csv
+        url: https://raw.githubusercontent.com/Lions-Eye-Institute/LEI_SFD/65e41aad77ec352ef93ac317146ae7768889aa47/LEI_SFD1/stable_unreliable_gve.csv
+        bytes: 540564
+        sha256: be5c37673eff268f919ab038f55e20106d5a78365451f73b449798a6a18988c6

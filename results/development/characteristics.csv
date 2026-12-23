@@ -1,0 +1,26 @@
+measure,"UWHVF, all development exams","UWHVF, development rate cohort","GRAPE, all eyes","SYNTHETIC LEI-SFD, reliable variant"
+patients,2708,1423,144,114
+eyes,5193,2486,263,162
+exams,20072,12992,1115,1620
+patients_with_both_eyes,2485,1063,119,48
+sex_F,1102,605,69,59
+sex_M,961,526,75,55
+sex_other or not recorded,645,292,0,0
+age at first exam (years): median,63.9001,64.4244,42,
+age at first exam (years): q1,53.5462,54.5653,30,
+age at first exam (years): q3,72.3655,72.5695,54.25,
+visits per eye: median,3,4,4,10
+visits per eye: q1,2,3,3,10
+visits per eye: q3,5,6,5,10
+follow-up per eye (years): median,2.3819,4.1588,2.34307,4.5
+follow-up per eye (years): q1,1.0924,2.5681,1.74829,4.5
+follow-up per eye (years): q3,4.9446,7.05,3.295,4.5
+interval between visits (years): median,1.0349,1.0349,0.619982,0.5
+interval between visits (years): q1,0.8377,0.8679,0.515068,0.5
+interval between visits (years): q3,1.42505,1.37643,0.954061,0.5
+first mtd_db: median,-4.50115,-5.12558,,-2.25962
+first mtd_db: q1,-7.8375,-8.73971,,-4.07212
+first mtd_db: q3,-2.65,-3.3163,,-1.16346
+first ms_db: median,,,22.5593,
+first ms_db: q1,,,18.3983,
+first ms_db: q3,,,25.1271,

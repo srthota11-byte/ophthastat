@@ -1,0 +1,17 @@
+quantity,assumption,value
+E1: SE of slope difference (dB/year per 10 um RNFL),"residual SD 1.0 dB, true-slope SD 0.3 dB/year",0.023586
+E1: SE of slope difference (dB/year per 10 um RNFL),"residual SD 1.0 dB, true-slope SD 0.6 dB/year",0.0343271
+E1: SE of slope difference (dB/year per 10 um RNFL),"residual SD 1.5 dB, true-slope SD 0.3 dB/year",0.0307715
+E1: SE of slope difference (dB/year per 10 um RNFL),"residual SD 1.5 dB, true-slope SD 0.6 dB/year",0.0404741
+E1: SE of slope difference (dB/year per 10 um RNFL),"residual SD 2.0 dB, true-slope SD 0.3 dB/year",0.0383743
+E1: SE of slope difference (dB/year per 10 um RNFL),"residual SD 2.0 dB, true-slope SD 0.6 dB/year",0.0471373
+H1: 95% half-width of the MAE difference (dB),"323 protected patients, SD of patient-level loss difference 0.4 dB",0.0437867
+"H1: power for one comparison, true difference 0.10 dB","323 protected patients, SD of patient-level loss difference 0.4 dB",0.994126
+H1: the same at the first Holm step (0.05/3),"323 protected patients, SD of patient-level loss difference 0.4 dB",0.981193
+H1: 95% half-width of the MAE difference (dB),"323 protected patients, SD of patient-level loss difference 0.6 dB",0.0656801
+"H1: power for one comparison, true difference 0.10 dB","323 protected patients, SD of patient-level loss difference 0.6 dB",0.847662
+H1: the same at the first Holm step (0.05/3),"323 protected patients, SD of patient-level loss difference 0.6 dB",0.72175
+H1: 95% half-width of the MAE difference (dB),"323 protected patients, SD of patient-level loss difference 1.0 dB",0.109467
+"H1: power for one comparison, true difference 0.10 dB","323 protected patients, SD of patient-level loss difference 1.0 dB",0.43325
+H1: the same at the first Holm step (0.05/3),"323 protected patients, SD of patient-level loss difference 1.0 dB",0.272672
+Residual degrees of freedom to estimate a residual SD within 10%,"criterion iii of Riley 2019, independent observations",233

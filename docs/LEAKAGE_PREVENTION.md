@@ -1,0 +1,47 @@
+# Leakage prevention
+
+**No protected outcome has been opened.** The gate has never granted access. Rules are in sections 7 to 9 of the [analysis plan](STATISTICAL_ANALYSIS_PLAN.md).
+
+## Routes for leakage and what blocks them
+
+| Route | Control | Where | Test file |
+|---|---|---|---|
+| Patient on both sides | One assignment for all cohorts; a changed list stops the run by hash | `split.py` | `test_split_and_access.py` |
+| Same person under two numbers | Shared exams link the numbers before splitting | `linkage.py` | `test_split_and_access.py`, `test_pipeline.py` |
+| Eyes or visits separated | The unit of assignment is the person | `split.py` | `test_split_and_access.py` |
+| Protected rows read by habit | Stored in a separate folder. `load` has no option for them and checks every table it returns, in Python and R | `access.py`, `access.R` | `test_split_and_access.py`, `test-access.R` |
+| Protected outcomes opened early or twice | The gate below | `access.py` | `test_split_and_access.py` |
+| Future exam in the history | `ForecastTask.build` rejects anything after the landmark | `forecasting.py` | `test_forecasting.py` |
+| Target value reaching a model | The task has no field for it; extra columns are rejected | `forecasting.py` | `test_forecasting.py` |
+| Population parameters learned from the people predicted | Parameters carry their training patients; overlap is refused | `forecasting.py` | `test_forecasting.py` |
+| Predictor measured after the landmark | Each predictor has a time, checked against the landmark | `forecasting.py`, `cohorts.py` | `test_forecasting.py`, `test_cohorts.py` |
+| Baseline OCT treated as repeated | Separate table and `baseline_` names | `schema.py` | `test_readers_and_schema.py` |
+| Published labels or slopes used as inputs | Slope files are not downloaded; GRAPE labels sit in a private file no loader offers | `datasets.yaml`, `readers.py` | `test_acquire.py`, `test_readers_and_schema.py` |
+| Exploration seeing protected data | It uses only `load`. Deleting the protected folder leaves every output identical | `explore.py` | `test_pipeline.py` |
+
+The tests plant each fault and pass only if the code refuses it.
+
+## The gate
+
+`open_protected` grants access only if **all** of these hold:
+
+1. `config/protected_access.yaml` says `authorised: true` and names who approved it.
+2. H1, H2 and H3 each have a frozen specification commit in the current history.
+3. Access has never been granted before.
+4. The working tree is clean.
+5. Tag `sap-v1.0` exists, and tag `confirm-v1` is at the current commit.
+
+Every attempt is added to `governance/protected_access_log.jsonl`, whether granted or refused. That file does not exist yet, because nobody has tried on this project. Tests use throwaway repositories.
+
+## What touches protected rows in Phase 1
+
+Reading, validation, splitting and cohort building run on the whole dataset, because the rules must be the same on both sides. Those steps publish **counts only**: patients, eyes, exams and anomalies. They publish no distribution of a protected outcome.
+
+One exception came earlier. Before the split existed, structural checks printed the spread of PSD and the out-of-range MTD values for all exams. The plan discloses this.
+
+## Limits
+
+- The raw data are public, and the seed and rule are committed. Anyone could rebuild the split and read protected rows from the raw file. These controls stop accidents and leave a record. They do not stop intent.
+- Someone who edits the log or the code can defeat the gate. Git history is the only trace.
+- Some repeated people may be undetected (see the [data quality report](DATA_QUALITY_REPORT.md)).
+- Papers on UWHVF may have used patients who are protected here.

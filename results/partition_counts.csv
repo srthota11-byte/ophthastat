@@ -1,0 +1,9 @@
+cohort,partition,patients,eyes,exams
+rate,development,1423,2486,12992
+rate,protected,630,1107,5756
+forecast,development,752,1301,5275
+forecast,protected,323,556,2287
+risk,development,456,769,6395
+risk,protected,205,337,2822
+all exams,development,2708,5193,20072
+all exams,protected,1163,2235,8871

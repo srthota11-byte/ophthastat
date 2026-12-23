@@ -1,0 +1,28 @@
+dataset,variable,unit,observed,missing,status
+uwhvf,age_years,exam,28943,0,collected
+uwhvf,sex,exam,23414,5529,collected
+uwhvf,mtd_db,exam,28943,0,collected
+uwhvf,md_db,,0,0,not_collected
+uwhvf,ms_db,exam,28943,0,collected
+uwhvf,psd_db,exam,28943,0,collected
+uwhvf,iop_mmhg,,0,0,not_collected
+uwhvf,cct_um,,0,0,not_collected
+uwhvf,rnfl_mean_um,,0,0,not_collected
+grape,age_years,exam,1115,0,collected
+grape,sex,exam,1115,0,collected
+grape,mtd_db,,0,0,not_collected
+grape,md_db,,0,0,not_collected
+grape,ms_db,exam,1115,0,collected
+grape,psd_db,,0,0,not_collected
+grape,iop_mmhg,exam,1115,0,collected
+grape,cct_um,eye (baseline only),263,0,collected
+grape,rnfl_mean_um,eye (baseline only),244,19,collected
+lei_sfd,age_years,,0,0,not_collected
+lei_sfd,sex,exam,14580,0,collected
+lei_sfd,mtd_db,exam,14580,0,collected
+lei_sfd,md_db,,0,0,not_collected
+lei_sfd,ms_db,exam,14580,0,collected
+lei_sfd,psd_db,,0,0,not_collected
+lei_sfd,iop_mmhg,,0,0,not_collected
+lei_sfd,cct_um,,0,0,not_collected
+lei_sfd,rnfl_mean_um,,0,0,not_collected
