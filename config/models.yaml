@@ -1,0 +1,49 @@
+# Phase 2 model settings. docs/PHASE_2_SPECIFICATION.md gives the reasons.
+# Fixed in a commit before any model was fitted to real outcomes.
+specification: "2.0"
+sap_version: "1.0"
+
+training:
+  cohort: rate_exams            # every retained exam of eyes in the rate cohort, training patients only
+
+cross_validation:
+  folds: 10
+  repeats: 5                    # repeat 1 is the main result; 2 to 5 show stability
+  seed: 20261224
+
+tasks:
+  minimum_history_fields: [3, 4, 5]
+  truncated_history_fields: [3, 4, 5]   # last k exams, same eyes, landmark and target as minimum 5
+
+models:
+  M2: {degree: 1, ladder: false}
+  M3: {degree: 1, ladder: true}
+  M7: {degree: 2, ladder: true}
+
+# Tried in order. A step is taken only if a fit is singular or does not converge.
+ladder:
+  - {level: 0, name: full,                      patient: "1 + t",  eye: "1 + t"}
+  - {level: 1, name: no eye correlation,        patient: "1 + t",  eye: "1 + t || "}
+  - {level: 2, name: no patient correlation,    patient: "1 + t || ", eye: "1 + t || "}
+  - {level: 3, name: no eye slope,              patient: "1 + t || ", eye: "1"}
+eye_intercept_only: {level: 0, name: eye intercept only, patient: null, eye: "1"}
+
+fitting:
+  reml: true
+  optimisers: [bobyqa, nloptwrap]   # the second is used only if the first does not converge
+  singular_tolerance: 0.0001
+
+intervals: [0.5, 0.8, 0.95]
+bootstrap: {resamples: 10000, seed: 20261225}
+parameter_bootstrap: {resamples: 500, seed: 20261226}
+
+subgroups:
+  horizon_years: [1.0, 1.5, 2.0, 3.0]
+  baseline_mtd_db: [-40, -12, -6, -2]
+  followup_years: [1.0, 2.0, 3.0, 20.0]
+  minimum_patients: 20          # smaller groups are reported as too small, without estimates
+
+simulation:
+  replicates: 1000
+  seed: 20261227
+  new_patients: 100
