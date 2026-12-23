@@ -64,7 +64,7 @@ def acquire(project: Project, download=fetch) -> dict:
                     partial.unlink(missing_ok=True)
                 target.chmod(stat.S_IREAD | stat.S_IRGRP | stat.S_IROTH)
                 acquired[spec["path"]] = datetime.now(UTC).date().isoformat()
-                record_path.write_text(json.dumps(acquired, indent=1) + "\n", encoding="utf-8")
+                record_path.write_text(json.dumps(acquired, indent=1) + "\n", encoding="utf-8", newline="\n")
             verify(target, spec)
         manifest[name] = {k: v for k, v in dataset.items() if k != "files"} | {
             "files": [
@@ -73,7 +73,9 @@ def acquire(project: Project, download=fetch) -> dict:
             ]
         }
     project.results.mkdir(parents=True, exist_ok=True)
-    (project.results / "provenance.json").write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8")
+    (project.results / "provenance.json").write_text(
+        json.dumps(manifest, indent=1) + "\n", encoding="utf-8", newline="\n"
+    )
     return manifest
 
 

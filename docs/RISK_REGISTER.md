@@ -39,6 +39,6 @@ Updated 23 December 2026, at the end of Phase 1. L = likelihood and I = impact (
 | Blocker | Blocks | Does not block |
 |---|---|---|
 | No paired longitudinal OCT and VF | RQ2 in patients | Everything else |
-| No Mac or hosted runner available | macOS check, continuous integration | Phase 2 on Linux and Windows |
+| R and Quarto are not installed on the Windows desktop | R work and reports there | Phase 2 on Linux |
 
 No blocker prevents Phase 2 once it is authorised.

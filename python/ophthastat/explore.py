@@ -16,6 +16,8 @@ from .config import Project
 from .pipeline import write_csv
 
 SMALLEST_CELL = 10  # demographic counts below this are published as "<10"
+# Bundled with matplotlib, so figures do not depend on the fonts of the computer.
+plt.rcParams["font.family"] = "DejaVu Sans"
 BLUE, ORANGE, INK, MUTED = "#257de0", "#f47230", "#191919", "#666666"
 
 

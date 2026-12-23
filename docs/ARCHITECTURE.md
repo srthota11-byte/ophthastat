@@ -30,7 +30,7 @@ r/ophthastat/         R package: development data access now, models from Phase 
 scripts/              planning arithmetic
 report/               Quarto source
 tests/python/         pytest, with synthetic raw files made at test time
-.github/workflows/    checks on synthetic fixtures; runs only if hosted
+.github/workflows/    checks on synthetic fixtures
 results/              in Git: aggregates and figures only
 governance/           in Git: protected access log, created at the first attempt
 stan/                 from Phase 3
@@ -95,7 +95,7 @@ See [leakage prevention](LEAKAGE_PREVENTION.md). In short, the split hash is com
 
 Statistical tests use fixed seeds and tolerances set from Monte Carlo error. Quick tests run on every change. Slow simulation checks run on demand.
 
-**GitHub Actions** is configured but has never run, because the repository is local. If hosted, it runs Python and R quick tests and the end-to-end check on synthetic fixtures. It downloads no patient data.
+**GitHub Actions**, in the private repository, runs Python and R quick tests and the end-to-end check on synthetic fixtures. It downloads no patient data.
 
 ## 7. Reproducibility
 

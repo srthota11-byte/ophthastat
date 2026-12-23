@@ -170,7 +170,9 @@ def write_split_record(project: Project) -> None:
         "dataset": "uwhvf",
         "input": "record numbers, and links between record numbers that share an exam",
     }
-    (project.results / "split.json").write_text(json.dumps(record, indent=1) + "\n", encoding="utf-8")
+    (project.results / "split.json").write_text(
+        json.dumps(record, indent=1) + "\n", encoding="utf-8", newline="\n"
+    )
 
 
 def run(project: Project) -> None:

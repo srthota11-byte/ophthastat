@@ -4,25 +4,24 @@
 
 ## 1. Summary
 
-- The data foundation is built, and the analysis plan is frozen at version 1.0. A fresh copy of the repository downloaded the data again and reproduced every committed result file exactly on Linux.
+- The data foundation is built, and the analysis plan is frozen at version 1.0. A fresh copy of the repository downloaded the data again and reproduced every committed result file exactly on Linux. On Windows every number matched.
 - **UWHVF contains repeated people.** 42 record numbers share exams and appear to be 21 people. They were linked before the split. Otherwise some would have been in both sets.
 - The planned E1 analysis had an error, now corrected: a random intercept does not adjust for baseline sensitivity.
 - H1 may have too little power. This depends on a quantity that can only be estimated in Phase 2.
-- No outcome model was fitted. No protected outcome was opened. No confirmatory analysis was run. Nothing was published.
-- **Not finished:** the repository is not yet set up on the Windows desktop, Windows and macOS are untested, and two items need outside access (restoring the R lock file, running continuous integration). See section 13.
+- No outcome model was fitted. No protected outcome was opened. No confirmatory analysis was run. Nothing was made public.
+- **Not finished:** restoring R packages from the lock file is untested, and the R code and report have not been run on Windows. See section 13.
 
 ## 2. Repository and commits
 
-The verified repository is on Linux. A copy, with its full history, is in the project files as `ophthastat/` and as the single file `ophthastat-phase1.bundle`. **It is not yet a Git repository in the Downloads folder on the desktop.** File tools were refused permission to write Git's own folder there, so this waits for access to run Git on that computer.
+The working copy is the project folder in Downloads on the Windows desktop. It tracks a **private** GitHub repository, [srthota11-byte/ophthastat](https://github.com/srthota11-byte/ophthastat). The Phase 1 authorisation asked for a local repository only. The project owner approved the private one later the same day. Making it public needs separate approval.
 
 | Commit | Content |
 |---|---|
 | `f9cae17` | Phase 0 baseline |
 | `97f9c33` | Data foundation, tests, exploration |
 | `3eca4b5` | Analysis plan 1.0, tag `sap-v1.0` |
-| Later commits | This report and updated registers |
-
-There is no remote. Nothing was pushed.
+| `656bf0c` | This report and updated registers |
+| Later commits | Windows findings: fixed line endings and figure font, this update |
 
 ## 3. Sources and checksums
 
@@ -110,7 +109,11 @@ The plan is **not** externally preregistered.
 |---|---|---|---|---|---|
 | Linux, Python 3.13.18 | pytest | 108 | 108 | 0 | 0 |
 | Linux, R 4.6.2 | testthat checks | 7 | 7 | 0 | 0 |
-| Windows, macOS | All | Not run | | | |
+| Windows 11, Python 3.13.15 | pytest | 108 | 108 | 0 | 0 |
+| GitHub Actions: Linux, Windows, macOS | pytest, synthetic fixtures only | 105 each | 105 each | 0 | 0 |
+| GitHub Actions: Linux | testthat checks | 4 | 4 | 0 | 1 test that needs real data |
+
+These runs are of commit `656bf0c`. The two fixes made afterwards (line endings and figure font) came with one more test. That version passes all 109 tests on Linux.
 
 Three of the Python tests need the downloaded data. The others use synthetic files. Faults were planted on purpose: altered files, bad ages, swapped times, duplicate exams, wrong laterality, future exams, protected rows and more. All were refused.
 
@@ -133,9 +136,9 @@ Data steps take under a minute. The tests take about one more.
 | Platform | Status |
 |---|---|
 | Linux, 4 CPU cores | Verified, including a clean copy |
-| Windows | **Not verified.** Waiting for access to run commands on the desktop |
-| macOS | **Not verified.** No Mac was available |
-| Continuous integration | Written but never run, because it needs hosting |
+| Windows 11 desktop | Python verified on real data. All result tables matched the Linux ones. Two JSON files differed in line endings and three figures in font; both causes are fixed. **R and Quarto are not installed there, so the R code and the report were not run** |
+| macOS | Python verified on synthetic fixtures by GitHub Actions. Not run on real data or on the project's MacBook |
+| Continuous integration | Runs on every push to `main` and passes |
 | `renv.lock` | Written from the working R library. **Restoring from it is not tested**, because CRAN could not be reached |
 
 No GPU or paid service was used.
@@ -151,7 +154,7 @@ No GPU or paid service was used.
 
 ## 15. Acceptance criteria
 
-11 of 15 criteria are met. Four are not verified: Windows, macOS, the R lock file restore and continuous integration. The evidence for each is in [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md).
+14 of 15 criteria are met. The R lock file restore is not verified. The evidence for each is in [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md).
 
 ## 16. Recommended Phase 2 (**planned, not authorised**)
 

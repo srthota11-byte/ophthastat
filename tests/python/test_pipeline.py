@@ -27,6 +27,12 @@ def test_end_to_end_run_is_reproducible(built, tmp_path):
     assert digests(built.results) == digests(again.results)
 
 
+def test_results_have_the_same_line_endings_on_every_system(built):
+    for path in built.results.rglob("*"):
+        if path.suffix in {".csv", ".json"}:
+            assert b"\r" not in path.read_bytes(), path.name
+
+
 def test_wrong_counts_stop_the_run_before_anything_is_written(fresh):
     fresh.study["expected_counts"]["uwhvf"]["exams"] += 1
     with pytest.raises(pipeline.CountMismatchError):

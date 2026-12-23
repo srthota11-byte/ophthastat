@@ -1,6 +1,9 @@
-# Runs only if the repository is hosted. Uses synthetic fixtures and downloads no patient data.
+# Uses synthetic fixtures and downloads no patient data.
 name: checks
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
 permissions:
   contents: read
 jobs:

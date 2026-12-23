@@ -33,10 +33,10 @@ Updated 23 December 2026, at the end of Phase 1. A criterion is met only with th
 | 1.9 | No patient-level data are in Git history | **Met** | `test_no_data_files_are_tracked_by_git`; history scan in the [Phase 1 report](PHASE_1_REPORT.md) |
 | 1.10 | Protected outcomes are unopened | **Met** | `test_protected_data_are_closed_in_this_repository` |
 | 1.11 | Tests pass on Linux | **Met** | [Phase 1 report](PHASE_1_REPORT.md), section 11 |
-| 1.12 | Tests pass on Windows | **Not verified** | [Phase 1 report](PHASE_1_REPORT.md), section 13 |
-| 1.13 | Tests pass on macOS | **Not verified** | No Mac was available |
+| 1.12 | Tests pass on Windows | **Met** | [Phase 1 report](PHASE_1_REPORT.md), section 13 |
+| 1.13 | Tests pass on macOS | **Met** for synthetic fixtures; real-data run not done on a Mac | GitHub Actions, [Phase 1 report](PHASE_1_REPORT.md), section 11 |
 | 1.14 | `renv.lock` restores a working R library | **Not verified** | Written, but CRAN could not be reached to test a restore |
-| 1.15 | Continuous integration runs | **Not verified** | Written in `.github/workflows/`; needs hosting, which is not authorised |
+| 1.15 | Continuous integration runs | **Met** | `.github/workflows/checks.yml` passes on Linux, Windows and macOS |
 
 ## Phase 2
 
