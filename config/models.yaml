@@ -1,6 +1,6 @@
 # Phase 2 model settings. docs/PHASE_2_SPECIFICATION.md gives the reasons.
 # Fixed in a commit before any model was fitted to real outcomes.
-specification: "2.0"
+specification: "2.1"
 sap_version: "1.0"
 
 training:
@@ -47,3 +47,12 @@ simulation:
   replicates: 1000
   seed: 20261227
   new_patients: 100
+
+h1_power:
+  protected_patients: 323
+  true_gain_db: 0.10
+  alphas: {unadjusted: 0.05, holm_second_step: 0.025, holm_strictest_step: 0.0166666667}
+  trials: 20000
+  seed: 20261228
+
+visit_timing: {mtd_unit_db: 5.0}

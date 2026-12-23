@@ -31,3 +31,27 @@ jobs:
           working-directory: r/ophthastat
           extra-packages: any::pkgload
       - run: Rscript -e "pkgload::load_all('r/ophthastat'); testthat::test_dir('r/ophthastat/tests/testthat', load_package = 'none')"
+  # Restores the exact R versions of renv.lock, then runs all of Phase 2 on made-up data.
+  # Windows, because the locked versions exist there as binaries.
+  locked_r:
+    runs-on: windows-latest
+    env:
+      LOCK_SOURCE: https://packagemanager.posit.co/cran/2026-12-22
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: "4.6.2"
+      - name: Restore renv.lock
+        shell: Rscript {0}
+        run: |
+          install.packages("renv", repos = Sys.getenv("LOCK_SOURCE"))
+          renv::restore(lockfile = "renv.lock", library = Sys.getenv("R_LIBS_USER"), prompt = FALSE)
+          locked <- renv::lockfile_read("renv.lock")$Packages
+          found <- vapply(names(locked), function(p) as.character(packageVersion(p)), "")
+          wanted <- vapply(locked, function(p) as.character(package_version(p$Version)), "")
+          stopifnot(identical(unname(found), unname(wanted)))
+      - uses: astral-sh/setup-uv@v6
+      - run: Rscript -e "pkgload::load_all('r/ophthastat'); testthat::test_dir('r/ophthastat/tests/testthat', load_package = 'none')"
+      - run: uv sync --locked
+      - run: uv run pytest tests/python/test_phase2_run.py

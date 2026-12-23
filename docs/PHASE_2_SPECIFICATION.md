@@ -1,6 +1,6 @@
 # Phase 2 specification
 
-**Version 2.0, 23 December 2026.** Written and committed before any model was fitted to real outcomes. It fills in details that the [statistical analysis plan](STATISTICAL_ANALYSIS_PLAN.md) (SAP 1.0) leaves open. It changes nothing in the plan. Machine-readable values are in `config/models.yaml`.
+**Version 2.1, 23 December 2026.** Written and committed before any model was fitted to real outcomes. Version 2.1 adds sections 7 to 9 after the owner's addendum, also before any such fit. It fills in details that the [statistical analysis plan](STATISTICAL_ANALYSIS_PLAN.md) (SAP 1.0) leaves open. It changes nothing in the plan. Machine-readable values are in `config/models.yaml`.
 
 Everything here uses **development patients only**. Results are internal cross-validation results. They do not confirm or reject H1.
 
@@ -78,3 +78,33 @@ There are 1,000 replicates in each. The acceptance criterion (bias within 2 Mont
 Diagnostics describe the M3 fit on all development patients of the rate cohort. They may motivate checks already in the plan (R3, R4, M5, M7). They cannot add a confirmatory test.
 
 Three things are kept apart: **observed slopes** (least squares), **model slopes** (shrunken) and **true slopes** (synthetic data only). Real data can show how consistent slopes are, for example between odd and even exams. They cannot show the true rate of any person.
+
+## 7. H1 power
+
+From out-of-fold losses of the main task, for each patient: `D0 = L(M0) − L(M3)` and `D1 = L(M1) − L(M3)`.
+
+- SDs of `D0` and `D1` and their correlation, each with a 95% patient bootstrap interval.
+- Power of each comparison for a **true gain of 0.10 dB** at 323 patients, two-sided, at 0.05 and at Holm's strictest step, 0.05/3 (the step 0.05/2 is also shown).
+- **Joint power of H1**, meaning that both comparisons succeed. It is never replaced by the power of one comparison. Two simulations of 20,000 trials each:
+  1. pairs drawn from a bivariate normal with the estimated SDs and correlation;
+  2. patients resampled from the observed pairs after shifting both means to 0.10 dB, which keeps skewness and outliers.
+- Assumptions: protected patients resemble development patients; both true gains are exactly 0.10 dB; model parameters are fixed. Joint power with the gains estimated in cross-validation is shown separately and labelled optimistic.
+
+Nothing about the partition, significance level or threshold changes in response.
+
+## 8. Visit timing (first part of R3)
+
+**Question.** Is the wait until the next exam related to what was already seen?
+
+- **Rows:** exams from the second onwards of development eyes that pass the shared cleaning and baseline rules. The minimum-exam and follow-up rules are not applied, because they look ahead.
+- **Outcome 1:** log of the wait in years, for exams that have a next exam.
+- **Predictors, all known at the exam:** last MTD, change from the previous exam, log of the previous wait, exam number, age.
+- **Outcome 2:** whether any later exam is recorded. The data do not show when collection ended, so "no later exam" mixes leaving with the end of the records. It is descriptive only.
+- **Method:** least squares, with standard errors clustered by patient. Outcome 2 is on the probability scale.
+- **Reading:** ratios of waiting time per 5 dB. They are associations. They do not show that clinicians reacted to a field.
+
+If the interval for last MTD or last change excludes no association, visit timing is treated as possibly informative, M3 slopes are described as possibly biased by it, and weighting by inverse visit intensity is carried into R3 in Phase 7.
+
+## 9. Suspected repeated people (R5)
+
+The main analysis keeps one record number for each of the 21 suspected repeated people. The sensitivity analysis removes **all** 42 record numbers, from training and scoring, and repeats the main cross-validation. No further linkage is attempted. These are *suspected* repeats: the dataset's authors have not confirmed them. Counts of "patients" mean record numbers after this rule, not verified unique people.
