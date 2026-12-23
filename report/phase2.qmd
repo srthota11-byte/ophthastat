@@ -34,7 +34,7 @@ sim <- read("simulation_recovery"); base <- sim[sim$scenario == "base", ]
 spread <- read("h1_loss_differences"); power <- read("h1_power")
 links <- read("residual_links"); older <- read("cv_older_exams"); shape <- read("distribution_shapes")
 timing <- read("visit_timing_model"); wait <- timing[timing$outcome == "wait for next exam", ]; rownames(wait) <- wait$term
-slopes <- read("slope_reliability_observed"); halves <- read("slope_split_half"); shrink <- read("simulation_slope_shrinkage")
+slopes <- read("slope_reliability_observed"); halves <- read("slope_half_agreement"); shrink <- read("simulation_slope_shrinkage")
 size <- read("cohorts"); groups <- read("cv_subgroups")
 manifest <- jsonlite::read_json("../results/phase2/manifest.json")
 export <- jsonlite::read_json("../results/phase2/trial_simulation_parameters.json")

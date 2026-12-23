@@ -31,7 +31,7 @@ The repository is **private**: [srthota11-byte/ophthastat](https://github.com/sr
 | `5092eaa` | Residual checks added **after** the first results; code that made the committed results |
 | Later | Results, reports and registers |
 
-CI passed at `5092eaa` on all five jobs: Python on Linux, Windows and macOS, R on Linux, and R restored from the lock file on Windows. At `d54ed71` the Windows Python job failed, because its machine has R but not the packages. The tests that need R now run in the job that restores them. CI uses synthetic data only. The status of later commits is on the [Actions page](https://github.com/srthota11-byte/ophthastat/actions).
+CI passed at `5092eaa` on all five jobs: Python on Linux, Windows and macOS, R on Linux, and R restored from the lock file on Windows. At `d54ed71` the Windows Python job failed, because its machine has R but not the packages. The tests that need R now run in the job that restores them. The first results commit, `26a2e20`, failed one Python check because of a table's name (section 19). The table was renamed and the check was left as strict as before. CI uses synthetic data only. The status of later commits is on the [Actions page](https://github.com/srthota11-byte/ophthastat/actions).
 
 ## 4. R environment
 
@@ -209,7 +209,7 @@ During development several tests failed because of mistakes in the tests, which 
 
 Memory in use on the Linux machine peaked at 2.0 GB, of which 0.6 GB was in use at the quietest moment. No GPU or paid service was used.
 
-**Reproducibility.** A second full run on Linux matched every table and figure exactly. Afterwards, overlapping axis labels in one figure (`residual_diagnostics.png`) were fixed and it was redrawn from the same data. On Windows, the main tables match to at least five significant figures: forecast error, H1 spread, M3 parameters, residual links and visit timing.
+**Reproducibility.** A second full run on Linux matched every table and figure exactly. Afterwards, overlapping axis labels in one figure (`residual_diagnostics.png`) were fixed and it was redrawn from the same data. One table was renamed `slope_half_agreement.csv`, because the check that keeps the patient split list out of Git refuses any table with "split" in its name. On Windows, the main tables match to at least five significant figures: forecast error, H1 spread, M3 parameters, residual links and visit timing.
 
 ## 20. Deviations from the analysis plan
 

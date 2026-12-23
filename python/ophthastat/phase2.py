@@ -345,7 +345,7 @@ def full_tables(project: Project) -> None:
     effects, residuals = read(project, "r/effects"), read(project, "r/residuals")
     write_csv(reliability.design_reliability(fit), out / "slope_reliability_design.csv")
     write_csv(reliability.observed_reliability(exams, effects, fit), out / "slope_reliability_observed.csv")
-    write_csv(reliability.split_half(exams, settings["bootstrap"]["seed"]), out / "slope_split_half.csv")
+    write_csv(reliability.split_half(exams, settings["bootstrap"]["seed"]), out / "slope_half_agreement.csv")
     write_csv(reliability.residual_checks(residuals), out / "residual_checks.csv")
     write_csv(
         reliability.residual_links(exams, fit, settings["bootstrap"]["seed"]), out / "residual_links.csv"
