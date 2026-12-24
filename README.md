@@ -6,7 +6,7 @@ A computational study of visual field progression and clinical trial methodology
 2. **Baseline nerve fibre layer thickness** and later functional change, in a small glaucoma dataset.
 3. **Trial design and power** under explicitly hypothetical treatment effects.
 
-**Status: Phase 3, Bayesian longitudinal models, is complete and awaiting review ([report](docs/PHASE_3_REPORT.md)).** It came after the [initial integrated research report](docs/INITIAL_RESEARCH_REPORT.md) ([PDF](docs/INITIAL_RESEARCH_REPORT.pdf), [two-page brief](docs/RESEARCH_BRIEF.md)), which stays as it was accepted. Nothing here is peer reviewed. Forecasting results are internal cross-validation on development patients. No confirmatory hypothesis has been tested, and protected outcomes are unopened.
+**Status: Phase 5, predicting later progression from baseline data, is complete and awaiting review ([report](docs/PHASE_5_REPORT.md)).** All three confirmatory hypotheses are now frozen. Phases 3 and 5 came after the [initial integrated research report](docs/INITIAL_RESEARCH_REPORT.md) ([PDF](docs/INITIAL_RESEARCH_REPORT.pdf), [two-page brief](docs/RESEARCH_BRIEF.md)), which stays as it was accepted. Nothing here is peer reviewed. Forecasting results are internal cross-validation on development patients. No confirmatory hypothesis has been tested, and protected outcomes are unopened.
 
 **Baseline RNFL.** In 128 people with open-angle glaucoma, eyes with thinner RNFL at the first visit later lost visual field sensitivity faster, when eyes of equal baseline sensitivity are compared: 0.18 dB/year for each 10 µm (95% interval 0.06 to 0.31). Without that adjustment the interval includes zero. The result is suggestive only: it depends on the model, is imprecise, is unstable under the plan's rule, and is not causal. RNFL was measured once, so nothing here concerns repeated OCT. See the [Phase 4A report](docs/PHASE_4A_REPORT.md).
 
@@ -17,6 +17,8 @@ A computational study of visual field progression and clinical trial methodology
 > For research only. Not for clinical decisions, and not validated for regulatory use.
 
 **Bayesian models.** Progression rates in the UWHVF are skewed: a few eyes lose vision much faster than a normal curve allows. A model with skewed rates describes that better, yet it did not clearly improve forecasts in cross-validation: the gain is 0.003 dB on a distribution score (95% interval −0.009 to 0.017), against a planned threshold of 0.05. The average rate depends on the model: −0.14 dB/year with normal rates and −0.17 with skewed ones. A model with noise that depends on damage failed its simulation check and is not validated. See the [Phase 3 report](docs/PHASE_3_REPORT.md).
+
+**Risk stratification.** Age and the first two visual fields predict later progression only a little. The planned regression removes 3.8% of the squared error left by the average rate (95% interval 0.4 to 7.5%), and the plan calls 5% the smallest useful amount. It separates eyes with fast later decline from the others only weakly (AUROC 0.65, 0.56 to 0.73). In eyes with more damage at the start almost nothing is left. This is internal cross-validation, not a clinical tool. See the [Phase 5 report](docs/PHASE_5_REPORT.md).
 
 ## Data
 
@@ -51,6 +53,8 @@ uv run ophthastat phase4a      # baseline RNFL in GRAPE, about 3 hours; mostly s
 quarto render report/phase4a.qmd --output-dir ../docs
 uv run ophthastat phase3       # Bayesian models, about 11.5 hours; needs CmdStan 2.39.0 and a C++ compiler
 quarto render report/phase3.qmd --output-dir ../docs
+uv run ophthastat phase5       # risk stratification, about 40 minutes; mostly synthetic checks
+quarto render report/phase5.qmd --output-dir ../docs
 uv run ophthastat report       # numbers and figures of the integrated report, seconds
 quarto render report/integrated.qmd --output-dir ../docs    # also brief.qmd and portfolio.qmd
 uv run ophthastat report --check   # compares the finished documents with the result files
@@ -66,8 +70,10 @@ Full runs write to `results/` and need committed code. **Shortened runs** (`--sc
 | **[Initial research report](docs/INITIAL_RESEARCH_REPORT.md)** | All three parts together, with evidence types kept apart |
 | [Research brief](docs/RESEARCH_BRIEF.md), [portfolio summary](docs/PORTFOLIO_SUMMARY.md) | Short versions; resume and interview material |
 | [Audit of the initial report](docs/INITIAL_REPORT_AUDIT.md) | How its numbers and references were checked |
+| [Phase 5 report](docs/PHASE_5_REPORT.md) and [results](docs/PHASE_5_RESULTS.md) | Predicting later slopes from baseline: accuracy, calibration, limits |
+| [Phase 5 specification](docs/PHASE_5_SPECIFICATION.md), [frozen H1, H2 and H3](docs/FROZEN_HYPOTHESES.md) | Choices fixed before fitting; what the protected run will test |
 | [Phase 3 report](docs/PHASE_3_REPORT.md) and [results](docs/PHASE_3_RESULTS.md) | Bayesian models: calibration, slopes, forecasts, limits |
-| [Phase 3 specification](docs/PHASE_3_SPECIFICATION.md), [frozen H1 and H2](docs/FROZEN_HYPOTHESES.md) | Choices fixed before fitting; what the protected run will test |
+| [Phase 3 specification](docs/PHASE_3_SPECIFICATION.md) | Choices fixed before fitting |
 | [Phase 4A report](docs/PHASE_4A_REPORT.md) and [results](docs/PHASE_4A_RESULTS.md) | Baseline RNFL and later field change: estimates, checks, limits |
 | [Phase 4A specification](docs/PHASE_4A_SPECIFICATION.md) | Choices fixed before fitting, and what changed since |
 | [Phase 6A report](docs/PHASE_6A_REPORT.md) and [results](docs/PHASE_6A_RESULTS.md) | Trial simulator: validation, power, sample sizes, limits |

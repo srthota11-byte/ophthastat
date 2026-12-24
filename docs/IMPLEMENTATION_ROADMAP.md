@@ -1,6 +1,6 @@
 # Implementation roadmap
 
-Updated 24 December 2026, with Phase 3. **A phase starts only after the project owner authorises it.** Pass and fail conditions are in [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md).
+Updated 24 December 2026, with Phase 5. **A phase starts only after the project owner authorises it.** Pass and fail conditions are in [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md).
 
 ## Order of work
 
@@ -12,9 +12,9 @@ Updated 24 December 2026, with Phase 3. **A phase starts only after the project 
 | 4 | 6A | Core trial simulator and its validation | Conditionally accepted; completion commit `1269633`, CI passed |
 | 5 | 4A | GRAPE baseline RNFL association | Conditionally accepted; completion commit `5701381`, CI passed |
 | 6 | Report 1 | Initial research report | Accepted at documentation-review level, 24 December 2026; completion commit `c3c1844`, CI passed. Kept unchanged as a milestone |
-| 7 | 3 | Bayesian hierarchical models | Done, awaiting review: [report](PHASE_3_REPORT.md) |
-| 8 | 4B | Joint model on **synthetic** data | Not authorised |
-| 9 | 5 | Risk stratification | Not authorised |
+| 7 | 3 | Bayesian hierarchical models | Conditionally accepted at documentation-review level, 24 December 2026; completion commit `bdddcec`, CI passed |
+| 8 | 5 | Risk stratification | Done, awaiting review: [report](PHASE_5_REPORT.md). Moved ahead of 4B by the owner |
+| 9 | 4B | Joint model on **synthetic** data | Not authorised |
 | 10 | Confirm | One protected run for H1, H2 and H3 | Not authorised |
 | 11 | 6B | Enrichment and advanced simulations | Not authorised |
 | 12 | 7 | Robustness | Not authorised |
@@ -24,7 +24,7 @@ Updated 24 December 2026, with Phase 3. **A phase starts only after the project 
 **Two consequences of this order**
 
 - **The initial report has no confirmatory results.** It can show development cross-validation, the GRAPE estimate and validated simulations, each labelled. This keeps the protected test valid even if an application deadline comes first.
-- **The protected run is its own step after Phase 5,** because all three specifications must be frozen first. The owner's order did not list it separately. It could also wait until after Phase 6B.
+- **The protected run is its own step after Phase 5,** because all three specifications must be frozen first. They now are. Its command and rehearsal do not exist yet. The owner's order did not list it separately. It could also wait until after Phase 6B.
 
 ## Phase 2: frequentist models
 
@@ -62,10 +62,12 @@ Recorded at the owner's request. Phase 3 has studied F1 to F4 in part. **The oth
 | F6 | RNFL measurement error | One RNFL value per eye, treated as exact | 3 or 7 |
 | F7 | Bootstrap intervals that cover too rarely | 92% to 93% in place of 95% for the primary RNFL estimate | 3 or 7 |
 | F8 | Synthetic joint structural-functional modelling | No open data with repeated OCT and fields | 4B |
-| F9 | Patient enrichment | Depends on how well fast progressors can be recognised | 5, 6B |
+| F9 | Patient enrichment | Depends on how well fast progressors can be recognised. Phase 5: poorly (R² 0.04, AUROC 0.65), and hardly at all in eyes with more damage | 6B |
 | F10 | Informative dropout, and dropout that differs between arms | The mixed model is biased by the first; the second was not simulated | 6B, 7 |
 | F11 | Multiplicity when only one of two endpoints responds | Not validated under a partial null | 6B |
 | F12 | Nonlinear progression with clustered schedules | Clustering was tested with straight decline only | 6B |
+| F14 | Predictors that H3 lacks | Eye pressure, corneal thickness, OCT and treatment are not in the UWHVF | Needs other data |
+| F15 | Coefficient intervals when noise grows with damage | Too narrow for MTD and PSD in simulation; predictions are unaffected | 7 |
 | F13 | Protected confirmatory testing | One run, only after all three specifications are frozen | Protected run |
 
 ## Initial research report
@@ -75,8 +77,8 @@ Recorded at the owner's request. Phase 3 has studied F1 to F4 in part. **The oth
 
 ## Phase 3: Bayesian models
 
-- **Done, awaiting review.** See the [report](PHASE_3_REPORT.md). M3 and M4 converged and passed calibration in simulation. M5 is not validated, M6 failed its feasibility test, and GRAPE was completed.
-- **H1 and H2 are frozen** at commit `9e72e4d`. H3 is not, so the protected run cannot start.
+- **Done, conditionally accepted.** See the [report](PHASE_3_REPORT.md). M3 and M4 converged and passed calibration in simulation. M5 is not validated, M6 failed its feasibility test, and GRAPE was completed.
+- **H1 and H2 are frozen** at commit `9e72e4d`. H3 followed in Phase 5.
 
 ## Phase 4B: synthetic joint model
 
@@ -86,9 +88,8 @@ Recorded at the owner's request. Phase 3 has studied F1 to F4 in part. **The oth
 
 ## Phase 5: risk stratification
 
-- **Work:** H3 model on development patients; calibration and decision curves; one boosting benchmark. **Freeze** H3.
-- **Tests:** no predictor postdates the landmark; performance falls to chance when outcomes are shuffled.
-- **Limitations:** noisy outcomes; predictors limited to age and field.
+- **Done, awaiting review.** See the [report](PHASE_5_REPORT.md). Baseline age, MTD and PSD predict later slopes a little (R² 0.038, 0.004 to 0.075; useful from 0.05).
+- **H3 is frozen** at commit `2439229`, unchanged from the plan.
 
 ## Protected run
 

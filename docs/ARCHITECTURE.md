@@ -1,6 +1,6 @@
 # Architecture
 
-Updated 24 December 2026, with Phase 3. The data foundation, frequentist and Bayesian models, scoring, core trial simulator and baseline RNFL analysis exist.
+Updated 24 December 2026, with Phase 5. The data foundation, frequentist and Bayesian models, scoring, core trial simulator, baseline RNFL analysis and risk models exist.
 
 ## 1. Decisions
 
@@ -11,11 +11,11 @@ Updated 24 December 2026, with Phase 3. The data foundation, frequentist and Bay
 | R | Mixed models, Bayesian models, report | `lme4` and Stan are the most mature free tools for nested random effects |
 | Hand-over between languages | Parquet files with a written schema | Each side runs and is tested alone. No `rpy2` or `reticulate` |
 | Bayesian engine | Stan programs run by `cmdstanr`, CmdStan 2.39.0 | One engine to validate. The plan named `brms`; the models here need code of their own (skewed slopes, effects integrated out), so `brms` is not used |
-| Workflow | One command, `ophthastat`, with steps `acquire`, `build`, `explore`, `all`, `phase2`, `phase6a`, `phase4a`, `phase3` or `report` | Works on Windows and macOS. `make` is not standard on Windows |
+| Workflow | One command, `ophthastat`, with steps `acquire`, `build`, `explore`, `all`, `phase2`, `phase6a`, `phase4a`, `phase3`, `phase5` or `report` | Works on Windows and macOS. `make` is not standard on Windows |
 | Report | Quarto | Runs both languages and builds HTML and PDF |
 | Dashboard | Deferred | Phase 8 only; static Quarto pages may be enough |
 
-**Left out unless a need appears:** PyMC and ArviZ, XGBoost, Plotly, Streamlit, Docker, workflow servers, databases and cloud storage. scikit-learn may supply the one boosting benchmark.
+**Left out unless a need appears:** PyMC and ArviZ, XGBoost, Plotly, Streamlit, Docker, workflow servers, databases and cloud storage. scikit-learn supplies the one boosting benchmark (Phase 5).
 
 ## 2. Repository structure
 
@@ -33,12 +33,15 @@ python/ophthastat/    config, acquire, schema, readers, linkage, split, access,
                       Phase 4A: biomarker_inputs, biomarker_precision, phase4a,
                       phase4a_figures;
                       Phase 3: mixture, phase3, phase3_tables, phase3_figures;
+                      Phase 5: risk_inputs, risk_synthetic, risk_benchmarks,
+                      risk_scoring, phase5, phase5_tables, phase5_figures;
                       Report: evidence, report_figures
 r/ophthastat/         R package: development data access, models, forecasts, folds
 r/phase2.R            fits and forecasts, called by the Python command
 r/phase6a.R           lme4 reference fits that check the Python mixed model
 r/phase4a.R           synthetic validation, then GRAPE models, bootstrap and imputation
 r/phase3.R            every Stan run: simulation checks, fits, folds, prior sensitivity
+r/phase5.R            H3 and MTD-only mixed regressions, for every fold and shuffle
 scripts/              planning arithmetic
 report/               Quarto source
 tests/python/         pytest, with synthetic raw files made at test time

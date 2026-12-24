@@ -63,3 +63,11 @@ This phase estimates associations and makes no predictions, so there is no train
 - **The code refuses to fit GRAPE outcomes** until the chosen estimator has passed that validation.
 - **Patients are resampled whole.** Both eyes and all visits stay together, and each copy counts as a new patient.
 - **Imputation uses later outcomes on purpose.** It must match the analysis model, or it would pull the association toward zero. It would be leakage in a forecasting study.
+
+## Phase 5
+
+- **Predictors end at the landmark.** The later slope uses only exams after it. Code refuses other predictors, later measurements, and any precomputed slope.
+- **Held-out outcomes are blanked** before a model sees the data, and `predict_risk` refuses patients it was trained on.
+- **Everything learned comes from training patients:** comparator, prevalence, scaling, cut-offs, and tuning by inner folds of patients.
+- **Shuffled outcomes** went through the same code 1,000 times (100 for the benchmarks) and gave no gain.
+- **Real outcomes stayed locked** until the synthetic validation had passed.

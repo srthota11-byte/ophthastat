@@ -47,6 +47,11 @@ Updated 24 December 2026, with Phase 3. L = likelihood and I = impact (H high, M
 | S26 | Better-fitting skewed slopes are read as better forecasts | M | H | Both results stated together: `λ` is clearly above zero, and the forecast gain is 0.003 dB (−0.009 to 0.017) | "M4 is better" without saying at what |
 | S27 | The mean slope is quoted without its model | M | M | M3 gives −0.140 and M4 −0.169 dB/year; show both | One value quoted alone |
 | S28 | H2 is likely to end without a finding | H | M | Said before the run: power is above 99% for a 0.05 dB gain and about 5% for the gain seen | A null result read as proof that slopes are normal |
+| S29 | H3 is read as a useful prediction because its interval excludes zero | M | H | R² and the 0.05 threshold stated together; no accuracy figure without the prevalence | "Predicts progression" without a size |
+| S30 | The protected test of H3 misses a small real effect | **H**: power is 17% to 31% at the development gain | M | Said before the run; R² reported with its interval whatever the p-value | "Baseline data do not matter" after a null result |
+| S31 | Boosting replaces H3 because it scored higher | L | H | H3 frozen as planned; the difference includes zero; a test guards the frozen files | A change in a frozen file |
+| S32 | Phase 6B assumes good selection | M | H | Export holds the accuracy found; −4 dB subgroup shows almost none | An enrichment gain without a no-prediction case |
+| P7 | GitHub checks do not start (billing or spending limit) | **Happened** through Phase 5 | M | Same tests run locally on Linux; rerun when the limit allows | Windows or macOS claimed as tested |
 | S25 | A resume or brief is read as clinical or confirmatory evidence | M | H | Evidence labels; a "not to be claimed" list; evidence table | "Validated" or "predicts" in an application |
 
 ## Blockers

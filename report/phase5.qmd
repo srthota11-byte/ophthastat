@@ -1,0 +1,242 @@
+---
+title: "Can baseline age and visual field predict later progression?"
+subtitle: "OphthaStat Phase 5 (H3). Internal cross-validation on development patients. Not confirmatory and not clinically validated."
+format:
+  gfm:
+    output-file: PHASE_5_RESULTS.md
+  html:
+    output-file: PHASE_5_RESULTS.html
+    embed-resources: true
+    toc: true
+execute:
+  echo: false
+  warning: false
+---
+
+```{r}
+library(knitr)
+options(knitr.kable.NA = "")
+read <- function(name) read.csv(file.path("..", "results", "phase5", paste0(name, ".csv")), check.names = FALSE, na.strings = "")
+f <- function(x, d = 3) ifelse(is.na(x), "", formatC(as.numeric(x), format = "f", digits = d))
+s <- function(x, d = 3) ifelse(is.na(x), "", formatC(as.numeric(x), format = "f", digits = d, flag = "+"))
+n <- function(x) ifelse(is.na(x), "", format(as.numeric(x), big.mark = ",", trim = TRUE, scientific = FALSE))
+pct <- function(x, d = 1) ifelse(is.na(x), "", paste0(f(100 * as.numeric(x), d), "%"))
+yes <- function(x) toupper(as.character(x)) == "TRUE"
+show <- function(d, ...) asis_output(paste0("\n\n", paste(kable(d, row.names = FALSE, format = "pipe", ...), collapse = "\n"), "\n\n"))
+model <- c(training_mean = "Training mean (comparator)", training_mean_of_eyes = "Mean over eyes", training_prevalence = "Training prevalence (comparator)", H3 = "**H3 regression**", severity_only = "MTD only", ridge = "Ridge with curves", boosting = "Gradient boosting", logistic = "Logistic, three predictors", logistic_severity = "Logistic, MTD only")
+slope_models <- c("H3", "severity_only", "ridge", "boosting"); risk_models <- c(slope_models, "logistic", "logistic_severity")
+pick <- function(d, ...) { w <- list(...); for (k in names(w)) d <- d[!is.na(d[[k]]) & d[[k]] == w[[k]], ]; d }
+est <- function(d, digits = 3, show = f) if (nrow(d) == 0 || is.na(d$estimate[1])) "" else paste0(show(d$estimate[1], digits), " (", show(d$low[1], digits), " to ", show(d$high[1], digits), ")")
+across <- function(d, models, measures, show = f, digits = 3) { out <- data.frame(Model = unname(model[models]), check.names = FALSE); for (m in names(measures)) out[[m]] <- vapply(models, function(k) est(pick(d, model = k, measure = measures[[m]]), digits, show), ""); out }
+perf <- read("performance"); cls <- read("classification"); thr <- read("thresholds"); rec <- read("synthetic_recovery"); syn <- read("synthetic_performance"); noise <- read("synthetic_noise"); bench <- read("synthetic_benchmarks")
+sens <- read("sensitivity"); sub <- read("subgroups"); neg <- read("negative_controls"); sel <- read("selection"); rel <- read("reliability"); lab <- read("label_stability"); halves <- read("halves"); outcome <- read("outcome_summary"); coef <- read("coefficients"); power <- read("power")
+gate <- jsonlite::read_json("../results/phase5/validation_gate.json"); manifest <- jsonlite::read_json("../results/phase5/manifest.json")
+scenario <- c(no_signal = "No signal", no_signal_similar_eyes = "No signal, eyes alike", no_signal_rare_fast = "No signal, rare fast progression", no_signal_noise_grows = "No signal, noise grows with damage", no_signal_informative_visits = "No signal, visits follow change", weak = "Weak (5%)", moderate = "Moderate (15%)", strong = "Strong (40%)", rare_fast = "Moderate, rare fast progression", noise_grows = "Moderate, noise grows with damage", informative_visits = "Moderate, visits follow change", low_noise = "Moderate, low noise", curved = "Moderate but curved")
+```
+
+> **What this is.** A regression that predicts how fast an eye's visual field will change later, from age and the first two fields, in people seen at one clinic under **unrecorded care**. Prognostic research only. H3 is neither confirmed nor rejected here; that needs the protected run.
+
+Intervals are 95% intervals from `r n(10000)` resamples of whole patients. Every score counts patients equally. **R²** is the share of squared error removed, compared with predicting the training mean for everyone; the plan calls 0.05 the smallest useful value.
+
+## Main result
+
+![](../results/phase5/figures/performance.png)
+
+```{r}
+show(across(perf, slope_models, c(`Out-of-sample R²` = "r2", `Gain in MSE, (dB/year)²` = "gain"), s), align = "lrr")
+show(across(perf, c("training_mean", slope_models), c(MSE = "mse", RMSE = "rmse", MAE = "mae", `Bias (predicted − observed)` = "bias")), align = "lrrrr")
+```
+
+**Is H3 better than the others?** R² of H3 minus R² of each, on the same eyes:
+
+```{r}
+show(across(perf, slope_models[-1], c(`H3 minus this model` = "r2_of_H3_minus_this"), s), align = "lr")
+```
+
+**Five fold assignments** (R² of each; the first is the main result):
+
+```{r}
+r <- read("repeats"); r <- r[r$model %in% slope_models, ]
+w <- do.call(rbind, lapply(slope_models, function(m) { d <- r[r$model == m, ]; d <- d[order(d$run), ]; as.data.frame(t(c(Model = unname(model[m]), stats::setNames(s(d$r2), paste("Folds", seq_len(nrow(d)))))))}))
+show(w, align = "lrrrrr")
+```
+
+## Calibration of the predicted slope
+
+```{r}
+show(across(perf, slope_models, c(`Calibration intercept` = "calibration_intercept", `Calibration slope (ideal 1)` = "calibration_slope"), s, 2), align = "lrr")
+```
+
+![](../results/phase5/figures/calibration.png)
+
+**Prediction intervals.** Share of eyes inside, and width in dB/year:
+
+```{r}
+show(across(perf, slope_models, c(`50% interval` = "coverage50", `80%` = "coverage80", `95%` = "coverage95", `Width of 95%` = "width95"), f, 3), align = "lrrrr")
+```
+
+## The model
+
+`later slope = intercept + age + MTD + PSD + patient effect + error`, fitted to all 456 development patients. Units: 10 years (from 60), 5 dB of MTD (from −6), 3 dB of PSD (from 4).
+
+```{r}
+d <- coef[coef$analysis == "main" & coef$model == "H3", ]
+show(data.frame(Term = d$term, Estimate = s(d$estimate), SE = f(d$se), `95% interval` = ifelse(is.na(d$low), "", paste0(s(d$low), " to ", s(d$high))), `Range over folds` = paste0(s(d$fold_minimum), " to ", s(d$fold_maximum)), check.names = FALSE), align = "lrrrr")
+d <- read("convergence"); show(data.frame(Data = c(development = "Development, all analyses", shuffled_outcomes = "Shuffled outcomes")[d$data], Model = unname(model[d$model]), Fits = n(d$fits), `Second optimiser` = d$second_optimiser, `Not converged` = d$not_converged, `Patient variance zero` = d$patient_variance_zero, check.names = FALSE), align = "llrrrr")
+```
+
+These are associations under unrecorded care. None shows what would happen if a predictor changed.
+
+## The outcome
+
+```{r}
+v <- outcome$value; show(data.frame(Quantity = outcome$quantity, Value = vapply(v, function(x) if (x == round(x)) n(x) else f(x, 3), "")), align = "lr")
+```
+
+SD, kurtosis and percentiles count eyes equally.
+
+## Fast progression (secondary)
+
+An eye counts as fast when its observed later slope is below −1.0 dB/year. The label is as noisy as the slope.
+
+```{r}
+show(across(cls, risk_models, c(AUROC = "auroc", `Average precision` = "average_precision", `Brier score` = "brier", `Brier gain over prevalence` = "brier_gain")), align = "lrrrr")
+show(across(cls, risk_models, c(`Calibration intercept (ideal 0)` = "calibration_intercept", `Calibration slope (ideal 1)` = "calibration_slope"), s, 2), align = "lrr")
+```
+
+Prevalence, patients counted equally: `r est(pick(cls, model = "H3", measure = "prevalence"))`; this is also the average precision of a useless rule. Brier score of the training prevalence: `r est(pick(cls, model = "training_prevalence", measure = "brier"), 4)`.
+
+```{r}
+rules <- unique(thr$rule)
+rows <- do.call(rbind, lapply(c("H3", "logistic", "boosting"), function(m) do.call(rbind, lapply(rules, function(r) { d <- pick(thr, model = m, rule = r); as.data.frame(as.list(c(Model = unname(model[m]), Rule = r, vapply(c(Flagged = "flagged", Sensitivity = "sensitivity", Specificity = "specificity", PPV = "ppv", NPV = "npv"), function(k) { e <- pick(d, measure = k); if (is.na(e$estimate)) "" else paste0(pct(e$estimate, 0), " (", pct(e$low, 0), " to ", pct(e$high, 0), ")") }, ""))), check.names = FALSE) }))))
+show(rows, align = "llrrrrr")
+```
+
+"Riskiest quarter" uses a cut-off from training patients. PPV: share of flagged eyes that were fast. NPV: share of the others that were not. An interval of "100% to 100%" only means that no fast eye was missed among very few unflagged ones; it is not certainty.
+
+## Decision curve (exploratory)
+
+![](../results/phase5/figures/decision_curve.png)
+
+```{r}
+d <- read("decision_curve"); at <- c(0.05, 0.1, 0.15, 0.2, 0.3)
+show(data.frame(`Threshold risk` = pct(at, 0), `Flag everyone` = vapply(at, function(t) est(d[d$model == "H3" & abs(d$threshold - t) < 1e-6 & d$measure == "flag_all", ], 4, s), ""), `H3` = vapply(at, function(t) est(d[d$model == "H3" & abs(d$threshold - t) < 1e-6 & d$measure == "model", ], 4, s), ""), `H3 minus the better default` = vapply(at, function(t) est(d[d$model == "H3" & abs(d$threshold - t) < 1e-6 & d$measure == "gain_over_best_default", ], 4, s), ""), check.names = FALSE), align = "rrrr")
+```
+
+Action: flag an eye as likely to progress fast, for example for closer follow-up or trial screening. No agreed threshold or cost is known to us, and the target is a noisy label. **This supports no clinical recommendation.**
+
+## Negative control
+
+Whole patients swapped outcomes, and everything was run again, tuning included.
+
+![](../results/phase5/figures/negative_controls.png)
+
+```{r}
+d <- neg[neg$measure != "brier_gain", ]
+show(data.frame(Model = unname(model[d$model]), Measure = c(r2 = "R²", auroc = "AUROC")[d$measure], Shuffles = n(d$shuffles), Mean = f(d$mean, 4), `Monte Carlo SE` = f(d$mcse, 4), `Middle 95%` = paste0(f(d$low), " to ", f(d$high)), `No gain from chance` = ifelse(yes(d$passed), "passed", "**failed**"), `Real outcomes` = f(d$real_outcomes), `Shuffles at or above real` = pct(d$share_of_shuffles_at_or_above_real), check.names = FALSE), align = "llrrrrrrr")
+```
+
+A little below zero (R²) and below 0.5 (AUROC) is expected: when a fold holds high values, its training mean is low.
+
+## Synthetic validation
+
+Made-up patients with known effects, on visit patterns like the cohort's. **Gate: `r if (yes(gate$passed)) "passed" else "failed"`**, before any real outcome was used.
+
+![](../results/phase5/figures/synthetic.png)
+
+```{r}
+d <- rec[rec$scenario %in% c("no_signal", "weak", "moderate", "strong", "noise_grows", "informative_visits", "rare_fast"), ]
+show(data.frame(Scenario = scenario[d$scenario], Term = d$coefficient, `Data sets` = n(d$data_sets), Truth = s(d$truth), Bias = s(d$bias, 4), `Bias / Monte Carlo SE` = s(d$bias_in_mcse, 1), `Empirical SE` = f(d$empirical_se), `Model SE` = f(d$mean_model_se), Coverage = pct(d$coverage), check.names = FALSE), align = "llrrrrrrr")
+d <- syn[syn$model == "H3", ]; a <- d[d$patients == "train", ]; b <- d[d$patients == "new", ]; b <- b[match(a$scenario, b$scenario), ]
+show(data.frame(Scenario = scenario[a$scenario], `R², cross-validated` = s(a$r2), `R², 205 new patients` = s(b$r2), `AUROC, cross-validated` = f(a$auroc), `Plan's test significant in new patients` = pct(b$rejected), `95% interval coverage` = pct(b$coverage95), `Patient variance zero` = pct(a$singular_fits), check.names = FALSE), align = "lrrrrrr")
+```
+
+**Benchmarks**, on fewer data sets:
+
+```{r}
+d <- bench[bench$model %in% c("H3", "ridge", "boosting", "logistic"), ]
+show(data.frame(Scenario = scenario[d$scenario], Model = unname(model[d$model]), `Data sets` = d$data_sets, `R²` = ifelse(is.na(d$r2), "", paste0(s(d$r2), " ± ", f(1.96 * d$r2_mcse))), AUROC = paste0(f(d$auroc), " ± ", f(1.96 * d$auroc_mcse)), check.names = FALSE), align = "llrrr")
+```
+
+**What the noise of the outcome does**, where the truth is known:
+
+```{r}
+show(data.frame(Scenario = scenario[noise$scenario], `R² if true slopes were known` = f(noise$r2_true_slope_known, 2), `R² if true effects were known` = f(noise$r2_true_effect_known), `R² of H3` = s(noise$r2_H3), `R² of H3 against true slopes` = s(noise$r2_H3_against_true_slope), `Observed fast` = pct(noise$observed_fast), `Truly fast` = pct(noise$truly_fast), `Observed fast that truly are` = pct(noise$observed_fast_that_are_truly_fast, 0), check.names = FALSE), align = "lrrrrrrr")
+```
+
+These are properties of made-up data. No real result is divided by them.
+
+## Reliability of the real outcome
+
+![](../results/phase5/figures/reliability.png)
+
+```{r}
+d <- rel[rel$residual_sd_db %in% c(0.94, 1.819), ]; a <- d[d$residual_sd_db == 0.94, ]; b <- d[d$residual_sd_db == 1.819, ]
+show(data.frame(By = a$by, Group = a$group, Eyes = a$eyes, `SE of a slope, noise 0.94 dB` = f(a$median_standard_error, 2), `SE, noise 1.82 dB` = f(b$median_standard_error, 2), `Reliability, noise 0.94 dB` = pct(a$median_reliability, 0), `Reliability, noise 1.82 dB` = pct(b$median_reliability, 0), `SD of observed slopes` = f(a$observed_slope_sd, 2), check.names = FALSE), align = "llrrrrrr")
+d <- lab[lab$residual_sd_db %in% c(0.94, 1.819), ]
+show(data.frame(`Later exams` = d$later_exams, `Noise (dB)` = d$residual_sd_db, `Truly fast` = pct(d$truly_fast), `Observed fast` = pct(d$observed_fast), `Observed fast that truly are` = pct(d$observed_fast_that_are_truly_fast, 0), `Fast again if repeated` = pct(d$observed_fast_again_if_repeated, 0), check.names = FALSE), align = "lrrrrr")
+```
+
+Both tables rest on Phase 2's model: a true slope SD of 0.47 dB/year and constant noise. They are not measurements of true rates. In eyes followed for 8 years or more, the observed slopes spread less (SD 0.37) than that model assumes for true slopes, so their reliability is overstated here.
+
+**From the data alone:** odd against even later exams of the same eye, in `r halves$eyes[1]` eyes of `r halves$patients[1]` patients with 8 or more.
+
+```{r}
+show(data.frame(Measure = halves$measure, `Estimate (95% interval)` = vapply(seq_len(nrow(halves)), function(i) est(halves[i, ], 3, s), ""), check.names = FALSE), align = "lr")
+```
+
+## Sensitivity and subgroups (descriptive)
+
+![](../results/phase5/figures/sensitivity.png)
+
+```{r}
+wide <- function(d, key) { k <- unique(d[key]); out <- k; for (m in c("r2", "gain", "mae", "auroc")) out[[c(r2 = "R²", gain = "Gain in MSE", mae = "MAE", auroc = "AUROC")[[m]]]] <- vapply(seq_len(nrow(k)), function(i) { e <- d[d$measure == m, ]; for (c in key) e <- e[e[[c]] == k[i, c], ]; est(e, 3, if (m %in% c("r2", "gain")) s else f) }, ""); g <- vapply(seq_len(nrow(k)), function(i) { e <- d; for (c in key) e <- e[e[[c]] == k[i, c], ]; paste(e$patients[1], "/", e$eyes[1]) }, ""); cbind(k, `Patients / eyes` = g, out[setdiff(names(out), key)]) }
+analysis <- c(main = "**Main**", one_eye = "One random eye per patient", linked_removed = "Linked record numbers removed", baseline_cutoff = "Baseline MTD −4 dB or worse", high_exams_kept = "Exams above +5 dB kept", first_exam_dropped = "First exam dropped (learning)", precision_weighted = "Fit weighted by precision", weighted_for_returning = "Weighted for returning", comparator_mean_of_eyes = "Comparator: mean over eyes")
+d <- sens; d$analysis <- factor(d$analysis, names(analysis)); d <- d[order(d$analysis), ]; d$analysis <- unname(analysis[as.character(d$analysis)]); names(d)[names(d) == "analysis"] <- "Analysis"
+show(wide(d, "Analysis"), align = "lrrrrr")
+d <- sub[sub$measure != "too few patients", ]; names(d)[names(d) == "by"] <- "By"; names(d)[names(d) == "group"] <- "Group"; d <- d[order(d$By, d$Group), ]
+show(wide(d, c("By", "Group")), align = "llrrrrr")
+```
+
+R² in a subgroup compares with the overall training mean, not with the subgroup's own mean. No tests were made.
+
+**People who return.** Eligible eyes with and without enough later exams:
+
+```{r}
+d <- read("returners"); show(data.frame(Predictor = d$predictor, Group = d$group, `Patients / eyes` = paste(n(d$patients), "/", n(d$eyes)), Mean = f(d$mean, 2), SD = f(d$sd, 2), `Standardised difference` = s(d$standardised_difference, 2), check.names = FALSE), align = "llrrrr")
+d <- read("availability"); show(data.frame(Predictor = d$predictor, Group = d$group, Eyes = n(d$eyes), Missing = d$missing, `Median (quartiles)` = paste0(f(d$median, 1), " (", f(d$q25, 1), " to ", f(d$q75, 1), ")"), check.names = FALSE), align = "llrrr")
+```
+
+## Inputs for enrichment simulations (Phase 6B, not started)
+
+![](../results/phase5/figures/selection.png)
+
+```{r}
+d <- sel; keys <- unique(d[c("model", "unit", "study_eye", "fraction")]); keys <- keys[order(match(keys$model, names(model)), keys$unit != "patients", keys$study_eye != "faster_predicted", keys$fraction), ]
+cell <- function(i, m, digits = 2, show = s) est(merge(d[d$measure == m, ], keys[i, ]), digits, show)
+percent <- function(x, digits) pct(x, 0)
+name <- c(faster_predicted = "faster predicted eye", worse_baseline_mtd = "eye with worse MTD", `all eyes` = "every eye")
+show(data.frame(Model = unname(model[keys$model]), Unit = paste0(keys$unit, ", ", name[keys$study_eye]), Aim = pct(keys$fraction, 0), Selected = vapply(seq_len(nrow(keys)), cell, "", "share_selected", 0, percent), `Mean predicted slope` = vapply(seq_len(nrow(keys)), cell, "", "mean_predicted_slope"), `Mean observed slope` = vapply(seq_len(nrow(keys)), cell, "", "mean_observed_slope"), `Difference from all` = vapply(seq_len(nrow(keys)), cell, "", "difference_from_all"), `Fast among selected` = vapply(seq_len(nrow(keys)), cell, "", "share_fast_in_selected", 0, percent), `Share of all fast captured` = vapply(seq_len(nrow(keys)), cell, "", "share_of_fast_captured", 0, percent), check.names = FALSE), align = "llrrrrrrr")
+```
+
+The full export, with uncertainty, is [`enrichment_inputs.json`](../results/phase5/enrichment_inputs.json). It describes predictions, not trials. **It does not show that selecting patients makes a trial smaller.**
+
+## Power of the protected test of H3
+
+```{r}
+show(data.frame(Assumption = power$assumption, `R²` = s(power$r2), `SD of patient-level gains` = f(power$sd_of_patient_gains), Threshold = gsub("_", " ", power$threshold), `Power, formula` = pct(power$power_normal, 0), `Power, resampled` = pct(power$power_resampled, 0), check.names = FALSE), align = "lrrlrr")
+```
+
+205 protected patients. The second assumption takes the development gain as true, which is optimistic.
+
+## How it was run
+
+Specification `r manifest$specification`, plan `r manifest$sap_version`. Commit of each stage:
+
+```{r}
+st <- manifest$stages; show(data.frame(Stage = names(st), Commit = vapply(st, function(x) substr(x$commit, 1, 7), ""), Minutes = vapply(st, function(x) f(x$seconds / 60, 1), ""), check.names = FALSE), align = "llr")
+```
+
+```{r}
+d <- read("tuning"); show(data.frame(Model = unname(model[d$model]), Penalty = n(d$penalty), `Leaves` = d$leaves, Trees = d$trees, `Outer folds that chose it` = d$folds, check.names = FALSE), align = "lrrrr")
+```

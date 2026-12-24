@@ -5,5 +5,5 @@ authorised_by: null
 required_plan_tag: sap-v1.0
 required_run_tag: confirm-v1
 # All three must be frozen before any of them is evaluated (SAP section 9).
-# H1 and H2: docs/FROZEN_HYPOTHESES.md at this commit. H3 waits for Phase 5.
-frozen_specifications: {H1: 9e72e4d1d478e79191699fc75f1c6cd81238235b, H2: 9e72e4d1d478e79191699fc75f1c6cd81238235b, H3: null}
+# Each is docs/FROZEN_HYPOTHESES.md at the commit named here.
+frozen_specifications: {H1: 9e72e4d1d478e79191699fc75f1c6cd81238235b, H2: 9e72e4d1d478e79191699fc75f1c6cd81238235b, H3: 2439229ff2d5f9a5b672f2a59d432a2465f8ccb7}

@@ -74,7 +74,7 @@ Tables are in `results/phase2/`.
 
 ## Phase 3
 
-**Done, awaiting the owner's review.** Criteria 3.7 to 3.15 were added when the phase was authorised. Tables are in `results/phase3/`; the pass marks set in advance are in `acceptance.csv`.
+**Conditionally accepted** by the owner at documentation-review level on 24 December 2026; completion commit `bdddcec`, all 6 GitHub checks passed. Criteria 3.7 to 3.15 were added when the phase was authorised. Tables are in `results/phase3/`; the pass marks set in advance are in `acceptance.csv`.
 
 | ID | Criterion | Result | Evidence |
 |---|---|---|---|
@@ -150,10 +150,25 @@ M5, M6 and GRAPE: **M5 completed but not validated; M6 failed its feasibility te
 
 ## Phase 5
 
-1. Predictors predate outcomes, as proved by an automated test.
-2. Shuffled outcomes give out-of-sample R² no better than zero.
-3. Calibration is reported, not only discrimination.
-4. The H3 specification is frozen. The protected set is unopened.
+**Done, awaiting the owner's review.** Criteria 5.5 to 5.15 were added when the phase was authorised. Tables are in `results/phase5/`.
+
+| ID | Criterion | Result | Evidence |
+|---|---|---|---|
+| 5.1 | Predictors predate outcomes | **Met** | `test_risk_inputs.py` |
+| 5.2 | Negative controls are consistent with no signal | **Met**: mean R² −0.005, mean AUROC 0.46 for H3 | `negative_controls.csv` |
+| 5.3 | Calibration is reported beside discrimination and accuracy | **Met** | `performance.csv`, `classification.csv`, `calibration_groups.csv` |
+| 5.4 | H3 is frozen | **Met**, commit `2439229` | [Frozen specifications](FROZEN_HYPOTHESES.md); `test_frozen_manifest.py` |
+| 5.5 | Protected outcomes remain unopened | **Met** | Gate closed; no `governance/` folder |
+| 5.6 | All models use the same validation observations | **Met** | `joined` in `phase5_tables.py` stops otherwise; `test_phase5_run.py` |
+| 5.7 | The comparator is built inside each training fold | **Met** | `test_phase5_run.py` |
+| 5.8 | Outcome uncertainty is evaluated | **Met** | `reliability.csv`, `label_stability.csv`, `halves.csv` |
+| 5.9 | Continuous prediction stays primary | **Met** | [Report](PHASE_5_REPORT.md), sections 1 and 11 |
+| 5.10 | Classification uses the threshold set in advance | **Met**: −1.0 dB/year | `config/risk_models.yaml` |
+| 5.11 | Enrichment inputs reflect the accuracy found | **Met** | `enrichment_inputs.json` |
+| 5.12 | Failures are disclosed | **Met** | Report, section 18 |
+| 5.13 | Earlier production results are unchanged | **Met** | `git diff bdddcec -- results/phase2 results/phase3 results/phase4a results/phase6a results/report` is empty |
+| 5.14 | No patient-level information is committed | **Met** | Checked before each commit |
+| 5.15 | Results reproduce from documented commands | **Met** on one Linux machine. GitHub's checks did not start, so Windows and macOS are untested | Report, sections 22 and 26 |
 
 ## Protected run
 
