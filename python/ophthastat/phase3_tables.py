@@ -246,9 +246,10 @@ def fits(t: Tables) -> None:
     attempts, parameters, checks = [], [], []
     for label in ("full", "m5", "extensions"):
         if t.has(f"{label}_attempts"):
-            attempts.append(t.r(f"{label}_attempts").assign(run="all development patients"))
-            parameters.append(t.r(f"{label}_parameters"))
-            checks.append(t.r(f"{label}_checks"))
+            run = "300 development patients" if label == "extensions" else "all development patients"
+            attempts.append(t.r(f"{label}_attempts").assign(run=run))
+            parameters.append(t.r(f"{label}_parameters").assign(run=run))
+            checks.append(t.r(f"{label}_checks").assign(run=run))
     parameters = pd.concat(parameters)
     parameters["quantity"] = parameters.quantity.replace(SIMPLE)
     t.save(parameters.dropna(subset=["sd"]), "parameters")
@@ -410,8 +411,7 @@ def forecasts(t: Tables) -> None:
         ),
         "cv_performance",
     )
-    pairs = [(("M3", OWN), ("M4", OWN)), (("M4", OWN), ("M5", OWN)), (("M3", OWN), ("M5", OWN)), (("M5", OWN), ("M5_tails", OWN)),
-             (("M3", OWN), ("M3", "both_eyes")), (("M4", OWN), ("M4", "both_eyes"))]  # fmt: skip
+    pairs = [(("M3", OWN), ("M4", OWN)), (("M3", OWN), ("M3", "both_eyes")), (("M4", OWN), ("M4", "both_eyes"))]  # fmt: skip
     t.save(
         pd.DataFrame(
             [
@@ -433,7 +433,7 @@ def forecasts(t: Tables) -> None:
                 {"by": by, "group": name, "model": m} | summarise(p, boot)
                 for m, p in part.groupby("model", sort=False)
             ]
-            gains += [{"by": by, "group": name} | g for g in gain_rows(part, boot, pairs[:4])]
+            gains += [{"by": by, "group": name} | g for g in gain_rows(part, boot, pairs[:1])]
     t.save(pd.DataFrame(performance), "cv_subgroups")
     t.save(pd.DataFrame(gains), "cv_subgroup_differences")
 
@@ -472,6 +472,31 @@ def forecasts(t: Tables) -> None:
     t.save(pd.DataFrame(power), "h2_projection")
     classic_forecasts(t, main)
     slope_uncertainty(t)
+
+
+def subset_forecasts(t: Tables) -> None:
+    """M5 beside M4, both trained on the same 300 patients of each fold and scored on every eye."""
+    rows = crossval_scores(t, "crossval_subset")
+    models = [m for m in ("M4", "M5", "M5_tails") if m in set(rows.model)]
+    pairs = [((a, OWN), (b, OWN)) for a, b in (("M4", "M5"), ("M5", "M5_tails")) if b in models]
+    whole = crossval_scores(t) if not (t.source / "scored.parquet").exists() else None
+    whole = pd.read_parquet(t.source / "scored.parquet") if whole is None else whole
+    whole = whole[(whole.repeat == 1) & (whole.task == MAIN) & (whole.use == OWN) & (whole.model == "M4")]
+    joined = pd.concat([rows, whole.assign(model="M4 all patients")])
+    everything = [("all eyes", "all", joined)]
+    for by, group in groups_of(t, rows.eye_id.unique()).items():
+        everything += [(by, n, p) for n, p in rows.groupby(rows.eye_id.map(group))]
+    performance, gains = [], []
+    for by, name, part in everything:
+        if part.patient_id.nunique() < 20:
+            continue
+        label = {"by": by, "group": name}
+        for m, p in part.groupby("model", sort=False):
+            performance.append(label | {"model": m} | summarise(p, t.boot))
+        extra = [(("M4 all patients", OWN), ("M4", OWN))] if by == "all eyes" else []
+        gains += [label | g for g in gain_rows(part, t.boot, pairs + extra)]
+    t.save(pd.DataFrame(performance), "cv_subset_performance")
+    t.save(pd.DataFrame(gains), "cv_subset_differences")
 
 
 def classic_forecasts(t: Tables, main) -> None:
@@ -624,7 +649,7 @@ def acceptance(t: Tables) -> None:
 def write_all(project, settings) -> None:
     t = Tables(project, settings)
     jobs = [("prior_predictive", prior_predictive), ("sbc_M3", calibration_checks), ("recovery", recovery), ("slopes", individual_slopes),
-            ("full_parameters", fits), ("full_parameters", frequentist_agreement), ("crossval/M4_1_components", forecasts), ("grape_estimates", grape), ("pointwise_slopes", pointwise)]  # fmt: skip
+            ("full_parameters", fits), ("full_parameters", frequentist_agreement), ("crossval/M4_1_components", forecasts), ("crossval_subset/M5_1_components", subset_forecasts), ("grape_estimates", grape), ("pointwise_slopes", pointwise)]  # fmt: skip
     for needed, job in jobs:
         if t.has(needed):
             job(t)

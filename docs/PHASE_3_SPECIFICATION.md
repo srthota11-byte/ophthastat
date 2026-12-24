@@ -1,6 +1,6 @@
 # Phase 3 specification: Bayesian longitudinal models
 
-**Version 3.2, 24 December 2026. Version 3.0 was committed before any Bayesian model was fitted to a real outcome.** It fills in details that the frozen [statistical analysis plan](STATISTICAL_ANALYSIS_PLAN.md) (SAP 1.0) leaves open and changes nothing in it. Values are in [`config/bayesian_models.yaml`](../config/bayesian_models.yaml).
+**Version 3.3, 24 December 2026. Version 3.0 was committed before any Bayesian model was fitted to a real outcome.** It fills in details that the frozen [statistical analysis plan](STATISTICAL_ANALYSIS_PLAN.md) (SAP 1.0) leaves open and changes nothing in it. Values are in [`config/bayesian_models.yaml`](../config/bayesian_models.yaml).
 
 All UWHVF work uses **development patients only**. Results are internal cross-validation results. H1 and H2 stay unconfirmed until the protected run.
 
@@ -181,3 +181,4 @@ Draws, forecasts and fits stay in `artifacts/`, outside Git. Shortened runs go t
 | 24 December 2026 | 3.1: the prior SD of `κ2` is 0.2 in place of 0.5 | Prior simulation gave absurd noise in very damaged eyes (first exams with an SD near 100 dB), because the square grows quickly | None |
 | 24 December 2026 | 3.1: 100 recovery data sets per scenario in place of 150 | Running time of a small synthetic trial | None |
 | 24 December 2026 | 3.2: details of M6 (section 10) and its settings; the benchmark also records peak memory | The first version named M6 only in outline | None |
+| 24 December 2026 | 3.3: M5 is trained on 300 random patients of each training fold, and **M4 is refitted to the same patients beside it**. All held-out eyes are still forecast. Prior sensitivity of M5 and fits of the extensions use the 300 development patients of the timing test | One M5 fit to all patients needs over 30 minutes, and up to three times that if it is repeated. Ten folds and four prior changes would exceed the 12-hour limit of section 12 | M3 and M4 results; running time of M5 only, no M5 estimate |

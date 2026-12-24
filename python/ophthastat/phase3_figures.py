@@ -470,6 +470,45 @@ def severity(f):
     f.save(fig, "severity_calibration", "Calibration and accuracy by severity, horizon and history", CROSS)
 
 
+def subset_forecasts(f):
+    """M5 beside M4 when both are trained on 300 patients per fold."""
+    d, g = f.table("cv_subset_performance"), f.table("cv_subset_differences")
+    d = d[d["by"].isin(["all eyes", "baseline MTD"])]
+    groups = ["all", "-6 to -2 dB", "-12 to -6 dB", "-12 dB or worse"]
+    models = [m for m in COLORS if m in set(d.model)]
+    fig, axes = plt.subplots(1, 3, figsize=(11, 3.4), layout="constrained")
+    for i, m in enumerate(models):
+        p = d[d.model == m].set_index("group").loc[groups]
+        x = np.arange(4) + (i - (len(models) - 1) / 2) * 0.17
+        axes[0].vlines(x, p.coverage95_low, p.coverage95_high, color=COLORS[m], linewidth=1.5)
+        axes[0].plot(x, p.coverage95, "o", color=COLORS[m], markersize=6, label=NAMES[m])
+        axes[1].plot(x, p.width95, "o", color=COLORS[m], markersize=6)
+    axes[0].axhline(0.95, color=MUTED, linewidth=0.8)
+    names = ["all eyes", "-6 to\n-2 dB", "-12 to\n-6 dB", "-12 dB\nor worse"]
+    for ax, title, unit in (
+        (axes[0], "Coverage of the 95% interval", "share of eyes"),
+        (axes[1], "Width of the 95% interval", "dB"),
+    ):
+        _style(ax, title, "baseline MTD", unit)
+        ax.set_xticks(range(4), names, fontsize=7.5)
+    axes[1].set_ylim(0, None)
+    _legend(axes[0], loc="lower left")
+    g = g[(g.loss == "CRPS") & (g.model == "M5 own_eye") & g["by"].isin(["all eyes", "baseline MTD"])]
+    g = g.set_index("group").loc[groups]
+    axes[2].hlines(range(4), g.gain_low, g.gain_high, color=INK, linewidth=2)
+    axes[2].plot(g.gain, range(4), "o", color=INK, markersize=7)
+    axes[2].axvline(0, color=MUTED, linewidth=0.8)
+    axes[2].set_yticks(range(4), [n.replace("\n", " ") for n in names])
+    axes[2].set_ylim(3.6, -0.6)
+    _style(axes[2], "Gain of M5 over M4 in CRPS", "dB, positive: M5 better")
+    f.save(
+        fig,
+        "m5_forecasts",
+        "Noise that depends on damage: forecasts of M5 beside M4",
+        "UWHVF development patients, internal cross-validation. Subset analysis: both models trained on 300 patients per fold. Bars: 95% bootstrap confidence intervals.",
+    )
+
+
 def slope_uncertainty(f):
     d = f.table("slope_uncertainty")
     d = d[d.years_of_history != "all"]
@@ -564,7 +603,7 @@ def draw(project, settings) -> None:
     jobs = [("sbc.csv", prior_predictive), ("sbc.csv", sbc_ranks), ("recovery.csv", recovery), ("slope_recovery.csv", slope_recovery), ("agreement.csv", agreement),
             ("agreement.csv", lambda x: posterior_parameters(x, settings)), ("agreement.csv", slope_distribution), ("predictive_checks.csv", predictive_checks),
             ("diagnostics.csv", diagnostics), ("cv_performance.csv", forecast_performance), ("cv_performance.csv", calibration), ("cv_subgroups.csv", severity),
-            ("slope_uncertainty.csv", slope_uncertainty), ("sensitivity.csv", prior_sensitivity), ("grape_estimates.csv", grape)]  # fmt: skip
+            ("cv_subset_performance.csv", subset_forecasts), ("slope_uncertainty.csv", slope_uncertainty), ("sensitivity.csv", prior_sensitivity), ("grape_estimates.csv", grape)]  # fmt: skip
     for needed, job in jobs:
         if (f.out / needed).exists():
             job(f)

@@ -39,10 +39,22 @@
       "seconds": 1148,
       "uncommitted_code": false
     },
+    "crossval": {
+      "commit": "0e9d9196b475eb26c6da57d34e4ba6c13b9e3628",
+      "scale": 1.0,
+      "seconds": 3534,
+      "uncommitted_code": false
+    },
     "figures": {
       "commit": "8cf1abc622ef9a08a9c31a8996f326df71ec6a82",
       "scale": 1.0,
       "seconds": 2,
+      "uncommitted_code": false
+    },
+    "fit": {
+      "commit": "0e9d9196b475eb26c6da57d34e4ba6c13b9e3628",
+      "scale": 1.0,
+      "seconds": 152,
       "uncommitted_code": false
     },
     "inputs": {
@@ -67,6 +79,12 @@
       "commit": "152c125ce65dd43185ab8ff5b3f2480dab2721ed",
       "scale": 1.0,
       "seconds": 5249,
+      "uncommitted_code": false
+    },
+    "sensitivity": {
+      "commit": "0e9d9196b475eb26c6da57d34e4ba6c13b9e3628",
+      "scale": 1.0,
+      "seconds": 3229,
       "uncommitted_code": false
     },
     "slopes": {

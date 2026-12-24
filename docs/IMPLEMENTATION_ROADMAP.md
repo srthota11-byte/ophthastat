@@ -1,6 +1,6 @@
 # Implementation roadmap
 
-Updated 24 December 2026, with the initial report. **A phase starts only after the project owner authorises it.** Pass and fail conditions are in [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md).
+Updated 24 December 2026, with Phase 3. **A phase starts only after the project owner authorises it.** Pass and fail conditions are in [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md).
 
 ## Order of work
 
@@ -11,8 +11,8 @@ Updated 24 December 2026, with the initial report. **A phase starts only after t
 | 3 | 2 | Frequentist longitudinal models | Accepted |
 | 4 | 6A | Core trial simulator and its validation | Conditionally accepted; completion commit `1269633`, CI passed |
 | 5 | 4A | GRAPE baseline RNFL association | Conditionally accepted; completion commit `5701381`, CI passed |
-| 6 | Report 1 | Initial research report | Done, awaiting review |
-| 7 | 3 | Bayesian hierarchical models | Not authorised |
+| 6 | Report 1 | Initial research report | Accepted at documentation-review level, 24 December 2026; completion commit `c3c1844`, CI passed. Kept unchanged as a milestone |
+| 7 | 3 | Bayesian hierarchical models | Done, awaiting review: [report](PHASE_3_REPORT.md) |
 | 8 | 4B | Joint model on **synthetic** data | Not authorised |
 | 9 | 5 | Risk stratification | Not authorised |
 | 10 | Confirm | One protected run for H1, H2 and H3 | Not authorised |

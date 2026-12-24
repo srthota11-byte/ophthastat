@@ -246,10 +246,15 @@ check_predictions <- function(exams, draws, rule, seed, tolerance = 0.00137) {
 
 #' Fit on the training folds and forecast the held-out patients
 #' @param name Model name. M3 and M4 also forecast with both eyes when full = TRUE.
-bayes_fold <- function(models, exams, tasks, histories, folds, held_out, name, priors, settings, seed, full = FALSE) {
+bayes_fold <- function(models, exams, tasks, histories, folds, held_out, name, priors, settings, seed, full = FALSE, training_patients = NULL) {
   held <- folds$patient_id[folds$fold == held_out]
   training <- exams[exams$patient_id %in% setdiff(folds$patient_id, held), ]
   if (length(intersect(training$patient_id, held))) stop("validation patients in training", call. = FALSE)
+  if (!is.null(training_patients)) {
+    # The seed depends on the fold only, so every model gets the same patients.
+    set.seed(seed + held_out)
+    training <- training[training$patient_id %in% sample(sort(unique(training$patient_id)), training_patients), ]
+  }
   fit <- fit_checked(models, training, name, priors, settings, seed + held_out)
   attempts <- cbind(fold = held_out, fit$attempts)
   if (fit$failed) return(list(attempts = attempts))

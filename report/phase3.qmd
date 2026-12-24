@@ -195,6 +195,20 @@ d <- read("slope_uncertainty")
 show(frame(Model = d$model, `Years of history` = d$years_of_history, Eyes = n(d$eyes), `Median posterior SD` = f(d$median_posterior_sd), `Median 95% width` = f(d$median_width95, 2), `Interval includes zero` = pct(d$interval_includes_zero), `Mean probability of faster than −1` = pct(d$mean_probability_faster_than_1), `Probability above half` = pct(d$probability_above_half, 2)), align = "llrrrrrr", caption = "dB/year. True rates of these eyes are unknown.")
 ```
 
+`r if (have("cv_subset_performance")) "### M5 beside M4, both trained on 300 patients per fold (subset analysis)"`
+
+`r if (have("cv_subset_performance")) "![](../results/phase3/figures/m5_forecasts.png)"`
+
+```{r}
+if (have("cv_subset_performance")) {
+  d <- read("cv_subset_performance"); d <- d[d$by %in% c("all eyes", "baseline MTD"), ]
+  g <- read("cv_subset_differences"); g <- g[g$by %in% c("all eyes", "baseline MTD"), ]
+  asis_output(paste0(
+    show(frame(Group = d$group, Model = d$model, `Patients / eyes` = paste(n(d$patients), "/", n(d$eyes)), CRPS = f(d$crps), MAE = f(d$mae), RMSE = f(d$rmse), `50 / 80 / 95% coverage` = paste(pct(d$coverage50), pct(d$coverage80), pct(d$coverage95), sep = " / "), `95% width` = f(d$width95, 2), `99th pct of error` = f(d$error_p99, 2)), align = "llrrrrrrr"),
+    show(frame(Group = g$group, Model = own(g$model), Against = own(g$comparator), Score = g$loss, `Gain, dB` = s(g$gain, 4), `95% confidence interval` = paste(s(g$gain_low, 4), "to", s(g$gain_high, 4))), align = "llllrr", caption = "Every row uses the same eyes for both models. M4 all patients is the main analysis above.")))
+}
+```
+
 ## 5. Prior sensitivity
 
 ![](../results/phase3/figures/prior_sensitivity.png)

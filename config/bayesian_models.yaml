@@ -1,6 +1,6 @@
 # Phase 3 settings. docs/PHASE_3_SPECIFICATION.md gives the reasons.
 # Fixed in a commit before any Bayesian model was fitted to real outcomes.
-specification: "3.2"
+specification: "3.3"
 sap_version: "1.0"
 cmdstan: "2.39.0"
 
@@ -21,6 +21,8 @@ sampling:
   main:       {chains: 4, warmup: 1000, sampling: 1000, adapt_delta: 0.95, max_treedepth: 12}
   simulation: {chains: 1, warmup: 500, sampling: 1000, adapt_delta: 0.95, max_treedepth: 12}
   flexible:   {chains: 4, warmup: 1000, sampling: 1000, adapt_delta: 0.95, max_treedepth: 12}
+
+flexible_training_patients: 300     # M5 in cross-validation, and M4 beside it (specification 3.3)
 
 interpretation: {rhat_below: 1.01, ess_above: 400, maximum_divergences: 0}   # SAP section 6
 

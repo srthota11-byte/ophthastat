@@ -120,8 +120,9 @@ if (step == "slopes") {
 }
 
 # Fits to all development patients, with predictive checks. Used for M3, M4 and later models.
-fit_everyone <- function(names, label) {
+fit_everyone <- function(names, label, subset = FALSE) {
   exams <- development()
+  if (subset) exams <- exams[exams$patient_id %in% input("subset")$patient_id, ]
   parts <- lapply(stats::setNames(names, names), function(m) {
     fit <- fit_checked(models, exams, m, priors, settings, settings$seeds$fit + match(m, c("M3", "M4", "M5", "M5_tails", "M5_visit", "M4_tails", "M4_visit")))
     keep(fit, paste0("fit_", m))
@@ -137,9 +138,9 @@ fit_everyone <- function(names, label) {
 }
 if (step == "fit") fit_everyone(c("M3", "M4"), "full")
 if (step == "fit_m5") fit_everyone("M5", "m5")
-if (step == "fit_extensions") fit_everyone(c("M5_tails", "M5_visit"), "extensions")
+if (step == "fit_extensions") fit_everyone(c("M5_tails", "M5_visit"), "extensions", subset = TRUE)
 
-crossval <- function(names, label, repeats, priors, tasks_used, full = FALSE) {
+crossval <- function(names, label, repeats, priors, tasks_used, full = FALSE, training_patients = NULL) {
   exams <- development()
   tasks <- input("tasks")
   histories <- input("histories")
@@ -149,7 +150,7 @@ crossval <- function(names, label, repeats, priors, tasks_used, full = FALSE) {
     use <- folds[folds$repeat_id == r, ]
     wanted <- if (r == 1) tasks else tasks[tasks$task == "min3", ]
     parts <- lapply(sort(unique(use$fold)), function(f) {
-      bayes_fold(models, exams, wanted, histories, use, f, m, priors, settings, settings$seeds$crossval + 10000L * r, full && r == 1)
+      bayes_fold(models, exams, wanted, histories, use, f, m, priors, settings, settings$seeds$crossval + 10000L * r, full && r == 1, training_patients)
     })
     for (what in c("attempts", "components", "slopes", "parameters")) {
       write(cbind(repeat_id = r, bind_rows(lapply(parts, `[[`, what))), paste0(label, "/", m, "_", r, "_", what))
@@ -158,8 +159,10 @@ crossval <- function(names, label, repeats, priors, tasks_used, full = FALSE) {
   }
 }
 if (step == "crossval") crossval(c("M3", "M4"), "crossval", seq_len(settings$forecast$repeats), priors, unlist(settings$forecast$tasks), TRUE)
-if (step == "crossval_m5") crossval("M5", "crossval", 1, priors, "min3")
-if (step == "crossval_extensions") crossval("M5_tails", "crossval", 1, priors, "min3")
+# M5 is too slow for every training patient, so M4 is refitted to the same smaller sets beside it.
+smaller <- if (scale < 1) 150L else settings$flexible_training_patients
+if (step == "crossval_m5") crossval(c("M4", "M5"), "crossval_subset", 1, priors, "min3", training_patients = smaller)
+if (step == "crossval_extensions") crossval("M5_tails", "crossval_subset", 1, priors, "min3", training_patients = smaller)
 
 if (step == "sensitivity") {
   exams <- development()
@@ -182,8 +185,10 @@ if (step == "sensitivity") {
 
 if (step == "sensitivity_m5") {
   exams <- development()
-  done <- lapply(names(settings$sensitivity$learning), function(n) {
-    fit <- fit_checked(models, exams, "M5", prior_values(settings, settings$sensitivity$learning[[n]]), settings, settings$seeds$sensitivity + 50L)
+  exams <- exams[exams$patient_id %in% input("subset")$patient_id, ]
+  conditions <- c(list(main = list()), settings$sensitivity$learning)
+  done <- lapply(names(conditions), function(n) {
+    fit <- fit_checked(models, exams, "M5", prior_values(settings, conditions[[n]]), settings, settings$seeds$sensitivity + 50L)
     list(attempts = cbind(condition = n, fit$attempts), rows = if (!fit$failed) cbind(condition = n, model = "M5", summarise_draws_table(derived_draws(population_draws(fit)))))
   })
   write(bind_rows(lapply(done, `[[`, "rows")), "sensitivity_m5")
