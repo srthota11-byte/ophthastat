@@ -1,0 +1,4 @@
+estimand,estimate,lowest,highest,largest_shift_in_se,patients_that_change_the_sign,failed_refits
+beta_star,0.17812,0.152767,0.188824,0.405573,0,0
+b3,0.0670219,0.0531852,0.0788963,0.300056,0,0
+later,0.139938,0.116511,0.159809,0.411596,0,0

@@ -1,0 +1,6 @@
+quantity,n,sd,skewness,excess_kurtosis
+residuals,1021,1.19205,0.101934,5.14385
+eye intercept,237,2.06705,-0.682074,1.02837
+eye slope,237,0.224011,-1.67562,15.2769
+patient intercept,128,3.02214,-0.690658,0.308688
+patient slope,128,0.499719,0.121836,3.13577

@@ -1,0 +1,257 @@
+analysis,model,kind,term,estimate,se
+main,all exams,fixed effect,(Intercept),20.8771,0.376237
+main,all exams,fixed effect,rnfl,1.90185,0.202898
+main,all exams,fixed effect,age,-0.866046,0.255352
+main,all exams,fixed effect,iop,-0.528002,0.358256
+main,all exams,fixed effect,t,-0.142832,0.0884096
+main,all exams,fixed effect,rnfl:t,0.0670219,0.0503623
+main,all exams,fixed effect,age:t,-0.0229584,0.0597842
+main,all exams,fixed effect,iop:t,-0.0343123,0.0894981
+main,all exams,variance,patient_intercept_sd,3.60069,
+main,all exams,variance,patient_slope_sd,0.708635,
+main,all exams,variance,patient_correlation,-0.383869,
+main,all exams,variance,eye_intercept_sd,2.78877,
+main,all exams,variance,eye_slope_sd,0.486105,
+main,all exams,variance,eye_correlation,-0.171289,
+main,all exams,variance,residual_sd,1.46133,
+main,later exams,fixed effect,(Intercept),21.0257,0.184404
+main,later exams,fixed effect,rnfl,0.279563,0.125242
+main,later exams,fixed effect,age,-0.243027,0.129791
+main,later exams,fixed effect,iop,0.0558115,0.197074
+main,later exams,fixed effect,y0,0.869901,0.0346418
+main,later exams,fixed effect,t,-0.1768,0.0975819
+main,later exams,fixed effect,rnfl:t,0.139938,0.0643827
+main,later exams,fixed effect,age:t,-0.02066,0.0672606
+main,later exams,fixed effect,iop:t,-0.101866,0.103052
+main,later exams,fixed effect,y0:t,-0.0438844,0.0184695
+main,later exams,variance,patient_intercept_sd,1.3725,
+main,later exams,variance,patient_slope_sd,0.659688,
+main,later exams,variance,patient_correlation,-0.469689,
+main,later exams,variance,eye_intercept_sd,0.832216,
+main,later exams,variance,eye_slope_sd,0.381548,
+main,later exams,variance,eye_correlation,1,
+main,later exams,variance,residual_sd,1.41095,
+above_floor,all exams,fixed effect,(Intercept),21.9348,0.382926
+above_floor,all exams,fixed effect,rnfl,1.37858,0.224271
+above_floor,all exams,fixed effect,age,-0.955305,0.255805
+above_floor,all exams,fixed effect,iop,-0.685147,0.345614
+above_floor,all exams,fixed effect,t,-0.103704,0.0967079
+above_floor,all exams,fixed effect,rnfl:t,0.0712472,0.0560721
+above_floor,all exams,fixed effect,age:t,-0.04154,0.0638669
+above_floor,all exams,fixed effect,iop:t,-0.073402,0.0921064
+above_floor,all exams,variance,patient_intercept_sd,3.59737,
+above_floor,all exams,variance,patient_slope_sd,0.822111,
+above_floor,all exams,variance,patient_correlation,-0.37856,
+above_floor,all exams,variance,eye_intercept_sd,2.24673,
+above_floor,all exams,variance,eye_slope_sd,0.0874075,
+above_floor,all exams,variance,eye_correlation,-1,
+above_floor,all exams,variance,residual_sd,1.42539,
+above_floor,later exams,fixed effect,(Intercept),22.1803,0.190816
+above_floor,later exams,fixed effect,rnfl,0.130069,0.138005
+above_floor,later exams,fixed effect,age,-0.309327,0.133857
+above_floor,later exams,fixed effect,iop,0.134197,0.204865
+above_floor,later exams,fixed effect,y0,0.87991,0.0403871
+above_floor,later exams,fixed effect,t,-0.161552,0.10827
+above_floor,later exams,fixed effect,rnfl:t,0.175554,0.0704793
+above_floor,later exams,fixed effect,age:t,-0.0397017,0.0734693
+above_floor,later exams,fixed effect,iop:t,-0.200152,0.11218
+above_floor,later exams,fixed effect,y0:t,-0.0644879,0.0229449
+above_floor,later exams,variance,patient_intercept_sd,1.29696,
+above_floor,later exams,variance,patient_slope_sd,0.752644,
+above_floor,later exams,variance,patient_correlation,-0.38572,
+above_floor,later exams,variance,eye_intercept_sd,0.74809,
+above_floor,later exams,variance,eye_slope_sd,0.147508,
+above_floor,later exams,variance,eye_correlation,1,
+above_floor,later exams,variance,residual_sd,1.39451,
+with_angle_closure,all exams,fixed effect,(Intercept),20.885,0.365207
+with_angle_closure,all exams,fixed effect,rnfl,1.89101,0.197264
+with_angle_closure,all exams,fixed effect,age,-0.837185,0.24563
+with_angle_closure,all exams,fixed effect,iop,-0.513895,0.349985
+with_angle_closure,all exams,fixed effect,t,-0.165244,0.0867127
+with_angle_closure,all exams,fixed effect,rnfl:t,0.0695715,0.0494703
+with_angle_closure,all exams,fixed effect,age:t,-0.0387664,0.058047
+with_angle_closure,all exams,fixed effect,iop:t,-0.0309868,0.0884692
+with_angle_closure,all exams,variance,patient_intercept_sd,3.53871,
+with_angle_closure,all exams,variance,patient_slope_sd,0.706695,
+with_angle_closure,all exams,variance,patient_correlation,-0.380995,
+with_angle_closure,all exams,variance,eye_intercept_sd,2.76816,
+with_angle_closure,all exams,variance,eye_slope_sd,0.483594,
+with_angle_closure,all exams,variance,eye_correlation,-0.184074,
+with_angle_closure,all exams,variance,residual_sd,1.44975,
+with_angle_closure,later exams,fixed effect,(Intercept),21.0532,0.181236
+with_angle_closure,later exams,fixed effect,rnfl,0.275929,0.123066
+with_angle_closure,later exams,fixed effect,age,-0.198202,0.125404
+with_angle_closure,later exams,fixed effect,iop,0.0469519,0.194394
+with_angle_closure,later exams,fixed effect,y0,0.867249,0.034382
+with_angle_closure,later exams,fixed effect,t,-0.211518,0.0968804
+with_angle_closure,later exams,fixed effect,rnfl:t,0.143895,0.0638366
+with_angle_closure,later exams,fixed effect,age:t,-0.0513092,0.0658359
+with_angle_closure,later exams,fixed effect,iop:t,-0.0948805,0.102835
+with_angle_closure,later exams,fixed effect,y0:t,-0.0441058,0.0183878
+with_angle_closure,later exams,variance,patient_intercept_sd,1.3715,
+with_angle_closure,later exams,variance,patient_slope_sd,0.679818,
+with_angle_closure,later exams,variance,patient_correlation,-0.495955,
+with_angle_closure,later exams,variance,eye_intercept_sd,0.843743,
+with_angle_closure,later exams,variance,eye_slope_sd,0.370395,
+with_angle_closure,later exams,variance,eye_correlation,1,
+with_angle_closure,later exams,variance,residual_sd,1.39788,
+few_unseen,all exams,fixed effect,(Intercept),22.5822,0.258152
+few_unseen,all exams,fixed effect,rnfl,1.08706,0.157975
+few_unseen,all exams,fixed effect,age,-0.466538,0.181641
+few_unseen,all exams,fixed effect,iop,0.205817,0.298624
+few_unseen,all exams,fixed effect,t,-0.188403,0.087996
+few_unseen,all exams,fixed effect,rnfl:t,0.0805455,0.0549828
+few_unseen,all exams,fixed effect,age:t,-0.0531127,0.0607732
+few_unseen,all exams,fixed effect,iop:t,-0.0947434,0.103339
+few_unseen,all exams,variance,patient_intercept_sd,2.19011,
+few_unseen,all exams,variance,patient_slope_sd,0.613035,
+few_unseen,all exams,variance,patient_correlation,-0.264738,
+few_unseen,all exams,variance,eye_intercept_sd,1.96559,
+few_unseen,all exams,variance,eye_slope_sd,0.583027,
+few_unseen,all exams,variance,eye_correlation,-0.350671,
+few_unseen,all exams,variance,residual_sd,1.35541,
+few_unseen,later exams,fixed effect,(Intercept),22.6463,0.183426
+few_unseen,later exams,fixed effect,rnfl,0.308341,0.12377
+few_unseen,later exams,fixed effect,age,-0.258745,0.131454
+few_unseen,later exams,fixed effect,iop,0.21665,0.220528
+few_unseen,later exams,fixed effect,y0,0.846745,0.0507879
+few_unseen,later exams,fixed effect,t,-0.158413,0.107238
+few_unseen,later exams,fixed effect,rnfl:t,0.124524,0.0694382
+few_unseen,later exams,fixed effect,age:t,-0.0357887,0.0748108
+few_unseen,later exams,fixed effect,iop:t,-0.134495,0.126748
+few_unseen,later exams,fixed effect,y0:t,-0.095701,0.0296758
+few_unseen,later exams,variance,patient_intercept_sd,1.33338,
+few_unseen,later exams,variance,patient_slope_sd,0.734675,
+few_unseen,later exams,variance,patient_correlation,-0.580227,
+few_unseen,later exams,variance,eye_intercept_sd,0.519466,
+few_unseen,later exams,variance,eye_slope_sd,0.448389,
+few_unseen,later exams,variance,eye_correlation,1,
+few_unseen,later exams,variance,residual_sd,1.32412,
+unseen_as_low,all exams,fixed effect,(Intercept),20.6717,0.4068
+unseen_as_low,all exams,fixed effect,rnfl,2.02821,0.219594
+unseen_as_low,all exams,fixed effect,age,-0.913125,0.27611
+unseen_as_low,all exams,fixed effect,iop,-0.607371,0.387683
+unseen_as_low,all exams,fixed effect,t,-0.145131,0.0931555
+unseen_as_low,all exams,fixed effect,rnfl:t,0.0711519,0.0533719
+unseen_as_low,all exams,fixed effect,age:t,-0.021209,0.0630267
+unseen_as_low,all exams,fixed effect,iop:t,-0.0329033,0.0948132
+unseen_as_low,all exams,variance,patient_intercept_sd,3.8903,
+unseen_as_low,all exams,variance,patient_slope_sd,0.734008,
+unseen_as_low,all exams,variance,patient_correlation,-0.389383,
+unseen_as_low,all exams,variance,eye_intercept_sd,3.02906,
+unseen_as_low,all exams,variance,eye_slope_sd,0.530986,
+unseen_as_low,all exams,variance,eye_correlation,-0.140495,
+unseen_as_low,all exams,variance,residual_sd,1.55978,
+unseen_as_low,later exams,fixed effect,(Intercept),20.8388,0.198465
+unseen_as_low,later exams,fixed effect,rnfl,0.300819,0.134843
+unseen_as_low,later exams,fixed effect,age,-0.238676,0.139574
+unseen_as_low,later exams,fixed effect,iop,0.0382906,0.212153
+unseen_as_low,later exams,fixed effect,y0,0.864699,0.0345879
+unseen_as_low,later exams,fixed effect,t,-0.187903,0.100487
+unseen_as_low,later exams,fixed effect,rnfl:t,0.13958,0.06676
+unseen_as_low,later exams,fixed effect,age:t,-0.021193,0.0692259
+unseen_as_low,later exams,fixed effect,iop:t,-0.10008,0.106928
+unseen_as_low,later exams,fixed effect,y0:t,-0.0378216,0.01778
+unseen_as_low,later exams,variance,patient_intercept_sd,1.47814,
+unseen_as_low,later exams,variance,patient_slope_sd,0.656632,
+unseen_as_low,later exams,variance,patient_correlation,-0.459879,
+unseen_as_low,later exams,variance,eye_intercept_sd,0.968666,
+unseen_as_low,later exams,variance,eye_slope_sd,0.393659,
+unseen_as_low,later exams,variance,eye_correlation,1,
+unseen_as_low,later exams,variance,residual_sd,1.49987,
+two_exam_baseline,all exams,fixed effect,(Intercept),20.8771,0.376237
+two_exam_baseline,all exams,fixed effect,rnfl,1.90185,0.202898
+two_exam_baseline,all exams,fixed effect,age,-0.866046,0.255352
+two_exam_baseline,all exams,fixed effect,iop,-0.528002,0.358256
+two_exam_baseline,all exams,fixed effect,t,-0.142832,0.0884096
+two_exam_baseline,all exams,fixed effect,rnfl:t,0.0670219,0.0503623
+two_exam_baseline,all exams,fixed effect,age:t,-0.0229584,0.0597842
+two_exam_baseline,all exams,fixed effect,iop:t,-0.0343123,0.0894981
+two_exam_baseline,all exams,variance,patient_intercept_sd,3.60069,
+two_exam_baseline,all exams,variance,patient_slope_sd,0.708635,
+two_exam_baseline,all exams,variance,patient_correlation,-0.383869,
+two_exam_baseline,all exams,variance,eye_intercept_sd,2.78877,
+two_exam_baseline,all exams,variance,eye_slope_sd,0.486105,
+two_exam_baseline,all exams,variance,eye_correlation,-0.171289,
+two_exam_baseline,all exams,variance,residual_sd,1.46133,
+two_exam_baseline,later exams,fixed effect,(Intercept),21.3734,0.262891
+two_exam_baseline,later exams,fixed effect,rnfl,0.0336748,0.182017
+two_exam_baseline,later exams,fixed effect,age,-0.376788,0.192645
+two_exam_baseline,later exams,fixed effect,iop,0.641057,0.304636
+two_exam_baseline,later exams,fixed effect,y0,0.909103,0.053264
+two_exam_baseline,later exams,fixed effect,t,-0.31397,0.123908
+two_exam_baseline,later exams,fixed effect,rnfl:t,0.144253,0.0852836
+two_exam_baseline,later exams,fixed effect,age:t,0.0679958,0.0881258
+two_exam_baseline,later exams,fixed effect,iop:t,-0.328857,0.143383
+two_exam_baseline,later exams,fixed effect,y0:t,-0.0149659,0.0259731
+two_exam_baseline,later exams,variance,patient_intercept_sd,1.45,
+two_exam_baseline,later exams,variance,patient_slope_sd,0.582571,
+two_exam_baseline,later exams,variance,patient_correlation,-0.558618,
+two_exam_baseline,later exams,variance,eye_intercept_sd,0,
+two_exam_baseline,later exams,variance,eye_slope_sd,0.45645,
+two_exam_baseline,later exams,variance,eye_correlation,,
+two_exam_baseline,later exams,variance,residual_sd,1.39505,
+e2_all_open_angle,all exams,fixed effect,(Intercept),20.7328,0.42594
+e2_all_open_angle,all exams,fixed effect,cct,1.23922,0.416963
+e2_all_open_angle,all exams,fixed effect,age,-0.907653,0.291475
+e2_all_open_angle,all exams,fixed effect,iop,-0.207568,0.375653
+e2_all_open_angle,all exams,fixed effect,t,-0.137847,0.0870788
+e2_all_open_angle,all exams,fixed effect,cct:t,0.140696,0.0891047
+e2_all_open_angle,all exams,fixed effect,age:t,-0.00639622,0.0592433
+e2_all_open_angle,all exams,fixed effect,iop:t,-0.125951,0.0820814
+e2_all_open_angle,all exams,variance,patient_intercept_sd,4.19605,
+e2_all_open_angle,all exams,variance,patient_slope_sd,0.721889,
+e2_all_open_angle,all exams,variance,patient_correlation,-0.275877,
+e2_all_open_angle,all exams,variance,eye_intercept_sd,3.4465,
+e2_all_open_angle,all exams,variance,eye_slope_sd,0.481594,
+e2_all_open_angle,all exams,variance,eye_correlation,-0.0708705,
+e2_all_open_angle,all exams,variance,residual_sd,1.46529,
+e2_all_open_angle,later exams,fixed effect,(Intercept),20.9003,0.183544
+e2_all_open_angle,later exams,fixed effect,cct,0.239526,0.185769
+e2_all_open_angle,later exams,fixed effect,age,-0.176096,0.129281
+e2_all_open_angle,later exams,fixed effect,iop,-0.078672,0.176294
+e2_all_open_angle,later exams,fixed effect,y0,0.909656,0.0291967
+e2_all_open_angle,later exams,fixed effect,t,-0.164608,0.0969035
+e2_all_open_angle,later exams,fixed effect,cct:t,0.118181,0.102655
+e2_all_open_angle,later exams,fixed effect,age:t,-0.00518631,0.0669953
+e2_all_open_angle,later exams,fixed effect,iop:t,-0.112999,0.0942721
+e2_all_open_angle,later exams,fixed effect,y0:t,-0.025858,0.0158184
+e2_all_open_angle,later exams,variance,patient_intercept_sd,1.43807,
+e2_all_open_angle,later exams,variance,patient_slope_sd,0.66646,
+e2_all_open_angle,later exams,variance,patient_correlation,-0.40951,
+e2_all_open_angle,later exams,variance,eye_intercept_sd,0.870049,
+e2_all_open_angle,later exams,variance,eye_slope_sd,0.393717,
+e2_all_open_angle,later exams,variance,eye_correlation,1,
+e2_all_open_angle,later exams,variance,residual_sd,1.41279,
+e2_main_cohort,all exams,fixed effect,(Intercept),20.8976,0.428578
+e2_main_cohort,all exams,fixed effect,cct,1.2743,0.414609
+e2_main_cohort,all exams,fixed effect,age,-0.879401,0.293686
+e2_main_cohort,all exams,fixed effect,iop,-0.661658,0.433654
+e2_main_cohort,all exams,fixed effect,t,-0.144136,0.089555
+e2_main_cohort,all exams,fixed effect,cct:t,0.120197,0.0911237
+e2_main_cohort,all exams,fixed effect,age:t,-0.0259332,0.0607445
+e2_main_cohort,all exams,fixed effect,iop:t,-0.0610395,0.0956812
+e2_main_cohort,all exams,variance,patient_intercept_sd,4.07401,
+e2_main_cohort,all exams,variance,patient_slope_sd,0.719994,
+e2_main_cohort,all exams,variance,patient_correlation,-0.325961,
+e2_main_cohort,all exams,variance,eye_intercept_sd,3.30398,
+e2_main_cohort,all exams,variance,eye_slope_sd,0.499846,
+e2_main_cohort,all exams,variance,eye_correlation,-0.0496648,
+e2_main_cohort,all exams,variance,residual_sd,1.4557,
+e2_main_cohort,later exams,fixed effect,(Intercept),21.0329,0.183799
+e2_main_cohort,later exams,fixed effect,cct,0.219445,0.185967
+e2_main_cohort,later exams,fixed effect,age,-0.205906,0.129865
+e2_main_cohort,later exams,fixed effect,iop,0.0422023,0.20852
+e2_main_cohort,later exams,fixed effect,y0,0.899553,0.030372
+e2_main_cohort,later exams,fixed effect,t,-0.175631,0.0998601
+e2_main_cohort,later exams,fixed effect,cct:t,0.109868,0.105661
+e2_main_cohort,later exams,fixed effect,age:t,-0.0147506,0.0687683
+e2_main_cohort,later exams,fixed effect,iop:t,-0.112213,0.110258
+e2_main_cohort,later exams,fixed effect,y0:t,-0.0262403,0.0164128
+e2_main_cohort,later exams,variance,patient_intercept_sd,1.33695,
+e2_main_cohort,later exams,variance,patient_slope_sd,0.68522,
+e2_main_cohort,later exams,variance,patient_correlation,-0.440813,
+e2_main_cohort,later exams,variance,eye_intercept_sd,0.89057,
+e2_main_cohort,later exams,variance,eye_slope_sd,0.400276,
+e2_main_cohort,later exams,variance,eye_correlation,1,
+e2_main_cohort,later exams,variance,residual_sd,1.40715,

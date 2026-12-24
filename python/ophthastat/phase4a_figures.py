@@ -124,6 +124,7 @@ def structure_function(project, tables, settings):
         "mean RNFL thickness (um)",
         "mean sensitivity, first exam (dB)",
     )
+    ax.set_ylim(8, 30)
     _legend(ax, loc="lower right")
     hidden = int(g["size"].sum() - shown["size"].sum())
     _save(
@@ -221,13 +222,13 @@ def _comparison(project, tables, settings, names, name, heading, note):
     _style(ax, "", UNIT)
     fig.legend(
         *ax.get_legend_handles_labels(),
-        loc="outside upper right",
+        loc="outside lower right",
         ncols=3,
         fontsize=7.5,
         frameon=False,
         labelcolor=INK,
     )
-    _save(fig, project, name, heading, note)
+    _save(fig, project, name, heading, f"{note}\n\n ")  # last lines kept free for the legend
 
 
 def floor_sensitivity(project, tables, settings):
@@ -271,7 +272,7 @@ def missing_data(project, tables, settings):
     _style(a, "", "dB/year per 10 um")
     fig.legend(
         *a.get_legend_handles_labels(),
-        loc="outside upper right",
+        loc="outside lower right",
         ncols=3,
         fontsize=7.5,
         frameon=False,
@@ -282,13 +283,13 @@ def missing_data(project, tables, settings):
         t.iteration, t.b3_mean - t.b3_sd, t.b3_mean + t.b3_sd, color=ORANGE, alpha=0.18, linewidth=0
     )
     b.plot(t.iteration, t.b3_mean, color=ORANGE, linewidth=2)
-    _style(b, "b3 during imputation: mean and SD of 20 chains", "round", "dB/year per 10 um")
+    _style(b, "b3 in 20 chains: mean and SD", "round", "dB/year per 10 um")
     _save(
         fig,
         project,
         "missing_data",
         "Imputing RNFL for the 17 eyes without it",
-        "GRAPE open-angle eyes, Octopus 900 G1. 20 imputed data sets. Assumes missing at random.",
+        "GRAPE open-angle eyes, Octopus 900 G1. 20 imputed data sets. Assumes missing at random.\n\n ",
     )
 
 
@@ -335,6 +336,7 @@ def diagnostics(project, tables, settings):
         shift = (loo[k] - main.estimate[k]) / main.bootstrap_se[k]
         counts, _ = np.histogram(shift.clip(-1, 1), bins)
         e.step(bins[:-1], counts, where="post", color=color, linewidth=1.8, label=label)
+    e.set_ylim(0, e.get_ylim()[1] * 1.4)
     _legend(e, loc="upper right")
     _style(e, "Change when one patient is left out", "bootstrap standard errors", "patients")
     _save(fig, project, "diagnostics", "Diagnostics of the main E1 model", MAIN)
@@ -358,43 +360,34 @@ SCENARIOS = {
 
 def synthetic_recovery(project, tables, settings):
     d = tables("validation_recovery")
-    fig, (a, b) = plt.subplots(1, 2, figsize=(10.4, 5.2), layout="constrained", sharey=True)
+    d = d[d.estimand == "beta_star"]
+    fig, (a, b) = plt.subplots(1, 2, figsize=(10.4, 5.4), layout="constrained", sharey=True)
     place = {s: i for i, s in enumerate(SCENARIOS)}
     marks = [
         ("full", "Full structure", BLUE, "o", -0.14),
-        ("plan", "After the plan's simplification", ORANGE, "s", 0.14),
+        ("plan", "After the plan's first simplification order", ORANGE, "s", 0.14),
     ]
     for structure, label, color, marker, shift in marks:
-        p = d[(d.estimand == "beta_star") & (d.structure == structure)]
+        p = d[d.structure == structure]
         y = p.scenario.map(place) + shift
         a.hlines(y, p.bias - 2 * p.bias_mcse, p.bias + 2 * p.bias_mcse, color=color, linewidth=1.8)
         a.plot(p.bias, y, marker, color=color, markersize=5.5, label=label)
-        if structure == "full":
-            b.plot(
-                100 * p.singular,
-                y - shift,
-                marker,
-                color=color,
-                markersize=5.5,
-                label="Full structure is singular",
-            )
-        else:
-            b.plot(
-                100 * p.simplified,
-                y - shift,
-                marker,
-                color=color,
-                markersize=5.5,
-                label="Plan would simplify",
-            )
+    p = d[d.structure == "full"]
+    b.plot(100 * p.singular, p.scenario.map(place), "o", color=BLUE, markersize=5.5)
     a.axvline(0, color=INK, linewidth=0.9)
     a.set_yticks(range(len(place)), SCENARIOS.values())
     a.set_ylim(len(place) - 0.5, -0.5)
     _style(a, "Bias of the primary estimand, with 2 Monte Carlo SEs", "dB/year per 10 um")
-    _style(b, "Fits at the edge of the model", "% of synthetic data sets")
+    _style(b, "Full structure is singular", "% of synthetic data sets")
     b.set_xlim(0, 100)
-    _legend(a, loc="lower left")
-    _legend(b, loc="lower right")
+    fig.legend(
+        *a.get_legend_handles_labels(),
+        loc="outside lower right",
+        ncols=2,
+        fontsize=7.5,
+        frameon=False,
+        labelcolor=INK,
+    )
     _save(
         fig,
         project,

@@ -1,6 +1,6 @@
 # Architecture
 
-Updated 23 December 2026, at the end of Phase 6A. The data foundation, frequentist models, scoring and core trial simulator exist. Bayesian models are still a plan.
+Updated 23 December 2026, at the end of Phase 4A. The data foundation, frequentist models, scoring, core trial simulator and baseline RNFL analysis exist. Bayesian models are still a plan.
 
 ## 1. Decisions
 
@@ -11,7 +11,7 @@ Updated 23 December 2026, at the end of Phase 6A. The data foundation, frequenti
 | R | Mixed models, Bayesian models, report | `lme4` and `brms` are the most mature free tools for nested random effects |
 | Hand-over between languages | Parquet files with a written schema | Each side runs and is tested alone. No `rpy2` or `reticulate` |
 | Bayesian engine | Stan through `brms`, and `cmdstanr` for custom models | One engine to validate. PyMC is left out |
-| Workflow | One command, `ophthastat`, with steps `acquire`, `build`, `explore`, `all`, `phase2` or `phase6a` | Works on Windows and macOS. `make` is not standard on Windows |
+| Workflow | One command, `ophthastat`, with steps `acquire`, `build`, `explore`, `all`, `phase2`, `phase6a` or `phase4a` | Works on Windows and macOS. `make` is not standard on Windows |
 | Report | Quarto | Runs both languages and builds HTML and PDF |
 | Dashboard | Deferred | Phase 8 only; static Quarto pages may be enough |
 
@@ -29,10 +29,13 @@ python/ophthastat/    config, acquire, schema, readers, linkage, split, access,
                       Phase 2: forecast_inputs, reference_model, scoring,
                       visit_timing, reliability, phase2, phase2_figures;
                       Phase 6A: trial_calibration, trial_data, trial_analysis,
-                      trial_theory, trial_validation, phase6a, phase6a_figures
+                      trial_theory, trial_validation, phase6a, phase6a_figures;
+                      Phase 4A: biomarker_inputs, biomarker_precision, phase4a,
+                      phase4a_figures
 r/ophthastat/         R package: development data access, models, forecasts, folds
 r/phase2.R            fits and forecasts, called by the Python command
 r/phase6a.R           lme4 reference fits that check the Python mixed model
+r/phase4a.R           synthetic validation, then GRAPE models, bootstrap and imputation
 scripts/              planning arithmetic
 report/               Quarto source
 tests/python/         pytest, with synthetic raw files made at test time

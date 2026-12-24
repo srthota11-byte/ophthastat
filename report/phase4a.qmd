@@ -67,6 +67,14 @@ show(data.frame(Analysis = label[stable$analysis], Model = stable$model, Structu
 
 ![](../results/phase4a/figures/slope_by_rnfl.png)
 
+### Reading it
+
+- **At equal baseline sensitivity, eyes with thinner RNFL lost sensitivity faster.** Both adjusted estimates say so, and their intervals exclude zero.
+- **Without that adjustment the evidence is inconclusive.** The interval for b3 includes zero. That is not evidence of no association.
+- **The adjustment carries much of the primary estimate.** β\* = b3 − γ × b1 = `r s(steps$b3[1])` − (`r s(steps$gamma[1])` × `r s(steps$b1[1], 2)`) = `r s(steps$beta_star[1])`. Eyes with thicker RNFL start at a higher sensitivity, and in this model eyes that start higher decline faster. Adjusting for that raises the estimate.
+- **Precision is low.** The primary interval runs from below to well above the reference size of 0.10, so the size of the association is not settled.
+- **Both adjusted estimates carry the plan's "unstable" label.** Singular refits were expected at this sample size and stay in the intervals.
+
 ## Cohort
 
 ```{r}
@@ -138,6 +146,15 @@ show(data.frame(Scenario = scenario[boot$scenario], Estimand = c(beta_star = "β
 show(data.frame(Estimand = c(beta_star = "β*", b3 = "b3", later = "Later exams")[vimp$estimand], Method = c(complete_cases = "Complete cases", imputed = "Imputed")[vimp$method], `Data sets` = vimp$replicates, Bias = s(vimp$bias, 4), MCSE = f(vimp$bias_mcse, 4), `Empirical SE` = f(vimp$empirical_se), check.names = FALSE), align = "llrrrr")
 ```
 
+**Post hoc check with settings like the GRAPE fit.** Added after the results, because the fitted link between baseline level and slope is negative and slopes vary more than any planned scenario assumed. It decides nothing.
+
+```{r}
+post <- read("validation_post_hoc"); d <- post[post$structure == "full", ]
+show(data.frame(Scenario = c(grape_like = "Like GRAPE, association 0.18", grape_like_no_association = "Like GRAPE, no association", grape_like_heavy_tails = "The same, heavy-tailed noise")[d$scenario], Estimand = c(beta_star = "β*", b3 = "b3", later = "Later exams")[d$estimand], Truth = s(d$truth), Mean = s(d$mean_estimate), Bias = s(d$bias, 4), MCSE = f(d$bias_mcse, 4), `Empirical SE` = f(d$empirical_se), Singular = pct(d$singular), check.names = FALSE), align = "llrrrrrr")
+```
+
+The method does not create a positive β\* when there is none. For later exams, the "truth" is the approximate formula, and the estimates sit about 0.01 to 0.015 above it.
+
 ## Sensitivity analyses
 
 **RNFL floor**, limit fixed in the plan:
@@ -172,7 +189,7 @@ show(data.frame(Step = paste(steps$level, steps$step), `b1 (dB per 10 µm)` = s(
 
 ## E2, exploratory: corneal thickness and IOP
 
-Corneal thickness is per 30 µm, IOP per 5 mmHg. No hypothesis is attached to these numbers.
+Corneal thickness is per 30 µm, IOP per 5 mmHg. No hypothesis is attached to these numbers, and intervals are not corrected for looking at several.
 
 ```{r}
 wide(c("e2_all_open_angle", "e2_main_cohort"), c("Corneal thickness, all open-angle eyes", "Corneal thickness, main cohort"), "cct")

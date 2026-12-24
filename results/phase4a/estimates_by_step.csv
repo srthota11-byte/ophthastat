@@ -1,0 +1,5 @@
+level,step,b1,gamma,beta_star,b3,later,star_singular,later_singular,star_failed,later_failed
+0,full,1.90185,-0.0584163,0.178121,0.067022,0.139939,False,True,False,False
+1,no eye correlation,1.89255,-0.0536122,0.170126,0.0686626,0.147829,False,False,False,False
+2,no patient correlation,1.91435,0,0.0726006,0.0726006,0.148133,False,False,False,False
+3,no eye slope,1.92001,0,0.0848491,0.0848491,0.156908,False,False,False,False

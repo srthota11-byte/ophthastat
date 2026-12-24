@@ -1,6 +1,6 @@
 # Acceptance criteria
 
-Updated 23 December 2026, at the end of Phase 6A. A criterion is met only with the evidence named. **A negative or null scientific result never fails a phase.** Missing, hidden or unreproducible work does.
+Updated 23 December 2026, at the end of Phase 4A. A criterion is met only with the evidence named. **A negative or null scientific result never fails a phase.** Missing, hidden or unreproducible work does.
 
 ## Phase 0
 
@@ -83,10 +83,21 @@ Tables are in `results/phase2/`.
 
 ## Phase 4A
 
-1. All three E1 estimands are reported together, with patient-level bootstrap intervals.
-2. On simulated data with known baseline confounding, the estimate of β\* is unbiased within 2 Monte Carlo standard errors.
-3. Results without floor-affected eyes are shown.
-4. The report says the association is not causal and that repeated OCT in patients was not tested.
+**Awaiting the owner's review.** Criteria 4A.5 to 4A.11 were added when the phase was authorised. Tables are in `results/phase4a/`.
+
+| ID | Criterion | Result | Evidence |
+|---|---|---|---|
+| 4A.1 | All three E1 estimands are reported together, with patient-level bootstrap intervals | **Met** | `estimates.csv`; `test_phase4a_run.py` |
+| 4A.2 | On simulated data with known baseline confounding, the estimate of β\* is unbiased within 2 Monte Carlo standard errors | **Met by the amended estimator** (1.1). The original simplification order **failed** (16.5) and was replaced under plan amendment 1 before any real fit | `validation_gate.json`, `validation_recovery.csv` |
+| 4A.3 | Results without floor-affected eyes are shown | **Met** | `estimates.csv` |
+| 4A.4 | The report says the association is not causal and that repeated OCT in patients was not tested | **Met** | [Report](PHASE_4A_REPORT.md) |
+| 4A.5 | Precision is assessed before real outcomes are fitted | **Met**, commit `f7c8495`. The assumed slope variance proved too small | `precision.csv` |
+| 4A.6 | Every interpreted estimate has a clear estimand | **Met** | [Specification](PHASE_4A_SPECIFICATION.md), section 3 |
+| 4A.7 | Model failures are recorded | **Met** | `model_attempts.csv`, `bootstrap_stability.csv` |
+| 4A.8 | Missing-data limits and sensitivity are reported | **Met** | `imputation.csv` |
+| 4A.9 | Leakage and statistical tests pass | **Met** | Report, section 18 |
+| 4A.10 | Results are reproducible | **Met** on Linux; not rerun on the owner's computers | Report, section 23 |
+| 4A.11 | Protected UWHVF outcomes remain unopened | **Met** | Gate closed; no access log |
 
 ## Initial research report
 

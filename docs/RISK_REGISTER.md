@@ -1,6 +1,6 @@
 # Risk register
 
-Updated 23 December 2026, at the end of Phase 6A. L = likelihood and I = impact (H high, M medium, L low). Review at the start of each phase.
+Updated 23 December 2026, at the end of Phase 4A. L = likelihood and I = impact (H high, M medium, L low). Review at the start of each phase.
 
 | ID | Risk | L | I | Response | Trigger |
 |---|---|---|---|---|---|
@@ -27,7 +27,10 @@ Updated 23 December 2026, at the end of Phase 6A. L = likelihood and I = impact 
 | S12 | H1 has too little power to show a 0.10 dB gain | **Confirmed**: joint power is 8% to 10% unadjusted if both true gains are 0.10 dB | H | Report joint power beside the result; any change to H1 needs a plan amendment before opening | A null result read as "no difference" |
 | S14 | M3's noise assumptions fail: both eyes share visit effects, and noise varies with damage | **Happened** | H | M4 to M6 and R4; both are in the simulator, where they do not raise Type I error | Standard errors or reliability quoted without this caveat |
 | S15 | Shrinkage understates the fastest decline | **Happened** in synthetic data | M | Report observed and model slopes side by side; skewed-slope model M5 | Model slopes used to count fast progressors |
-| S13 | E1 depends on how baseline damage is adjusted for | H | M | Three estimands reported together | They disagree in sign |
+| S13 | E1 depends on how baseline damage is adjusted for | **Happened in part**: both adjusted estimates agree (0.18 and 0.14), but the one without baseline adjustment includes zero | M | Three estimands reported together | One estimand quoted alone |
+| S19 | β\* is unstable: 29% of its bootstrap refits are singular | **Happened**, as expected | M | Plan's label shown; later-exams estimate beside it; amendment 1 | The estimate quoted without its label |
+| S20 | The GRAPE association is read as a cause, or as evidence for repeated OCT | M | H | Stated in every document; three wide intervals; no second dataset | "Predicts" or "OCT improves" in a draft |
+| S21 | Phase 6A leaves simulator questions open: combined endpoints when only one responds, clustered exams with persistent noise and curved progression, informative dropout, dropout that differs between arms, uncertainty in clinical assumptions | H | M | Listed in the roadmap for Phase 7 or 6B | A size quoted for one of these cases |
 | S16 | The mixed model is biased when fast progressors drop out | **Confirmed** in simulation: 21% to 28% too small | H | Report two-stage slopes beside it; vary the dropout pattern; plan exams after stopping treatment | A trial size quoted from the mixed model with random dropout only |
 | S17 | Simulated results are read as evidence that a treatment or endpoint works | M | H | Label on every table and figure; effects called hypothetical | A sample size or power quoted without the label |
 | S18 | Assumed values (dropout strength, learning, surgery, 30% slowing) drive conclusions | H | M | Mark them as assumed; show several patterns | An assumed value cited as a finding |
@@ -45,4 +48,4 @@ Updated 23 December 2026, at the end of Phase 6A. L = likelihood and I = impact 
 |---|---|---|
 | No paired longitudinal OCT and VF | RQ2 in patients | Everything else |
 
-The Phase 1 blocker, missing R and Quarto on the Windows desktop, is resolved. Nothing blocks Phase 4A except authorisation.
+The Phase 1 blocker, missing R and Quarto on the Windows desktop, is resolved. Nothing blocks the initial report except authorisation.

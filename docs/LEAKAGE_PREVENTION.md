@@ -52,3 +52,14 @@ One exception came earlier. Before the split existed, structural checks printed 
 ## Phase 6A
 
 The trial simulator reads no patient file. It uses published values, assumed values, and aggregate Phase 2 estimates from **development** patients. One optional step, the noise calibration, reads the development visit pattern and stores only aggregate correlations. No simulated patient is a copy or a resample of a real one, and no protected distribution was used.
+
+## Phase 4A
+
+This phase estimates associations and makes no predictions, so there is no training and test split. GRAPE has no protected part. These controls apply:
+
+- **No UWHVF table is read**, neither development nor protected.
+- **Predictors come from the first visit only.** The run stops if RNFL was measured at any other time or if an eye has two values.
+- **The synthetic validation receives patients, eyes and visit times, and nothing else.**
+- **The code refuses to fit GRAPE outcomes** until the chosen estimator has passed that validation.
+- **Patients are resampled whole.** Both eyes and all visits stay together, and each copy counts as a new patient.
+- **Imputation uses later outcomes on purpose.** It must match the analysis model, or it would pull the association toward zero. It would be leakage in a forecasting study.

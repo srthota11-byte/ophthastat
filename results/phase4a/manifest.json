@@ -23,6 +23,20 @@
   },
   "specification": "1.1",
   "stages": {
+    "figures": {
+      "commit": "38ac6c08d46b2069d359565801c5f5de0c89bb77",
+      "scale": 1.0,
+      "seconds": 2,
+      "structure_rule": "full",
+      "uncommitted_code": false
+    },
+    "fit": {
+      "commit": "38ac6c08d46b2069d359565801c5f5de0c89bb77",
+      "scale": 1.0,
+      "seconds": 1467,
+      "structure_rule": "full",
+      "uncommitted_code": false
+    },
     "inputs": {
       "commit": "f7c84956ae7f6033e8de447b89b155d12aafd11e",
       "scale": 1.0,
@@ -51,6 +65,13 @@
       "scale": 1.0,
       "seconds": 1680,
       "structure_rule": "plan",
+      "uncommitted_code": false
+    },
+    "validate_post_hoc": {
+      "commit": "f577f96a31255eb4813ec36f4d7ee5b6efe8ac7c",
+      "scale": 1.0,
+      "seconds": 326,
+      "structure_rule": "full",
       "uncommitted_code": false
     }
   }

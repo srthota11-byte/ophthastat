@@ -1,6 +1,6 @@
 # Implementation roadmap
 
-Updated 23 December 2026, at the end of Phase 6A. **A phase starts only after the project owner authorises it.** Pass and fail conditions are in [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md).
+Updated 23 December 2026, at the end of Phase 4A. **A phase starts only after the project owner authorises it.** Pass and fail conditions are in [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md).
 
 ## Order of work
 
@@ -10,7 +10,7 @@ Updated 23 December 2026, at the end of Phase 6A. **A phase starts only after th
 | 2 | 1 | Data foundation and frozen plan | Conditionally accepted; closed in Phase 2 |
 | 3 | 2 | Frequentist longitudinal models | Accepted |
 | 4 | 6A | Core trial simulator and its validation | Conditionally accepted; completion commit `1269633`, CI passed |
-| 5 | 4A | GRAPE baseline RNFL association | In progress |
+| 5 | 4A | GRAPE baseline RNFL association | Done, awaiting review |
 | 6 | Report 1 | Initial research report | Not authorised |
 | 7 | 3 | Bayesian hierarchical models | Not authorised |
 | 8 | 4B | Joint model on **synthetic** data | Not authorised |
