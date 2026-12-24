@@ -1,5 +1,6 @@
 # Rscript r/phase4a.R <step> <project folder> [share of the replicates]
-# Steps: validate, validate_imputation, validate_coverage (synthetic outcomes only) and fit (GRAPE). "ophthastat phase4a" runs them in order.
+# Steps: validate, validate_imputation, validate_coverage (synthetic outcomes only), fit (GRAPE) and
+# validate_post_hoc (synthetic, with settings close to the GRAPE fit). "ophthastat phase4a" runs them in order.
 arguments <- commandArgs(trailingOnly = TRUE)
 step <- arguments[1]
 root <- normalizePath(arguments[2])
@@ -46,6 +47,15 @@ if (step == "validate_imputation") {
 if (step == "validate_coverage") {
   jobs <- expand.grid(replicate = seq_len(size(rule$coverage$replicates)), scenario = unlist(rule$coverage$scenarios), stringsAsFactors = FALSE)
   write(in_chunks(jobs, function(s, i) cover_once(s, i, design, config, rule$coverage$resamples), 2), "validation_coverage")
+}
+
+if (step == "validate_post_hoc") {
+  extra <- config$post_hoc_validation
+  config$validation$seed <- extra$seed
+  config$validation$base <- utils::modifyList(rule$base, extra$base)
+  config$validation$scenarios <- extra$scenarios
+  jobs <- expand.grid(replicate = seq_len(size(extra$replicates)), scenario = names(extra$scenarios), stringsAsFactors = FALSE)
+  write(in_chunks(jobs, function(s, i) validate_once(s, i, design, config), 20), "validation_post_hoc")
 }
 
 if (step == "fit") {

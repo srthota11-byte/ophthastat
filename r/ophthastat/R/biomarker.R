@@ -176,7 +176,9 @@ simulate_biomarker <- function(design, s) {
   row <- match(design$eye_id, eyes$eye_id)
   level <- start[row] + slope[row] * design$t
   noise <- if (s$noise == "level") s$residual_sd * pmax(0.5, 1 + 0.08 * (21 - level)) else s$residual_sd
-  cbind(design[c("patient_id", "eye_id", "visit", "t")], y = level + stats::rnorm(nrow(design), 0, noise),
+  # Heavy tails: t with 5 degrees of freedom, scaled to the same SD.
+  error <- if (s$noise == "heavy_tails") stats::rt(nrow(design), 5) * sqrt(3 / 5) else stats::rnorm(nrow(design))
+  cbind(design[c("patient_id", "eye_id", "visit", "t")], y = level + noise * error,
     eyes[row, c("rnfl", "age", "iop", "cct")], row.names = NULL)
 }
 

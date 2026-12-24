@@ -23,7 +23,7 @@ from .phase2 import ModelRunError
 from .pipeline import write_csv
 
 VALIDATION = ["validate", "validate_imputation", "validate_coverage"]
-STAGES = ["inputs", *VALIDATION, "fit", "figures"]
+STAGES = ["inputs", *VALIDATION, "fit", "validate_post_hoc", "figures"]
 NAMES = {
     "beta_star": "At equal true baseline sensitivity (beta-star, primary)",
     "b3": "At equal age and IOP only (b3)",
@@ -308,6 +308,14 @@ def validation_tables(project: Project, settings) -> None:
     _save_json(gate(table, settings), out / "validation_gate.json")
 
 
+def post_hoc_table(project: Project, settings) -> None:
+    """Recovery with settings close to the GRAPE fit. Added after the results; it decides nothing."""
+    extra = settings["post_hoc_validation"]
+    rule = {"base": settings["validation"]["base"] | extra["base"], "scenarios": extra["scenarios"]}
+    table = recovery(read(project, "validation_post_hoc"), {"validation": rule})
+    write_csv(table, results(project) / "validation_post_hoc.csv")
+
+
 def require_validation(project: Project, settings) -> None:
     path, rule = results(project) / "validation_gate.json", settings["structure_rule"]
     if not path.exists():
@@ -554,6 +562,9 @@ def phase4a(project: Project, scale: float = 1.0, stages=None) -> None:
             run_r(project, stage, scale)
             if stage == VALIDATION[-1]:
                 validation_tables(project, settings)
+        elif stage == "validate_post_hoc":
+            run_r(project, stage, scale)
+            post_hoc_table(project, settings)
         elif stage == "fit":
             require_validation(project, settings)
             run_r(project, "fit", scale)

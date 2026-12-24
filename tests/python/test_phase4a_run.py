@@ -55,6 +55,7 @@ def finished(tmp_path_factory):
     settings["bootstrap"].update(main=30, sensitivity=20)
     settings["imputation"].update(datasets=3, iterations=3, resamples_per_dataset=10)
     settings["validation"]["replicates"] = 12
+    settings["post_hoc_validation"]["replicates"] = 3
     settings["validation"]["scenarios"]["many_patients"] = {"patients": 116, "replicates": 2}
     path.write_text(yaml.safe_dump(settings), encoding="utf-8")
     pipeline.run(project)
@@ -65,7 +66,7 @@ def finished(tmp_path_factory):
     found = json.loads(gate.read_text())
     found["structures"]["full"]["passed"] = True  # twelve data sets cannot decide this
     gate.write_text(json.dumps(found))
-    phase4a.phase4a(project, stages=["fit", "figures"])
+    phase4a.phase4a(project, stages=["fit", "validate_post_hoc", "figures"])
     return project
 
 

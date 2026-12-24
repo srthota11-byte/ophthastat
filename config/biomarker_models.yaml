@@ -90,3 +90,14 @@ validation:
     skewed_slopes: {slope_shape: exponential}
     rnfl_floor: {beta_star: 0.10, floor: true}
     missing_rnfl: {beta_star: 0.10, missing: 0.07}
+
+# POST HOC. Added on 24 December 2026 after the real results, because the fitted intercept-slope
+# covariance is negative and the slope variance larger than any scenario above assumed.
+post_hoc_validation:
+  seed: 20270204
+  replicates: 1000
+  base: {b1: 1.9, correlation: -0.31, intercept_sd: 4.55, slope_sd: 0.86, patient_share: 0.65, residual_sd: 1.46, mean_slope: -0.14}
+  scenarios:
+    grape_like: {beta_star: 0.18}
+    grape_like_no_association: {beta_star: 0.0}
+    grape_like_heavy_tails: {beta_star: 0.0, noise: heavy_tails}
