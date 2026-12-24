@@ -1,0 +1,50 @@
+# What the single protected run of H1, H2 and H3 will use. It authorises nothing:
+# the gate is config/protected_access.yaml, and it is closed.
+# Checksums ignore line endings. tests/python/test_frozen_manifest.py fails if a frozen file changes.
+status: not_authorised
+plan: {document: docs/STATISTICAL_ANALYSIS_PLAN.md, tag: sap-v1.0, tag_commit: 3eca4b5}
+split_sha256: 7cee8496f378ecd34dd71f2d2de55bc34ce51d2618e112968115359b6776637a
+specifications: docs/FROZEN_HYPOTHESES.md
+h1_h2_table_sha256: 0fb0328f06371eeed66dd499ba05b86700a4b7e48d820db790d09536723f61ad   # as frozen at 9e72e4d
+
+evaluation:
+  order: one joint run; no result is seen before all three are stored
+  family: {hypotheses: [H1, H2, H3], method: holm, two_sided_alpha: 0.05}
+  test: scoring.confirmatory_test on one gain per patient
+  h1: {model: M3, comparators: [M0, M1], loss: absolute_error, p: larger_of_two, practical_threshold: 0.10}
+  h2: {model: M4, comparators: [M3], loss: crps, practical_threshold: 0.05}
+  h3: {model: H3, comparators: [training_mean_of_patient_means], loss: squared_error, practical_r2: 0.05}
+  not_evaluable: p = 1
+
+cohorts:                         # records; counts only, no outcome was read
+  forecasting: {hypotheses: [H1, H2], training: all development patients}
+  risk: {hypotheses: [H3], training_patients: 456, training_eyes: 769, protected_patients: 205, protected_eyes: 337}
+
+frozen_code:
+  shared:
+    python/ophthastat/scoring.py: c253b34b056f2b6d5943b23a029cd8af19d4fb6f419adf367a86924c86f30b1c
+    python/ophthastat/cohorts.py: a13b4ba7cd0f3fad8b91c58f317f0d3d5f845338dd3f2d71039b35ed869623da
+    python/ophthastat/split.py: e0d7fa9d598bb699321c8e406fc191a3573699bece66d90d4bcd99933de761b5
+    config/study.yaml: 5c55d7a084dd2baaf81ba97812016e2c126bdcca775d7a659519b23e0cb643ad
+  H1:
+    r/ophthastat/R/population.R: a7730d26598535b10e359372aa31446a59cd83eb97ddba437cfe026f80e4fdd7
+    r/ophthastat/R/forecast.R: 1341344d000ff7f1a009c241c1e5defeda68521072ba0d83e6878837f1289804
+    config/models.yaml: 55d0f05d3ea8b9686505a18f78a81950efd474c49e8b91fea9cebe9be662401f
+  H2:
+    stan/core.stan: bcad18880168d6001468474916e5cc484c23198f6ea471ac22b770322b1dfc86
+    stan/lines.stanfunctions: 479c278fb7dd061f59161005157b12527b4b1ebad6024042b87e174baa517c61
+    r/ophthastat/R/bayes_forecast.R: 385de13e2f9e175d59faa23a9abc0f1330b01f613b5712c9b2b3da38a3186e0d
+    config/bayesian_models.yaml: 2e151e62ada71e439a3b92f954f29ea08cdb4c8d5f23aea8dfd453806e609696
+  H3:
+    r/ophthastat/R/risk.R: 30d2f2e3133e5c053324c5cbfc0f6d3f00a6245890b7095a0e41a9344f5893d7
+    python/ophthastat/risk_inputs.py: ab849f175aa9962369d9e33283d7cdad7bd46b4c7922ac65f0f427ea16345cd1
+    python/ophthastat/risk_scoring.py: a01300bd638f22f5b1a6d62214f6947e7a909e4bf7b73335028098ce67617bb6
+    config/risk_models.yaml: 542244cf739cc29e9246974d8c58b2b2235f8a50af27a1d5daf14d08d0e3d1ff
+
+before_the_run:                  # every item must be done, in this order
+  - {step: H1 and H2 frozen, done: true}
+  - {step: H3 frozen, done: true}
+  - {step: One command that fits on development data and evaluates H1 to H3 together, done: false}
+  - {step: Rehearsal of that command on synthetic data with a known answer, done: false}
+  - {step: Written approval of the owner recorded in config/protected_access.yaml, done: false}
+  - {step: Tag confirm-v1 at the commit that runs, done: false}

@@ -1,6 +1,10 @@
-# Frozen specifications of H1 and H2
+# Frozen specifications of H1, H2 and H3
 
-**Written before anyone opened a protected outcome. H1 and H2 are neither confirmed nor rejected.** The gate stays closed until H3 is frozen too and the owner approves in writing ([plan](STATISTICAL_ANALYSIS_PLAN.md), section 9). All three are then evaluated once, together. Nothing here changes the plan.
+**Written before anyone opened a protected outcome. None of the three is confirmed or rejected.** H1 and H2 were frozen in Phase 3 and H3 in Phase 5. The gate stays closed until the owner approves in writing ([plan](STATISTICAL_ANALYSIS_PLAN.md), section 9). All three are then evaluated once, together. Nothing here changes the plan.
+
+## H1 and H2
+
+The table is unchanged since commit `9e72e4d`.
 
 | | H1 | H2 |
 |---|---|---|
@@ -19,10 +23,35 @@
 | Interval | 95% patient bootstrap, 10,000 resamples | The same |
 | If it cannot be evaluated | p = 1 | p = 1, for example if M4 fails the convergence rule on the training data |
 
+## H3
+
+| | H3 |
+|---|---|
+| Claim | Baseline age, MTD and PSD predict an eye's later MTD slope with a lower squared error than the development-set mean slope |
+| Software | `lme4`, REML |
+| Model code | `fit_risk` and `predict_risk` in `r/ophthastat/R/risk.R`: `slope ~ age + mtd + psd + (1 \| patient)`, one row per eye, unweighted |
+| Predictors | Age at the first retained exam; mean MTD and mean PSD of the first two (`baseline_table` in `python/ophthastat/risk_inputs.py`). The second exam is the landmark. Nothing measured later may enter |
+| Preprocessing | Fixed constants, not estimates: (age − 60) / 10, (MTD + 6) / 5, (PSD − 4) / 3. No imputation |
+| Outcome | Least-squares slope of MTD (dB/year) over all retained exams after the landmark: 4 or more, first to last 2.0 years or more (`later_slopes`) |
+| Training data | All 456 development patients, 769 eyes |
+| Hyperparameters | None. Optimiser `bobyqa`; `nloptwrap` only if it does not converge |
+| Prediction for a protected eye | Fixed effects only. The patient effect is unknown and has mean zero. Outcomes stay blank until predictions are stored |
+| Comparator | One constant from development patients: the mean of the patients' average slopes |
+| Loss | Squared error, averaged over a patient's eyes, then over patients |
+| Test | `scoring.confirmatory_test` of loss(comparator) − loss(H3), one gain per patient |
+| Practical threshold | Out-of-sample R² of 0.05, where R² = 1 − loss(H3) / loss(comparator) |
+| Interval | 95% patient bootstrap, 10,000 resamples (`risk_scoring.Resampler`), for the gain and for R² |
+| If it cannot be evaluated | p = 1: neither optimiser converges on the training data, or a predictor is missing |
+| A patient variance of zero | A valid fit. It is reported and the model is not simplified |
+
+**The development results did not change this model.** It is the form fixed in the plan and in the [Phase 5 specification](PHASE_5_SPECIFICATION.md), which was committed before any later slope was computed. Other models scored in Phase 5 have no part in the test.
+
+## All three
+
 **Test, as in the plan.** Two-sided one-sample t-test on one gain per patient; a gain of zero or less gives p = 1. A sign-flip permutation test checks it. Holm's method covers H1, H2 and H3 at 0.05.
 
-**Not part of either test:** M5, M6, the other eye's history, other tasks, subgroups and prior sensitivity. They stay descriptive, whatever they show in development.
+**Not part of any test:** M5, M6, the other eye's history, other tasks, subgroups, prior sensitivity, ridge, gradient boosting, the fast-progression label and decision curves. They stay descriptive, whatever they show in development.
 
-**Still missing before the protected run:** the H3 specification, the command that evaluates all three, its rehearsal on synthetic data, the owner's written approval, and the tag `confirm-v1`.
+**Still missing before the protected run:** the command that evaluates all three, its rehearsal on synthetic data, the owner's written approval, and the tag `confirm-v1`. The [run manifest](../config/protected_run_manifest.yaml) lists the inputs, the code with its checksums, and the open steps.
 
-The commit that froze these is recorded in [`config/protected_access.yaml`](../config/protected_access.yaml). `authorised` stays `false`. A later change to any item above needs a dated plan amendment made before the run.
+The commits that froze these are recorded in [`config/protected_access.yaml`](../config/protected_access.yaml). `authorised` stays `false`. A later change to any item above needs a dated plan amendment made before the run.
