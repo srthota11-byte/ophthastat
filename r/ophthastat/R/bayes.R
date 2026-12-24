@@ -186,9 +186,9 @@ starting_values <- function(data) {
 #' Sample, and keep everything needed to judge the fit
 #' @param rule chains, warmup, sampling, adapt_delta, max_treedepth.
 #' @return draws (iterations x chains x variables), diagnostics, times.
-sample_posterior <- function(model, data, rule, seed, variables, cores = 1L) {
+sample_posterior <- function(model, data, rule, seed, variables, cores = 1L, start = NULL) {
   set.seed(seed)
-  start <- starting_values(data)
+  start <- if (is.null(start)) starting_values(data) else (function(f) function(...) f(data))(start)
   init <- lapply(seq_len(rule$chains), start)
   folder <- tempfile("stan-")
   dir.create(folder)
@@ -253,4 +253,16 @@ fit_core <- function(model, exams, skewed, priors, rule, seed, cores = 1L) {
   out$training_patients <- unique(as.character(exams$patient_id))
   out$skewed <- skewed
   out
+}
+
+#' Peak resident memory of all Stan processes started by f, sampled five times a second
+peak_memory <- function(f) {
+  log <- tempfile()
+  programs <- "core|flexible|latent|pointwise"
+  watcher <- sprintf("while true; do ps -e -o rss=,comm= | awk '$2 ~ /^(%s)$/ {s += $1} END {print s + 0}' >> %s; sleep 0.2; done", programs, shQuote(log))
+  id <- if (.Platform$OS.type == "windows") NULL else system(paste("sh -c", shQuote(paste(watcher)), "> /dev/null 2>&1 & echo $!"), intern = TRUE)
+  on.exit(if (!is.null(id)) system(paste("kill", id)))
+  value <- f()
+  seen <- if (file.exists(log)) suppressWarnings(as.numeric(readLines(log))) else NA
+  list(value = value, megabytes = max(seen, na.rm = TRUE) / 1024)
 }

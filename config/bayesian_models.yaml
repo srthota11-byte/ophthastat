@@ -1,6 +1,6 @@
 # Phase 3 settings. docs/PHASE_3_SPECIFICATION.md gives the reasons.
 # Fixed in a commit before any Bayesian model was fitted to real outcomes.
-specification: "3.1"
+specification: "3.2"
 sap_version: "1.0"
 cmdstan: "2.39.0"
 
@@ -94,7 +94,16 @@ sensitivity:
 
 h2: {threshold_db: 0.05, protected_patients: 323}
 
-pointwise: {patients: 60, minimum_exams: 5}
+pointwise:                      # M6, feasibility only
+  patients: 60
+  minimum_exams: 5
+  sampling: {chains: 4, warmup: 750, sampling: 750, adapt_delta: 0.9, max_treedepth: 12}
+  synthetic:                    # one made-up data set, fitted before the real subset
+    patients: 60
+    locations: 52
+    exams: 5
+    truth: {level: 18, rate: -0.4, tau_patient1: 4, tau_patient2: 0.4, tau_eye1: 4, tau_eye2: 0.3, tau_region: 2,
+            tau_location: 6, tau_visit: 0.8, sigma: 2.5}
 
 grape:
   level: {mean: 20, sd: 10}

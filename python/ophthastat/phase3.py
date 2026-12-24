@@ -17,7 +17,7 @@ import pandas as pd
 import yaml
 
 from . import phase3_figures, phase3_tables
-from .access import _git, choose_output, uncommitted_code
+from .access import _git, choose_output, load, uncommitted_code
 from .biomarker_inputs import biomarker_settings, cohorts
 from .config import Project
 from .forecast_inputs import prepare
@@ -25,12 +25,12 @@ from .phase2 import ModelRunError
 
 # Steps of r/phase3.R, in order, between the inputs and the tables.
 R_STAGES = ("versions", "prior", "sbc", "recovery", "slopes", "benchmark", "fit", "crossval", "sensitivity",
-            "fit_m5", "crossval_m5", "sensitivity_m5", "fit_extensions", "crossval_extensions", "grape")  # fmt: skip
+            "fit_m5", "crossval_m5", "sensitivity_m5", "fit_extensions", "crossval_extensions", "pointwise", "grape")  # fmt: skip
 STAGES = ("inputs", *R_STAGES, "tables", "figures")
 # Nothing is fitted to a real outcome before these are on file.
 BEFORE_REAL_DATA = ("prior_predictive", "sbc_M3", "sbc_M4", "recovery")
 REAL_DATA = {"benchmark", "fit", "crossval", "sensitivity", "fit_m5", "crossval_m5", "sensitivity_m5",
-             "fit_extensions", "crossval_extensions", "grape"}  # fmt: skip
+             "fit_extensions", "crossval_extensions", "pointwise", "grape"}  # fmt: skip
 
 
 def settings_of(project: Project) -> dict:
@@ -63,6 +63,21 @@ def by_hash(patients, seed: int, size: int) -> list[str]:
     return sorted(set(patients), key=lambda p: hashlib.sha256(f"{seed}:{p}".encode()).hexdigest())[:size]
 
 
+def pointwise_exams(project: Project, rule: dict, seed: int) -> pd.DataFrame:
+    """Every tested location of a few patients with many exams. Floor values are flagged as such."""
+    exams = load(project, "uwhvf", "rate_exams")
+    many = exams.groupby("eye_id").visit.transform("size") >= rule["minimum_exams"]
+    exams = exams[many]
+    exams = exams[exams.patient_id.isin(by_hash(exams.patient_id, seed, rule["patients"]))]
+    points = load(project, "uwhvf", "points")
+    points = points[points.status != "blind_spot"]
+    out = exams[["patient_id", "eye_id", "visit", "t"]].merge(
+        points, on=["eye_id", "visit"], validate="one_to_many"
+    )
+    out["y"], out["floor"] = out.sensitivity_db, out.status == "left_censored"
+    return out[["patient_id", "eye_id", "visit", "t", "location", "y", "floor"]].reset_index(drop=True)
+
+
 def inputs(project: Project, settings: dict) -> None:
     """The same exams, folds, tasks and histories as Phase 2, plus two subsets and the GRAPE cohort."""
     out = folder(project)
@@ -70,6 +85,10 @@ def inputs(project: Project, settings: dict) -> None:
     exams = pd.read_parquet(out / "inputs/exams.parquet")
     subset = by_hash(exams.patient_id, settings["seeds"]["benchmark"], 300)
     pd.DataFrame({"patient_id": subset}).to_parquet(out / "inputs/subset.parquet", index=False)
+    rule = settings["pointwise"]
+    pointwise_exams(project, rule, settings["seeds"]["pointwise"]).to_parquet(
+        out / "inputs/points.parquet", index=False
+    )
     try:
         grape = cohorts(project, biomarker_settings(project))["rows"]["main"]
         grape.to_parquet(out / "inputs/grape.parquet", index=False)

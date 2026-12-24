@@ -56,10 +56,12 @@ if (step == "benchmark") {
   time_fit <- function(label, model, data, chains = 4, cores = 4, variables = NULL) {
     rule <- settings$sampling$main
     rule$chains <- chains
-    fit <- sample_posterior(model, data, rule, settings$seeds$benchmark, variables, cores)
+    used <- peak_memory(function() sample_posterior(model, data, rule, settings$seeds$benchmark, variables, cores))
+    fit <- used$value
     v <- fit_verdict(fit, settings$interpretation)
     rows[[length(rows) + 1]] <<- cbind(label, chains = chains, cores = cores, warmup_seconds = fit$warmup_seconds, sampling_seconds = fit$sampling_seconds, v,
-      ess_per_second = v$lowest_ess_bulk / fit$seconds, leapfrog_mean = mean(fit$sampler[, , "n_leapfrog__"]))
+      ess_per_second = v$lowest_ess_bulk / fit$seconds, leapfrog_mean = mean(fit$sampler[, , "n_leapfrog__"]),
+      peak_memory_mb_all_chains = used$megabytes, peak_memory_mb_r = sum(gc()[, 6]))
   }
   latent <- stan_model(root, "latent", build)
   label <- function(data, d, model, form) data.frame(data = data, patients = length(unique(d$patient_id)), eyes = length(unique(d$eye_id)), exams = nrow(d), model = model, form = form)
@@ -209,4 +211,33 @@ if (step == "grape") {
   write(bind_rows(attempts), "grape_attempts")
   design <- exams[c("patient_id", "eye_id", "visit", "t")]
   write(run(seq_len(fewer(settings$grape$replicates, 4)), function(i) grape_recover_once(i, models, design, settings, biomarker)), "grape_recovery")
+}
+
+if (step == "pointwise") {
+  model <- stan_model(root, "pointwise", build)
+  rule <- settings$pointwise$sampling
+  if (scale < 1) rule[c("warmup", "sampling")] <- list(150, 150)
+  # A made-up data set first: does the censored model return its known values?
+  s <- settings$pointwise$synthetic
+  if (scale < 1) s$patients <- 10
+  set.seed(settings$seeds$pointwise)
+  made <- simulate_pointwise(s$truth, s$patients, s$locations, s$exams)
+  real <- input("points")
+  assert_development(root, real)
+  done <- list(attempts = list(), parameters = list(), slopes = list())
+  for (source in c("synthetic", "development")) for (censored in c(TRUE, FALSE)) {
+    points <- if (source == "synthetic") made else real
+    fit <- fit_pointwise(model, points, censored, rule, settings$seeds$pointwise)
+    label <- data.frame(source = source, model = if (censored) "M6" else "M6 without censoring")
+    done$attempts[[length(done$attempts) + 1]] <- cbind(label, fit$size, fit_verdict(fit, settings$interpretation), warmup_seconds = fit$warmup_seconds, sampling_seconds = fit$sampling_seconds)
+    d <- parameter_diagnostics(fit$draws)
+    slopes <- grepl("^slope", d$quantity)
+    p <- d[!slopes, ]
+    truth <- c(s$truth$level, s$truth$rate, s$truth$tau_patient1, s$truth$tau_patient2, s$truth$tau_eye1, s$truth$tau_eye2, s$truth$tau_region, s$truth$tau_location, s$truth$tau_visit, s$truth$sigma)
+    done$parameters[[length(done$parameters) + 1]] <- cbind(label, p, truth = if (source == "synthetic") truth else NA)
+    rows <- cbind(label, eye_id = fit$eyes, d[slopes, ])
+    rows$truth <- if (source == "synthetic") unname(attr(made, "slope")[fit$eyes]) else NA
+    done$slopes[[length(done$slopes) + 1]] <- rows
+  }
+  for (what in names(done)) write(bind_rows(done[[what]]), paste0("pointwise_", what))
 }

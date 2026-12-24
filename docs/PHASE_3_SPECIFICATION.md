@@ -1,6 +1,6 @@
 # Phase 3 specification: Bayesian longitudinal models
 
-**Version 3.1, 24 December 2026. Version 3.0 was committed before any Bayesian model was fitted to a real outcome.** It fills in details that the frozen [statistical analysis plan](STATISTICAL_ANALYSIS_PLAN.md) (SAP 1.0) leaves open and changes nothing in it. Values are in [`config/bayesian_models.yaml`](../config/bayesian_models.yaml).
+**Version 3.2, 24 December 2026. Version 3.0 was committed before any Bayesian model was fitted to a real outcome.** It fills in details that the frozen [statistical analysis plan](STATISTICAL_ANALYSIS_PLAN.md) (SAP 1.0) leaves open and changes nothing in it. Values are in [`config/bayesian_models.yaml`](../config/bayesian_models.yaml).
 
 All UWHVF work uses **development patients only**. Results are internal cross-validation results. H1 and H2 stay unconfirmed until the protected run.
 
@@ -137,7 +137,7 @@ Effects are now sampled (`stan/flexible.stan`), in coordinates that remove most 
 - **Heavy tails:** Student-t errors added to M5.
 - **Shared visits:** a patient-level effect for each day, estimated from days on which both eyes were tested (matched by recorded age, tolerance half a day). The observed correlation of 0.36 is not taken as a variance share. A forecast from one eye alone cannot use this effect.
 - **Visit timing:** every model here assumes that exam times carry no information given the modelled outcomes. Phase 2 showed that visits follow recent worsening. Phase 7 examines this; no joint model is fitted here.
-- **M6:** pointwise sensitivities of 60 development patients with 5 or more exams, chosen by hash. Location effects within eyes, eye slopes, a visit effect, and censoring at 0 dB. It is a feasibility study.
+- **M6:** pointwise sensitivities of 60 development patients with 5 or more exams, chosen by hash. Location effects within eyes, eye slopes, a visit effect, and censoring at 0 dB. It is a feasibility study. Model: sensitivity = location intercept of the eye + eye slope x time + visit effect + normal error; values at 0 dB are left-censored. The slope is shared by the locations of an eye. One synthetic data set of the same size is fitted first, and both are also fitted without censoring to show what censoring changes.
 
 They run only if time allows and are otherwise reported as deferred. None can change H2.
 
@@ -180,3 +180,4 @@ Draws, forecasts and fits stay in `artifacts/`, outside Git. Shortened runs go t
 |---|---|---|---|
 | 24 December 2026 | 3.1: the prior SD of `κ2` is 0.2 in place of 0.5 | Prior simulation gave absurd noise in very damaged eyes (first exams with an SD near 100 dB), because the square grows quickly | None |
 | 24 December 2026 | 3.1: 100 recovery data sets per scenario in place of 150 | Running time of a small synthetic trial | None |
+| 24 December 2026 | 3.2: details of M6 (section 10) and its settings; the benchmark also records peak memory | The first version named M6 only in outline | None |
