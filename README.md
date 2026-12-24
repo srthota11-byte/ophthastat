@@ -6,9 +6,9 @@ A computational study of visual field progression and clinical trial methodology
 2. **Baseline nerve fibre layer thickness** and later functional change, in a small glaucoma dataset.
 3. **Trial design and power** under explicitly hypothetical treatment effects.
 
-**Status: Phase 4A (baseline RNFL in GRAPE) is complete and awaiting review.** Forecasting results are internal cross-validation on development patients. No confirmatory hypothesis has been tested, and protected outcomes are unopened.
+**Status: the [initial integrated research report](docs/INITIAL_RESEARCH_REPORT.md) is complete and awaiting review** ([PDF](docs/INITIAL_RESEARCH_REPORT.pdf), [two-page brief](docs/RESEARCH_BRIEF.md)). It is preliminary and not peer reviewed. Forecasting results are internal cross-validation on development patients. No confirmatory hypothesis has been tested, and protected outcomes are unopened.
 
-**Baseline RNFL.** In 128 people with open-angle glaucoma, eyes with thinner RNFL at the first visit later lost visual field sensitivity faster, when eyes of equal baseline sensitivity are compared: 0.18 dB/year for each 10 µm (95% interval 0.06 to 0.31). Without that adjustment the interval includes zero. The estimate is imprecise, unstable under the plan's rule, and not causal. RNFL was measured once, so nothing here concerns repeated OCT. See the [Phase 4A report](docs/PHASE_4A_REPORT.md).
+**Baseline RNFL.** In 128 people with open-angle glaucoma, eyes with thinner RNFL at the first visit later lost visual field sensitivity faster, when eyes of equal baseline sensitivity are compared: 0.18 dB/year for each 10 µm (95% interval 0.06 to 0.31). Without that adjustment the interval includes zero. The result is suggestive only: it depends on the model, is imprecise, is unstable under the plan's rule, and is not causal. RNFL was measured once, so nothing here concerns repeated OCT. See the [Phase 4A report](docs/PHASE_4A_REPORT.md).
 
 **Trial simulator.** All treatment effects are hypothetical. To detect a 30% slowing over 24 months with 80% power takes about 450 patients per arm if the noise of one exam is 0.94 dB, and about 1,515 if it is 1.97 dB. The simulator matches closed forms and one published design. It does not show that any treatment works. See the [Phase 6A report](docs/PHASE_6A_REPORT.md).
 
@@ -47,13 +47,21 @@ uv run ophthastat phase6a      # trial simulator, about 40 minutes; needs no dat
 quarto render report/phase6a.qmd --output-dir ../docs
 uv run ophthastat phase4a      # baseline RNFL in GRAPE, about 3 hours; mostly synthetic checks
 quarto render report/phase4a.qmd --output-dir ../docs
+uv run ophthastat report       # numbers and figures of the integrated report, seconds
+quarto render report/integrated.qmd --output-dir ../docs    # also brief.qmd and portfolio.qmd
+uv run ophthastat report --check   # compares the finished documents with the result files
 Rscript -e "pkgload::load_all('r/ophthastat'); testthat::test_dir('r/ophthastat/tests/testthat', load_package = 'none')"
 ```
+
+Full runs write to `results/` and need committed code. **Shortened runs** (`--scale`, `--replicates`) write to `scratch/smoke/` and cannot replace validated results. `--output development` writes a full run of uncommitted code to `scratch/development/`.
 
 ## Documents
 
 | Read | For |
 |---|---|
+| **[Initial research report](docs/INITIAL_RESEARCH_REPORT.md)** | All three parts together, with evidence types kept apart |
+| [Research brief](docs/RESEARCH_BRIEF.md), [portfolio summary](docs/PORTFOLIO_SUMMARY.md) | Short versions; resume and interview material |
+| [Audit of the initial report](docs/INITIAL_REPORT_AUDIT.md) | How its numbers and references were checked |
 | [Phase 4A report](docs/PHASE_4A_REPORT.md) and [results](docs/PHASE_4A_RESULTS.md) | Baseline RNFL and later field change: estimates, checks, limits |
 | [Phase 4A specification](docs/PHASE_4A_SPECIFICATION.md) | Choices fixed before fitting, and what changed since |
 | [Phase 6A report](docs/PHASE_6A_REPORT.md) and [results](docs/PHASE_6A_RESULTS.md) | Trial simulator: validation, power, sample sizes, limits |

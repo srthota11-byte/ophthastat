@@ -1,6 +1,6 @@
 # Implementation roadmap
 
-Updated 23 December 2026, at the end of Phase 4A. **A phase starts only after the project owner authorises it.** Pass and fail conditions are in [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md).
+Updated 24 December 2026, with the initial report. **A phase starts only after the project owner authorises it.** Pass and fail conditions are in [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md).
 
 ## Order of work
 
@@ -10,8 +10,8 @@ Updated 23 December 2026, at the end of Phase 4A. **A phase starts only after th
 | 2 | 1 | Data foundation and frozen plan | Conditionally accepted; closed in Phase 2 |
 | 3 | 2 | Frequentist longitudinal models | Accepted |
 | 4 | 6A | Core trial simulator and its validation | Conditionally accepted; completion commit `1269633`, CI passed |
-| 5 | 4A | GRAPE baseline RNFL association | Done, awaiting review |
-| 6 | Report 1 | Initial research report | Not authorised |
+| 5 | 4A | GRAPE baseline RNFL association | Conditionally accepted; completion commit `5701381`, CI passed |
+| 6 | Report 1 | Initial research report | Done, awaiting review |
 | 7 | 3 | Bayesian hierarchical models | Not authorised |
 | 8 | 4B | Joint model on **synthetic** data | Not authorised |
 | 9 | 5 | Risk stratification | Not authorised |
@@ -47,6 +47,26 @@ Updated 23 December 2026, at the end of Phase 4A. **A phase starts only after th
 - **Deliverables:** estimates with patient-level bootstrap intervals.
 - **Tests:** β\* recovered from simulated data with known baseline confounding.
 - **Limitations:** 128 patients; not causal; nothing about repeated OCT.
+
+## Future research register
+
+Recorded at the owner's request. **None of these has started, and each needs separate authorisation.**
+
+| # | Question | Why it is open | Likely phase |
+|---|---|---|---|
+| F1 | Bayesian regularisation of unstable covariance structures | 28.6% and 89.5% of the RNFL refits were singular | 3 |
+| F2 | Skewed random slopes | Normal slopes understate the fastest decline | 3 |
+| F3 | Heteroscedastic and heavy-tailed errors | Noise grows with damage, and residuals have heavy tails | 3 |
+| F4 | Visit effects shared by the two eyes | Same-day residuals correlate at 0.36 | 3 |
+| F5 | Informative visit timing | Exams come sooner after worsening | 3, 7 |
+| F6 | RNFL measurement error | One RNFL value per eye, treated as exact | 3 or 7 |
+| F7 | Bootstrap intervals that cover too rarely | 92% to 93% in place of 95% for the primary RNFL estimate | 3 or 7 |
+| F8 | Synthetic joint structural-functional modelling | No open data with repeated OCT and fields | 4B |
+| F9 | Patient enrichment | Depends on how well fast progressors can be recognised | 5, 6B |
+| F10 | Informative dropout, and dropout that differs between arms | The mixed model is biased by the first; the second was not simulated | 6B, 7 |
+| F11 | Multiplicity when only one of two endpoints responds | Not validated under a partial null | 6B |
+| F12 | Nonlinear progression with clustered schedules | Clustering was tested with straight decline only | 6B |
+| F13 | Protected confirmatory testing | One run, only after all three specifications are frozen | Protected run |
 
 ## Initial research report
 

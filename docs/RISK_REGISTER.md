@@ -1,6 +1,6 @@
 # Risk register
 
-Updated 23 December 2026, at the end of Phase 4A. L = likelihood and I = impact (H high, M medium, L low). Review at the start of each phase.
+Updated 24 December 2026, with the initial report. L = likelihood and I = impact (H high, M medium, L low). Review at the start of each phase.
 
 | ID | Risk | L | I | Response | Trigger |
 |---|---|---|---|---|---|
@@ -41,6 +41,10 @@ Updated 23 December 2026, at the end of Phase 4A. L = likelihood and I = impact 
 | P3 | Work repeats published studies | H | M | State this; focus on comparison and transparency | "Novel" appears in a draft |
 | P4 | Findings read as medical advice | L | H | Research-only notice; no individual predictions | Dashboard request for patient input |
 | P5 | Re-identification | L | H | No linkage to outside data; demographic cells under 10 suppressed; UWHVF duplicate check uses its own records only | Request to join datasets by person |
+| S22 | A quick run overwrites validated results | **Fixed**: it could happen in Phases 2, 4A and 6A | H | Separate output folders; production refuses shortened runs and uncommitted code; tests compare every file | A changed file under `results/` after a test run |
+| S23 | A number in the report drifts from its source | L | H | Numbers read from the claims table; `ophthastat report --check`; tests | The check reports a problem |
+| S24 | Bootstrap intervals for the RNFL association are too narrow | **Happened** in synthetic data: 92% to 93% coverage | M | Stated beside the estimate; F7 in the register | The interval quoted as exact |
+| S25 | A resume or brief is read as clinical or confirmatory evidence | M | H | Evidence labels; a "not to be claimed" list; evidence table | "Validated" or "predicts" in an application |
 
 ## Blockers
 
@@ -48,4 +52,4 @@ Updated 23 December 2026, at the end of Phase 4A. L = likelihood and I = impact 
 |---|---|---|
 | No paired longitudinal OCT and VF | RQ2 in patients | Everything else |
 
-The Phase 1 blocker, missing R and Quarto on the Windows desktop, is resolved. Nothing blocks the initial report except authorisation.
+The Phase 1 blocker, missing R and Quarto on the Windows desktop, is resolved. The initial report is finished. The later questions are in the [future research register](IMPLEMENTATION_ROADMAP.md#future-research-register).

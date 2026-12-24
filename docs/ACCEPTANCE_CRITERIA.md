@@ -1,6 +1,6 @@
 # Acceptance criteria
 
-Updated 23 December 2026, at the end of Phase 4A. A criterion is met only with the evidence named. **A negative or null scientific result never fails a phase.** Missing, hidden or unreproducible work does.
+Updated 24 December 2026, with the initial report. A criterion is met only with the evidence named. **A negative or null scientific result never fails a phase.** Missing, hidden or unreproducible work does.
 
 ## Phase 0
 
@@ -83,7 +83,7 @@ Tables are in `results/phase2/`.
 
 ## Phase 4A
 
-**Awaiting the owner's review.** Criteria 4A.5 to 4A.11 were added when the phase was authorised. Tables are in `results/phase4a/`.
+**Conditionally accepted** by the owner on 24 December 2026 (UTC). Criteria 4A.5 to 4A.11 were added when the phase was authorised. Tables are in `results/phase4a/`.
 
 | ID | Criterion | Result | Evidence |
 |---|---|---|---|
@@ -98,6 +98,28 @@ Tables are in `results/phase2/`.
 | 4A.9 | Leakage and statistical tests pass | **Met** | Report, section 18 |
 | 4A.10 | Results are reproducible | **Met** on Linux; not rerun on the owner's computers | Report, section 23 |
 | 4A.11 | Protected UWHVF outcomes remain unopened | **Met** | Gate closed; no access log |
+
+## Initial integrated report
+
+**Awaiting the owner's review.** These are the owner's 15 conditions.
+
+| # | Criterion | Result | Evidence |
+|---|---|---|---|
+| R1 | All numerical results trace to verified aggregates | **Met** | [`claims.csv`](../results/report/claims.csv); `ophthastat report --check`; `test_report.py` |
+| R2 | Real, synthetic and simulated evidence are clearly separated | **Met** | [Report](INITIAL_RESEARCH_REPORT.md), sections 3.1 to 3.4 and the evidence table |
+| R3 | The RNFL section presents all three estimands | **Met** | Report, section 3.2 |
+| R4 | Instability and undercoverage are disclosed | **Met** | Abstract, sections 3.2, 3.3 and 5 |
+| R5 | The failed original estimator is documented | **Met** | Sections 2.6 and 3.3 |
+| R6 | Forecasting is labelled development cross-validation | **Met** | Section 3.1 |
+| R7 | Hypothetical effects are labelled | **Met** | Section 3.4 and every trial figure |
+| R8 | Failed simulations and negative findings are preserved | **Met** | Sections 3.3 and 3.4 |
+| R9 | References are checked and unavailable checks recorded | **Met**; one correction could not be opened | Report appendix; [references](REFERENCES.md) |
+| R10 | Figures and tables reproduce programmatically | **Met** | `ophthastat report`; Quarto templates in `report/` |
+| R11 | Smoke tests cannot overwrite production results | **Met** | `test_outputs.py` and the run tests of each phase |
+| R12 | Resume statements have traceable evidence | **Met** | [Portfolio](PORTFOLIO_SUMMARY.md), last section |
+| R13 | No protected outcomes are accessed | **Met** | Gate closed; no access log; the report runs without any data folder |
+| R14 | No patient-level data are committed | **Met** | Aggregates only; checked before the push |
+| R15 | The repository remains private | **Met** | Checked on GitHub, 24 December 2026 |
 
 ## Initial research report
 

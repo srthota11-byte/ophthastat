@@ -1,8 +1,10 @@
 # References
 
-Phase 0, 23 December 2026. Titles, authors and locations were taken from PubMed records, or from Crossref for the three entries marked C. No PubMed record carried a retraction notice when checked. Crossref's separate retraction lookup was unavailable for most entries, so that second check is still to be done before publication.
+Phase 0, 23 December 2026. Titles, authors and locations were taken from PubMed records, or from Crossref for the three entries marked C. No PubMed record carried a retraction notice when checked. The Crossref retraction check, missing in Phase 0, was completed on 24 December 2026 (below).
 
 Updated in Phase 6A, 23 December 2026: five papers used by the trial simulator were read further, and one registry entry was added.
+
+**Second check, 24 December 2026.** All 70 DOIs in this list were looked up in Crossref. All were found and none is marked as retracted. Crossref could not give a retraction status for the two dataset DOIs (figshare and Dryad). For the 30 papers cited in the [initial report](INITIAL_RESEARCH_REPORT.md), 28 were also found in PubMed, with no retraction or expression of concern; Diggle 1994 and Bates 2015 are not listed there. One has a published correction: UKGTS (Garway-Heath 2015), *Lancet* 2015;386:136, [10.1016/S0140-6736(15)61242-9](https://doi.org/10.1016/S0140-6736%2815%2961242-9). **Its text could not be opened, so its content is unknown.** The [table of checks](../report/reference_checks.csv) covers the cited papers.
 
 **Depth of reading:** **Full** = methods and results read in the paper's own text. **Summary** = full text read through an automatic summary. **Abstract** = abstract only. **Record** = title and bibliographic record only. Papers marked Abstract or Record are flagged "(not read in full)" in the review.
 
