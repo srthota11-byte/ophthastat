@@ -539,13 +539,13 @@ def grape(f):
         ax.invert_yaxis()
         _style(ax, "", "dB/year per 10 µm")
         ax.set_title(title, fontsize=8.5, color=INK, loc="left")
-    p = v[(v.condition == "main") & (v.exams == "all exams")]
+    p = v[(v.condition == "main") & (v.exams == "all exams") & (v.quantity != "gamma")]
     axes[3].barh(range(len(p)), p.posterior_to_prior_sd, color=BLUE, height=0.6)
     axes[3].axvline(1, color=INK, linewidth=0.8)
-    axes[3].set_yticks(range(len(p)), [SYMBOLS.get(q, q).replace("gamma", "γ") for q in p.quantity])
+    axes[3].set_yticks(range(len(p)), [SYMBOLS.get(q, q) for q in p.quantity])
     axes[3].invert_yaxis()
     _style(axes[3], "", "posterior SD as a share of the prior SD")
-    axes[3].set_title("What the data add; 1 means only the prior", fontsize=8.5, color=INK, loc="left")
+    axes[3].set_title("Share left to the prior (1 = all)", fontsize=8.5, color=INK, loc="left")
     f.save(
         fig,
         "grape",
