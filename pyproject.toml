@@ -45,4 +45,4 @@ extend-exclude = ["audit"]  # Phase 0 scripts are kept as they ran
 select = ["E", "F", "I", "B", "UP"]
 [tool.ruff.lint.per-file-ignores]
 # Dense table and figure definitions read better on one line.
-"python/ophthastat/{evidence,phase2,phase2_figures,phase3,phase3_figures,phase3_tables,phase6a,phase6a_figures,report_figures,reliability,trial_validation}.py" = ["E501"]
+"python/ophthastat/{evidence,phase2,phase2_figures,phase3,phase3_figures,phase3_tables,phase5_tables,phase5_figures,phase6a,phase6a_figures,report_figures,reliability,trial_validation}.py" = ["E501"]

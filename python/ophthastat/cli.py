@@ -15,7 +15,10 @@ from .phase3 import STAGES as BAYES_STAGES
 from .phase3 import phase3
 from .phase4a import STAGES as BIOMARKER_STAGES
 from .phase4a import phase4a
+from .phase5 import STAGES as RISK_STAGES
+from .phase5 import phase5
 from .phase6a import STAGES, phase6a
+from .risk_inputs import RiskInputError
 from .schema import SchemaError
 from .split import SplitError
 
@@ -49,13 +52,16 @@ def main(argv=None) -> int:
     bayes = steps.add_parser("phase3", help="Bayesian longitudinal models (needs R, cmdstanr and CmdStan)")
     bayes.add_argument("--scale", type=float, default=1.0, help="share of the replicates, for a quick trial")
     bayes.add_argument("--stages", nargs="+", choices=BAYES_STAGES, default=BAYES_STAGES)
+    risk = steps.add_parser("phase5", help="predict later slopes from baseline measurements, H3 (needs R)")
+    risk.add_argument("--scale", type=float, default=1.0, help="share of the replicates, for a quick trial")
+    risk.add_argument("--stages", nargs="+", choices=RISK_STAGES, default=RISK_STAGES)
     write = steps.add_parser(
         "report", help="collect the numbers and draw the figures of the integrated report"
     )
     write.add_argument(
         "--check", action="store_true", help="only compare the finished report with its sources"
     )
-    for phase in (models, trials, baseline, bayes, write):
+    for phase in (models, trials, baseline, bayes, write, risk):
         phase.add_argument(
             "--output",
             choices=OUTPUTS,
@@ -85,6 +91,10 @@ def main(argv=None) -> int:
             phase4a(project, args.scale, args.stages, args.output)
             print("phase4a: done")
             return 0
+        if args.step == "phase5":
+            phase5(project, args.scale, args.stages, args.output)
+            print("phase5: done")
+            return 0
         if args.step == "phase6a":
             phase6a(project, args.workers, args.scale, args.stages, args.output)
             print("phase6a: done")
@@ -99,6 +109,7 @@ def main(argv=None) -> int:
         pipeline.CountMismatchError,
         CohortError,
         ModelRunError,
+        RiskInputError,
         OSError,
     ) as error:
         print(f"Stopped: {error}", file=sys.stderr)

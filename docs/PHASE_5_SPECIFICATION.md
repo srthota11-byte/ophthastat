@@ -152,3 +152,4 @@ Aggregate tables and figures, settings and code. Slopes, predictions and risks o
 | Version | Date | Change |
 |---|---|---|
 | 5.0 | 2026-12-24 | First version, before any outcome was used |
+| 5.0 | 2026-12-24 | Rounded predictor and visit features for the synthetic data added to the settings; gaps between synthetic visits limited to 0.02 to 10 years, because three times the real timing effect ran away. Still before any outcome was used |
