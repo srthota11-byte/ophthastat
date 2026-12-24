@@ -27,8 +27,9 @@ The repository is **private**: [srthota11-byte/ophthastat](https://github.com/sr
 | `8af2bdd` | Models and tests; ran the recovery and imputation checks | Passed |
 | `9e87694` | Plan amendment 1; ran the interval check | Passed |
 | `38ac6c0` | Validation results; **code that fitted GRAPE** | Passed |
-| `f577f96` | Post hoc recovery check | [Actions page](https://github.com/srthota11-byte/ophthastat/actions) |
-| Later | Results, report and registers | [Actions page](https://github.com/srthota11-byte/ophthastat/actions) |
+| `f577f96` | Post hoc recovery check | No run of its own; pushed together with the next commit |
+| `484f798` | Results, report and registers | Passed, all 5 jobs |
+| Later | Wording of this report only | [Actions page](https://github.com/srthota11-byte/ophthastat/actions) |
 
 ## 4. GRAPE cohort
 
@@ -160,17 +161,19 @@ Unopened. The gate says `authorised: false`, there is no access log, and this ph
 
 | | Criterion | Result |
 |---|---|---|
-| 1 | Three estimands together, with patient-level bootstrap intervals | **Met** |
-| 2 | β\* within 2 Monte Carlo SEs under confounding | **Met** by the amended estimator (1.1). **The original failed** (16.5) |
-| 3 | Results without floor-affected eyes | **Met** |
-| 4 | Conclusions are not causal; says that repeated OCT was not analysed | **Met** |
-| 5 | Precision assessed before fitting | **Met**; it proved optimistic |
-| 6 | Every estimate has a clear estimand | **Met** |
-| 7 | Model failures recorded | **Met** |
-| 8 | Limits of the missing-data analysis stated | **Met** |
-| 9 | Leakage and statistical tests pass | **Met** |
-| 10 | Reproducible from documented commands | **Met** on Linux; not rerun on the owner's computers |
-| 11 | Protected outcomes unopened | **Met** |
+| 1 | Three estimands reported together | **Met** |
+| 2 | Patient-level bootstrap intervals | **Met** |
+| 3 | Synthetic confounding check within tolerance (2 Monte Carlo SEs) | **Met** by the amended estimator (1.1). **The original failed** (16.5) |
+| 4 | Results without floor-affected eyes | **Met** |
+| 5 | Conclusions are not causal | **Met** |
+| 6 | Says that repeated OCT in patients was not analysed | **Met** |
+| 7 | Precision assessed before fitting | **Met**; it proved optimistic |
+| 8 | Every estimate has a clear estimand | **Met** |
+| 9 | Model failures recorded | **Met** |
+| 10 | Missing-data limits and sensitivity reported | **Met** |
+| 11 | Leakage and statistical tests pass | **Met** |
+| 12 | Reproducible from documented commands | **Met** on Linux; not rerun on the owner's computers |
+| 13 | Protected outcomes unopened | **Met** |
 
 ## 23. Reproduce it
 
