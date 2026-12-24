@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "checks": {
+    "coefficients_unbiased": true,
+    "coefficient_intervals_cover": true,
+    "no_r2_without_signal": true,
+    "no_discrimination_without_signal": true,
+    "plan_test_keeps_its_error_rate": true
+  },
+  "largest_bias_in_mcse": 1.6056680267880459,
+  "coverage_range": [
+    0.942,
+    0.957
+  ],
+  "largest_no_signal_r2": -0.0042914946101875375,
+  "largest_no_signal_auroc": 0.47434670768585535,
+  "largest_type_one_error": 0.008,
+  "data_sets": 1000
+}

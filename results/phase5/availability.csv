@@ -1,0 +1,7 @@
+predictor,group,patients,eyes,missing,mean,sd,q25,median,q75
+baseline_age_years,risk cohort,456,769,0,61.041,12.2692,55.039,62.7159,69.4237
+baseline_age_years,all eyes that meet the baseline rule,2460,4375,0,62.1029,14.5834,53.5743,64.0903,72.8733
+baseline_mtd_db,risk cohort,456,769,0,-6.6978,5.05893,-8.03865,-4.88856,-3.19029
+baseline_mtd_db,all eyes that meet the baseline rule,2460,4375,0,-7.28305,5.7705,-8.90188,-5.10558,-3.38894
+baseline_psd_db,risk cohort,456,769,0,4.29399,3.08721,1.85412,2.97121,6.06735
+baseline_psd_db,all eyes that meet the baseline rule,2460,4375,0,4.16923,2.92473,1.92745,2.94778,5.7936

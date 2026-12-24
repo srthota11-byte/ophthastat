@@ -1,0 +1,43 @@
+{
+  "machine": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "output": "production",
+  "processors": 4,
+  "protected_access_log_exists": false,
+  "python": "3.13.18",
+  "sap_version": "1.0",
+  "scikit_learn": "1.10.0",
+  "settings_sha256": "542244cf739cc29e9246974d8c58b2b2235f8a50af27a1d5daf14d08d0e3d1ff",
+  "software": {
+    "BLAS": "libopenblasp-r0.3.34.so",
+    "Matrix": "1.7.8",
+    "R": "R version 4.6.2 (2026-10-29)",
+    "arrow": "26.0.1",
+    "lme4": "2.1.0",
+    "minqa": "1.2.8",
+    "nloptr": "2.2.1",
+    "platform": "x86_64-conda-linux-gnu",
+    "yaml": "2.3.12"
+  },
+  "specification": "5.0",
+  "split_membership_sha256": "7cee8496f378ecd34dd71f2d2de55bc34ce51d2618e112968115359b6776637a",
+  "stages": {
+    "inputs": {
+      "commit": "970d034d7e393f4c1182a40e08a1ab150906e7f9",
+      "scale": 1.0,
+      "seconds": 0,
+      "uncommitted_code": false
+    },
+    "synthetic": {
+      "commit": "970d034d7e393f4c1182a40e08a1ab150906e7f9",
+      "scale": 1.0,
+      "seconds": 1819,
+      "uncommitted_code": false
+    },
+    "validate": {
+      "commit": "970d034d7e393f4c1182a40e08a1ab150906e7f9",
+      "scale": 1.0,
+      "seconds": 156,
+      "uncommitted_code": false
+    }
+  }
+}
