@@ -1,0 +1,1008 @@
+{
+  "label": "Internal cross-validation on UWHVF development patients under unrecorded care. Prognostic only: not clinically validated, not a treatment effect, and not evidence that enrichment shrinks a trial.",
+  "source": "H3 regression, specification 5.0, 10-fold patient-grouped, repeat 1",
+  "patients": 456,
+  "eyes": 769,
+  "accuracy": {
+    "out_of_sample_r2": {
+      "estimate": 0.03819289721761687,
+      "low": 0.0041309574920121135,
+      "high": 0.07477543682411926
+    },
+    "correlation_of_predicted_and_observed_slope": {
+      "estimate": 0.1926907983216934,
+      "low": 0.11166635496130542,
+      "high": 0.27701683983348335
+    },
+    "calibration_slope": {
+      "estimate": 0.9101182336836615,
+      "low": 0.5245307833217654,
+      "high": 1.3074169040525416
+    },
+    "auroc_fast": {
+      "estimate": 0.6495530093175522,
+      "low": 0.5633387596642998,
+      "high": 0.7324375718290776
+    }
+  },
+  "distributions": {
+    "predicted_slope_percentiles": {
+      "p05": -0.4453,
+      "p10": -0.4079,
+      "p25": -0.3362,
+      "p50": -0.2573,
+      "p75": -0.1658,
+      "p90": -0.0694,
+      "p95": 0.0134
+    },
+    "observed_slope_percentiles": {
+      "p05": -1.247,
+      "p10": -0.9256,
+      "p25": -0.4881,
+      "p50": -0.1696,
+      "p75": 0.0263,
+      "p90": 0.3076,
+      "p95": 0.5627
+    }
+  },
+  "selection": {
+    "H3, patients, faster_predicted": {
+      "1": {
+        "share_selected": {
+          "estimate": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "mean_predicted_slope": {
+          "estimate": -0.25919,
+          "low": -0.27164,
+          "high": -0.24684
+        },
+        "sd_predicted_slope": {
+          "estimate": 0.13472,
+          "low": 0.12601,
+          "high": 0.14307
+        },
+        "mean_observed_slope": {
+          "estimate": -0.25473,
+          "low": -0.31097,
+          "high": -0.19863
+        },
+        "sd_observed_slope": {
+          "estimate": 0.61457,
+          "low": 0.53548,
+          "high": 0.69307
+        },
+        "difference_from_all": {
+          "estimate": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "observed_minus_predicted": {
+          "estimate": 0.00446,
+          "low": -0.05018,
+          "high": 0.05922
+        },
+        "share_fast_in_selected": {
+          "estimate": 0.08772,
+          "low": 0.0636,
+          "high": 0.11404
+        },
+        "share_of_fast_captured": {
+          "estimate": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        }
+      },
+      "0.1": {
+        "share_selected": {
+          "estimate": 0.09868,
+          "low": 0.07237,
+          "high": 0.12719
+        },
+        "mean_predicted_slope": {
+          "estimate": -0.46793,
+          "low": -0.48098,
+          "high": -0.45617
+        },
+        "sd_predicted_slope": {
+          "estimate": 0.0417,
+          "low": 0.03,
+          "high": 0.05292
+        },
+        "mean_observed_slope": {
+          "estimate": -0.62394,
+          "low": -0.80861,
+          "high": -0.44686
+        },
+        "sd_observed_slope": {
+          "estimate": 0.60796,
+          "low": 0.47401,
+          "high": 0.71594
+        },
+        "difference_from_all": {
+          "estimate": -0.36921,
+          "low": -0.547,
+          "high": -0.20304
+        },
+        "observed_minus_predicted": {
+          "estimate": -0.15601,
+          "low": -0.34121,
+          "high": 0.02349
+        },
+        "share_fast_in_selected": {
+          "estimate": 0.24444,
+          "low": 0.125,
+          "high": 0.37779
+        },
+        "share_of_fast_captured": {
+          "estimate": 0.275,
+          "low": 0.13953,
+          "high": 0.42105
+        }
+      },
+      "0.25": {
+        "share_selected": {
+          "estimate": 0.24781,
+          "low": 0.20833,
+          "high": 0.28734
+        },
+        "mean_predicted_slope": {
+          "estimate": -0.42099,
+          "low": -0.4304,
+          "high": -0.41217
+        },
+        "sd_predicted_slope": {
+          "estimate": 0.04977,
+          "low": 0.04146,
+          "high": 0.05795
+        },
+        "mean_observed_slope": {
+          "estimate": -0.4227,
+          "low": -0.54952,
+          "high": -0.29882
+        },
+        "sd_observed_slope": {
+          "estimate": 0.67655,
+          "low": 0.52708,
+          "high": 0.82403
+        },
+        "difference_from_all": {
+          "estimate": -0.16797,
+          "low": -0.27705,
+          "high": -0.06188
+        },
+        "observed_minus_predicted": {
+          "estimate": -0.0017,
+          "low": -0.12766,
+          "high": 0.12103
+        },
+        "share_fast_in_selected": {
+          "estimate": 0.15929,
+          "low": 0.09565,
+          "high": 0.23009
+        },
+        "share_of_fast_captured": {
+          "estimate": 0.45,
+          "low": 0.29628,
+          "high": 0.60976
+        }
+      },
+      "0.5": {
+        "share_selected": {
+          "estimate": 0.50658,
+          "low": 0.46053,
+          "high": 0.55263
+        },
+        "mean_predicted_slope": {
+          "estimate": -0.36511,
+          "low": -0.37421,
+          "high": -0.35648
+        },
+        "sd_predicted_slope": {
+          "estimate": 0.06701,
+          "low": 0.06064,
+          "high": 0.0734
+        },
+        "mean_observed_slope": {
+          "estimate": -0.35895,
+          "low": -0.44571,
+          "high": -0.27405
+        },
+        "sd_observed_slope": {
+          "estimate": 0.67009,
+          "low": 0.54957,
+          "high": 0.78647
+        },
+        "difference_from_all": {
+          "estimate": -0.10422,
+          "low": -0.16099,
+          "high": -0.05044
+        },
+        "observed_minus_predicted": {
+          "estimate": 0.00616,
+          "low": -0.08011,
+          "high": 0.0908
+        },
+        "share_fast_in_selected": {
+          "estimate": 0.12121,
+          "low": 0.08145,
+          "high": 0.16393
+        },
+        "share_of_fast_captured": {
+          "estimate": 0.7,
+          "low": 0.55319,
+          "high": 0.83871
+        }
+      },
+      "0.75": {
+        "share_selected": {
+          "estimate": 0.74342,
+          "low": 0.70395,
+          "high": 0.78289
+        },
+        "mean_predicted_slope": {
+          "estimate": -0.32081,
+          "low": -0.33019,
+          "high": -0.31158
+        },
+        "sd_predicted_slope": {
+          "estimate": 0.08656,
+          "low": 0.08052,
+          "high": 0.09251
+        },
+        "mean_observed_slope": {
+          "estimate": -0.3132,
+          "low": -0.37774,
+          "high": -0.24861
+        },
+        "sd_observed_slope": {
+          "estimate": 0.61855,
+          "low": 0.52566,
+          "high": 0.71107
+        },
+        "difference_from_all": {
+          "estimate": -0.05847,
+          "low": -0.09187,
+          "high": -0.02718
+        },
+        "observed_minus_predicted": {
+          "estimate": 0.0076,
+          "low": -0.05543,
+          "high": 0.07129
+        },
+        "share_fast_in_selected": {
+          "estimate": 0.10029,
+          "low": 0.06997,
+          "high": 0.13274
+        },
+        "share_of_fast_captured": {
+          "estimate": 0.85,
+          "low": 0.72973,
+          "high": 0.95122
+        }
+      }
+    },
+    "H3, patients, worse_baseline_mtd": {
+      "1": {
+        "share_selected": {
+          "estimate": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "mean_predicted_slope": {
+          "estimate": -0.2543,
+          "low": -0.2668,
+          "high": -0.24204
+        },
+        "sd_predicted_slope": {
+          "estimate": 0.13511,
+          "low": 0.12619,
+          "high": 0.14365
+        },
+        "mean_observed_slope": {
+          "estimate": -0.2428,
+          "low": -0.30437,
+          "high": -0.18313
+        },
+        "sd_observed_slope": {
+          "estimate": 0.65438,
+          "low": 0.56218,
+          "high": 0.74609
+        },
+        "difference_from_all": {
+          "estimate": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "observed_minus_predicted": {
+          "estimate": 0.0115,
+          "low": -0.04861,
+          "high": 0.07063
+        },
+        "share_fast_in_selected": {
+          "estimate": 0.08553,
+          "low": 0.0614,
+          "high": 0.11184
+        },
+        "share_of_fast_captured": {
+          "estimate": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        }
+      },
+      "0.1": {
+        "share_selected": {
+          "estimate": 0.10088,
+          "low": 0.07456,
+          "high": 0.12939
+        },
+        "mean_predicted_slope": {
+          "estimate": -0.46231,
+          "low": -0.47567,
+          "high": -0.45015
+        },
+        "sd_predicted_slope": {
+          "estimate": 0.04328,
+          "low": 0.03091,
+          "high": 0.0548
+        },
+        "mean_observed_slope": {
+          "estimate": -0.54116,
+          "low": -0.71649,
+          "high": -0.37562
+        },
+        "sd_observed_slope": {
+          "estimate": 0.57842,
+          "low": 0.45252,
+          "high": 0.68712
+        },
+        "difference_from_all": {
+          "estimate": -0.29836,
+          "low": -0.46905,
+          "high": -0.14007
+        },
+        "observed_minus_predicted": {
+          "estimate": -0.07885,
+          "low": -0.25377,
+          "high": 0.08796
+        },
+        "share_fast_in_selected": {
+          "estimate": 0.21739,
+          "low": 0.10417,
+          "high": 0.34783
+        },
+        "share_of_fast_captured": {
+          "estimate": 0.25641,
+          "low": 0.125,
+          "high": 0.4
+        }
+      },
+      "0.25": {
+        "share_selected": {
+          "estimate": 0.25,
+          "low": 0.21053,
+          "high": 0.28947
+        },
+        "mean_predicted_slope": {
+          "estimate": -0.41524,
+          "low": -0.42469,
+          "high": -0.40618
+        },
+        "sd_predicted_slope": {
+          "estimate": 0.0508,
+          "low": 0.04208,
+          "high": 0.05926
+        },
+        "mean_observed_slope": {
+          "estimate": -0.36025,
+          "low": -0.48309,
+          "high": -0.23957
+        },
+        "sd_observed_slope": {
+          "estimate": 0.65915,
+          "low": 0.50462,
+          "high": 0.80908
+        },
+        "difference_from_all": {
+          "estimate": -0.11745,
+          "low": -0.22707,
+          "high": -0.01306
+        },
+        "observed_minus_predicted": {
+          "estimate": 0.05499,
+          "low": -0.06699,
+          "high": 0.17373
+        },
+        "share_fast_in_selected": {
+          "estimate": 0.14035,
+          "low": 0.07965,
+          "high": 0.20755
+        },
+        "share_of_fast_captured": {
+          "estimate": 0.41026,
+          "low": 0.25531,
+          "high": 0.57143
+        }
+      },
+      "0.5": {
+        "share_selected": {
+          "estimate": 0.50877,
+          "low": 0.46272,
+          "high": 0.55482
+        },
+        "mean_predicted_slope": {
+          "estimate": -0.35955,
+          "low": -0.36854,
+          "high": -0.35096
+        },
+        "sd_predicted_slope": {
+          "estimate": 0.06734,
+          "low": 0.06077,
+          "high": 0.0739
+        },
+        "mean_observed_slope": {
+          "estimate": -0.34693,
+          "low": -0.4352,
+          "high": -0.26235
+        },
+        "sd_observed_slope": {
+          "estimate": 0.67188,
+          "low": 0.54951,
+          "high": 0.79082
+        },
+        "difference_from_all": {
+          "estimate": -0.10414,
+          "low": -0.16476,
+          "high": -0.04693
+        },
+        "observed_minus_predicted": {
+          "estimate": 0.01262,
+          "low": -0.07581,
+          "high": 0.0957
+        },
+        "share_fast_in_selected": {
+          "estimate": 0.11207,
+          "low": 0.07328,
+          "high": 0.15451
+        },
+        "share_of_fast_captured": {
+          "estimate": 0.66667,
+          "low": 0.51429,
+          "high": 0.8125
+        }
+      },
+      "0.75": {
+        "share_selected": {
+          "estimate": 0.74561,
+          "low": 0.70614,
+          "high": 0.78509
+        },
+        "mean_predicted_slope": {
+          "estimate": -0.31562,
+          "low": -0.32481,
+          "high": -0.30648
+        },
+        "sd_predicted_slope": {
+          "estimate": 0.08641,
+          "low": 0.08029,
+          "high": 0.09245
+        },
+        "mean_observed_slope": {
+          "estimate": -0.29523,
+          "low": -0.3616,
+          "high": -0.22901
+        },
+        "sd_observed_slope": {
+          "estimate": 0.6291,
+          "low": 0.53415,
+          "high": 0.72404
+        },
+        "difference_from_all": {
+          "estimate": -0.05243,
+          "low": -0.08983,
+          "high": -0.01577
+        },
+        "observed_minus_predicted": {
+          "estimate": 0.02039,
+          "low": -0.04476,
+          "high": 0.08572
+        },
+        "share_fast_in_selected": {
+          "estimate": 0.09118,
+          "low": 0.06195,
+          "high": 0.12281
+        },
+        "share_of_fast_captured": {
+          "estimate": 0.79487,
+          "low": 0.66667,
+          "high": 0.91429
+        }
+      }
+    },
+    "H3, eyes, all eyes": {
+      "1": {
+        "share_selected": {
+          "estimate": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "mean_predicted_slope": {
+          "estimate": -0.24642,
+          "low": -0.25842,
+          "high": -0.23458
+        },
+        "sd_predicted_slope": {
+          "estimate": 0.13282,
+          "low": 0.12418,
+          "high": 0.14098
+        },
+        "mean_observed_slope": {
+          "estimate": -0.25244,
+          "low": -0.30539,
+          "high": -0.20047
+        },
+        "sd_observed_slope": {
+          "estimate": 0.62734,
+          "low": 0.54592,
+          "high": 0.70916
+        },
+        "difference_from_all": {
+          "estimate": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "observed_minus_predicted": {
+          "estimate": -0.00602,
+          "low": -0.05827,
+          "high": 0.045
+        },
+        "share_fast_in_selected": {
+          "estimate": 0.08333,
+          "low": 0.0614,
+          "high": 0.10636
+        },
+        "share_of_fast_captured": {
+          "estimate": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        }
+      },
+      "0.1": {
+        "share_selected": {
+          "estimate": 0.10088,
+          "low": 0.07675,
+          "high": 0.1261
+        },
+        "mean_predicted_slope": {
+          "estimate": -0.45476,
+          "low": -0.46639,
+          "high": -0.4438
+        },
+        "sd_predicted_slope": {
+          "estimate": 0.04256,
+          "low": 0.03026,
+          "high": 0.05383
+        },
+        "mean_observed_slope": {
+          "estimate": -0.56603,
+          "low": -0.73579,
+          "high": -0.39681
+        },
+        "sd_observed_slope": {
+          "estimate": 0.66346,
+          "low": 0.51872,
+          "high": 0.80297
+        },
+        "difference_from_all": {
+          "estimate": -0.31359,
+          "low": -0.47278,
+          "high": -0.1601
+        },
+        "observed_minus_predicted": {
+          "estimate": -0.11127,
+          "low": -0.2818,
+          "high": 0.0573
+        },
+        "share_fast_in_selected": {
+          "estimate": 0.27174,
+          "low": 0.15852,
+          "high": 0.39362
+        },
+        "share_of_fast_captured": {
+          "estimate": 0.32895,
+          "low": 0.19231,
+          "high": 0.47059
+        }
+      },
+      "0.25": {
+        "share_selected": {
+          "estimate": 0.24671,
+          "low": 0.20943,
+          "high": 0.28399
+        },
+        "mean_predicted_slope": {
+          "estimate": -0.40619,
+          "low": -0.41527,
+          "high": -0.39744
+        },
+        "sd_predicted_slope": {
+          "estimate": 0.05219,
+          "low": 0.04397,
+          "high": 0.06045
+        },
+        "mean_observed_slope": {
+          "estimate": -0.40356,
+          "low": -0.51931,
+          "high": -0.29421
+        },
+        "sd_observed_slope": {
+          "estimate": 0.6612,
+          "low": 0.52783,
+          "high": 0.79738
+        },
+        "difference_from_all": {
+          "estimate": -0.15112,
+          "low": -0.2482,
+          "high": -0.0598
+        },
+        "observed_minus_predicted": {
+          "estimate": 0.00263,
+          "low": -0.11206,
+          "high": 0.11067
+        },
+        "share_fast_in_selected": {
+          "estimate": 0.15111,
+          "low": 0.09502,
+          "high": 0.21267
+        },
+        "share_of_fast_captured": {
+          "estimate": 0.44737,
+          "low": 0.30556,
+          "high": 0.59155
+        }
+      },
+      "0.5": {
+        "share_selected": {
+          "estimate": 0.5,
+          "low": 0.45504,
+          "high": 0.54496
+        },
+        "mean_predicted_slope": {
+          "estimate": -0.35118,
+          "low": -0.35965,
+          "high": -0.34295
+        },
+        "sd_predicted_slope": {
+          "estimate": 0.06763,
+          "low": 0.06136,
+          "high": 0.07403
+        },
+        "mean_observed_slope": {
+          "estimate": -0.35577,
+          "low": -0.44118,
+          "high": -0.27272
+        },
+        "sd_observed_slope": {
+          "estimate": 0.69091,
+          "low": 0.56168,
+          "high": 0.81706
+        },
+        "difference_from_all": {
+          "estimate": -0.10332,
+          "low": -0.15809,
+          "high": -0.05224
+        },
+        "observed_minus_predicted": {
+          "estimate": -0.00459,
+          "low": -0.08959,
+          "high": 0.07865
+        },
+        "share_fast_in_selected": {
+          "estimate": 0.11404,
+          "low": 0.07798,
+          "high": 0.15251
+        },
+        "share_of_fast_captured": {
+          "estimate": 0.68421,
+          "low": 0.54945,
+          "high": 0.80882
+        }
+      },
+      "0.75": {
+        "share_selected": {
+          "estimate": 0.74342,
+          "low": 0.70504,
+          "high": 0.7818
+        },
+        "mean_predicted_slope": {
+          "estimate": -0.30658,
+          "low": -0.31534,
+          "high": -0.29779
+        },
+        "sd_predicted_slope": {
+          "estimate": 0.08596,
+          "low": 0.08019,
+          "high": 0.09189
+        },
+        "mean_observed_slope": {
+          "estimate": -0.31162,
+          "low": -0.37426,
+          "high": -0.25021
+        },
+        "sd_observed_slope": {
+          "estimate": 0.63589,
+          "low": 0.53938,
+          "high": 0.73204
+        },
+        "difference_from_all": {
+          "estimate": -0.05917,
+          "low": -0.08828,
+          "high": -0.03099
+        },
+        "observed_minus_predicted": {
+          "estimate": -0.00503,
+          "low": -0.06725,
+          "high": 0.05635
+        },
+        "share_fast_in_selected": {
+          "estimate": 0.09882,
+          "low": 0.07143,
+          "high": 0.12747
+        },
+        "share_of_fast_captured": {
+          "estimate": 0.88158,
+          "low": 0.79219,
+          "high": 0.95588
+        }
+      }
+    },
+    "severity_only, patients, faster_predicted": {
+      "1": {
+        "share_selected": {
+          "estimate": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "mean_predicted_slope": {
+          "estimate": -0.25292,
+          "low": -0.25685,
+          "high": -0.24907
+        },
+        "sd_predicted_slope": {
+          "estimate": 0.04249,
+          "low": 0.03789,
+          "high": 0.0469
+        },
+        "mean_observed_slope": {
+          "estimate": -0.2428,
+          "low": -0.30437,
+          "high": -0.18313
+        },
+        "sd_observed_slope": {
+          "estimate": 0.65438,
+          "low": 0.56218,
+          "high": 0.74609
+        },
+        "difference_from_all": {
+          "estimate": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "observed_minus_predicted": {
+          "estimate": 0.01012,
+          "low": -0.05138,
+          "high": 0.06986
+        },
+        "share_fast_in_selected": {
+          "estimate": 0.08553,
+          "low": 0.0614,
+          "high": 0.11184
+        },
+        "share_of_fast_captured": {
+          "estimate": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        }
+      },
+      "0.1": {
+        "share_selected": {
+          "estimate": 0.10307,
+          "low": 0.07675,
+          "high": 0.13158
+        },
+        "mean_predicted_slope": {
+          "estimate": -0.3456,
+          "low": -0.35767,
+          "high": -0.33422
+        },
+        "sd_predicted_slope": {
+          "estimate": 0.04075,
+          "low": 0.03195,
+          "high": 0.04691
+        },
+        "mean_observed_slope": {
+          "estimate": -0.27826,
+          "low": -0.54684,
+          "high": -0.01914
+        },
+        "sd_observed_slope": {
+          "estimate": 0.90954,
+          "low": 0.57092,
+          "high": 1.19333
+        },
+        "difference_from_all": {
+          "estimate": -0.03546,
+          "low": -0.28087,
+          "high": 0.20199
+        },
+        "observed_minus_predicted": {
+          "estimate": 0.06735,
+          "low": -0.20441,
+          "high": 0.32979
+        },
+        "share_fast_in_selected": {
+          "estimate": 0.19149,
+          "low": 0.08511,
+          "high": 0.31111
+        },
+        "share_of_fast_captured": {
+          "estimate": 0.23077,
+          "low": 0.10526,
+          "high": 0.36842
+        }
+      },
+      "0.25": {
+        "share_selected": {
+          "estimate": 0.25439,
+          "low": 0.21491,
+          "high": 0.29605
+        },
+        "mean_predicted_slope": {
+          "estimate": -0.31169,
+          "low": -0.31911,
+          "high": -0.30469
+        },
+        "sd_predicted_slope": {
+          "estimate": 0.03995,
+          "low": 0.03243,
+          "high": 0.04623
+        },
+        "mean_observed_slope": {
+          "estimate": -0.32658,
+          "low": -0.46,
+          "high": -0.19062
+        },
+        "sd_observed_slope": {
+          "estimate": 0.73961,
+          "low": 0.57034,
+          "high": 0.90121
+        },
+        "difference_from_all": {
+          "estimate": -0.08378,
+          "low": -0.19715,
+          "high": 0.02801
+        },
+        "observed_minus_predicted": {
+          "estimate": -0.01488,
+          "low": -0.14999,
+          "high": 0.12297
+        },
+        "share_fast_in_selected": {
+          "estimate": 0.14655,
+          "low": 0.08461,
+          "high": 0.21429
+        },
+        "share_of_fast_captured": {
+          "estimate": 0.4359,
+          "low": 0.28125,
+          "high": 0.59625
+        }
+      },
+      "0.5": {
+        "share_selected": {
+          "estimate": 0.49781,
+          "low": 0.45175,
+          "high": 0.54167
+        },
+        "mean_predicted_slope": {
+          "estimate": -0.28141,
+          "low": -0.28706,
+          "high": -0.27594
+        },
+        "sd_predicted_slope": {
+          "estimate": 0.04279,
+          "low": 0.03684,
+          "high": 0.04832
+        },
+        "mean_observed_slope": {
+          "estimate": -0.32672,
+          "low": -0.41994,
+          "high": -0.23242
+        },
+        "sd_observed_slope": {
+          "estimate": 0.72273,
+          "low": 0.60183,
+          "high": 0.83902
+        },
+        "difference_from_all": {
+          "estimate": -0.08392,
+          "low": -0.14414,
+          "high": -0.02427
+        },
+        "observed_minus_predicted": {
+          "estimate": -0.04531,
+          "low": -0.13959,
+          "high": 0.04947
+        },
+        "share_fast_in_selected": {
+          "estimate": 0.13656,
+          "low": 0.09417,
+          "high": 0.18341
+        },
+        "share_of_fast_captured": {
+          "estimate": 0.79487,
+          "low": 0.66037,
+          "high": 0.91667
+        }
+      },
+      "0.75": {
+        "share_selected": {
+          "estimate": 0.75439,
+          "low": 0.71491,
+          "high": 0.79167
+        },
+        "mean_predicted_slope": {
+          "estimate": -0.26435,
+          "low": -0.2688,
+          "high": -0.25996
+        },
+        "sd_predicted_slope": {
+          "estimate": 0.04259,
+          "low": 0.03745,
+          "high": 0.04751
+        },
+        "mean_observed_slope": {
+          "estimate": -0.28108,
+          "low": -0.35848,
+          "high": -0.20403
+        },
+        "sd_observed_slope": {
+          "estimate": 0.7198,
+          "low": 0.61135,
+          "high": 0.82616
+        },
+        "difference_from_all": {
+          "estimate": -0.03828,
+          "low": -0.06547,
+          "high": -0.01298
+        },
+        "observed_minus_predicted": {
+          "estimate": -0.01673,
+          "low": -0.09486,
+          "high": 0.06049
+        },
+        "share_fast_in_selected": {
+          "estimate": 0.10756,
+          "low": 0.07598,
+          "high": 0.14157
+        },
+        "share_of_fast_captured": {
+          "estimate": 0.94872,
+          "low": 0.86842,
+          "high": 1.0
+        }
+      }
+    }
+  },
+  "study_eye_rules": {
+    "faster_predicted": "eligible eye with the faster predicted slope; ties take the right eye",
+    "worse_baseline_mtd": "eligible eye with the lower baseline MTD; ties take the right eye"
+  },
+  "use": [
+    "Use the whole range, including no useful prediction. Do not divide by reliability.",
+    "Observed slopes include measurement error; the spread of true slopes is smaller.",
+    "Only patients who returned for four later exams over two years are represented.",
+    "Fractions were fixed before any outcome was seen."
+  ]
+}

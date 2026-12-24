@@ -1,0 +1,105 @@
+by,group,patients,eyes,measure,estimate,low,high,undefined
+baseline MTD (dB),-6 to -2,318,470,r2,0.0481818,-0.00250213,0.102761,0
+baseline MTD (dB),-6 to -2,318,470,gain,0.0120347,-0.000586766,0.0252591,0
+baseline MTD (dB),-6 to -2,318,470,mse,0.237743,0.173625,0.318513,0
+baseline MTD (dB),-6 to -2,318,470,mae,0.330362,0.296464,0.367382,0
+baseline MTD (dB),-6 to -2,318,470,bias,-0.0329847,-0.082325,0.0182648,0
+baseline MTD (dB),-6 to -2,318,470,calibration_slope,0.763072,0.331498,1.20634,0
+baseline MTD (dB),-6 to -2,318,470,auroc,0.630968,0.48125,0.769143,0
+baseline MTD (dB),-6 to -2,318,470,share_fast,0.0471698,0.0267296,0.0707547,0
+baseline MTD (dB),-12 to -6,155,186,r2,0.0093919,-0.0380013,0.0606063,0
+baseline MTD (dB),-12 to -6,155,186,gain,0.00563278,-0.0222076,0.0325551,0
+baseline MTD (dB),-12 to -6,155,186,mse,0.594115,0.358953,0.895044,0
+baseline MTD (dB),-12 to -6,155,186,mae,0.504374,0.419789,0.600254,0
+baseline MTD (dB),-12 to -6,155,186,bias,0.0874665,-0.0261864,0.206885,0
+baseline MTD (dB),-12 to -6,155,186,calibration_slope,0.488712,-0.230695,1.17699,0
+baseline MTD (dB),-12 to -6,155,186,auroc,0.549517,0.412662,0.687402,0
+baseline MTD (dB),-12 to -6,155,186,share_fast,0.13871,0.0903226,0.193548,0
+baseline MTD (dB),-40 to -12,94,113,r2,0.0406886,-0.0623313,0.120789,0
+baseline MTD (dB),-40 to -12,94,113,gain,0.0230086,-0.0288704,0.0744546,0
+baseline MTD (dB),-40 to -12,94,113,mse,0.542472,0.298855,0.848672,0
+baseline MTD (dB),-40 to -12,94,113,mae,0.488642,0.387203,0.607121,0
+baseline MTD (dB),-40 to -12,94,113,bias,-0.0187069,-0.166846,0.125781,0
+baseline MTD (dB),-40 to -12,94,113,calibration_slope,1.03829,-0.182023,2.50777,0
+baseline MTD (dB),-40 to -12,94,113,auroc,0.63239,0.437903,0.809672,0
+baseline MTD (dB),-40 to -12,94,113,share_fast,0.143617,0.0797872,0.212766,0
+years of later follow-up,8 to 20,179,305,r2,0.0646,-0.0393708,0.156964,0
+years of later follow-up,8 to 20,179,305,gain,0.00931512,-0.00507601,0.0228976,0
+years of later follow-up,8 to 20,179,305,mse,0.134882,0.0860541,0.207262,0
+years of later follow-up,8 to 20,179,305,mae,0.250503,0.21852,0.288568,0
+years of later follow-up,8 to 20,179,305,bias,0.015125,-0.03442,0.0671656,0
+years of later follow-up,8 to 20,179,305,calibration_slope,0.795732,0.325976,1.29038,0
+years of later follow-up,8 to 20,179,305,auroc,0.621146,0.395854,0.791308,0
+years of later follow-up,8 to 20,179,305,share_fast,0.0335196,0.0139665,0.0558659,0
+years of later follow-up,5 to 8,57,90,r2,0.10112,-0.0424085,0.21503,0
+years of later follow-up,5 to 8,57,90,gain,0.0269741,-0.00885827,0.0698369,0
+years of later follow-up,5 to 8,57,90,mse,0.239779,0.143518,0.363819,0
+years of later follow-up,5 to 8,57,90,mae,0.359018,0.284535,0.445188,0
+years of later follow-up,5 to 8,57,90,bias,-0.0527585,-0.167142,0.0658904,0
+years of later follow-up,5 to 8,57,90,calibration_slope,1.33682,0.344343,2.37181,0
+years of later follow-up,5 to 8,57,90,auroc,0.726415,0.48333,0.941358,19
+years of later follow-up,5 to 8,57,90,share_fast,0.0701754,0.0175439,0.131579,0
+years of later follow-up,2 to 3,61,94,r2,0.0505473,-0.0148465,0.124024,0
+years of later follow-up,2 to 3,61,94,gain,0.0450104,-0.0129642,0.103178,0
+years of later follow-up,2 to 3,61,94,mse,0.845451,0.457348,1.35226,0
+years of later follow-up,2 to 3,61,94,mae,0.637,0.4936,0.802168,0
+years of later follow-up,2 to 3,61,94,bias,-0.00214747,-0.221109,0.214483,0
+years of later follow-up,2 to 3,61,94,calibration_slope,1.64873,0.222176,3.1417,0
+years of later follow-up,2 to 3,61,94,auroc,0.720246,0.529938,0.875417,0
+years of later follow-up,2 to 3,61,94,share_fast,0.188525,0.106557,0.278689,0
+years of later follow-up,3 to 5,170,280,r2,0.0135062,-0.0361507,0.0609242,0
+years of later follow-up,3 to 5,170,280,gain,0.00699316,-0.0173037,0.0303828,0
+years of later follow-up,3 to 5,170,280,mse,0.51078,0.334376,0.741014,0
+years of later follow-up,3 to 5,170,280,mae,0.479899,0.412743,0.554358,0
+years of later follow-up,3 to 5,170,280,bias,0.0155994,-0.0766373,0.116025,0
+years of later follow-up,3 to 5,170,280,calibration_slope,0.64618,0.00765093,1.27766,0
+years of later follow-up,3 to 5,170,280,auroc,0.568724,0.428583,0.700384,0
+years of later follow-up,3 to 5,170,280,share_fast,0.1,0.0617647,0.144118,0
+later exams,5 to 6,160,249,r2,0.0421529,-0.0163354,0.10331,0
+later exams,5 to 6,160,249,gain,0.0184446,-0.00645219,0.0440034,0
+later exams,5 to 6,160,249,mse,0.41912,0.24665,0.656692,0
+later exams,5 to 6,160,249,mae,0.40133,0.336404,0.476917,0
+later exams,5 to 6,160,249,bias,0.0250624,-0.0638092,0.117925,0
+later exams,5 to 6,160,249,calibration_slope,0.965907,0.323166,1.65024,0
+later exams,5 to 6,160,249,auroc,0.555992,0.381495,0.711801,0
+later exams,5 to 6,160,249,share_fast,0.08125,0.04375,0.121875,0
+later exams,4,151,232,r2,-0.000394932,-0.0500612,0.0496346,0
+later exams,4,151,232,gain,-0.000213444,-0.0271387,0.0257536,0
+later exams,4,151,232,mse,0.54067,0.356709,0.762114,0
+later exams,4,151,232,mae,0.503301,0.427768,0.585011,0
+later exams,4,151,232,bias,-0.047205,-0.159796,0.0631962,0
+later exams,4,151,232,calibration_slope,0.497035,-0.273413,1.25732,0
+later exams,4,151,232,auroc,0.627187,0.458327,0.780788,0
+later exams,4,151,232,share_fast,0.102649,0.0596026,0.149007,0
+later exams,7 or more,176,288,r2,0.10022,0.0122544,0.184456,0
+later exams,7 or more,176,288,gain,0.0206213,0.00227874,0.0397282,0
+later exams,7 or more,176,288,mse,0.185138,0.125851,0.263697,0
+later exams,7 or more,176,288,mae,0.301765,0.263285,0.345012,0
+later exams,7 or more,176,288,bias,0.0439284,-0.0121206,0.103633,0
+later exams,7 or more,176,288,calibration_slope,1.09514,0.578218,1.63496,0
+later exams,7 or more,176,288,auroc,0.707825,0.564917,0.827714,0
+later exams,7 or more,176,288,share_fast,0.0681818,0.0369318,0.102273,0
+precision of the slope,middle,155,256,r2,0.0605536,-0.0142861,0.140065,0
+precision of the slope,middle,155,256,gain,0.0198777,-0.00471293,0.0450933,0
+precision of the slope,middle,155,256,mse,0.308389,0.200817,0.449994,0
+precision of the slope,middle,155,256,mae,0.369696,0.318402,0.425235,0
+precision of the slope,middle,155,256,bias,-0.0147261,-0.0891425,0.0649213,0
+precision of the slope,middle,155,256,calibration_slope,1.03545,0.366945,1.7088,0
+precision of the slope,middle,155,256,auroc,0.624828,0.447759,0.777857,0
+precision of the slope,middle,155,256,share_fast,0.0645161,0.0354839,0.0967742,0
+precision of the slope,most precise third,155,257,r2,0.0843491,-0.0137903,0.186324,0
+precision of the slope,most precise third,155,257,gain,0.0117675,-0.00163286,0.0249298,0
+precision of the slope,most precise third,155,257,mse,0.127742,0.0781845,0.207464,0
+precision of the slope,most precise third,155,257,mae,0.248012,0.213266,0.289831,0
+precision of the slope,most precise third,155,257,bias,0.0238383,-0.0264784,0.0798781,0
+precision of the slope,most precise third,155,257,calibration_slope,0.879504,0.421261,1.35442,0
+precision of the slope,most precise third,155,257,auroc,0.619033,0.359231,0.843943,3
+precision of the slope,most precise third,155,257,share_fast,0.0354839,0.0129032,0.0645161,0
+precision of the slope,least precise third,162,256,r2,0.0147383,-0.0294607,0.05693,0
+precision of the slope,least precise third,162,256,gain,0.00996035,-0.0182238,0.0375903,0
+precision of the slope,least precise third,162,256,mse,0.665855,0.446651,0.947398,0
+precision of the slope,least precise third,162,256,mae,0.558719,0.479064,0.648134,0
+precision of the slope,least precise third,162,256,bias,0.0181183,-0.0969834,0.13788,0
+precision of the slope,least precise third,162,256,calibration_slope,0.714142,-0.0391442,1.44404,0
+precision of the slope,least precise third,162,256,auroc,0.625195,0.498553,0.742607,0
+precision of the slope,least precise third,162,256,share_fast,0.141975,0.095679,0.194444,0

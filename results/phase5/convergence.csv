@@ -1,0 +1,5 @@
+data,model,fits,second_optimiser,not_converged,patient_variance_zero
+development,H3,121,0,0,0
+development,severity_only,121,0,0,0
+shuffled_outcomes,H3,11000,0,0,0
+shuffled_outcomes,severity_only,11000,0,0,0

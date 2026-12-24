@@ -1,0 +1,9 @@
+patients,eyes,measure,estimate,low,high,undefined
+128,209,correlation of the two slopes,0.452578,0.159881,0.777235,0
+128,209,"mean slope, odd exams, all eyes",-0.28342,-0.392433,-0.182016,0
+128,209,"mean slope, even exams, all eyes",-0.271069,-0.35019,-0.197468,0
+128,209,"mean slope, odd exams, fastest quarter by odd exams",-0.947819,-1.20544,-0.732368,0
+128,209,"mean slope, even exams, the same eyes",-0.686935,-0.874381,-0.510324,0
+128,209,share fast by odd exams,0.0742188,0.0351562,0.117188,0
+128,209,share fast by even exams,0.0820312,0.0429688,0.128906,0
+128,209,fast by odd exams that are fast by even exams,0.421053,0.142857,0.76,0

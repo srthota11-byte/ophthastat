@@ -1,0 +1,22 @@
+quantity,value
+patients,456
+eyes,769
+patients with two eyes,313
+later exams,4857
+"later exams per eye, median",5
+"years from first to last later exam, median",5.2129
+"mean later slope, patients equal",-0.252444
+"mean later slope, eyes equal",-0.236511
+SD of later slopes,0.611788
+"later slope, 5th percentile",-1.1663
+"later slope, 25th percentile",-0.481364
+"later slope, 50th percentile",-0.163751
+"later slope, 75th percentile",0.0292253
+"later slope, 95th percentile",0.57778
+excess kurtosis of later slopes,8.381
+correlation between a patient's two eyes,0.468408
+fast eyes (below -1 dB/year),60
+patients with a fast eye,53
+"share fast, patients equal",0.0833333
+"share fast, eyes equal",0.0780234
+share of comparator loss from the 5% of patients with the largest loss,0.525567

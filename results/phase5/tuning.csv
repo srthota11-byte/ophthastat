@@ -1,0 +1,10 @@
+model,penalty,leaves,trees,folds
+boosting,,2,100,28
+boosting,,2,50,8
+boosting,,4,50,6
+boosting,,2,200,5
+boosting,,4,200,2
+boosting,,4,100,1
+ridge,100,,,47
+ridge,1,,,2
+ridge,10,,,1

@@ -21,6 +21,24 @@
   "specification": "5.0",
   "split_membership_sha256": "7cee8496f378ecd34dd71f2d2de55bc34ce51d2618e112968115359b6776637a",
   "stages": {
+    "controls": {
+      "commit": "5d1c3404826bed10127264f3f7c5bc5b298dfca9",
+      "scale": 1.0,
+      "seconds": 357,
+      "uncommitted_code": false
+    },
+    "develop": {
+      "commit": "5d1c3404826bed10127264f3f7c5bc5b298dfca9",
+      "scale": 1.0,
+      "seconds": 22,
+      "uncommitted_code": false
+    },
+    "figures": {
+      "commit": "6ec4dce487cdbf2bce1826053fb567c0c82b7c20",
+      "scale": 1.0,
+      "seconds": 2,
+      "uncommitted_code": false
+    },
     "inputs": {
       "commit": "970d034d7e393f4c1182a40e08a1ab150906e7f9",
       "scale": 1.0,
@@ -31,6 +49,12 @@
       "commit": "970d034d7e393f4c1182a40e08a1ab150906e7f9",
       "scale": 1.0,
       "seconds": 1819,
+      "uncommitted_code": false
+    },
+    "tables": {
+      "commit": "6ec4dce487cdbf2bce1826053fb567c0c82b7c20",
+      "scale": 1.0,
+      "seconds": 73,
       "uncommitted_code": false
     },
     "validate": {

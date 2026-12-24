@@ -1,0 +1,7 @@
+assumption,gain,r2,sd_of_patient_gains,threshold,power_normal,power_resampled
+true R2 equal to 0.05,0.0197089,0.05,0.148577,unadjusted,0.472242,0.4809
+true R2 equal to 0.05,0.0197089,0.05,0.148577,holm_second_step,0.361737,0.3731
+true R2 equal to 0.05,0.0197089,0.05,0.148577,holm_strictest_step,0.305715,0.31725
+gain as estimated in development,0.0150548,0.0381929,0.148577,unadjusted,0.302921,0.31145
+gain as estimated in development,0.0150548,0.0381929,0.148577,holm_second_step,0.211986,0.21705
+gain as estimated in development,0.0150548,0.0381929,0.148577,holm_strictest_step,0.1702,0.17395

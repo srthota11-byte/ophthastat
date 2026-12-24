@@ -1,0 +1,7 @@
+group,predictor,patients,eyes,mean,sd,median,standardised_difference
+with a later slope,baseline_age_years,456,769,61.041,12.2692,62.7159,-0.0939432
+with a later slope,baseline_mtd_db,456,769,-6.6978,5.05893,-4.88856,0.129151
+with a later slope,baseline_psd_db,456,769,4.29399,3.08721,2.97121,0.0506313
+without,baseline_age_years,2042,3606,62.3294,15.0227,64.2861,-0.0939432
+without,baseline_mtd_db,2042,3606,-7.40786,5.90431,-5.12995,0.129151
+without,baseline_psd_db,2042,3606,4.14263,2.88864,2.94694,0.0506313
