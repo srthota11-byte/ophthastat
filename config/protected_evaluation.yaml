@@ -1,0 +1,38 @@
+# Settings of the one protected evaluation that the plan and the frozen files leave open.
+# docs/PROTECTED_EVALUATION_SPECIFICATION.md, section 7. Fixed before any protected outcome was read.
+specification: "C0.1"
+
+seeds: {h2_forecasts: 20270401, sign_flips: 20270402}
+sign_flips: 100000
+
+# Code that the run uses besides the files listed in protected_run_manifest.yaml.
+# The execution manifest holds a checksum for each, and the rehearsal counts only for the same code.
+evaluation_code:
+  - config/protected_evaluation.yaml
+  - config/confirmatory_result_schema.json
+  - python/ophthastat/access.py
+  - python/ophthastat/config.py
+  - python/ophthastat/confirm_models.py
+  - python/ophthastat/confirm_report.py
+  - python/ophthastat/confirmatory.py
+  - python/ophthastat/forecasting.py
+  - python/ophthastat/linkage.py
+  - python/ophthastat/mixture.py
+  - python/ophthastat/phase3_tables.py
+  - python/ophthastat/pipeline.py
+  - python/ophthastat/protected_gate.py
+  - python/ophthastat/reference_model.py
+  - python/ophthastat/reliability.py
+  - python/ophthastat/risk_benchmarks.py
+  - r/confirm.R
+  - r/ophthastat/R/access.R
+  - r/ophthastat/R/bayes.R
+  - r/ophthastat/R/bayes_study.R
+  - r/ophthastat/R/crossval.R
+
+# Versions that must equal a rehearsed environment before the run.
+software:
+  python: [numpy, pandas, pyarrow, scipy]
+  r: [lme4, Matrix, arrow, yaml]
+
+multiplicity: {seed: 20270403, replicates: 40000, patients: {forecasting: 323, risk: 205}}
