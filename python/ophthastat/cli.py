@@ -7,6 +7,8 @@ from . import pipeline
 from .acquire import ChecksumError, acquire
 from .biomarker_inputs import CohortError
 from .config import OUTPUTS, Project
+from .evidence import check as check_report
+from .evidence import report
 from .explore import explore
 from .phase2 import ModelRunError, phase2
 from .phase4a import STAGES as BIOMARKER_STAGES
@@ -42,7 +44,13 @@ def main(argv=None) -> int:
         "--scale", type=float, default=1.0, help="share of the replicates, for a quick trial"
     )
     baseline.add_argument("--stages", nargs="+", choices=BIOMARKER_STAGES, default=BIOMARKER_STAGES)
-    for phase in (models, trials, baseline):
+    write = steps.add_parser(
+        "report", help="collect the numbers and draw the figures of the integrated report"
+    )
+    write.add_argument(
+        "--check", action="store_true", help="only compare the finished report with its sources"
+    )
+    for phase in (models, trials, baseline, write):
         phase.add_argument(
             "--output",
             choices=OUTPUTS,
@@ -51,6 +59,15 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
     try:
         project = Project.load(args.root)
+        if args.step == "report":
+            if not args.check:
+                report(project, args.output)
+                print("report: numbers and figures written. Next: quarto render, then report --check")
+                return 0
+            for problem in (problems := check_report(project)):
+                print(problem, file=sys.stderr)
+            print(f"report: {len(problems)} problems")
+            return 1 if problems else 0
         if args.step == "phase2":
             phase2(project, args.replicates, args.output)
             print("phase2: done")

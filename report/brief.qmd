@@ -1,0 +1,76 @@
+---
+title: "Research brief: forecasting vision loss and designing better glaucoma trials"
+format:
+  gfm:
+    output-file: RESEARCH_BRIEF.md
+    wrap: none
+  typst:
+    output-file: RESEARCH_BRIEF.pdf
+    papersize: us-letter
+    margin: {x: 0.8in, y: 0.7in}
+    fontsize: 9.5pt
+    include-in-header: tables.typ
+filters: [typst_figures.lua]
+execute:
+  echo: false
+  warning: false
+---
+
+```{r}
+source("_shared.R")
+```
+
+*OphthaStat, an independent computational study on open data. Preliminary, not peer reviewed, and not clinically validated. The [full report](INITIAL_RESEARCH_REPORT.md) has methods, references and limitations.*
+
+## The problem
+
+Glaucoma takes vision slowly, and the standard visual field test is noisy. Over the first few years, most of what looks like change in one eye is measurement error. This makes it hard to tell who is getting worse, to learn whether a retinal scan adds information, and to run a trial of affordable size.
+
+## Why these methods
+
+- **Mixed-effects models** share information across patients and respect the link between a person's two eyes.
+- **Several estimands side by side** show how far an answer depends on adjustment for baseline.
+- **Synthetic data with known answers** test each estimator before it meets real outcomes.
+- **Monte Carlo trials** show power, false positives and bias under stated assumptions, before any patient is enrolled.
+
+## Three components
+
+```{r}
+#| tbl-colwidths: [16, 24, 60]
+show(data.frame(
+  Component = c("**Forecasting** (real data)", "**RNFL association** (real data)", "**Trial design** (simulated, hypothetical effects)"),
+  Data = c(paste0("UWHVF development patients: ", v("cv_patients"), " scored, trained on ", v("train_exams"), " exams"), paste0("GRAPE: ", v("e1_patients"), " people with open-angle glaucoma, ", v("e1_eyes"), " eyes, one baseline OCT"), paste0(v("designs"), " trial designs, ", v("analyses"), " statistical analyses")),
+  `Main result` = c(
+    paste0("Error ", v("mae_m3_only"), " dB. Gain ", v("gain_m0"), " dB over the plain average of an eye's history and ", v("gain_m1"), " dB over a line per eye"),
+    paste0("For 10 µm thicker RNFL: ", v("beta_star"), " dB/year at equal true baseline, ", v("later"), " at equal observed baseline, ", v("b3"), " without baseline adjustment"),
+    paste0("Per arm, for 80% power to detect 30% slowing: ", v("size_base_only"), " with low test noise, ", v("size_197_only"), " with high noise, ", v("size_clustered_only"), " with low noise and exams grouped at both ends")),
+  check.names = FALSE))
+```
+
+Brackets are 95% intervals. RNFL is the retinal nerve fiber layer.
+
+![Exam schedule, enrolment and burden in simulated trials with a hypothetical 30% slowing.](../results/report/figures/7_schedules.png){width=75%}
+
+## How the work was checked
+
+- **Leakage control.** Both eyes and all visits of a person stay together. A test partition of `r v("protected_records")` record numbers is still sealed.
+- **Internal analysis plan,** frozen before outcome models were fitted, with one logged amendment. It is not an external registration.
+- **Simulator checks.** `r v("closed_form")` closed-form comparisons and `r v("proudfoot")` detectable differences from one published paper were reproduced. Type I error was `r v("type_i_range")` for both slope methods.
+- **Traceable numbers.** Every result here is read from a results file and checked automatically.
+
+## What did not work, and what stayed uncertain
+
+- **The first RNFL estimator failed its synthetic check,** with a bias of `r v("recovery_plan_mcse")` Monte Carlo standard errors. It was amended before real outcomes were fitted.
+- **The RNFL result is suggestive, model-dependent and unstable.** `r v("singular_star")` and `r v("singular_later")` of bootstrap refits were singular, and the interval covered the truth only `r v("cover_star")` of the time in two synthetic checks.
+- **The plain average was hard to beat.** The gain over it is below the 0.10 dB set as the practical reference.
+- **One Type I check missed its band** at `r v("type_i_exception")`. A repeat with new trials gave `r v("type_i_recheck")`.
+- **Some published trial sizes could not be reproduced.**
+- **The most efficient trial analysis was also the most fragile.** When true fast progressors dropped out more often, the mixed model's estimate was off by `r v("drop20_mixed")`.
+
+## Limits
+
+These are internal results from two open datasets. UWHVF records no diagnosis, GRAPE measured RNFL once, and treatment is unknown in both. Nothing here is causal, shows that a treatment works, or is ready for clinical or regulatory use.
+
+## Where it could go next
+
+Bayesian models that stabilise small variances and allow skewed slopes and shared visit effects; correction for RNFL measurement error; trials in which dropout differs between arms; and one confirmatory run on the sealed patients after all models are frozen. None of this has started.
