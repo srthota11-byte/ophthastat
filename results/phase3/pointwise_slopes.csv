@@ -1,0 +1,5 @@
+source,model,eyes,mean_slope,sd_of_slopes,median_width95,bias,rmse,coverage95
+synthetic,M6,104,-0.352358,0.441415,0.725231,-0.00394077,0.19424,0.961538
+synthetic,M6 without censoring,104,-0.341594,0.428626,0.694879,0.00682345,0.200475,0.942308
+development,M6,104,-0.266287,0.336274,1.00349,,,
+development,M6 without censoring,104,-0.236885,0.298498,0.917776,,,

@@ -50,14 +50,14 @@ Updated 24 December 2026, with Phase 3. **A phase starts only after the project 
 
 ## Future research register
 
-Recorded at the owner's request. **None of these has started, and each needs separate authorisation.**
+Recorded at the owner's request. Phase 3 has studied F1 to F4 in part. **The others have not started, and each needs separate authorisation.**
 
 | # | Question | Why it is open | Likely phase |
 |---|---|---|---|
-| F1 | Bayesian regularisation of unstable covariance structures | 28.6% and 89.5% of the RNFL refits were singular | 3 |
-| F2 | Skewed random slopes | Normal slopes understate the fastest decline | 3 |
-| F3 | Heteroscedastic and heavy-tailed errors | Noise grows with damage, and residuals have heavy tails | 3 |
-| F4 | Visit effects shared by the two eyes | Same-day residuals correlate at 0.36 | 3 |
+| F1 | Bayesian regularisation of unstable covariance structures | 28.6% and 89.5% of the RNFL refits were singular. Phase 3: priors remove the singular fits and hardly change the estimates | Done, 3 |
+| F2 | Skewed random slopes | Normal slopes understate the fastest decline. Phase 3: skew is clear, and the forecast gain is not | Done, 3; H2 waits for the protected run |
+| F3 | Heteroscedastic and heavy-tailed errors | Noise grows with damage, and residuals have heavy tails. Phase 3: M5 evens out coverage but is not validated. A better noise curve is open | 3, open |
+| F4 | Visit effects shared by the two eyes | Same-day residuals correlate at 0.36. Phase 3: a shared term of 0.93 dB explains part of it, in a model that fails other checks | 3, open |
 | F5 | Informative visit timing | Exams come sooner after worsening | 3, 7 |
 | F6 | RNFL measurement error | One RNFL value per eye, treated as exact | 3 or 7 |
 | F7 | Bootstrap intervals that cover too rarely | 92% to 93% in place of 95% for the primary RNFL estimate | 3 or 7 |
@@ -75,9 +75,8 @@ Recorded at the owner's request. **None of these has started, and each needs sep
 
 ## Phase 3: Bayesian models
 
-- **Work:** timing test first; M3 and M4 in Stan; prior and posterior checks; then M5, and M6 on a subset. **Freeze** H1 and H2.
-- **Tests:** simulation-based calibration; recovery; agreement of M3 with Phase 2.
-- **Limitations:** failed convergence; individual true rates that cannot be identified.
+- **Done, awaiting review.** See the [report](PHASE_3_REPORT.md). M3 and M4 converged and passed calibration in simulation. M5 is not validated, M6 failed its feasibility test, and GRAPE was completed.
+- **H1 and H2 are frozen** at commit `9e72e4d`. H3 is not, so the protected run cannot start.
 
 ## Phase 4B: synthetic joint model
 

@@ -74,12 +74,27 @@ Tables are in `results/phase2/`.
 
 ## Phase 3
 
-1. Prior predictive checks are saved before fitting.
-2. Every interpreted model meets the SAP convergence rule. Others are listed as failed.
-3. Simulation-based calibration shows no material departure from uniform ranks.
-4. M3 in Stan and in `lme4` agree on the mean slope within 0.02 dB/year under weak priors.
-5. Prior sensitivity is reported.
-6. H1 and H2 specifications are frozen. The protected set is unopened.
+**Done, awaiting the owner's review.** Criteria 3.7 to 3.15 were added when the phase was authorised. Tables are in `results/phase3/`; the pass marks set in advance are in `acceptance.csv`.
+
+| ID | Criterion | Result | Evidence |
+|---|---|---|---|
+| 3.1 | Prior predictive checks are saved before fitting | **Met**, commit `4e427c8` | `prior_predictive.csv`; the driver refuses real outcomes without them |
+| 3.2 | Every interpreted model meets the convergence rule; others are listed as failed | **Met** for M3 and M4. M5 met it only on its repeat, and one of its ten forecasting folds never did; it is not interpreted. M6 failed | `diagnostics.csv` |
+| 3.3 | Simulation-based calibration shows no material departure from uniform ranks | **Met** for M3 and M4. **Not met for M5:** ranks look uniform, but 14.5% of its fits were flagged (limit 5%) | `sbc.csv`, `sbc_ranks.csv` |
+| 3.4 | M3 in Stan and in `lme4` agree on the mean slope within 0.02 dB/year | **Met**: 0.0001 | `agreement.csv`, `agreement_forecasts.csv` |
+| 3.5 | Prior sensitivity is reported | **Met** | `sensitivity.csv`, `cv_repeats_and_priors.csv`, `grape_estimates.csv` |
+| 3.6 | H1 and H2 are frozen; the protected set is unopened | **Met**, commit `9e72e4d` | [Frozen specifications](FROZEN_HYPOTHESES.md); `config/protected_access.yaml` |
+| 3.7 | Feasibility is documented before the full experiments | **Met** | `benchmark.csv` |
+| 3.8 | The parameterisation of M4 is validated | **Met** | `recovery.csv`, `sbc.csv` |
+| 3.9 | Forecasts include posterior uncertainty, without leakage | **Met** | `test-bayes.R`, `test_phase3.py`; targets are kept in a file the fits never read |
+| 3.10 | Models are compared on the same observations | **Met** | `cv_differences.csv`; M5 against M4 on equal training patients in `cv_subset_differences.csv` |
+| 3.11 | Failed convergence and weak identifiability are disclosed | **Met** | [Report](PHASE_3_REPORT.md), sections 8, 16 and 19 |
+| 3.12 | Existing production results are unchanged | **Met** | `git diff c3c1844 -- results/phase2 results/phase4a results/phase6a results/report` is empty |
+| 3.13 | Results are reproducible | **Met** on one machine; not tested on Windows or macOS | `manifest.json`; Stan job in CI |
+| 3.14 | No protected outcome was opened | **Met** | No `governance/` folder; gate closed |
+| 3.15 | No patient-level information is committed | **Met** | Checked before each commit |
+
+M5, M6 and GRAPE: **M5 completed but not validated; M6 failed its feasibility test and is deferred; GRAPE completed.**
 
 ## Phase 4A
 

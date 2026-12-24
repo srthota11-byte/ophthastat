@@ -8,5 +8,9 @@ M5: calibration in simulation,"smallest Holm p 0.597, 14.5% failed","Holm p at l
 M3: Stan and lme4 mean slopes agree,-0.0001 dB/year,within 0.02,True
 "M3: convergence, all development patients","R-hat 1.0013, ESS 2585, 0 divergences","R-hat below 1.01, ESS above 400, none",True
 "M4: convergence, all development patients","R-hat 1.0030, ESS 1630, 0 divergences","R-hat below 1.01, ESS above 400, none",True
+"M5: convergence, all development patients","R-hat 1.0062, ESS 445, 0 divergences","R-hat below 1.01, ESS above 400, none",True
 M3: core posterior predictive checks,5 of 5,all,True
 M4: core posterior predictive checks,5 of 5,all,True
+M5: core posterior predictive checks,4 of 5,all,False
+M5_tails: core posterior predictive checks,5 of 5,all,True
+M5_visit: core posterior predictive checks,3 of 5,all,False

@@ -1,0 +1,5 @@
+source,model,patients,eyes,exams,values,at_floor,completed,divergences,treedepth_hits,lowest_ebfmi,highest_rhat,lowest_ess_bulk,lowest_ess_tail,seconds,computation_ok,warmup_seconds,sampling_seconds
+synthetic,M6,60,104,613,31876,0.0278893,True,0,0,0.862215,1.01375,319.915,299.492,297.059,False,222.659,78.664
+synthetic,M6 without censoring,60,104,613,31876,0.0278893,True,0,0,0.843595,1.0151,535.649,653.946,281.794,False,229.536,51.84
+development,M6,60,104,756,39312,0.0914479,True,0,0,0.86159,1.03513,109.623,134.953,464.156,False,378.433,85.082
+development,M6 without censoring,60,104,756,39312,0.0914479,True,0,0,0.935021,1.01245,265.393,313.656,410.207,False,372.16,65.977

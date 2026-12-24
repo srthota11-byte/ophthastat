@@ -1,6 +1,6 @@
 # Risk register
 
-Updated 24 December 2026, with the initial report. L = likelihood and I = impact (H high, M medium, L low). Review at the start of each phase.
+Updated 24 December 2026, with Phase 3. L = likelihood and I = impact (H high, M medium, L low). Review at the start of each phase.
 
 | ID | Risk | L | I | Response | Trigger |
 |---|---|---|---|---|---|
@@ -20,13 +20,13 @@ Updated 24 December 2026, with the initial report. L = likelihood and I = impact
 | S4 | Regression to the mean mistaken for enrichment | H | H | Measure selection and baseline separately | Large gain under no real prediction |
 | S5 | Joint-model gain is only pooling | H | H | Pooled field-only comparator | Comparison lacks that model |
 | S6 | Synthetic data favour the joint model | H | M | Add correlated noise; label | V1 quoted as patient evidence |
-| S7 | Bayesian models do not converge | M | M | Simplification order; report failure | R-hat or divergences |
-| S8 | Bayesian fits too slow | M | M | Timing test first; run a subset | Projected run over 12 hours |
+| S7 | Bayesian models do not converge | **Happened for M5**; M3 and M4 converge every time | M | Effects integrated out where possible; one repeat, then reported as failed | R-hat or divergences |
+| S8 | Bayesian fits too slow | **Happened for M5**: over 30 minutes for one fit | M | M5 trained on 300 patients per fold, with M4 on the same patients beside it | Projected run over 12 hours |
 | S9 | Simulator is wrong | L after Phase 6A | H | Closed forms, published results, `lme4` comparison and Type I error all passed; one wrong planning formula was found and fixed | Any of these checks fails after a change |
 | S10 | Results depend on one noise value | H | H | Vary 0.94 to 1.97 dB; always show the range. **Confirmed** in Phase 6A: the size changes about threefold | One sample size quoted alone |
 | S12 | H1 has too little power to show a 0.10 dB gain | **Confirmed**: joint power is 8% to 10% unadjusted if both true gains are 0.10 dB | H | Report joint power beside the result; any change to H1 needs a plan amendment before opening | A null result read as "no difference" |
 | S14 | M3's noise assumptions fail: both eyes share visit effects, and noise varies with damage | **Happened** | H | M4 to M6 and R4; both are in the simulator, where they do not raise Type I error | Standard errors or reliability quoted without this caveat |
-| S15 | Shrinkage understates the fastest decline | **Happened** in synthetic data | M | Report observed and model slopes side by side; skewed-slope model M5 | Model slopes used to count fast progressors |
+| S15 | Shrinkage understates the fastest decline | **Happened** in synthetic data | M | Report observed and model slopes side by side; skewed-slope model M4, which reduces the problem and does not remove it (72% coverage in the fastest 5%) | Model slopes used to count fast progressors |
 | S13 | E1 depends on how baseline damage is adjusted for | **Happened in part**: both adjusted estimates agree (0.18 and 0.14), but the one without baseline adjustment includes zero | M | Three estimands reported together | One estimand quoted alone |
 | S19 | β\* is unstable: 29% of its bootstrap refits are singular | **Happened**, as expected | M | Plan's label shown; later-exams estimate beside it; amendment 1 | The estimate quoted without its label |
 | S20 | The GRAPE association is read as a cause, or as evidence for repeated OCT | M | H | Stated in every document; three wide intervals; no second dataset | "Predicts" or "OCT improves" in a draft |
@@ -44,6 +44,9 @@ Updated 24 December 2026, with the initial report. L = likelihood and I = impact
 | S22 | A quick run overwrites validated results | **Fixed**: it could happen in Phases 2, 4A and 6A | H | Separate output folders; production refuses shortened runs and uncommitted code; tests compare every file | A changed file under `results/` after a test run |
 | S23 | A number in the report drifts from its source | L | H | Numbers read from the claims table; `ophthastat report --check`; tests | The check reports a problem |
 | S24 | Bootstrap intervals for the RNFL association are too narrow | **Happened** in synthetic data: 92% to 93% coverage | M | Stated beside the estimate; F7 in the register | The interval quoted as exact |
+| S26 | Better-fitting skewed slopes are read as better forecasts | M | H | Both results stated together: `λ` is clearly above zero, and the forecast gain is 0.003 dB (−0.009 to 0.017) | "M4 is better" without saying at what |
+| S27 | The mean slope is quoted without its model | M | M | M3 gives −0.140 and M4 −0.169 dB/year; show both | One value quoted alone |
+| S28 | H2 is likely to end without a finding | H | M | Said before the run: power is above 99% for a 0.05 dB gain and about 5% for the gain seen | A null result read as proof that slopes are normal |
 | S25 | A resume or brief is read as clinical or confirmatory evidence | M | H | Evidence labels; a "not to be claimed" list; evidence table | "Validated" or "predicts" in an application |
 
 ## Blockers

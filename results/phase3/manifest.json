@@ -45,10 +45,16 @@
       "seconds": 3534,
       "uncommitted_code": false
     },
-    "figures": {
-      "commit": "09d490c5b4233f739ac90e0d0e31e13df4a87baa",
+    "crossval_m5": {
+      "commit": "21ac36a13a2c4977c9d7c696a5a3fc133d969482",
       "scale": 1.0,
-      "seconds": 9,
+      "seconds": 6264,
+      "uncommitted_code": false
+    },
+    "figures": {
+      "commit": "21ac36a13a2c4977c9d7c696a5a3fc133d969482",
+      "scale": 1.0,
+      "seconds": 8,
       "uncommitted_code": false
     },
     "fit": {
@@ -57,10 +63,34 @@
       "seconds": 152,
       "uncommitted_code": false
     },
-    "inputs": {
-      "commit": "4e427c8010e7a8e92478c8775d2deebd2756320c",
+    "fit_extensions": {
+      "commit": "21ac36a13a2c4977c9d7c696a5a3fc133d969482",
       "scale": 1.0,
-      "seconds": 5,
+      "seconds": 1187,
+      "uncommitted_code": false
+    },
+    "fit_m5": {
+      "commit": "0e9d9196b475eb26c6da57d34e4ba6c13b9e3628",
+      "scale": 1.0,
+      "seconds": 9348,
+      "uncommitted_code": false
+    },
+    "grape": {
+      "commit": "0e9d9196b475eb26c6da57d34e4ba6c13b9e3628",
+      "scale": 1.0,
+      "seconds": 1520,
+      "uncommitted_code": false
+    },
+    "inputs": {
+      "commit": "21ac36a13a2c4977c9d7c696a5a3fc133d969482",
+      "scale": 1.0,
+      "seconds": 8,
+      "uncommitted_code": false
+    },
+    "pointwise": {
+      "commit": "0e9d9196b475eb26c6da57d34e4ba6c13b9e3628",
+      "scale": 1.0,
+      "seconds": 1525,
       "uncommitted_code": false
     },
     "prior": {
@@ -87,6 +117,12 @@
       "seconds": 3229,
       "uncommitted_code": false
     },
+    "sensitivity_m5": {
+      "commit": "21ac36a13a2c4977c9d7c696a5a3fc133d969482",
+      "scale": 1.0,
+      "seconds": 3381,
+      "uncommitted_code": false
+    },
     "slopes": {
       "commit": "152c125ce65dd43185ab8ff5b3f2480dab2721ed",
       "scale": 1.0,
@@ -94,9 +130,9 @@
       "uncommitted_code": false
     },
     "tables": {
-      "commit": "09d490c5b4233f739ac90e0d0e31e13df4a87baa",
+      "commit": "21ac36a13a2c4977c9d7c696a5a3fc133d969482",
       "scale": 1.0,
-      "seconds": 397,
+      "seconds": 369,
       "uncommitted_code": false
     },
     "versions": {
