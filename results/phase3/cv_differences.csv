@@ -1,0 +1,16 @@
+task,model,comparator,loss,patients,gain,gain_low,gain_high,sd
+min3,M4 own_eye,M3 own_eye,CRPS,752,0.00271177,-0.00941635,0.0171805,0.182379
+min3,M4 own_eye,M3 own_eye,MAE,752,-0.0143225,-0.0312804,0.00512562,0.247766
+min3,M4 own_eye,M3 own_eye,pinball 5%,752,0.00553258,2.35448e-05,0.0127895,0.08976
+min3,M3 both_eyes,M3 own_eye,CRPS,752,-0.00899892,-0.0222899,0.00351244,0.18187
+min3,M3 both_eyes,M3 own_eye,MAE,752,-0.0190456,-0.0392575,5.91325e-05,0.272523
+min3,M3 both_eyes,M3 own_eye,pinball 5%,752,-0.00549443,-0.0118865,-5.74879e-05,0.0840936
+min3,M4 both_eyes,M4 own_eye,CRPS,752,-0.0222233,-0.0437401,-0.0033047,0.286143
+min3,M4 both_eyes,M4 own_eye,MAE,752,-0.027914,-0.0557276,-0.00305305,0.373123
+min3,M4 both_eyes,M4 own_eye,pinball 5%,752,-0.00612009,-0.0125948,-0.000239184,0.0880196
+min4,M4 own_eye,M3 own_eye,CRPS,548,0.0137107,0.00393952,0.023743,0.118881
+min4,M4 own_eye,M3 own_eye,MAE,548,0.00471192,-0.0110689,0.0205588,0.190531
+min4,M4 own_eye,M3 own_eye,pinball 5%,548,0.00539146,-0.000247474,0.0121336,0.0760196
+min5,M4 own_eye,M3 own_eye,CRPS,370,-0.0115144,-0.0348009,0.0083922,0.21058
+min5,M4 own_eye,M3 own_eye,MAE,370,-0.0186582,-0.0531367,0.0112128,0.313842
+min5,M4 own_eye,M3 own_eye,pinball 5%,370,0.00564738,-0.00340516,0.0178604,0.104626

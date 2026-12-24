@@ -1,0 +1,21 @@
+data,patients,eyes,exams,model,form,chains,cores,warmup_seconds,sampling_seconds,completed,divergences,treedepth_hits,lowest_ebfmi,highest_rhat,lowest_ess_bulk,lowest_ess_tail,seconds,computation_ok,ess_per_second,leapfrog_mean,peak_memory_mb_all_chains,peak_memory_mb_r,compile_seconds
+synthetic,50,86,454,M3,effects integrated out,4,4,1.321,0.784,True,0,0,0.933738,1.00203,1557.42,1337.32,2.262,True,688.514,12.56,28.7695,226.9,0.226
+synthetic,50,86,454,M4,effects integrated out,4,4,1.518,1.549,True,0,0,0.874303,1.00352,1416.37,1109.36,3.329,True,425.464,16.011,29.5234,338,0.226
+synthetic,50,86,454,M3,centred effects,4,4,19.007,17.961,True,0,0,0.0918758,1.07962,35.6268,87.7264,34.663,False,1.02781,236.552,29.9297,338,0.226
+synthetic,50,86,454,M3,non-centred effects,4,4,11.362,8.481,True,0,0,0.747702,1.00704,813.318,748.964,19.059,True,42.6737,127.128,29.9883,338,0.226
+synthetic,50,86,454,M4,"effects sampled, adapted coordinates",4,4,4.657,2.838,True,0,0,0.912808,1.00537,1314.52,428.46,7.899,True,166.416,31,34.3398,338,0.226
+synthetic,50,86,454,M5,"effects sampled, adapted coordinates",4,4,12.322,4.858,True,0,0,0.925535,1.00269,1118.66,1495.57,17.595,True,63.578,31,35.3477,338,0.226
+synthetic,200,348,1855,M3,effects integrated out,4,4,3.792,2.598,True,0,0,0.910163,1.00242,1339.39,939.324,5.9,True,227.015,15.595,32.0781,338,0.226
+synthetic,200,348,1855,M4,effects integrated out,4,4,8.001,7.199,True,0,0,0.867417,1.00292,1404.75,1093.37,13.905,True,101.025,20.286,34.3867,338,0.226
+synthetic,200,348,1855,M3,centred effects,4,4,52.5,62.331,True,0,0,0.048641,1.23527,12.4619,72.6994,115.161,False,0.108213,204.776,34.2734,338,0.226
+synthetic,200,348,1855,M3,non-centred effects,4,4,61.331,49.598,True,0,0,0.727439,1.00887,328.32,612.264,105.378,False,3.11564,138.712,35.3633,338,0.226
+synthetic,200,348,1855,M4,"effects sampled, adapted coordinates",4,4,43.506,29.011,True,0,0,0.791413,1.00844,470.122,719.931,70.914,True,6.62947,54.976,45.4102,338,0.226
+synthetic,200,348,1855,M5,"effects sampled, adapted coordinates",4,4,57.961,41.392,True,0,0,0.78819,1.02137,211.232,96.9221,98.066,False,2.15397,61.2,49.9141,338,0.226
+synthetic,1400,2456,12789,M3,effects integrated out,4,4,17.58,12.131,True,0,0,1.02687,1.00272,1943.41,2397.01,30.139,True,64.4817,8.385,56.1797,338,0.226
+synthetic,1400,2456,12789,M4,effects integrated out,4,4,75.193,58.746,True,0,0,0.968499,1.00239,1665.63,1746.28,134.28,True,12.4042,26.074,73.5195,338,0.226
+development subset,300,526,2798,M3,effects integrated out,4,4,3.866,2.948,True,0,0,0.950723,1.00232,1612.56,1909.51,7.087,True,227.538,9.658,34.6758,338,0.226
+development subset,300,526,2798,M4,effects integrated out,4,4,9.609,6.191,True,0,0,0.938379,1.00512,652.479,241.453,14.98,False,43.5567,13.687,38.3086,338,0.226
+development subset,300,526,2798,M5,"effects sampled, adapted coordinates",4,4,130.791,69.518,True,0,0,0.807825,1.01938,392.594,847.891,191.032,False,2.05512,63,60.6641,338,0.226
+all development patients,1423,2486,12992,M3,effects integrated out,4,4,17.452,11.667,True,0,0,1.06362,1.00146,1871.92,2810.75,28.279,True,66.1949,8.078,56.5,338,0.226
+all development patients,1423,2486,12992,M4,effects integrated out,4,4,48.063,25.422,True,0,0,0.928667,1.00202,1510.11,1454.12,67.345,True,22.4235,12.546,74.1172,338,0.226
+all development patients,1423,2486,12992,M3,effects integrated out,4,1,18.621,11.778,True,0,0,1.06362,1.00146,1871.92,2810.75,111.211,True,16.8322,8.078,14.2188,338,0.226

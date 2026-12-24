@@ -1,0 +1,34 @@
+by,group,model,comparator,loss,patients,gain,gain_low,gain_high,sd
+baseline MTD,-12 dB or worse,M4 own_eye,M3 own_eye,CRPS,168,-0.0388124,-0.0720137,-0.006944,0.215711
+baseline MTD,-12 dB or worse,M4 own_eye,M3 own_eye,MAE,168,-0.0623587,-0.113965,-0.0126256,0.333293
+baseline MTD,-12 dB or worse,M4 own_eye,M3 own_eye,pinball 5%,168,0.00468745,-0.00881228,0.0211375,0.101882
+baseline MTD,-12 to -6 dB,M4 own_eye,M3 own_eye,CRPS,264,0.0312242,-0.00555603,0.0777557,0.349754
+baseline MTD,-12 to -6 dB,M4 own_eye,M3 own_eye,MAE,264,0.0291972,-0.0177527,0.0883437,0.44539
+baseline MTD,-12 to -6 dB,M4 own_eye,M3 own_eye,pinball 5%,264,0.0257263,0.00556649,0.0511856,0.192755
+baseline MTD,-6 to -2 dB,M4 own_eye,M3 own_eye,CRPS,527,0.00285453,-0.00199876,0.00759187,0.0561785
+baseline MTD,-6 to -2 dB,M4 own_eye,M3 own_eye,MAE,527,-0.0177191,-0.0271169,-0.00823925,0.109679
+baseline MTD,-6 to -2 dB,M4 own_eye,M3 own_eye,pinball 5%,527,-0.00194196,-0.00342042,-0.000241065,0.018765
+horizon,1 to 1.5 years,M4 own_eye,M3 own_eye,CRPS,431,-0.00349104,-0.0125988,0.00540649,0.0943668
+horizon,1 to 1.5 years,M4 own_eye,M3 own_eye,MAE,431,-0.0218261,-0.0349389,-0.00938887,0.136596
+horizon,1 to 1.5 years,M4 own_eye,M3 own_eye,pinball 5%,431,0.00324642,-0.000875464,0.00843564,0.049499
+horizon,1.5 to 2 years,M4 own_eye,M3 own_eye,CRPS,191,0.034966,0.000540869,0.0838977,0.30293
+horizon,1.5 to 2 years,M4 own_eye,M3 own_eye,MAE,191,0.0312391,-0.0160692,0.0933566,0.392475
+horizon,1.5 to 2 years,M4 own_eye,M3 own_eye,pinball 5%,191,0.0190733,0.000933271,0.0447616,0.158321
+horizon,2 to 3 years,M4 own_eye,M3 own_eye,CRPS,156,-0.0199927,-0.0463697,0.00116524,0.154557
+horizon,2 to 3 years,M4 own_eye,M3 own_eye,MAE,156,-0.0497389,-0.0927811,-0.0137684,0.251948
+horizon,2 to 3 years,M4 own_eye,M3 own_eye,pinball 5%,156,-0.00724188,-0.0135412,-0.0020145,0.0374211
+exams in history,3,M4 own_eye,M3 own_eye,CRPS,724,0.00179837,-0.0105873,0.0162916,0.184339
+exams in history,3,M4 own_eye,M3 own_eye,MAE,724,-0.015863,-0.0333992,0.00359252,0.2506
+exams in history,3,M4 own_eye,M3 own_eye,pinball 5%,724,0.0055108,-8.0596e-05,0.0127798,0.0901236
+exams in history,4,M4 own_eye,M3 own_eye,CRPS,30,0.0220167,-0.0101927,0.0711196,0.117658
+exams in history,4,M4 own_eye,M3 own_eye,MAE,30,0.0178126,-0.0280479,0.0800278,0.154369
+exams in history,4,M4 own_eye,M3 own_eye,pinball 5%,30,0.00480312,-0.0173885,0.0365505,0.0786816
+years of history,1 to 2 years,M4 own_eye,M3 own_eye,CRPS,271,-0.0121396,-0.0238289,-0.0025106,0.0889611
+years of history,1 to 2 years,M4 own_eye,M3 own_eye,MAE,271,-0.0253085,-0.041679,-0.0112843,0.126135
+years of history,1 to 2 years,M4 own_eye,M3 own_eye,pinball 5%,271,-0.00107393,-0.00395834,0.00229367,0.0258944
+years of history,2 to 3 years,M4 own_eye,M3 own_eye,CRPS,283,0.00127809,-0.0229525,0.033977,0.245831
+years of history,2 to 3 years,M4 own_eye,M3 own_eye,MAE,283,-0.0223411,-0.0546479,0.0192377,0.315108
+years of history,2 to 3 years,M4 own_eye,M3 own_eye,pinball 5%,283,0.0071126,-0.0038302,0.0236381,0.12268
+years of history,over 3 years,M4 own_eye,M3 own_eye,CRPS,232,0.019142,-0.000224705,0.040866,0.163035
+years of history,over 3 years,M4 own_eye,M3 own_eye,MAE,232,0.00366065,-0.0284156,0.0381347,0.260069
+years of history,over 3 years,M4 own_eye,M3 own_eye,pinball 5%,232,0.00958767,1.83245e-05,0.0212813,0.0844016

@@ -1,0 +1,12 @@
+rule,value,limit,met
+M3: calibration in simulation,"smallest Holm p 1, 0.0% failed","Holm p at least 0.01, at most 5% failed",True
+M4: calibration in simulation,"smallest Holm p 1, 0.1% failed","Holm p at least 0.01, at most 5% failed",True
+M5: calibration in simulation,"smallest Holm p 0.597, 14.5% failed","Holm p at least 0.01, at most 5% failed",False
+"M4: bias of the mean slope, skewed data",-0.0040 (SE 0.0038),within 2 Monte Carlo SEs or below 0.01,True
+"M4: coverage of the mean slope, skewed data",93%,90% to 99%,True
+"M4: coverage of the skew parameter, skewed data",96%,90% to 99%,True
+M3: Stan and lme4 mean slopes agree,-0.0001 dB/year,within 0.02,True
+"M3: convergence, all development patients","R-hat 1.0013, ESS 2585, 0 divergences","R-hat below 1.01, ESS above 400, none",True
+"M4: convergence, all development patients","R-hat 1.0030, ESS 1630, 0 divergences","R-hat below 1.01, ESS above 400, none",True
+M3: core posterior predictive checks,5 of 5,all,True
+M4: core posterior predictive checks,5 of 5,all,True

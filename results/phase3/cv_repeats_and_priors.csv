@@ -1,0 +1,16 @@
+fold_assignment,prior,model,comparator,loss,patients,gain,gain_low,gain_high,sd
+1,main,M4 own_eye,M3 own_eye,CRPS,752,0.00271177,-0.00941635,0.0171805,0.182379
+1,main,M4 own_eye,M3 own_eye,MAE,752,-0.0143225,-0.0312804,0.00512562,0.247766
+1,main,M4 own_eye,M3 own_eye,pinball 5%,752,0.00553258,2.35448e-05,0.0127895,0.08976
+2,main,M4 own_eye,M3 own_eye,CRPS,752,0.00219072,-0.0103628,0.0168755,0.187036
+2,main,M4 own_eye,M3 own_eye,MAE,752,-0.0155165,-0.0327034,0.00346469,0.248997
+2,main,M4 own_eye,M3 own_eye,pinball 5%,752,0.00560914,-9.04513e-05,0.0131502,0.0937973
+3,main,M4 own_eye,M3 own_eye,CRPS,752,0.00322553,-0.00999443,0.0188408,0.196735
+3,main,M4 own_eye,M3 own_eye,MAE,752,-0.0125182,-0.0309542,0.0087756,0.271675
+3,main,M4 own_eye,M3 own_eye,pinball 5%,752,0.00606146,0.000229417,0.0134474,0.0928025
+1,all scales x2,M4 own_eye,M3 own_eye,CRPS,752,0.00258058,-0.00963474,0.0170865,0.183275
+1,all scales x2,M4 own_eye,M3 own_eye,MAE,752,-0.014574,-0.0316113,0.00495719,0.249156
+1,all scales x2,M4 own_eye,M3 own_eye,pinball 5%,752,0.00550087,-1.00215e-06,0.012739,0.0896026
+1,all scales x0.5,M4 own_eye,M3 own_eye,CRPS,752,0.00271031,-0.00943565,0.017233,0.183164
+1,all scales x0.5,M4 own_eye,M3 own_eye,MAE,752,-0.0143658,-0.0314116,0.00515102,0.248655
+1,all scales x0.5,M4 own_eye,M3 own_eye,pinball 5%,752,0.0056285,9.81778e-05,0.0129424,0.0902187

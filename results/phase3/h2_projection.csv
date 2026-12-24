@@ -1,0 +1,5 @@
+true_gain_db,meaning,alpha,step,protected_patients,sd_of_difference,power
+0.05,the practical threshold,0.05,unadjusted,323,0.182379,0.998424
+0.05,the practical threshold,0.0166667,strictest Holm step,323,0.182379,0.993983
+0.00271177,the gain seen in development,0.05,unadjusted,323,0.182379,0.0451769
+0.00271177,the gain seen in development,0.0166667,strictest Holm step,323,0.182379,0.016671

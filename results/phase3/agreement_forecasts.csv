@@ -1,0 +1,2 @@
+eyes,largest_shift_db,mean_absolute_shift_db,sd_ratio_median,sd_ratio_low,sd_ratio_high,mae_lme4,mae_stan,crps_lme4,crps_stan
+1301,0.0116093,0.00136599,1.00061,0.999899,1.00753,1.60813,1.60822,1.23921,1.23924
