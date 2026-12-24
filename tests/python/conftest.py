@@ -20,6 +20,20 @@ REPO = Path(__file__).resolve().parents[2]
 BLIND = (26, 35)
 
 
+@pytest.fixture(autouse=True)
+def no_real_protected_data(monkeypatch):
+    """No test may read a real protected measurement. Eye and patient numbers alone may be read."""
+    read, closed = pd.read_parquet, REPO / "data" / "protected"
+
+    def guarded(path, *args, **kwargs):
+        numbers_only = set(kwargs.get("columns") or ["all"]) <= {"eye_id", "patient_id"}
+        if closed.resolve() in Path(path).resolve().parents and not numbers_only:
+            raise AssertionError(f"a test tried to read real protected data: {path}")
+        return read(path, *args, **kwargs)
+
+    monkeypatch.setattr(pd, "read_parquet", guarded)
+
+
 def fingerprint(folder) -> dict:
     """Every file under a folder with its checksum, to show that nothing was added, removed or changed."""
     return {

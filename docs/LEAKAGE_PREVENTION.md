@@ -10,7 +10,8 @@
 | Same person under two numbers | Shared exams link the numbers before splitting | `linkage.py` | `test_split_and_access.py`, `test_pipeline.py` |
 | Eyes or visits separated | The unit of assignment is the person | `split.py` | `test_split_and_access.py` |
 | Protected rows read by habit | Stored in a separate folder. `load` has no option for them and checks every table it returns, in Python and R | `access.py`, `access.R` | `test_split_and_access.py`, `test-access.R` |
-| Protected outcomes opened early or twice | The gate below | `access.py` | `test_split_and_access.py` |
+| Protected outcomes opened early or twice | The gate below | `protected_gate.py` | `test_protected_gate.py` |
+| Protected outcomes reaching the protected predictions | Inputs and outcomes are opened in two steps. Predictions are written and checksummed first | `protected_gate.py`, `confirmatory.py` | `test_protected_gate.py`, `test_rehearsal_run.py` |
 | Future exam in the history | `ForecastTask.build` rejects anything after the landmark | `forecasting.py` | `test_forecasting.py` |
 | Target value reaching a model | The task has no field for it; extra columns are rejected | `forecasting.py` | `test_forecasting.py` |
 | Population parameters learned from the people predicted | Parameters carry their training patients; overlap is refused | `forecasting.py` | `test_forecasting.py` |
@@ -26,15 +27,9 @@ The tests plant each fault and pass only if the code refuses it.
 
 ## The gate
 
-`open_protected` grants access only if **all** of these hold:
+`open_protected` grants access only if all 14 checks pass. They cover the written approval, the three frozen commits, no earlier opening, a clean working tree, the tags `sap-v1.0` and `confirm-v1`, and checksums of the plan, frozen files, code, patient split and models. They also require a passed rehearsal with the same code and software. The [specification](PROTECTED_EVALUATION_SPECIFICATION.md) lists them in section 6. `ophthastat confirm preflight` shows them and changes nothing.
 
-1. `config/protected_access.yaml` says `authorised: true` and names who approved it.
-2. H1, H2 and H3 each have a frozen specification commit in the current history.
-3. Access has never been granted before.
-4. The working tree is clean.
-5. Tag `sap-v1.0` exists, and tag `confirm-v1` is at the current commit.
-
-Every attempt is added to `governance/protected_access_log.jsonl`, whether granted or refused. That file does not exist yet, because nobody has tried on this project. Tests use throwaway repositories.
+Every attempt is added to `governance/protected_access_log.jsonl`, whether granted or refused. That file does not exist yet, because nobody has tried on this project. Tests and rehearsals use made-up patients in throwaway repositories, with their own approval, tag and log. A synthetic approval opens nothing real.
 
 ## What touches protected rows
 

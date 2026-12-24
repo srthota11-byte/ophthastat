@@ -1,6 +1,6 @@
 # Protected evaluation: specification (Phase C0)
 
-**Status: preparation only. No protected outcome has been opened and the gate is closed.** Written before the evaluation code and before its rehearsal. The [statistical analysis plan](STATISTICAL_ANALYSIS_PLAN.md) and the [frozen hypotheses](FROZEN_HYPOTHESES.md) come first wherever this document differs from them. It changes no hypothesis, model, loss, test or threshold.
+**Status: preparation only. No protected outcome has been opened and the gate is closed.** Written before the evaluation code and before its rehearsal. The [statistical analysis plan](STATISTICAL_ANALYSIS_PLAN.md) and the [frozen hypotheses](FROZEN_HYPOTHESES.md) come first wherever this document differs from them. It changes no hypothesis, model, loss, test or threshold. Section 12 lists what was added after the first version.
 
 ## 1. What will be tested
 
@@ -42,7 +42,9 @@ One program runs in two namespaces. They share the code and nothing else.
 | `ophthastat confirm multiplicity` | Simulates the family-wise error of the procedure | No |
 | `ophthastat confirm manifest` | Writes the execution manifest | No |
 | `ophthastat confirm preflight` | Checks every condition of the gate and changes nothing | No |
+| `ophthastat confirm template` | Writes the [empty result report](PROTECTED_RESULT_TEMPLATE.md) | No |
 | `ophthastat confirm run` | **The one protected evaluation.** Refused while the gate is closed | Only after every check passes |
+| `ophthastat confirm finish-release` | Moves a finished result into place if the run was killed during its release. Calculates nothing | No |
 
 ## 4. Development models
 
@@ -80,7 +82,7 @@ The run needs **every** item. `preflight` lists all of them and says which fail.
 | Namespace | The authorisation belongs to this namespace; the folder is of the right kind |
 | Approval | `authorised: true` and a named approver |
 | Hypotheses | All three have a frozen commit, and each is in the history |
-| First use | The log holds no earlier opening, or an approved rerun applies (section 9) |
+| First use | The log holds no earlier opening, or an approved rerun applies (section 9). No files of an unlogged run exist |
 | Working tree | No uncommitted change, apart from the access log |
 | Tags | The plan tag exists; the run tag is at the current commit |
 | Plan | The plan's checksum is the recorded one |
@@ -124,6 +126,7 @@ These had no fixed value. They are fixed here, before any protected outcome, in 
 | A table is missing, or sizes, dates or patient numbers are wrong | Stopped before outcomes | Rerun only as below |
 | Interrupted or crashed before outcomes | Stopped; no result | Rerun only as below |
 | Interrupted or crashed after outcomes were opened, before release | Stopped; no result and no statistic shown | Rerun only as below. The approver must state that outcomes had been opened |
+| Killed after the last calculation, before the files were moved | The finished result waits, with its checksum in the log. A rerun is refused | `confirm finish-release` moves it if every checksum matches |
 | Interrupted after release | The result stands | No rerun |
 
 **Rerun.** The program never reruns itself. A stopped run keeps the gate shut. The plan allows a rerun after a crash if no score was seen and an amendment is logged first. So a rerun needs all of these:
@@ -147,16 +150,16 @@ One made-up study is generated, passed through the real cohort code, and fitted.
 | 1 | No improvement | Three times "Not shown" |
 | 2 to 4 | Improvement for H1, H2 or H3 only | Only that one is supported |
 | 5 | Improvement for all | Three supported |
-| 6 | Improvement below the useful size | "Detectable, too small to matter in practice" |
+| 6 | Improvement below the useful size, in two runs: H1 with H3, and H2 | "Detectable, too small to matter in practice" |
 | 7 | Wrong direction | p = 1 for all |
-| 8 | Missing inputs: a predictor value; a whole table | H3 gets p = 1; stopped before outcomes |
+| 8 | Missing inputs: a predictor value; a whole table; an eye | H3 gets p = 1; refused; stopped before outcomes |
 | 9 | M4 does not converge | H2 gets p = 1; H1 and H3 as in scenario 5 |
 | 10 | One patient with an extreme loss | Completes; equals the reference |
 | 11 | Two eyes per patient, second eyes copied | Same patients, no gain in precision |
-| 12 | Temporal leakage: a late history row; changed future values | Stopped; identical predictions |
-| 13 | A frozen file altered | Refused |
-| 14 | Run tag missing, or at another commit | Refused |
-| 15 | Killed before and after outcomes were opened | No result; next attempt refused; approved rerun completes once |
+| 12 | Temporal leakage: a late history row; a late predictor; changed future values | Stopped twice; identical predictions |
+| 13 | A frozen file, other code, a model or the patient split altered | Refused |
+| 14 | Run tag missing or old; uncommitted file; no approval; synthetic approval used on the real gate | Refused |
+| 15 | Killed before outcomes, after outcomes, and during release | No result; next attempt refused; one approved rerun, or the release, completes |
 
 Planted effects test the program. They say nothing about patients.
 
@@ -172,3 +175,17 @@ Nothing below has been done, and Phase C0 does not authorise it. The [rehearsal 
 4. `confirm-v1` is created at that commit.
 5. `ophthastat confirm run`, once.
 6. All three results are committed with the access log and reported together, whatever they show.
+
+The model files, the development and protected tables, and the rehearsed software must be on the machine that runs it.
+
+## 12. Additions after the first version
+
+The first version was committed before the code (`c28ed51`). Writing the code added these points. None concerns a hypothesis, model, loss, test, threshold or seed.
+
+- The command `finish-release`, the log event `releasing`, and the row on a kill during release.
+- Scenario 6 became two runs. In the made-up study, no single set of outcomes made the gains of H1, H2 and H3 all significant and below their useful sizes.
+- Scenarios 8, 12, 13, 14 and 15 test more faults than first listed.
+- A folder with files of an unlogged run is refused.
+- Four more files are checksummed: two Python modules that the run imports, and the R package's `DESCRIPTION` and `NAMESPACE`.
+- The simulation of the family-wise error got a stress test chosen afterwards (post hoc): development gains with their skew reversed. It is reported apart and does not count towards the pass rule above, because no data so far have that shape.
+- One old test was removed. It hashed protected point values to show that no exam lies on both sides of the split. Tests may now read only eye and patient numbers from protected tables.

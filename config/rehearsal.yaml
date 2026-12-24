@@ -1,0 +1,65 @@
+# Synthetic rehearsal of the protected evaluation. Made-up patients only; nothing here is estimated
+# from protected data. docs/PROTECTED_EVALUATION_SPECIFICATION.md, section 10.
+study:
+  seed: 20270410
+  patients: 620
+  two_eye_share: 0.7
+  level: -7.0                   # dB
+  patient_level_sd: 3.0
+  eye_level_sd: 2.0
+  mean_slope: -0.6              # dB/year
+  skew: 0.9                     # exponential part of the patient slope
+  patient_slope_sd: 0.15
+  eye_slope_sd: 0.15
+  age_effect: -0.25             # dB/year per 10 years
+  damage_effect: 0.1            # dB/year per 5 dB
+  noise_sd: 1.5
+  gap_years: [0.5, 1.2]
+  exams: [4, 10]                # after the first exam; upper end excluded
+
+sampling_that_fails: [20, 25]   # warmup and sampling draws, too few for the convergence rule
+
+agreement:                      # with the separate R program
+  gain: 1.0e-4                  # H2 uses numerical integration in one program and an exact sum in the other
+  p: 2.0e-3
+  p_holm: 6.0e-3
+  r2: 1.0e-8
+  interval_in_widths: 0.10      # both intervals are simulated
+  sign_flip: 0.04               # 4,000 against 100,000 flips
+
+# Planted outcomes. target: wanted mean gain of H1 against M0, of H1 against M1, and of H2 (null: free).
+# slope: share of the distance from the constant to the H3 prediction that the outcome really covers.
+# expected: the wording for H1, H2 and H3. Set on the pilot study before the recorded rehearsal.
+planted:
+  no_improvement:
+    target: {goal: [0, null, 0], spread: [0.3, 0, 0.05]}
+    slope: {share: 0, noise: 0.03}
+    expected: [not_shown, not_shown, not_shown]
+  h1_only:
+    target: {goal: [0.4, 0.4, 0], spread: [0.1, 0.1, 0.05]}
+    slope: {share: 0, noise: 0.03}
+    expected: [relevant, not_shown, not_shown]
+  h2_only:
+    target: {goal: [0, null, 0.12], spread: [0.3, 0, 0.03]}
+    slope: {share: 0, noise: 0.03}
+    expected: [not_shown, relevant, not_shown]
+  h3_only:
+    target: {goal: [0, null, 0], spread: [0.3, 0, 0.05]}
+    slope: {share: 1, noise: 0.03}
+    expected: [not_shown, not_shown, relevant]
+  all_three:
+    target: {goal: [0.4, 0.4, 0.12], spread: [0.1, 0.1, 0.03]}
+    slope: {share: 1, noise: 0.03}
+    expected: [relevant, relevant, relevant]
+  small_h1_h3:
+    target: {goal: [0.05, null, 0.035], spread: [0.02, 0, 0.0067], pull: 0.05, weight: [2, 1, 4]}
+    slope: {share: 0.3, noise: 0.03, floor: 0.002}
+    expected: [too_small, not_shown, too_small]
+  small_h2:
+    target: {goal: [0.05, null, 0.035], spread: [0.02, 0, 0.0067], pull: 0.05, weight: [3, 1, 10]}
+    slope: {share: 0, noise: 0.03}
+    expected: [uncertain_size, too_small, not_shown]
+  wrong_direction:
+    target: {goal: [-0.3, null, -0.08], spread: [0.1, 0, 0.03]}
+    slope: {share: -1, noise: 0.02}
+    expected: [not_shown, not_shown, not_shown]

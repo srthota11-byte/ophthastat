@@ -85,5 +85,9 @@ class Project:
         return self.root / "results"
 
     @property
+    def production_artifacts(self) -> Path:
+        return self.root / "artifacts"
+
+    @property
     def access_log(self) -> Path:
         return self.root / "governance" / "protected_access_log.jsonl"

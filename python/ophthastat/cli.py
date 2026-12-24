@@ -3,7 +3,7 @@
 import argparse
 import sys
 
-from . import pipeline
+from . import confirm_cli, confirmatory, pipeline
 from .acquire import ChecksumError, acquire
 from .biomarker_inputs import CohortError
 from .config import OUTPUTS, Project
@@ -67,9 +67,17 @@ def main(argv=None) -> int:
             choices=OUTPUTS,
             help="where to write. Default: results/ for a full run, scratch/smoke/ for a quick trial",
         )
+    confirm = steps.add_parser("confirm", help="the protected evaluation of H1 to H3 and its preparation")
+    confirm.add_argument(
+        "action", choices=confirm_cli.ACTIONS, help="see docs/PROTECTED_EVALUATION_SPECIFICATION.md"
+    )
+    confirm.add_argument("--synthetic", action="store_true", help="the rehearsal namespace (made-up data)")
+    confirm.add_argument("--output", choices=OUTPUTS, help="for rehearse and multiplicity")
     args = parser.parse_args(argv)
     try:
         project = Project.load(args.root)
+        if args.step == "confirm":
+            return confirm_cli.main(project, args.action, args.synthetic, args.output)
         if args.step == "report":
             if not args.check:
                 report(project, args.output)
@@ -110,6 +118,7 @@ def main(argv=None) -> int:
         CohortError,
         ModelRunError,
         RiskInputError,
+        confirmatory.EvaluationError,
         OSError,
     ) as error:
         print(f"Stopped: {error}", file=sys.stderr)

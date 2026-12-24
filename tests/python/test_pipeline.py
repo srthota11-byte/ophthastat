@@ -156,21 +156,6 @@ def test_real_partitions_are_disjoint_in_every_table(real):
             assert set(eyes.str.rsplit(":", n=1).str[0].map(sides)) == {side}, table
 
 
-@pytest.mark.real_data
-def test_no_identical_exam_crosses_the_real_partition(real):
-    """Identity check only: exams are hashed and compared, never summarised."""
-
-    def fingerprints(folder):
-        points = pd.read_parquet(
-            folder / "points.parquet", columns=["eye_id", "visit", "location", "sensitivity_db"]
-        )
-        wide = points.dropna().pivot(index=["eye_id", "visit"], columns="location", values="sensitivity_db")
-        wide = wide[(wide > 0).sum(axis=1) >= real.study["linkage"]["minimum_nonzero_locations"]]
-        return set(pd.util.hash_pandas_object(wide, index=False))
-
-    assert not fingerprints(real.processed / "uwhvf" / "development") & fingerprints(real.protected / "uwhvf")
-
-
 def test_plan_quotes_the_published_cohort_counts():
     plan = (REPO / "docs/STATISTICAL_ANALYSIS_PLAN.md").read_text(encoding="utf-8")
     sizes = pd.read_csv(REPO / "results/partition_counts.csv")

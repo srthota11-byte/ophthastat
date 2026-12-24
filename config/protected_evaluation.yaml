@@ -15,7 +15,9 @@ evaluation_code:
   - python/ophthastat/confirm_models.py
   - python/ophthastat/confirm_report.py
   - python/ophthastat/confirmatory.py
+  - python/ophthastat/forecast_inputs.py
   - python/ophthastat/forecasting.py
+  - python/ophthastat/phase2.py
   - python/ophthastat/linkage.py
   - python/ophthastat/mixture.py
   - python/ophthastat/phase3_tables.py
@@ -25,6 +27,8 @@ evaluation_code:
   - python/ophthastat/reliability.py
   - python/ophthastat/risk_benchmarks.py
   - r/confirm.R
+  - r/ophthastat/DESCRIPTION
+  - r/ophthastat/NAMESPACE
   - r/ophthastat/R/access.R
   - r/ophthastat/R/bayes.R
   - r/ophthastat/R/bayes_study.R

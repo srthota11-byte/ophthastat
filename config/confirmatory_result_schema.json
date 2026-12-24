@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Result of the protected evaluation of H1, H2 and H3",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["namespace", "run", "finished_utc", "commit", "cohorts", "hypotheses", "interval_note"],
+  "properties": {
+    "namespace": {"enum": ["real", "synthetic"]},
+    "run": {"type": "string"},
+    "finished_utc": {"type": "string"},
+    "commit": {"type": "string"},
+    "interval_note": {"type": "string"},
+    "cohorts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["forecasting", "risk"],
+      "properties": {
+        "forecasting": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer"}},
+        "risk": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer"}}
+      }
+    },
+    "hypotheses": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["hypothesis", "status", "comparisons", "p", "p_holm", "p_sign_flip_holm", "significant",
+                     "sign_flip_agrees", "threshold", "conclusion", "conclusion_text"],
+        "properties": {
+          "hypothesis": {"enum": ["H1", "H2", "H3"]},
+          "status": {"type": "string"},
+          "p": {"type": "number", "minimum": 0, "maximum": 1},
+          "p_holm": {"type": "number", "minimum": 0, "maximum": 1},
+          "p_sign_flip_holm": {"type": "number", "minimum": 0, "maximum": 1},
+          "significant": {"type": "boolean"},
+          "sign_flip_agrees": {"type": "boolean"},
+          "threshold": {"type": "number"},
+          "conclusion": {"enum": ["not_shown", "too_small", "uncertain_size", "relevant"]},
+          "conclusion_text": {"type": "string"},
+          "comparisons": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["comparator", "patients", "gain", "gain_low", "gain_high", "p", "p_sign_flip"],
+              "properties": {
+                "comparator": {"type": "string"},
+                "patients": {"type": "integer", "minimum": 2},
+                "gain": {"type": "number"},
+                "gain_low": {"type": "number"},
+                "gain_high": {"type": "number"},
+                "p": {"type": "number", "minimum": 0, "maximum": 1},
+                "p_sign_flip": {"type": "number", "minimum": 0, "maximum": 1},
+                "r2": {"type": "number"},
+                "r2_low": {"type": "number"},
+                "r2_high": {"type": "number"}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
