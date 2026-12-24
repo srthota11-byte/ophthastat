@@ -82,6 +82,8 @@ d <- read("recovery"); d <- d[d$quantity %in% c("rate", "lambda", "total_slope_s
 show(frame(Scenario = gsub("_", " ", d$scenario), Model = d$model, Quantity = label(d$quantity), Truth = f(d$truth), Bias = s(d$bias), `Monte Carlo SE` = f(d$bias_mcse), `Coverage of 95% interval` = pct(d$coverage, 0), `Flagged fits` = d$failed), align = "lllrrrrr")
 ```
 
+`λ` cannot be negative, so where the truth is 0 its 95% interval can never contain it. Coverage of 0% there is expected and says nothing about the computation. The same holds for the fast share in the small-variances scenario.
+
 ```{r}
 d <- read("recovery_gains"); w <- reshape(d, idvar = "scenario", timevar = "score", direction = "wide")
 cell <- function(q) paste0(s(w[[paste0("gain_of_m4.", q)]], 4), " ± ", f(w[[paste0("mcse.", q)]], 4))
