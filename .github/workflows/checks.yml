@@ -31,7 +31,7 @@ jobs:
           working-directory: r/ophthastat
           extra-packages: any::pkgload
       - run: Rscript -e "pkgload::load_all('r/ophthastat'); testthat::test_dir('r/ophthastat/tests/testthat', load_package = 'none')"
-  # Restores the exact R versions of renv.lock, then runs all of Phase 2 on made-up data.
+  # Restores the exact R versions of renv.lock, then runs Phases 2, 4A, 5 and 6A on made-up data.
   # Windows, because the locked versions exist there as binaries.
   locked_r:
     runs-on: windows-latest
@@ -54,7 +54,7 @@ jobs:
       - uses: astral-sh/setup-uv@v6
       - run: Rscript -e "pkgload::load_all('r/ophthastat'); testthat::test_dir('r/ophthastat/tests/testthat', load_package = 'none')"
       - run: uv sync --locked
-      - run: uv run pytest tests/python/test_phase2_run.py tests/python/test_phase4a_run.py tests/python/test_phase6a_run.py
+      - run: uv run pytest tests/python/test_phase2_run.py tests/python/test_phase4a_run.py tests/python/test_phase5_run.py tests/python/test_phase6a_run.py
   # Bayesian models: compiles the Stan programs, checks them against lme4, and runs Phase 3 on made-up data.
   stan:
     runs-on: ubuntu-latest

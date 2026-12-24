@@ -647,7 +647,7 @@ def negative_controls(project, dev) -> pd.DataFrame:
     scores.to_parquet(write, index=False)
     for m, s in scores.groupby("model"):
         for c, null in (("r2", 0.0), ("auroc", 0.5), ("brier_gain", 0.0)):
-            if s[c].notna().sum() == 0:
+            if c not in s or s[c].notna().sum() == 0:
                 continue
             x = monte_carlo(s[c])
             rows.append(

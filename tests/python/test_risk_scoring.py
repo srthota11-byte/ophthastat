@@ -12,7 +12,7 @@ from ophthastat import risk_benchmarks as bench
 from ophthastat import risk_scoring as score
 from ophthastat import risk_synthetic as synthetic
 from ophthastat.config import Project
-from ophthastat.risk_inputs import risk_settings
+from ophthastat.risk_inputs import risk_settings, swap_outcomes
 
 SETTINGS = risk_settings(Project.load(REPO))
 SHORT = ["age", "mtd", "psd"]
@@ -186,3 +186,16 @@ def test_the_gate_needs_every_check():
     assert not tables.gate(recovery.assign(bias_in_mcse=-4.0), performance, SETTINGS)["passed"]
     for bad in ({"r2": 0.01}, {"auroc": 0.52}, {"rejected": 0.06}):
         assert not tables.gate(recovery, performance.assign(**bad), SETTINGS)["passed"]
+
+
+def test_swapped_outcomes_leave_no_gain_although_the_real_ones_do(data):
+    data = data.astype({"run": str})
+
+    def r2(d):
+        p = bench.cross_validate(d, SETTINGS, ("ridge",))[0]
+        joined = tables.joined(tables.comparators(d), p[p.model == "ridge"], SETTINGS)
+        return tables.one_run(joined)["r2"]
+
+    assert r2(data) > 0.08
+    null = [r2(swap_outcomes(data, np.random.default_rng(i))) for i in range(20)]
+    assert np.mean(null) <= 3 * np.std(null, ddof=1) / np.sqrt(20)

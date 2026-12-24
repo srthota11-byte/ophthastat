@@ -5,12 +5,14 @@ patients. ``cross_validate`` blanks the outcomes of a held-out fold before any m
 """
 
 from concurrent.futures import ProcessPoolExecutor
+from multiprocessing import get_context
 
 import numpy as np
 import pandas as pd
 from scipy import stats
 from scipy.special import expit
 from sklearn.ensemble import HistGradientBoostingRegressor
+from threadpoolctl import threadpool_limits
 
 SHORT = ["age", "mtd", "psd"]
 
@@ -170,7 +172,8 @@ def cross_validate(
 
 
 def _one(job):
-    return cross_validate(*job)
+    with threadpool_limits(1):  # the data sets already run side by side
+        return cross_validate(*job)
 
 
 def many(sets, settings, kinds=("ridge", "boosting"), workers=None) -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -179,6 +182,6 @@ def many(sets, settings, kinds=("ridge", "boosting"), workers=None) -> tuple[pd.
     if workers == 1 or len(jobs) == 1:
         done = [_one(j) for j in jobs]
     else:
-        with ProcessPoolExecutor(workers) as pool:
+        with ProcessPoolExecutor(workers, get_context("spawn")) as pool:
             done = list(pool.map(_one, jobs))
     return tuple(pd.concat(parts, ignore_index=True) for parts in zip(*done, strict=True))
