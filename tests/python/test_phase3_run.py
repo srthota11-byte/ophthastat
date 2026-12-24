@@ -98,12 +98,18 @@ def test_stan_refuses_a_protected_patient(finished):
     path = phase3.folder(finished) / "inputs" / "exams.parquet"
     before = path.read_bytes()
     split = pd.read_parquet(finished.private / "uwhvf_split.parquet")
+    stranger = split.patient_id[split.partition == "protected"].iloc[0]
     exams = pd.read_parquet(path)
-    exams.loc[0, "patient_id"] = split.patient_id[split.partition == "protected"].iloc[0]
-    exams.to_parquet(path, index=False)
+    other_eye, other_patient = exams.eye_id.to_numpy(copy=True), exams.patient_id.to_numpy(copy=True)
+    other_eye[0], other_patient[0] = f"{stranger}:R", stranger
     try:
-        with pytest.raises(ModelRunError):
-            phase3.run_r(finished, "fit", 0.01)
+        for changed in (
+            exams.assign(eye_id=other_eye, patient_id=other_patient),
+            exams.assign(patient_id=other_patient),
+        ):
+            changed.to_parquet(path, index=False)
+            with pytest.raises(ModelRunError):
+                phase3.run_r(finished, "fit", 0.01)
     finally:
         path.write_bytes(before)
 

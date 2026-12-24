@@ -22,13 +22,16 @@ load_development <- function(root, table) {
 
 #' Stop if a table holds anyone who is not a development patient
 #' @param root Project folder.
-#' @param data A data frame with an eye_id column.
+#' @param data A data frame with an eye_id column. A patient_id column must agree with it.
 assert_development <- function(root, data) {
   split <- as.data.frame(arrow::read_parquet(file.path(root, "data", "private", "uwhvf_split.parquet")))
   patient <- sub(":[RL]$", "", data$eye_id)
   side <- split$partition[match(patient, split$patient_id)]
   if (anyNA(side)) stop("patients without an assignment", call. = FALSE)
   if (any(side != "development")) stop("protected patients found in a development table", call. = FALSE)
+  if (!is.null(data$patient_id) && any(as.character(data$patient_id) != patient)) {
+    stop("patient and eye numbers disagree", call. = FALSE)
+  }
   invisible(data)
 }
 
