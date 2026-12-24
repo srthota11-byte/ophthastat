@@ -151,7 +151,7 @@ model {
   sigma ~ normal(0, sigma_scale);
   target += (correlation_shape - 1) * (log1m(square(rho_patient)) + log1m(square(rho_eye)));
   delta ~ normal(0, learning_scale);
-  kappa ~ normal(0, level_noise_scale);
+  if (level_noise) kappa ~ normal(0, [level_noise_scale, 0.4 * level_noise_scale]');
   if (heavy_tails) nu[1] - 2 ~ gamma(2, 0.1);
   tau_visit ~ normal(0, visit_scale);
   w ~ exponential(1);

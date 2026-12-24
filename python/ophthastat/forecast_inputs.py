@@ -86,7 +86,7 @@ def truncated(name, fields, tasks, histories, targets):
     )
 
 
-def prepare(project: Project) -> None:
+def prepare(project: Project, out=None) -> None:
     settings, study = model_settings(project), project.study
     visits = load(project, "uwhvf", "visits")
     links = pd.read_parquet(project.private / "uwhvf_links.parquet")
@@ -103,7 +103,7 @@ def prepare(project: Project) -> None:
         raise ValueError("the main task does not match the cohort fixed in Phase 1")
     exams = load(project, "uwhvf", "rate_exams").rename(columns={"mtd_db": "y"})
     rule = settings["cross_validation"]
-    out = folder(project)
+    out = out or folder(project)
     tasks, histories, targets = (pd.concat(p, ignore_index=True) for p in zip(*parts.values(), strict=True))
     write_table(
         exams[["patient_id", "eye_id", "t", "position", "age_years", "y"]], out / "inputs/exams.parquet"

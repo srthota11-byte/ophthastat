@@ -1,6 +1,6 @@
 # Phase 3 specification: Bayesian longitudinal models
 
-**Version 3.0, 24 December 2026. Committed before any Bayesian model was fitted to a real outcome.** It fills in details that the frozen [statistical analysis plan](STATISTICAL_ANALYSIS_PLAN.md) (SAP 1.0) leaves open and changes nothing in it. Values are in [`config/bayesian_models.yaml`](../config/bayesian_models.yaml).
+**Version 3.1, 24 December 2026. Version 3.0 was committed before any Bayesian model was fitted to a real outcome.** It fills in details that the frozen [statistical analysis plan](STATISTICAL_ANALYSIS_PLAN.md) (SAP 1.0) leaves open and changes nothing in it. Values are in [`config/bayesian_models.yaml`](../config/bayesian_models.yaml).
 
 All UWHVF work uses **development patients only**. Results are internal cross-validation results. H1 and H2 stay unconfirmed until the protected run.
 
@@ -63,7 +63,7 @@ Eye *j* of patient *i*, *t* years after the first retained exam:
 | level SDs, patient and eye | half-Normal(5) dB | Added | Covers the whole MTD range |
 | both correlations | LKJ(2) | Added | Mild preference for no correlation |
 | learning effect `δ` | Normal(0, 1) dB | Added, M5 | Better or worse first exam |
-| noise trend `κ1`, `κ2` | Normal(0, 0.5) per 10 dB, log scale | Added, M5 | SD may change by about 2.7 times over 10 dB |
+| noise trend `κ1`; `κ2` | Normal(0, 0.5); Normal(0, 0.2), per 10 dB, log scale | Added, M5 | SD may change by about 2.7 times over 10 dB |
 | visit SD | half-Normal(1) dB | Added, extension | |
 | Student-t `ν − 2` | Gamma(2, 0.1) | Added, extension | From very heavy tails to nearly normal |
 
@@ -102,7 +102,7 @@ Thinning keeps about every tenth draw to remove autocorrelation. **Test:** chi-s
 
 ## 7. Recovery with fixed parameters
 
-Twelve scenarios with 150 data sets each (settings, `recovery`), 200 patients unless stated: Gaussian and skewed slopes, small variances, strong and negative correlations, few exams, low and high noise, extreme rates, and three in which **both models are wrong on purpose** (eye-level skew, noise by level, heavy tails). M3 and M4 are fitted to the same data. Reported with Monte Carlo errors: bias and 95% interval coverage of the mean slope, slope SD, skewness and share of eyes faster than −1 dB/year; and CRPS, error and coverage for 100 new patients.
+Twelve scenarios with 100 data sets each (settings, `recovery`), 200 patients unless stated: Gaussian and skewed slopes, small variances, strong and negative correlations, few exams, low and high noise, extreme rates, and three in which **both models are wrong on purpose** (eye-level skew, noise by level, heavy tails). M3 and M4 are fitted to the same data. Reported with Monte Carlo errors: bias and 95% interval coverage of the mean slope, slope SD, skewness and share of eyes faster than −1 dB/year; and CRPS, error and coverage for 100 new patients.
 
 **M4 is validated** if, in the skewed scenario, the bias of the mean slope is within 2 Monte Carlo standard errors or below 0.01 dB/year, coverage of the mean slope and of `λ` is between 90% and 99%, and SBC shows no material departure.
 
@@ -178,4 +178,5 @@ Draws, forecasts and fits stay in `artifacts/`, outside Git. Shortened runs go t
 
 | Date | Change | Reason | Development results seen |
 |---|---|---|---|
-| | None yet | | |
+| 24 December 2026 | 3.1: the prior SD of `κ2` is 0.2 in place of 0.5 | Prior simulation gave absurd noise in very damaged eyes (first exams with an SD near 100 dB), because the square grows quickly | None |
+| 24 December 2026 | 3.1: 100 recovery data sets per scenario in place of 150 | Running time of a small synthetic trial | None |

@@ -11,6 +11,8 @@ from .evidence import check as check_report
 from .evidence import report
 from .explore import explore
 from .phase2 import ModelRunError, phase2
+from .phase3 import STAGES as BAYES_STAGES
+from .phase3 import phase3
 from .phase4a import STAGES as BIOMARKER_STAGES
 from .phase4a import phase4a
 from .phase6a import STAGES, phase6a
@@ -44,13 +46,16 @@ def main(argv=None) -> int:
         "--scale", type=float, default=1.0, help="share of the replicates, for a quick trial"
     )
     baseline.add_argument("--stages", nargs="+", choices=BIOMARKER_STAGES, default=BIOMARKER_STAGES)
+    bayes = steps.add_parser("phase3", help="Bayesian longitudinal models (needs R, cmdstanr and CmdStan)")
+    bayes.add_argument("--scale", type=float, default=1.0, help="share of the replicates, for a quick trial")
+    bayes.add_argument("--stages", nargs="+", choices=BAYES_STAGES, default=BAYES_STAGES)
     write = steps.add_parser(
         "report", help="collect the numbers and draw the figures of the integrated report"
     )
     write.add_argument(
         "--check", action="store_true", help="only compare the finished report with its sources"
     )
-    for phase in (models, trials, baseline, write):
+    for phase in (models, trials, baseline, bayes, write):
         phase.add_argument(
             "--output",
             choices=OUTPUTS,
@@ -71,6 +76,10 @@ def main(argv=None) -> int:
         if args.step == "phase2":
             phase2(project, args.replicates, args.output)
             print("phase2: done")
+            return 0
+        if args.step == "phase3":
+            phase3(project, args.scale, args.stages, args.output)
+            print("phase3: done")
             return 0
         if args.step == "phase4a":
             phase4a(project, args.scale, args.stages, args.output)

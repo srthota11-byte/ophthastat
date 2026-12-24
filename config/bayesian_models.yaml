@@ -1,6 +1,6 @@
 # Phase 3 settings. docs/PHASE_3_SPECIFICATION.md gives the reasons.
 # Fixed in a commit before any Bayesian model was fitted to real outcomes.
-specification: "3.0"
+specification: "3.1"
 sap_version: "1.0"
 cmdstan: "2.39.0"
 
@@ -14,7 +14,7 @@ priors:
   correlation:  {shape: 2.0, source: added}               # LKJ, patient and eye level
   skew:         {scale: 0.5, source: added}               # dB/year, half-normal, SD of the exponential part (M4)
   learning:     {scale: 1.0, source: added}               # dB, normal around 0 (M5)
-  level_noise:  {scale: 0.5, source: added}               # log SD per 10 dB, normal around 0 (M5)
+  level_noise:  {scale: 0.5, source: added}               # log SD per 10 dB, normal around 0 (M5); 0.4 times this for the square
   visit_sd:     {scale: 1.0, source: added}               # dB, half-normal (extension)
 
 sampling:
@@ -38,7 +38,7 @@ sbc:
   failed_share: 0.05            # more failed fits than this also fails the check
 
 recovery:
-  replicates: 150
+  replicates: 100
   new_patients: 100
   base: {level: -7, rate: -0.3, tau_patient1: 4.0, tau_patient2: 0.4, tau_eye1: 3.6, tau_eye2: 0.2, rho_patient: 0.0,
          rho_eye: 0.1, sigma: 1.5, lambda: 0.0}

@@ -65,7 +65,7 @@ draw_prior <- function(priors, model = "M3") {
   if (flags$learning) out$delta <- stats::rnorm(1, 0, priors$learning_scale)
   if (flags$level_noise) {
     out$kappa1 <- stats::rnorm(1, 0, priors$level_noise_scale)
-    out$kappa2 <- stats::rnorm(1, 0, priors$level_noise_scale)
+    out$kappa2 <- stats::rnorm(1, 0, 0.4 * priors$level_noise_scale)
   }
   if (flags$heavy_tails) out$nu <- 2 + stats::rgamma(1, 2, 0.1)
   if (flags$visit_effect) out$tau_visit <- half(priors$visit_scale)
