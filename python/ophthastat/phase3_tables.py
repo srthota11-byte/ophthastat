@@ -540,6 +540,22 @@ def grape(t: Tables) -> None:
     t.save(pd.DataFrame(rows), "grape_recovery")
 
 
+def pointwise(t: Tables) -> None:
+    """The M6 feasibility run. Slopes of single eyes stay outside the results folder."""
+    t.save(t.r("pointwise_attempts"), "pointwise_attempts")
+    t.save(t.r("pointwise_parameters"), "pointwise_parameters")
+    d = t.r("pointwise_slopes")
+    rows = []
+    for (source, model), x in d.groupby(["source", "model"], sort=False):
+        e = x["mean"] - x.truth
+        hit = (x["q2.5"] <= x.truth) & (x.truth <= x["q97.5"])
+        known = source == "synthetic"
+        rows.append({"source": source, "model": model, "eyes": len(x), "mean_slope": x["mean"].mean(), "sd_of_slopes": x["mean"].std(),
+                     "median_width95": (x["q97.5"] - x["q2.5"]).median(), "bias": e.mean() if known else np.nan,
+                     "rmse": np.sqrt((e**2).mean()) if known else np.nan, "coverage95": hit.mean() if known else np.nan})  # fmt: skip
+    t.save(pd.DataFrame(rows), "pointwise_slopes")
+
+
 def acceptance(t: Tables) -> None:
     """The specification's own pass marks, computed from the tables."""
 
@@ -607,13 +623,14 @@ def acceptance(t: Tables) -> None:
 def write_all(project, settings) -> None:
     t = Tables(project, settings)
     jobs = [("prior_predictive", prior_predictive), ("sbc_M3", calibration_checks), ("recovery", recovery), ("slopes", individual_slopes),
-            ("full_parameters", fits), ("full_parameters", frequentist_agreement), ("crossval/M4_1_components", forecasts), ("grape_estimates", grape)]  # fmt: skip
+            ("full_parameters", fits), ("full_parameters", frequentist_agreement), ("crossval/M4_1_components", forecasts), ("grape_estimates", grape), ("pointwise_slopes", pointwise)]  # fmt: skip
     for needed, job in jobs:
         if t.has(needed):
             job(t)
     for name in ("benchmark", "sensitivity", "sensitivity_m5"):
         if t.has(name):
             t.save(t.r(name), name)
+    acceptance(t)
     t.save(
         pd.DataFrame(
             [{"package": p, "version": version(p)} for p in ("numpy", "pandas", "scipy", "pyarrow")]
