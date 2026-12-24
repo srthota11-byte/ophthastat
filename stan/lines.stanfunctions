@@ -1,0 +1,55 @@
+// Shared by core.stan and flexible.stan.
+
+// log(Phi(z) / phi(z)), accurate far into the lower tail
+real log_mills(real z) {
+  if (z > -12) return std_normal_lcdf(z | ) - std_normal_lpdf(z | );
+  real r = inv_square(z);
+  return -log(-z) + log1p(r * (-1 + r * (3 + r * (-15 + r * 105))));
+}
+
+// Log density of the eyes' lines, up to a constant, with patient effects and w integrated out.
+//   r1, r2          level and slope of each eye minus their population means, at w = 0
+//   k11, k12, k22   covariance of a line given its patient
+//   tau, rho        SDs and correlation of the Gaussian patient effects
+//   shift           lambda, or 0 without skewness
+//   eye1, eye2      each patient's eyes; eye2 is E + 1 for a patient with one eye
+real lines_log_density(vector r1, vector r2, vector k11, vector k12, vector k22,
+                       vector tau, real rho, real shift, int skewed,
+                       array[] int eye1, array[] int eye2) {
+  int E = rows(r1);
+  int P = size(eye1);
+  vector[E] det = k11 .* k22 - square(k12);
+  vector[E + 1] p11 = append_row(k22 ./ det, 0);
+  vector[E + 1] p12 = append_row(-k12 ./ det, 0);
+  vector[E + 1] p22 = append_row(k11 ./ det, 0);
+  vector[E + 1] g1 = append_row(p11[1 : E] .* r1 + p12[1 : E] .* r2, 0);
+  vector[E + 1] g2 = append_row(p12[1 : E] .* r1 + p22[1 : E] .* r2, 0);
+  // Sum over a patient's eyes, then integrate over (u0, u1) = L z, z standard normal
+  vector[P] h11 = p11[eye1] + p11[eye2];
+  vector[P] h12 = p12[eye1] + p12[eye2];
+  vector[P] h22 = p22[eye1] + p22[eye2];
+  vector[P] f1 = g1[eye1] + g1[eye2];
+  vector[P] f2 = g2[eye1] + g2[eye2];
+  real l11 = tau[1];
+  real l21 = rho * tau[2];
+  real l22 = tau[2] * sqrt(1 - square(rho));
+  vector[P] m11 = 1 + square(l11) * h11 + 2 * l11 * l21 * h12 + square(l21) * h22;
+  vector[P] m12 = l22 * (l11 * h12 + l21 * h22);
+  vector[P] m22 = 1 + square(l22) * h22;
+  vector[P] mdet = m11 .* m22 - square(m12);
+  vector[P] q1 = l11 * f1 + l21 * f2;
+  vector[P] q2 = l22 * f2;
+  real out = -0.5 * (sum(log(det)) + sum(log(mdet)) + dot_product(g1[1 : E], r1) + dot_product(g2[1 : E], r2)
+                     - sum((m22 .* square(q1) - 2 * m12 .* q1 .* q2 + m11 .* square(q2)) ./ mdet));
+  if (skewed) {
+    // What is left is exp(-w - c w - a w^2 / 2), integrated over w > 0
+    vector[P] d1 = l11 * h12 + l21 * h22;
+    vector[P] d2 = l22 * h22;
+    vector[P] a = square(shift) * (h22 - (m22 .* square(d1) - 2 * m12 .* d1 .* d2 + m11 .* square(d2)) ./ mdet);
+    vector[P] c = shift * (f2 - (m22 .* d1 .* q1 - m12 .* (d1 .* q2 + d2 .* q1) + m11 .* d2 .* q2) ./ mdet);
+    vector[P] z = -(1 + c) ./ sqrt(a);
+    out += -0.5 * sum(log(a));
+    for (i in 1 : P) out += log_mills(z[i]);
+  }
+  return out;
+}

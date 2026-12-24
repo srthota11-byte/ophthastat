@@ -66,7 +66,7 @@ def _git(project, *args):
 
 def uncommitted_code(project) -> bool:
     """Whether code or settings differ from the last commit. False outside a Git checkout."""
-    return bool(_git(project, "status", "--porcelain", "--", "python", "r", "config"))
+    return bool(_git(project, "status", "--porcelain", "--", "python", "r", "config", "stan"))
 
 
 def choose_output(project: Project, quick: bool, output: str | None = None) -> Project:

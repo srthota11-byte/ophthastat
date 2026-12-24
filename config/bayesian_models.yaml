@@ -1,0 +1,110 @@
+# Phase 3 settings. docs/PHASE_3_SPECIFICATION.md gives the reasons.
+# Fixed in a commit before any Bayesian model was fitted to real outcomes.
+specification: "3.0"
+sap_version: "1.0"
+cmdstan: "2.39.0"
+
+# "plan" = fixed in SAP 1.0, section 6. "added" = the plan gives no value.
+priors:
+  level:        {mean: -7.0, sd: 5.0, source: added}      # dB, population mean MTD at the first exam
+  slope:        {mean: -0.3, sd: 0.5, source: plan}       # dB/year, population mean slope
+  residual_sd:  {scale: 2.0, source: plan}                # dB, half-normal
+  slope_sd:     {scale: 0.5, source: plan}                # dB/year, half-normal, patient and eye level
+  intercept_sd: {scale: 5.0, source: added}               # dB, half-normal, patient and eye level
+  correlation:  {shape: 2.0, source: added}               # LKJ, patient and eye level
+  skew:         {scale: 0.5, source: added}               # dB/year, half-normal, SD of the exponential part (M4)
+  learning:     {scale: 1.0, source: added}               # dB, normal around 0 (M5)
+  level_noise:  {scale: 0.5, source: added}               # log SD per 10 dB, normal around 0 (M5)
+  visit_sd:     {scale: 1.0, source: added}               # dB, half-normal (extension)
+
+sampling:
+  main:       {chains: 4, warmup: 1000, sampling: 1000, adapt_delta: 0.95, max_treedepth: 12}
+  simulation: {chains: 1, warmup: 500, sampling: 1000, adapt_delta: 0.95, max_treedepth: 12}
+  flexible:   {chains: 4, warmup: 1000, sampling: 1000, adapt_delta: 0.95, max_treedepth: 12}
+
+interpretation: {rhat_below: 1.01, ess_above: 400, maximum_divergences: 0}   # SAP section 6
+
+seeds: {prior: 20270301, sbc: 20270302, recovery: 20270303, slopes: 20270304, fit: 20270305, crossval: 20270306,
+        sensitivity: 20270307, grape: 20270308, predictive: 20270309, h2_power: 20270310, pointwise: 20270311, benchmark: 20270312}
+
+prior_predictive: {data_sets: 1000, patients: 200}
+
+sbc:
+  models: {M3: 1000, M4: 1000, M5: 200}
+  patients: {M3: 100, M4: 100, M5: 60}
+  ranks: 99                     # thinned draws per rank
+  bins: 20
+  material_p: 0.01              # Holm-adjusted over the parameters of a model
+  failed_share: 0.05            # more failed fits than this also fails the check
+
+recovery:
+  replicates: 150
+  new_patients: 100
+  base: {level: -7, rate: -0.3, tau_patient1: 4.0, tau_patient2: 0.4, tau_eye1: 3.6, tau_eye2: 0.2, rho_patient: 0.0,
+         rho_eye: 0.1, sigma: 1.5, lambda: 0.0}
+  base_design: {patients: 200, minimum: 3, extra: 2.2, mean_gap: 1.1}
+  scenarios:                    # changes from the base; *_wrong scenarios break both models on purpose
+    gaussian: {}
+    skewed: {tau_patient2: 0.15, lambda: 0.4}
+    small_variances: {tau_patient2: 0.05, tau_eye2: 0.03}
+    strong_correlation: {rho_patient: 0.8, rho_eye: 0.8}
+    negative_correlation: {rho_patient: -0.5, rho_eye: -0.5}
+    few_exams: {design: {patients: 50, extra: 0.5}}
+    low_noise: {sigma: 0.8, tau_patient2: 0.15, lambda: 0.4}
+    high_noise: {sigma: 2.5, tau_patient2: 0.15, lambda: 0.4}
+    extreme_rates: {rate: -1.0, tau_patient2: 0.2, lambda: 1.0}
+    eye_level_skew_wrong: {tau_eye2: 0.15, tau_patient2: 0.2, eye_lambda: 0.4}
+    level_noise_wrong: {tau_patient2: 0.15, lambda: 0.4, kappa1: 0.5, kappa2: -0.2}
+    heavy_tails_wrong: {tau_patient2: 0.15, lambda: 0.4, sigma: 1.1, nu: 4}
+
+slope_recovery: {train_patients: 1000, test_patients: 3000, scenarios: [gaussian, skewed, extreme_rates]}
+
+forecast:
+  draws: 1000                   # thinned posterior draws per forecast
+  proposals: 100                # importance proposals per draw (M5 and extensions)
+  repeats: 3                    # of the Phase 2 fold assignments, for M3 and M4
+  tasks: [min3, min4, min5]
+
+predictive_checks: {data_sets: 500, central: 0.99, tolerance: 0.10}
+
+agreement: {slope_db_per_year: 0.02}
+
+sensitivity:
+  full:                         # fitted on all development patients
+    slope prior SD x2: {multiply: {rate_sd: 2}}
+    slope prior SD x0.5: {multiply: {rate_sd: 0.5}}
+    residual scale x2: {multiply: {sigma_scale: 2}}
+    residual scale x0.5: {multiply: {sigma_scale: 0.5}}
+    slope SD scale x2: {multiply: {slope_sd_scale: 2}}
+    slope SD scale x0.5: {multiply: {slope_sd_scale: 0.5}}
+    intercept SD scale x2: {multiply: {intercept_sd_scale: 2}}
+    intercept SD scale x0.5: {multiply: {intercept_sd_scale: 0.5}}
+    skew scale x2: {multiply: {skew_scale: 2}}
+    skew scale x0.5: {multiply: {skew_scale: 0.5}}
+    correlation uniform: {set: {correlation_shape: 1}}
+    correlation shape 4: {set: {correlation_shape: 4}}
+  crossval:                     # the M3 and M4 comparison repeated
+    all scales x2: {multiply: {rate_sd: 2, sigma_scale: 2, slope_sd_scale: 2, intercept_sd_scale: 2, skew_scale: 2, level_sd: 2}}
+    all scales x0.5: {multiply: {rate_sd: 0.5, sigma_scale: 0.5, slope_sd_scale: 0.5, intercept_sd_scale: 0.5, skew_scale: 0.5, level_sd: 0.5}}
+  learning:                     # M5 only
+    learning scale x2: {multiply: {learning_scale: 2}}
+    learning scale x0.5: {multiply: {learning_scale: 0.5}}
+    noise trend scale x2: {multiply: {level_noise_scale: 2}}
+    noise trend scale x0.5: {multiply: {level_noise_scale: 0.5}}
+
+h2: {threshold_db: 0.05, protected_patients: 323}
+
+pointwise: {patients: 60, minimum_exams: 5}
+
+grape:
+  level: {mean: 20, sd: 10}
+  effect_on_level_sd: 5         # dB per unit of a predictor (10 um, 10 years, 5 mmHg)
+  effect_on_rate_sd: 0.5        # dB/year per unit
+  replicates: 500
+  conditions:                   # beside the main priors
+    slope SD scale x2: {multiply: {slope_sd_scale: 2}}
+    slope SD scale x0.5: {multiply: {slope_sd_scale: 0.5}}
+    correlation uniform: {set: {correlation_shape: 1}}
+    correlation shape 4: {set: {correlation_shape: 4}}
+    effect on rate SD x0.5: {effect: 0.5}
+    effect on rate SD x2: {effect: 2}
