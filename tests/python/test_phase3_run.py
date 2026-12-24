@@ -48,6 +48,10 @@ def finished(tmp_path_factory):
     s["recovery"]["base_design"]["patients"] = 40
     s["forecast"].update(draws=60, repeats=1, tasks=["min3"])
     path.write_text(yaml.safe_dump(s), encoding="utf-8")
+    path = project.root / "config" / "models.yaml"
+    models = yaml.safe_load(path.read_text(encoding="utf-8"))
+    models["cross_validation"].update(folds=4, repeats=1)
+    path.write_text(yaml.safe_dump(models), encoding="utf-8")
     path = project.root / "config" / "biomarker_models.yaml"
     grape = yaml.safe_load(path.read_text(encoding="utf-8"))
     grape["expected"] = {"main": {"patients": 38, "eyes": 76, "exams": 304}}
@@ -75,7 +79,7 @@ def test_m3_and_m4_are_scored_on_the_same_eyes(finished):
 def test_every_fit_leaves_a_diagnostic_row(finished):
     d = table(finished, "diagnostics")
     folds = d[d.run == "cross-validation"]
-    assert folds.groupby("model").fold.nunique().tolist() == [5, 5]
+    assert folds.groupby("model").fold.nunique().tolist() == [4, 4]
     assert d.computation_ok.notna().all() and d.highest_rhat.notna().any()
 
 

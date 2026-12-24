@@ -188,8 +188,8 @@ starting_values <- function(data) {
 #' @return draws (iterations x chains x variables), diagnostics, times.
 sample_posterior <- function(model, data, rule, seed, variables, cores = 1L, start = NULL) {
   set.seed(seed)
-  start <- if (is.null(start)) starting_values(data) else (function(f) function(...) f(data))(start)
-  init <- lapply(seq_len(rule$chains), start)
+  one <- if (is.null(start)) starting_values(data) else function(...) start(data)
+  init <- lapply(seq_len(rule$chains), one)
   folder <- tempfile("stan-")
   dir.create(folder)
   on.exit(unlink(folder, recursive = TRUE))
