@@ -1,5 +1,7 @@
 """Phase 5 figures, drawn from the aggregate tables. No single eye is shown."""
 
+import textwrap
+
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -48,7 +50,14 @@ def _read(project, name):
 
 def _save(fig, project, name, heading, note):
     fig.suptitle(heading, fontsize=11, color=INK, x=0.012, ha="left", fontweight="bold")
-    fig.supxlabel(note, fontsize=7.5, color=MUTED, x=0.012, ha="left")
+    fig.supxlabel(
+        "\n".join(textwrap.wrap(note, int(16.5 * fig.get_figwidth()))),
+        fontsize=7.5,
+        color=MUTED,
+        x=0.012,
+        ha="left",
+        multialignment="left",
+    )
     path = project.results / "phase5" / "figures" / f"{name}.png"
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path, dpi=160, facecolor="white", metadata={"Software": None})
@@ -92,8 +101,8 @@ def performance(project, settings):
     low, high = axes[0].get_xlim()
     axes[0].set_xlim(low, max(high, settings["practical_r2"] * 1.25))
     axes[0].axvline(settings["practical_r2"], color=MUTED, linewidth=1, linestyle=(0, (4, 3)))
-    axes[0].annotate("practical\nthreshold", (settings["practical_r2"], -0.42), (-4, 0), textcoords="offset points",
-                     ha="right", va="top", fontsize=7.5, color=MUTED)  # fmt: skip
+    axes[0].annotate("practical\nthreshold", (settings["practical_r2"], -0.45), (4, 0), textcoords="offset points",
+                     ha="left", va="top", fontsize=7.5, color=MUTED)  # fmt: skip
     _save(fig, project, "performance", "Predicting later progression from baseline age and visual field",
           REAL + " Small ticks: five different fold assignments.")  # fmt: skip
 
@@ -184,7 +193,7 @@ def synthetic(project, settings):
     ax.axvline(0, color=INK, linewidth=0.9)
     ax.axvline(settings["practical_r2"], color=MUTED, linewidth=1, linestyle=(0, (4, 3)))
     _rows(ax, [SCENARIOS[s] for s in names])
-    ax.legend(fontsize=7.5, frameon=False, labelcolor=INK, loc="upper right", bbox_to_anchor=(0.99, 0.99))
+    ax.legend(fontsize=7.5, frameon=False, labelcolor=INK, loc="center right", bbox_to_anchor=(0.99, 0.5))
     _style(ax, "Out-of-sample R² against the observed (noisy) slope")
     _save(fig, project, "synthetic", "Synthetic check: H3 finds signals that exist and none that do not",
           SYNTHETIC + " Dashed line: practical threshold.")  # fmt: skip
@@ -269,7 +278,7 @@ def selection(project, settings):
         linewidth=1,
         linestyle=(0, (4, 3)),
     )
-    axes[0].legend(fontsize=7.5, frameon=False, labelcolor=INK)
+    axes[0].legend(fontsize=7.5, frameon=False, labelcolor=INK, loc="lower right")
     _style(axes[0], "Mean slope of the study eye (dB/year)")
     p = _pick(d, measure="share_of_fast_captured").set_index("fraction").loc[fractions]
     share = _pick(d, measure="share_selected").set_index("fraction").loc[fractions]
@@ -328,7 +337,7 @@ def subgroups(project, settings):
         color = BLUE if i < len(names) else MUTED
         ax.hlines(i, r.low, r.high, color=color, linewidth=2)
         ax.plot(r.estimate, i, "o", color=color, markersize=5)
-        _value(ax, r.high, i, f"{r.estimate:.3f} ({r.patients:.0f} patients)")
+        _value(ax, r.high, i, f"{r.estimate:z.3f} ({r.patients:.0f} patients)")
     ax.axvline(0, color=INK, linewidth=0.9)
     ax.axvline(settings["practical_r2"], color=MUTED, linewidth=1, linestyle=(0, (4, 3)))
     _rows(ax, [n for n, _ in lines])

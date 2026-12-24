@@ -328,7 +328,8 @@ def write_all(project, settings) -> None:
         "thresholds": thresholds(dev),
         "decision_curve": decision_curve(dev),
         "calibration_groups": calibration_groups(dev),
-        "repeats": per_run(dev.repeats).sort_values(["model", "run"]),
+        # The specification allows no p-value on development data, so the test columns are left out.
+        "repeats": per_run(dev.repeats).drop(columns=["t", "p"]).sort_values(["model", "run"]),
         "sensitivity": sensitivity(project, dev),
         "subgroups": subgroups(dev),
         "coefficients": coefficients(dev),

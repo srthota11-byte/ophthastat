@@ -79,6 +79,7 @@ def test_a_quick_run_changes_no_production_file(finished):
 
 def test_all_models_are_scored_on_the_same_eyes(finished):
     d = table(finished, "repeats")
+    assert not {"t", "p"} & set(d.columns), "no p-value on development data"
     assert set(d.model) >= {"H3", "severity_only", "ridge", "boosting", "logistic"}
     assert d.eyes.nunique() == 1 and d.patients.nunique() == 1
 
