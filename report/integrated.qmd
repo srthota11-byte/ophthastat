@@ -209,7 +209,7 @@ show(data.frame(Model = names[d$model], `MAE (dB)` = paste0(f(d$mae), " (", f(d$
 ```{r}
 #| label: tbl-rnfl
 #| tbl-cap: "Association of baseline RNFL with yearly change in mean sensitivity, in dB/year for each 10 µm of thicker RNFL. Positive means slower loss with thicker RNFL."
-show(data.frame(Estimand = c("β\\*: equal true baseline sensitivity (primary)", "Later exams: equal observed baseline sensitivity", "b3: equal age and eye pressure only"), `Estimate (95% interval)` = c(v("beta_star"), v("later"), v("b3")), `Singular refits` = c(v("singular_star"), v("singular_later"), "same model as β\\*"), `Label under the plan` = c("Unstable", "Unstable", "Inconclusive"), check.names = FALSE), align = "lrrl")
+show(data.frame(Estimand = c("β\\*: equal true baseline sensitivity (primary)", "Later exams: equal observed baseline sensitivity", "b3: equal age and eye pressure only"), `Estimate (95% interval)` = c(v("beta_star"), v("later"), v("b3")), `Singular refits` = c(v("singular_star"), v("singular_later"), "same model as β\\*"), Reading = c("Unstable under the plan's rule", "Unstable under the plan's rule", "Inconclusive"), check.names = FALSE), align = "lrrl")
 ```
 
 ![**The three RNFL estimands.** *Population:* `r v("e1_patients")` people with open-angle glaucoma in GRAPE, `r v("e1_eyes")` eyes, `r v("e1_exams")` exams. *Units:* dB/year of mean sensitivity for 10 µm of thicker baseline RNFL. Lines are 95% intervals from `r v("e1_resamples")` patient resamples. *Limitations:* RNFL was measured once, treatment is not recorded, both baseline-adjusted estimates are unstable, and the associations are not causal.](../results/report/figures/4_rnfl_estimands.png){#fig-estimands}
@@ -227,7 +227,7 @@ show(data.frame(Estimand = c("β\\*: equal true baseline sensitivity (primary)",
 - **Instability.** `r v("singular_star")` of refits for β\* and `r v("singular_later")` for later exams were singular, against a limit of 5%. The data cannot firmly separate all the variances in the model.
 - **Eyes near the RNFL floor do not drive the result.** Above 60 µm (`r v("floor_eyes")` eyes) β\* was `r v("floor_star")`. No universal floor is claimed.
 - **Missing RNFL.** After imputation β\* was `r v("mi_star")`.
-- **Influence.** Leaving out any one patient kept β\* between `r v("loo_star")`.
+- **Influence.** Leaving out any one patient kept β\* within `r v("loo_star")`.
 - **Exploratory predictors.** Corneal thickness (`r v("cct_star")` for 30 µm) and eye pressure (`r v("iop_star")` for 5 mmHg) were examined without correction for multiple looks. These results suggest questions and are not findings.
 
 ### 3.3 Section C. Synthetic verification of the estimators
@@ -260,7 +260,7 @@ show(data.frame(Estimand = c("β\\*: equal true baseline sensitivity (primary)",
 
 *Evidence type: simulation. No treatment was studied, and every effect is assumed.*
 
-Across the project, `r v("analyses")` **statistical analyses** of simulated trials were run. This is neither a number of patients nor a number of distinct trials, because several methods often analyse the same trial. Fits that failed: `r v("analyses_failed")`. Another `r v("analyses_singular")` had a slope variance of zero and were kept. `r v("no_size")` combinations of design, method and power needed more patients than were simulated and are reported as "not found".
+Across the project, `r v("analyses")` **statistical analyses** of simulated trials were run. This is neither a number of patients nor a number of distinct trials, because several methods often analyse the same trial. Fits that failed: `r v("analyses_failed")`. `r v("analyses_singular")` fits had a slope variance of zero and were kept. `r v("no_size")` combinations of design, method and power needed more patients than were simulated and are reported as "not found".
 
 ```{r}
 #| label: tbl-size

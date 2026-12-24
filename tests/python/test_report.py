@@ -108,7 +108,7 @@ def test_no_result_is_typed_by_hand(template):
     body = (REPO / "report" / template).read_text(encoding="utf-8").split("\n---\n", 1)[1]
     body = re.sub(r"(?s)```.*?```", "", body)
     for line in body.splitlines():
-        if "[@" in line or line.startswith("#"):
+        if re.search(r"@\w+\d{4}", line) or line.startswith("#"):
             continue
         prose = re.sub(r"`[^`]*`|\]\([^)]*\)|\{[^}]*\}|24 December 2026|section \d\.\d", "", line)
         numbers = set(re.findall(r"\d[\d,]*(?:\.\d+)?%|\d[\d,]*\.\d+|\d{1,3}(?:,\d{3})+|\d{3,}", prose))
