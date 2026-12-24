@@ -1,0 +1,236 @@
+---
+title: "Bayesian longitudinal models of visual field change"
+subtitle: "OphthaStat Phase 3. Development patients and synthetic data only. Nothing here is confirmatory."
+format:
+  gfm:
+    output-file: PHASE_3_RESULTS.md
+  html:
+    output-file: PHASE_3_RESULTS.html
+    embed-resources: true
+    toc: true
+execute:
+  echo: false
+  warning: false
+---
+
+```{r}
+library(knitr)
+options(knitr.kable.NA = "")
+folder <- file.path("..", "results", "phase3")
+have <- function(name) file.exists(file.path(folder, paste0(name, ".csv")))
+read <- function(name) read.csv(file.path(folder, paste0(name, ".csv")), check.names = FALSE, na.strings = "", encoding = "UTF-8")
+f <- function(x, d = 3) ifelse(is.na(x), "", formatC(as.numeric(x), format = "f", digits = d))
+s <- function(x, d = 3) ifelse(is.na(x), "", formatC(as.numeric(x), format = "f", digits = d, flag = "+"))
+n <- function(x) ifelse(is.na(x), "", format(round(as.numeric(x)), big.mark = ",", trim = TRUE, scientific = FALSE))
+pct <- function(x, d = 1) ifelse(is.na(x), "", paste0(f(100 * as.numeric(x), d), "%"))
+p <- function(x) ifelse(is.na(x), "", ifelse(x < 0.001, "< 0.001", f(x)))
+yes <- function(x) toupper(as.character(x)) == "TRUE"
+yn <- function(x) ifelse(is.na(x), "", ifelse(yes(x), "yes", "**no**"))
+to <- function(low, high, d = 3) paste0(f(low, d), " to ", f(high, d))
+show <- function(d, ...) asis_output(paste0("\n\n", paste(kable(d, row.names = FALSE, format = "pipe", ...), collapse = "\n"), "\n\n"))
+frame <- function(...) data.frame(..., check.names = FALSE)
+model <- c(M3 = "M3 Gaussian slopes", M4 = "M4 skewed slopes", M5 = "M5 learning, uneven noise", M5_tails = "M5 with heavy tails", M5_visit = "M5 with visit effect", "M3, lme4" = "M3, lme4")
+name <- c(level = "Mean level b0, dB", rate = "Mean slope b1, dB/year", "tau_patient[1]" = "Patient level SD, dB", "tau_patient[2]" = "Patient slope SD, Gaussian part, dB/year", "tau_eye[1]" = "Eye level SD, dB", "tau_eye[2]" = "Eye slope SD, dB/year",
+  rho_patient = "Patient correlation", rho_eye = "Eye correlation", sigma = "Noise SD, dB", lambda = "λ, dB/year", patient_slope_sd = "Patient slope SD, all, dB/year", total_slope_sd = "SD of eye slopes, dB/year", "slope_skewness" = "Skewness of eye slopes", skewness = "Skewness of eye slopes",
+  delta = "δ, learning, dB", "kappa[1]" = "κ1, noise trend per 10 dB", "kappa[2]" = "κ2, noise curve", nu = "ν, tail weight", tau_visit = "Visit SD, dB", fast_share = "Share of eyes faster than −1 dB/year")
+label <- function(x) { x <- sub("^(lambda|delta|nu|tau_visit|slope_skewness)\\[1\\]$", "\\1", x); ifelse(is.na(name[x]), x, name[x]) }
+own <- function(x) gsub("_", " ", sub(" own_eye", "", x))
+manifest <- jsonlite::read_json(file.path(folder, "manifest.json"))
+```
+
+> **How to read this.** Real results come from UWHVF **development patients** in internal cross-validation or in fits to all of them. UWHVF does not record diagnosis or treatment. **H2 is neither confirmed nor rejected here.** Brackets on parameters are 95% **posterior credible intervals**; brackets on forecast scores are 95% **bootstrap confidence intervals** over patients. The two are not the same thing.
+
+Generated from `results/phase3/`. Models and rules: [specification](PHASE_3_SPECIFICATION.md) `r manifest$specification`. Findings in words: [report](PHASE_3_REPORT.md).
+
+## 1. Synthetic checks
+
+### Prior predictive
+
+![](../results/phase3/figures/prior_predictive.png)
+
+```{r}
+d <- read("prior_predictive")
+q <- c(level_mean = "Mean first exam, dB", level_sd = "SD of first exams, dB", slope_mean = "Mean slope, dB/year", slope_sd = "SD of slopes, dB/year", faster_than_3 = "Share faster than −3 dB/year", better_than_2 = "Share improving more than 2 dB/year", outside_scale = "Share of exams outside −35 to 5 dB")
+d <- d[d$quantity %in% names(q), ]
+show(frame(Model = d$model, Quantity = q[d$quantity], Median = f(d$median, 2), `Middle half` = to(d$p25, d$p75, 2), `95% range` = to(d$`p2.5`, d$`p97.5`, 2)), align = "llrrr")
+```
+
+### Simulation-based calibration
+
+Parameters are drawn from the priors, data are made from them, and the model is fitted. If the computation is right, the rank of the true value is uniform. This checks the computation over the whole prior; the next section checks accuracy at fixed values.
+
+![](../results/phase3/figures/sbc_ranks.png)
+
+```{r}
+d <- read("sbc")
+show(frame(Model = d$model, Parameter = d$parameter, `Data sets` = n(d$data_sets), `Failed fits` = n(d$failed), `p, chi-squared` = p(d$p), `p, Holm` = p(d$p_holm), `Largest gap` = f(d$largest_gap), `95% limit of gap` = f(d$gap_expected_95), `Median ESS` = n(d$median_ess), `Material departure` = ifelse(yes(d$material_departure), "**yes**", "no")), align = "llrrrrrrrr")
+```
+
+### Recovery of known values
+
+![](../results/phase3/figures/recovery.png)
+
+```{r}
+d <- read("recovery"); d <- d[d$quantity %in% c("rate", "lambda", "total_slope_sd", "fast_share"), ]
+show(frame(Scenario = gsub("_", " ", d$scenario), Model = d$model, Quantity = label(d$quantity), Truth = f(d$truth), Bias = s(d$bias), `Monte Carlo SE` = f(d$bias_mcse), `Coverage of 95% interval` = pct(d$coverage, 0), `Flagged fits` = d$failed), align = "lllrrrrr")
+```
+
+```{r}
+d <- read("recovery_gains"); w <- reshape(d, idvar = "scenario", timevar = "score", direction = "wide")
+cell <- function(q) paste0(s(w[[paste0("gain_of_m4.", q)]], 4), " ± ", f(w[[paste0("mcse.", q)]], 4))
+show(frame(Scenario = gsub("_", " ", w$scenario), `CRPS, dB` = cell("crps"), `MAE, dB` = cell("mae"), `RMSE of slopes, dB/year` = cell("slope_rmse")), align = "lrrr", caption = "Gain of M4 over M3 on new synthetic patients (positive: M4 better), with Monte Carlo standard errors")
+```
+
+### Individual slopes against the truth
+
+![](../results/phase3/figures/slope_recovery.png)
+
+```{r}
+d <- read("slope_recovery"); d <- d[d$group %in% c("all eyes", "fastest 5%", "3 or 4 exams"), ]
+show(frame(Scenario = gsub("_", " ", d$scenario), Method = d$method, Eyes = paste0(d$group, " (", n(d$eyes), ")"), Bias = s(d$bias), RMSE = f(d$rmse), `Estimate per unit of truth` = f(d$estimate_on_true_slope, 2), Coverage = pct(d$coverage95), `Median width` = f(d$median_width95, 2)), align = "lllrrrrr")
+d <- read("fast_eye_detection")
+show(frame(Scenario = gsub("_", " ", d$scenario), Method = d$method, `Truly faster than −1` = pct(d$truly_faster_than_1), `Estimated faster than −1` = pct(d$estimate_faster_than_1), `Mean probability` = pct(d$mean_probability), AUC = f(d$auc), Brier = f(d$brier, 4), `Sensitivity at 50%` = pct(d$sensitivity_at_half), `PPV at 50%` = pct(d$positive_predictive_value_at_half)), align = "llrrrrrrr", caption = "Finding fast eyes (synthetic)")
+```
+
+## 2. Running times
+
+```{r}
+d <- read("benchmark")
+show(frame(Data = d$data, Patients = n(d$patients), Eyes = n(d$eyes), Exams = n(d$exams), Model = paste0(d$model, ", ", d$form), Cores = d$cores, `Warmup, s` = f(d$warmup_seconds, 1), `Sampling, s` = f(d$sampling_seconds, 1), `Total, s` = f(d$seconds, 1), `Lowest ESS` = n(d$lowest_ess_bulk), `ESS per s` = f(d$ess_per_second, 1), `Peak memory of all chains, MB` = n(d$peak_memory_mb_all_chains), `Meets the rule` = yn(d$computation_ok)), align = "lrrrlrrrrrrrr")
+```
+
+## 3. Fits to all development patients
+
+```{r}
+d <- read("diagnostics"); d <- d[d$run == "all development patients", ]
+show(frame(Model = model[d$model], Attempt = d$attempt, Iterations = paste0("4 × (", n(d$warmup), " + ", n(d$sampling), ")"), `Highest R-hat` = f(d$highest_rhat, 4), `Lowest bulk ESS` = n(d$lowest_ess_bulk), `Lowest tail ESS` = n(d$lowest_ess_tail), Divergences = d$divergences, `Tree depth hits` = d$treedepth_hits, `Lowest E-BFMI` = f(d$lowest_ebfmi, 2), Seconds = n(d$seconds), `Meets the rule` = yn(d$computation_ok)), align = "llrrrrrrrrr")
+```
+
+### M3 in Stan against M3 in lme4
+
+![](../results/phase3/figures/agreement.png)
+
+```{r}
+d <- read("agreement")
+show(frame(Quantity = gsub("_", " ", d$quantity), lme4 = f(d$lme4, 4), `lme4 SE` = f(d$lme4_se, 4), `Stan mean` = f(d$stan_mean, 4), `Stan 95% credible interval` = to(d$stan_low, d$stan_high), Difference = s(d$difference, 4)), align = "lrrrrr")
+if (have("agreement_forecasts")) { d <- read("agreement_forecasts"); show(frame(Eyes = n(d$eyes), `Mean shift of forecasts, dB` = f(d$mean_absolute_shift_db, 4), `Largest shift, dB` = f(d$largest_shift_db, 3), `Stan SD / lme4 SD, median (range)` = paste0(f(d$sd_ratio_median), " (", to(d$sd_ratio_low, d$sd_ratio_high), ")"), `MAE lme4 / Stan` = paste(f(d$mae_lme4, 4), "/", f(d$mae_stan, 4)), `CRPS lme4 / Stan` = paste(f(d$crps_lme4, 4), "/", f(d$crps_stan, 4))), align = "rrrrrr") }
+```
+
+### Posterior distributions
+
+![](../results/phase3/figures/posterior_parameters.png)
+
+```{r}
+d <- read("parameters")
+show(frame(Model = d$model, Parameter = label(d$quantity), Mean = f(d$mean), SD = f(d$sd), `95% credible interval` = to(d$`q2.5`, d$`q97.5`), `R-hat` = f(d$rhat, 4), `Bulk ESS` = n(d$ess_bulk), `Tail ESS` = n(d$ess_tail)), align = "llrrrrrr")
+```
+
+![](../results/phase3/figures/slope_distribution.png)
+
+### Posterior predictive checks
+
+![](../results/phase3/figures/predictive_checks.png)
+
+```{r}
+d <- read("predictive_checks")
+show(frame(Model = d$model, Quantity = gsub("_", " ", d$quantity), Kind = d$kind, Observed = f(d$observed), `Replicated median` = f(d$replicate_median), `99% range` = to(d$replicate_low, d$replicate_high), Reproduced = yn(d$passed)), align = "lllrrrr")
+```
+
+### Sampling quality of every fit
+
+![](../results/phase3/figures/diagnostics.png)
+
+```{r}
+d <- read("diagnostics")
+g <- do.call(rbind, lapply(split(d, list(d$run, ifelse(is.na(d$model), "GRAPE", d$model)), drop = TRUE), function(x) frame(Run = x$run[1], Model = ifelse(is.na(x$model[1]), "GRAPE", x$model[1]), Fits = nrow(x), `Highest R-hat` = f(max(x$highest_rhat, na.rm = TRUE), 4), `Lowest ESS` = n(min(x$lowest_ess_bulk, x$lowest_ess_tail, na.rm = TRUE)), Divergences = sum(x$divergences, na.rm = TRUE), `Lowest E-BFMI` = f(min(x$lowest_ebfmi, na.rm = TRUE), 2), `Attempts below the rule` = sum(!yes(x$computation_ok)))))
+show(g, align = "llrrrrrr")
+```
+
+## 4. Forecasts (internal cross-validation)
+
+![](../results/phase3/figures/forecast_performance.png)
+
+```{r}
+d <- read("cv_performance")
+show(frame(Task = d$task, Model = model[d$model], History = gsub("_", " ", d$use), `Patients / eyes` = paste(n(d$patients), "/", n(d$eyes)), CRPS = paste0(f(d$crps), " (", to(d$crps_low, d$crps_high), ")"), MAE = f(d$mae), RMSE = f(d$rmse), Bias = s(d$bias), `50 / 80 / 95% coverage` = paste(pct(d$coverage50), pct(d$coverage80), pct(d$coverage95), sep = " / "), `95% width` = f(d$width95, 2), `Below 5th percentile` = pct(d$share_below_5th_percentile), `99th pct of error` = f(d$error_p99, 2)), align = "lllrrrrrrrrr")
+d <- read("cv_differences")
+show(frame(Task = d$task, Model = own(d$model), Against = own(d$comparator), Score = d$loss, `Gain, dB` = s(d$gain, 4), `95% confidence interval` = paste(s(d$gain_low, 4), "to", s(d$gain_high, 4))), align = "llllrr", caption = "Gain of the first model (positive: better), same eyes")
+```
+
+### Calibration by group
+
+![](../results/phase3/figures/calibration.png)
+
+![](../results/phase3/figures/severity_calibration.png)
+
+```{r}
+d <- read("cv_subgroups")
+show(frame(By = d$by, Group = d$group, Model = d$model, `Patients / eyes` = paste(n(d$patients), "/", n(d$eyes)), CRPS = f(d$crps), MAE = f(d$mae), Bias = s(d$bias), `80% coverage` = pct(d$coverage80), `95% coverage` = paste0(pct(d$coverage95), " (", pct(d$coverage95_low), " to ", pct(d$coverage95_high), ")"), `95% width` = f(d$width95, 2)), align = "lllrrrrrrr")
+```
+
+### Stability, and the planned H2 test
+
+```{r}
+d <- read("cv_repeats_and_priors"); d <- d[d$loss == "CRPS", ]
+show(frame(`Fold assignment` = d$fold_assignment, Priors = d$prior, `Gain of M4 in CRPS, dB` = s(d$gain, 4), `95% confidence interval` = paste(s(d$gain_low, 4), "to", s(d$gain_high, 4))), align = "llrr")
+d <- read("h2_projection")
+show(frame(`True gain` = paste0(f(d$true_gain_db, 4), " dB, ", d$meaning), `Protected patients` = d$protected_patients, `SD of the difference` = f(d$sd_of_difference), Test = paste0(d$step, ", α = ", f(d$alpha, 4)), Power = pct(d$power)), align = "lrrlr", caption = "Projected power of H2. It uses development differences only.")
+```
+
+### Uncertainty of individual slopes
+
+![](../results/phase3/figures/slope_uncertainty.png)
+
+```{r}
+d <- read("slope_uncertainty")
+show(frame(Model = d$model, `Exams in history` = d$exams_in_history, Eyes = n(d$eyes), `Median posterior SD` = f(d$median_posterior_sd), `Median 95% width` = f(d$median_width95, 2), `Interval includes zero` = pct(d$interval_includes_zero), `Mean probability of faster than −1` = pct(d$mean_probability_faster_than_1), `Probability above half` = pct(d$probability_above_half, 2)), align = "llrrrrrr", caption = "dB/year. True rates of these eyes are unknown.")
+```
+
+## 5. Prior sensitivity
+
+![](../results/phase3/figures/prior_sensitivity.png)
+
+```{r}
+d <- read("sensitivity"); if (have("sensitivity_m5")) d <- rbind(d, read("sensitivity_m5"))
+d <- d[d$quantity %in% c("rate", "total_slope_sd", "sigma", "lambda", "fast_share", "delta", "kappa1", "kappa2", "rho_patient", "rho_eye") & !(d$model == "M3" & d$quantity == "lambda"), ]
+cell <- function(q) { i <- match(paste(u$condition, u$model, q), paste(d$condition, d$model, d$quantity)); ifelse(is.na(i), "", paste0(f(d$mean[i]), " (", to(d$low[i], d$high[i]), ")")) }
+u <- unique(d[c("condition", "model")])
+show(frame(Priors = u$condition, Model = u$model, `Mean slope` = cell("rate"), `SD of eye slopes` = cell("total_slope_sd"), λ = cell("lambda"), `Share faster than −1` = cell("fast_share"), `Noise SD` = cell("sigma")), align = "llrrrrr")
+u <- u[u$model == "M5", ]
+if (nrow(u)) show(frame(Priors = u$condition, δ = cell("delta"), κ1 = cell("kappa1"), κ2 = cell("kappa2")), align = "lrrr", caption = "M5")
+```
+
+`r if (have("pointwise_parameters")) "## 6. M6, pointwise censored model (feasibility)"`
+
+```{r}
+if (have("pointwise_parameters")) {
+  a <- read("pointwise_attempts"); d <- read("pointwise_parameters")
+  asis_output(paste0(
+    show(frame(Data = a$source, Model = a$model, `Patients / eyes / exams` = paste(a$patients, a$eyes, a$exams, sep = " / "), Values = n(a$values), `At 0 dB` = pct(a$at_floor), Minutes = f(a$seconds / 60, 1), `Highest R-hat` = f(a$highest_rhat, 3), `Lowest ESS` = n(pmin(a$lowest_ess_bulk, a$lowest_ess_tail)), Divergences = a$divergences, `Meets the rule` = yn(a$computation_ok)), align = "llrrrrrrrr"),
+    show(frame(Data = d$source, Model = d$model, Parameter = gsub("_", " ", d$quantity), Truth = f(d$truth, 2), Mean = f(d$mean), `95% credible interval` = to(d$`q2.5`, d$`q97.5`)), align = "lllrrr")))
+}
+```
+
+`r if (have("grape_estimates")) "## 7. GRAPE with priors on the covariance (exploratory)"`
+
+`r if (have("grape_estimates")) "![](../results/phase3/figures/grape.png)"`
+
+```{r}
+if (have("grape_estimates")) {
+  d <- read("grape_estimates"); d <- d[d$quantity %in% c("beta_star", "b3", "later"), ]
+  k <- c(beta_star = "Equal **true** baseline (β*)", b3 = "Equal age and IOP only (b3)", later = "Later exams, equal **observed** baseline")
+  v <- read("grape_variances"); r <- read("grape_recovery")
+  asis_output(paste0(
+    show(frame(Estimand = k[d$quantity], Priors = ifelse(d$source == "prior", "priors alone, no data", d$condition), `Bayesian mean` = s(d$mean), `95% credible interval` = paste(s(d$low), "to", s(d$high)), `Phase 4A (lme4)` = s(d$frequentist), `95% confidence interval` = ifelse(is.na(d$frequentist_low), "", paste(s(d$frequentist_low), "to", s(d$frequentist_high)))), align = "llrrrr", caption = "dB/year of mean sensitivity per 10 µm of thicker baseline RNFL. Associations, not causal effects."),
+    { x <- v[v$condition == "main", ]; show(frame(Model = x$exams, Parameter = gsub("_", " ", x$quantity), Mean = f(x$mean), `95% credible interval` = to(x$`q2.5`, x$`q97.5`), `Posterior SD / prior SD` = f(x$posterior_to_prior_sd, 2)), align = "llrrr") },
+    show(frame(Estimand = k[r$estimand], Method = r$method, `Data sets` = r$data_sets, Truth = f(r$truth), Bias = paste0(s(r$bias, 4), " ± ", f(r$bias_mcse, 4)), RMSE = f(r$rmse, 4), Coverage = pct(r$coverage95)), align = "llrrrrr", caption = "Synthetic GRAPE data with known baseline confounding")))
+}
+```
+
+## Where the numbers come from
+
+```{r}
+st <- manifest$stages
+show(frame(Step = names(st), Minutes = vapply(st, function(x) f(x$seconds / 60, 1), ""), `Made by commit` = vapply(st, function(x) substr(x$commit, 1, 7), ""), `Uncommitted code` = vapply(st, function(x) if (length(x$uncommitted_code)) "yes" else "no", "")), align = "lrll")
+show(frame(Software = names(manifest$software), Version = unlist(manifest$software)))
+```

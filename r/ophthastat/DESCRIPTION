@@ -1,13 +1,15 @@
 Package: ophthastat
 Title: Longitudinal Models of Visual Field Change for 'OphthaStat'
-Version: 0.2.0
+Version: 0.3.0
 Authors@R: person("OphthaStat", "contributors", role = c("aut", "cre"), email = "noreply@example.org")
 Description: Reads the Parquet tables written by the Python pipeline. Only
     development patients can be loaded. Fits nested mixed models with 'lme4', and
-    forecasts new patients from their permitted history.
+    forecasts new patients from their permitted history. Bayesian versions run in
+    'Stan' through 'cmdstanr' when it is installed.
 License: file LICENSE
 Encoding: UTF-8
 Depends: R (>= 4.4)
 Imports: arrow, lme4, nlme, parallel, yaml
-Suggests: testthat (>= 3.0.0), withr
+Suggests: cmdstanr (>= 1.0.0), pkgload, posterior, testthat (>= 3.0.0), withr
+Remotes: stan-dev/cmdstanr@v1.0.0
 Config/testthat/edition: 3
