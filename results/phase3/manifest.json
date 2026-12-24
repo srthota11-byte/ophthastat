@@ -1,0 +1,85 @@
+{
+  "machine": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "output": "production",
+  "processors": 4,
+  "protected_access_log_exists": false,
+  "python": "3.13.18",
+  "sap_version": "1.0",
+  "seeds": {
+    "benchmark": 20270312,
+    "crossval": 20270306,
+    "fit": 20270305,
+    "grape": 20270308,
+    "h2_power": 20270310,
+    "pointwise": 20270311,
+    "predictive": 20270309,
+    "prior": 20270301,
+    "recovery": 20270303,
+    "sbc": 20270302,
+    "sensitivity": 20270307,
+    "slopes": 20270304
+  },
+  "settings_sha256": "1f0e839b35541e2e481063dc2c18bbb2d7465a29c769f86e1dd8c9116839cf8a",
+  "software": {
+    "CmdStan": "2.39.0",
+    "Matrix": "1.7.8",
+    "R": "R version 4.6.2 (2026-10-29)",
+    "arrow": "26.0.1",
+    "cmdstanr": "1.0.0",
+    "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "lme4": "2.1.0",
+    "posterior": "1.8.1"
+  },
+  "specification": "3.1",
+  "split_membership_sha256": "7cee8496f378ecd34dd71f2d2de55bc34ce51d2618e112968115359b6776637a",
+  "stages": {
+    "figures": {
+      "commit": "8cf1abc622ef9a08a9c31a8996f326df71ec6a82",
+      "scale": 1.0,
+      "seconds": 2,
+      "uncommitted_code": false
+    },
+    "inputs": {
+      "commit": "152c125ce65dd43185ab8ff5b3f2480dab2721ed",
+      "scale": 1.0,
+      "seconds": 2,
+      "uncommitted_code": false
+    },
+    "prior": {
+      "commit": "152c125ce65dd43185ab8ff5b3f2480dab2721ed",
+      "scale": 1.0,
+      "seconds": 14,
+      "uncommitted_code": false
+    },
+    "recovery": {
+      "commit": "152c125ce65dd43185ab8ff5b3f2480dab2721ed",
+      "scale": 1.0,
+      "seconds": 3964,
+      "uncommitted_code": false
+    },
+    "sbc": {
+      "commit": "152c125ce65dd43185ab8ff5b3f2480dab2721ed",
+      "scale": 1.0,
+      "seconds": 5249,
+      "uncommitted_code": false
+    },
+    "slopes": {
+      "commit": "152c125ce65dd43185ab8ff5b3f2480dab2721ed",
+      "scale": 1.0,
+      "seconds": 347,
+      "uncommitted_code": false
+    },
+    "tables": {
+      "commit": "8cf1abc622ef9a08a9c31a8996f326df71ec6a82",
+      "scale": 1.0,
+      "seconds": 0,
+      "uncommitted_code": false
+    },
+    "versions": {
+      "commit": "152c125ce65dd43185ab8ff5b3f2480dab2721ed",
+      "scale": 1.0,
+      "seconds": 107,
+      "uncommitted_code": false
+    }
+  }
+}
