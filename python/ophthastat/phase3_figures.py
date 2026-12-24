@@ -556,7 +556,8 @@ def prior_sensitivity(f):
         _style(ax, title)
     axes[0].set_yticks(range(len(names)), names)
     axes[0].invert_yaxis()
-    _legend(axes[1], loc="lower right")
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="upper right", ncols=2, fontsize=7.5, frameon=False, labelcolor=INK)
     f.save(fig, "prior_sensitivity", "Main results under other priors", REAL)
 
 
