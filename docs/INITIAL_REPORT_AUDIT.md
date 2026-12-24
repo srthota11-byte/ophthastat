@@ -29,10 +29,11 @@
 
 | Commit | Content | CI |
 |---|---|---|
-| `dfb1e71` | Quick and development runs kept apart from production | 4 of 5 jobs passed; the slowest was still running when this was written |
-| `f0969c1` | Claims, evidence table, figures, templates, checks | Pushed with the next ones |
-| `ef5c9e9` | Wording; **code that built the report** | Pushed with the next one |
-| Next | Report, results, registers | [Actions page](https://github.com/srthota11-byte/ophthastat/actions) |
+| `dfb1e71` | Quick and development runs kept apart from production | Passed, all 5 jobs |
+| `f0969c1` | Claims, evidence table, figures, templates, checks | Covered by `c3c1844` |
+| `ef5c9e9` | Wording; **code that built the report** | Covered by `c3c1844` |
+| `c3c1844` | **Report, results, registers. This is the completion commit** | Passed, all 5 jobs |
+| Later | Records these check results in this file. No code or result changed | Not run |
 
 ## 4. Report structure
 
