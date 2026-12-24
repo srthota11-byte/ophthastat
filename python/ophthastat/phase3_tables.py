@@ -540,6 +540,70 @@ def grape(t: Tables) -> None:
     t.save(pd.DataFrame(rows), "grape_recovery")
 
 
+def acceptance(t: Tables) -> None:
+    """The specification's own pass marks, computed from the tables."""
+
+    def table(name):
+        path = t.out / f"{name}.csv"
+        return pd.read_csv(path) if path.exists() else None
+
+    rows = []
+
+    def add(rule, value, limit, met):
+        rows.append({"rule": rule, "value": value, "limit": limit, "met": bool(met)})
+
+    sbc, back = table("sbc"), table("recovery")
+    if sbc is not None:
+        for model, d in sbc.groupby("model"):
+            limit = f"Holm p at least {t.settings['sbc']['material_p']}, at most {t.settings['sbc']['failed_share']:.0%} failed"
+            value = f"smallest Holm p {d.p_holm.min():.3g}, {d.failed_share.max():.1%} failed"
+            add(f"{model}: calibration in simulation", value, limit, not d.material_departure.any())
+    if back is not None:
+        d = back[(back.scenario == "skewed") & (back.model == "M4")].set_index("quantity")
+        bias, mcse = d.bias["rate"], d.bias_mcse["rate"]
+        limit = "within 2 Monte Carlo SEs or below 0.01"
+        add(
+            "M4: bias of the mean slope, skewed data",
+            f"{bias:.4f} (SE {mcse:.4f})",
+            limit,
+            abs(bias) < max(0.01, 2 * mcse),
+        )
+        for q, name in (("rate", "mean slope"), ("lambda", "skew parameter")):
+            add(
+                f"M4: coverage of the {name}, skewed data",
+                f"{d.coverage[q]:.0%}",
+                "90% to 99%",
+                0.90 <= d.coverage[q] <= 0.99,
+            )
+    if (a := table("agreement")) is not None:
+        d = a.set_index("quantity").loc["slope_db_per_year"]
+        add(
+            "M3: Stan and lme4 mean slopes agree",
+            f"{d.difference:.4f} dB/year",
+            f"within {d.target}",
+            abs(d.difference) <= d.target,
+        )
+    if (f := table("diagnostics")) is not None and "run" in f:
+        d = f[f.run == "all development patients"].groupby("model").tail(1)
+        for r in d.itertuples():
+            value = f"R-hat {r.highest_rhat:.4f}, ESS {min(r.lowest_ess_bulk, r.lowest_ess_tail):.0f}, {r.divergences:.0f} divergences"
+            add(
+                f"{r.model}: convergence, all development patients",
+                value,
+                "R-hat below 1.01, ESS above 400, none",
+                r.computation_ok,
+            )
+    if (c := table("predictive_checks")) is not None:
+        for model, d in c[c.kind == "core"].groupby("model"):
+            add(
+                f"{model}: core posterior predictive checks",
+                f"{d.passed.sum()} of {len(d)}",
+                "all",
+                d.passed.all(),
+            )
+    t.save(pd.DataFrame(rows), "acceptance")
+
+
 def write_all(project, settings) -> None:
     t = Tables(project, settings)
     jobs = [("prior_predictive", prior_predictive), ("sbc_M3", calibration_checks), ("recovery", recovery), ("slopes", individual_slopes),

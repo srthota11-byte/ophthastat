@@ -345,6 +345,9 @@ def diagnostics(f):
     _style(axes[2], "Speed", "seconds per fit", "effective samples per second")
     axes[2].set_xscale("log")
     axes[2].set_yscale("log")
+    for axis in (axes[2].xaxis, axes[2].yaxis):
+        axis.set_major_formatter(lambda v, _: f"{v:g}")
+        axis.set_minor_formatter(lambda v, _: "")
     _legend(axes[0])
     f.save(
         fig,

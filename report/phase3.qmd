@@ -42,6 +42,13 @@ manifest <- jsonlite::read_json(file.path(folder, "manifest.json"))
 
 Generated from `results/phase3/`. Models and rules: [specification](PHASE_3_SPECIFICATION.md) `r manifest$specification`. Findings in words: [report](PHASE_3_REPORT.md).
 
+## Rules fixed in advance
+
+```{r}
+d <- read("acceptance")
+show(frame(Rule = d$rule, Result = d$value, Limit = d$limit, Met = yn(d$met)))
+```
+
 ## 1. Synthetic checks
 
 ### Prior predictive

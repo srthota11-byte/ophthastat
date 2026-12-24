@@ -124,3 +124,16 @@ def test_committed_tables_hold_no_identifier_or_small_group():
         assert not {"eye_id", "patient_id", "source_eye_id"} & set(d.columns), path.name
         if "patients" in d:
             assert d.patients.min() >= 20, path.name
+
+
+def test_the_confirmatory_test_follows_the_plan():
+    rng = np.random.default_rng(4)
+    gain = pd.Series(rng.normal(0.1, 0.6, 300))
+    a = scoring.confirmatory_test(gain, 5000, 1)
+    assert a["p"] < 0.05 and abs(a["p"] - a["p_sign_flip"]) < 0.02
+    b = scoring.confirmatory_test(-gain, 5000, 1)  # a clear difference in the wrong direction
+    assert b["p"] == 1 and b["p_sign_flip"] == 1
+    null = [
+        scoring.confirmatory_test(pd.Series(rng.normal(0, 1, 50)), 200, i)["p"] < 0.05 for i in range(400)
+    ]
+    assert np.mean(null) < 0.05  # one direction only, so about 2.5%

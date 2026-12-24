@@ -163,3 +163,23 @@ def h1_power(d0: pd.Series, d1: pd.Series, rule: dict, resamples: int):
                     }
                 )
     return spread, pd.DataFrame(rows)
+
+
+def confirmatory_test(d: pd.Series, flips: int, seed: int) -> dict:
+    """The plan's test of paired patient-level gains (section 10), for the one protected run.
+
+    Two-sided t-test; a mean gain of zero or less gives p = 1. A sign-flip permutation test checks it.
+    """
+    n, gain = len(d), d.mean()
+    values = d.to_numpy()
+    rng, extreme = np.random.default_rng(seed), 0
+    for start in range(0, flips, 1000):
+        signs = rng.choice([-1.0, 1.0], size=(min(1000, flips - start), n))
+        extreme += int((np.abs(signs @ values / n) >= abs(gain) - 1e-12).sum())
+    wrong_way = not gain > 0
+    return {
+        "patients": n,
+        "gain": gain,
+        "p": 1.0 if wrong_way else float(stats.ttest_1samp(values, 0).pvalue),
+        "p_sign_flip": 1.0 if wrong_way else (extreme + 1) / (flips + 1),
+    }

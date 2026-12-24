@@ -48,6 +48,10 @@ def finished(tmp_path_factory):
     s["recovery"]["base_design"]["patients"] = 40
     s["forecast"].update(draws=60, repeats=1, tasks=["min3"])
     path.write_text(yaml.safe_dump(s), encoding="utf-8")
+    path = project.root / "config" / "biomarker_models.yaml"
+    grape = yaml.safe_load(path.read_text(encoding="utf-8"))
+    grape["expected"] = {"main": {"patients": 38, "eyes": 76, "exams": 304}}
+    path.write_text(yaml.safe_dump(grape), encoding="utf-8")
     pipeline.run(project)
     shutil.copytree(REPO / "results", project.results, dirs_exist_ok=True)
     before = fingerprint(project.results)
