@@ -10,7 +10,7 @@ import pandas as pd
 import pytest
 import yaml
 
-from conftest import REPO, grape_sheets, make_project
+from conftest import REPO, fingerprint, grape_sheets, make_project
 from ophthastat import phase4a, pipeline
 
 RSCRIPT = shlex.split(os.environ.get("OPHTHASTAT_RSCRIPT", "Rscript"), posix=os.name != "nt")[0]
@@ -68,6 +68,15 @@ def finished(tmp_path_factory):
     gate.write_text(json.dumps(found))
     phase4a.phase4a(project, stages=["fit", "validate_post_hoc", "figures"])
     return project
+
+
+def test_a_quick_run_changes_no_production_file(finished):
+    kept = fingerprint(finished.results), fingerprint(finished.artifacts)
+    phase4a.phase4a(finished, scale=0.2)  # every stage, with the gate of the full-size validation
+    assert (fingerprint(finished.results), fingerprint(finished.artifacts)) == kept
+    quick = finished.writing_to("smoke").results / "phase4a"
+    assert len(list(quick.glob("*.csv"))) == len(list((finished.results / "phase4a").glob("*.csv")))
+    assert json.loads((quick / "manifest.json").read_text())["output"] == "smoke"
 
 
 def table(project, name):

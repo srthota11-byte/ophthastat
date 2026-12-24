@@ -50,6 +50,7 @@ data/                 not in Git
   protected/          UWHVF, protected patients
   private/            split list, links, exclusion log, GRAPE labels
 artifacts/            not in Git: fits and predictions, from Phase 2
+scratch/              not in Git: results/ and artifacts/ of quick and development runs
 ```
 
 Folders are created when a phase first needs them.
@@ -86,6 +87,16 @@ Each run reads one YAML file, and command-line overrides are not allowed for con
 - input checksums, package versions and operating system;
 - fits, convergence diagnostics and predictions;
 - status, **including failures**.
+
+**Three places to write,** so that a trial run cannot replace a validated result:
+
+| Output | Folder | When |
+|---|---|---|
+| `production` | `results/`, `artifacts/` | A full run, from committed code only |
+| `smoke` | `scratch/smoke/` | The default for any run with fewer replicates |
+| `development` | `scratch/development/` | Asked for with `--output development`, for full runs of uncommitted code |
+
+A shortened run is refused if it asks for `production`. Tests check that such runs leave every production file unchanged. A production run of some stages adds a note to the manifest and does not replace it.
 
 Fits are saved as `.rds` files, with posterior draws in Parquet. MLflow and similar tools are unnecessary at this scale.
 

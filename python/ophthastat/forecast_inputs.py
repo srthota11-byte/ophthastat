@@ -26,7 +26,7 @@ def model_settings(project: Project) -> dict:
 
 
 def folder(project: Project):
-    return project.root / "artifacts" / "phase2"
+    return project.artifacts / "phase2"
 
 
 def make_folds(patients, folds: int, repeats: int, seed: int) -> pd.DataFrame:

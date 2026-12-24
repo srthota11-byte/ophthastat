@@ -11,7 +11,7 @@ if (requireNamespace("pkgload", quietly = TRUE)) {
   library(ophthastat)
 }
 config <- yaml::read_yaml(file.path(root, "config", "biomarker_models.yaml"))
-folder <- file.path(root, "artifacts", "phase4a")
+folder <- file.path(Sys.getenv("OPHTHASTAT_ARTIFACTS", file.path(root, "artifacts")), "phase4a")
 read <- function(name) as.data.frame(arrow::read_parquet(file.path(folder, "inputs", paste0(name, ".parquet"))))
 write <- function(data, name) {
   path <- file.path(folder, "r", paste0(name, ".parquet"))

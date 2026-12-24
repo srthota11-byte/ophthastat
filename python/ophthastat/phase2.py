@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 
 from . import phase2_figures, reliability, scoring
-from .access import _git, assert_development, load
+from .access import _git, assert_development, choose_output, load, uncommitted_code
 from .config import Project
 from .forecast_inputs import folder, model_settings, prepare
 from .forecasting import ForecastTask, PopulationParameters, forecast_new_patients
@@ -33,12 +33,19 @@ def results(project: Project):
     return project.results / "phase2"
 
 
+def r_environment(project: Project) -> dict:
+    """Tells the R scripts where this run keeps its files."""
+    return {**os.environ, "OPHTHASTAT_ARTIFACTS": str(project.artifacts)}
+
+
 def run_r(project: Project, *arguments) -> None:
     command = shlex.split(os.environ.get("OPHTHASTAT_RSCRIPT", "Rscript"), posix=os.name != "nt")
     script = project.root / "r" / "phase2.R"
     step, *rest = map(str, arguments)
     try:
-        done = subprocess.run([*command, str(script), step, str(project.root), *rest])
+        done = subprocess.run(
+            [*command, str(script), step, str(project.root), *rest], env=r_environment(project)
+        )
     except FileNotFoundError:
         raise ModelRunError("Rscript not found. Add R to PATH or set OPHTHASTAT_RSCRIPT.") from None
     if done.returncode:
@@ -402,7 +409,7 @@ def manifest(project: Project, seconds: dict, status: str) -> None:
     record = {
         "status": status,
         "git_commit": _git(project, "rev-parse", "HEAD"),
-        "uncommitted_code": bool(_git(project, "status", "--porcelain", "--", "python", "r", "config")),
+        "uncommitted_code": uncommitted_code(project),
         "sap_version": project.study["sap_version"],
         "specification": settings["specification"],
         "split_membership_sha256": project.study["split"]["membership_sha256"],
@@ -422,7 +429,9 @@ def manifest(project: Project, seconds: dict, status: str) -> None:
     save_json(record, results(project) / "manifest.json")
 
 
-def phase2(project: Project, replicates: int | None = None) -> None:
+def phase2(project: Project, replicates: int | None = None, output: str | None = None) -> None:
+    full = model_settings(project)["simulation"]["replicates"]
+    project = choose_output(project, replicates is not None and replicates != full, output)
     clock, seconds = time.perf_counter(), {}
 
     def did(name):
@@ -444,4 +453,4 @@ def phase2(project: Project, replicates: int | None = None) -> None:
     did("fit on all development patients")
     phase2_figures.draw(project)
     did("figures")
-    manifest(project, seconds, "complete")
+    manifest(project, seconds, "complete" if project.output == "production" else f"{project.output} run")

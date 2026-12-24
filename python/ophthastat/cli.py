@@ -6,7 +6,7 @@ import sys
 from . import pipeline
 from .acquire import ChecksumError, acquire
 from .biomarker_inputs import CohortError
-from .config import Project
+from .config import OUTPUTS, Project
 from .explore import explore
 from .phase2 import ModelRunError, phase2
 from .phase4a import STAGES as BIOMARKER_STAGES
@@ -42,19 +42,25 @@ def main(argv=None) -> int:
         "--scale", type=float, default=1.0, help="share of the replicates, for a quick trial"
     )
     baseline.add_argument("--stages", nargs="+", choices=BIOMARKER_STAGES, default=BIOMARKER_STAGES)
+    for phase in (models, trials, baseline):
+        phase.add_argument(
+            "--output",
+            choices=OUTPUTS,
+            help="where to write. Default: results/ for a full run, scratch/smoke/ for a quick trial",
+        )
     args = parser.parse_args(argv)
     try:
         project = Project.load(args.root)
         if args.step == "phase2":
-            phase2(project, args.replicates)
+            phase2(project, args.replicates, args.output)
             print("phase2: done")
             return 0
         if args.step == "phase4a":
-            phase4a(project, args.scale, args.stages)
+            phase4a(project, args.scale, args.stages, args.output)
             print("phase4a: done")
             return 0
         if args.step == "phase6a":
-            phase6a(project, args.workers, args.scale, args.stages)
+            phase6a(project, args.workers, args.scale, args.stages, args.output)
             print("phase6a: done")
             return 0
         for name in STEPS if args.step == "all" else [args.step]:

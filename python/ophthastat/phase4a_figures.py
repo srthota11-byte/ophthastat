@@ -37,11 +37,11 @@ def _legend(ax, **options):
 
 
 def _inputs(project, name):
-    return pd.read_parquet(project.root / "artifacts" / "phase4a" / "inputs" / f"{name}.parquet")
+    return pd.read_parquet(project.artifacts / "phase4a" / "inputs" / f"{name}.parquet")
 
 
 def _artifact(project, name):
-    return pd.read_parquet(project.root / "artifacts" / "phase4a" / "r" / f"{name}.parquet")
+    return pd.read_parquet(project.artifacts / "phase4a" / "r" / f"{name}.parquet")
 
 
 def _intervals(ax, d, groups, label_values=True, reference=None):

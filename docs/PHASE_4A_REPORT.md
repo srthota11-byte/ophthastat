@@ -185,7 +185,7 @@ quarto render report/phase4a.qmd --output-dir ../docs
 uv run pytest
 ```
 
-`--stages fit figures` skips the validation, whose committed result still acts as the gate. `--scale 0.01` gives a quick trial and overwrites the result tables.
+`--stages fit figures` skips the validation, whose committed result still acts as the gate. `--scale 0.01` gives a quick trial. Since the initial report, quick runs write to `scratch/smoke/` and leave these results alone.
 
 ## 24. Limitations
 

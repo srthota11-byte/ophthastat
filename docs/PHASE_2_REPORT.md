@@ -245,7 +245,7 @@ uv run pytest
 quarto render report/phase2.qmd --output-dir ../docs
 ```
 
-If `Rscript` is not on the path, set `OPHTHASTAT_RSCRIPT` to its location. `ophthastat phase2 --replicates 25` shortens the synthetic checks and leaves the patient results the same.
+If `Rscript` is not on the path, set `OPHTHASTAT_RSCRIPT` to its location. `ophthastat phase2 --replicates 25` shortens the synthetic checks. Since the initial report, such a run writes to `scratch/smoke/` and leaves these results alone.
 
 ## 24. Files
 

@@ -8,7 +8,7 @@ import shutil
 import pandas as pd
 import pytest
 
-from conftest import REPO
+from conftest import REPO, fingerprint
 from ophthastat.cli import main
 
 RSCRIPT = shlex.split(os.environ.get("OPHTHASTAT_RSCRIPT", "Rscript"), posix=os.name != "nt")[0]
@@ -23,8 +23,11 @@ def finished(tmp_path_factory):
     root = tmp_path_factory.mktemp("phase6a")
     shutil.copytree(REPO / "config", root / "config")
     shutil.copytree(REPO / "r", root / "r")
+    shutil.copytree(REPO / "results", root / "results")
+    before = fingerprint(root / "results")
     assert main(["--root", str(root), "phase6a", "--scale", "0.004", "--workers", "2"]) == 0
-    return root / "results" / "phase6a"
+    assert fingerprint(root / "results") == before, "a quick run changed the production results"
+    return root / "scratch" / "smoke" / "results" / "phase6a"
 
 
 def test_python_and_lme4_give_the_same_mixed_model(finished):

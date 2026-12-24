@@ -13,7 +13,7 @@ from datetime import UTC, datetime
 
 import pandas as pd
 
-from .config import Project
+from .config import OutputError, Project
 from .split import DEVELOPMENT, PROTECTED, SplitError, partition_of
 
 HYPOTHESES = ("H1", "H2", "H3")
@@ -62,6 +62,23 @@ def assert_development(project: Project, frame: pd.DataFrame) -> None:
 def _git(project, *args):
     done = subprocess.run(["git", "-C", str(project.root), *args], capture_output=True, text=True)
     return done.stdout.strip() if done.returncode == 0 else None
+
+
+def uncommitted_code(project) -> bool:
+    """Whether code or settings differ from the last commit. False outside a Git checkout."""
+    return bool(_git(project, "status", "--porcelain", "--", "python", "r", "config"))
+
+
+def choose_output(project: Project, quick: bool, output: str | None = None) -> Project:
+    """Decide where a run writes. Quick runs go to scratch, and can never be sent to production."""
+    output = output or ("smoke" if quick else "production")
+    if output == "production" and quick:
+        raise OutputError("a run with fewer replicates cannot write to the production results")
+    if output == "production" and uncommitted_code(project):
+        raise OutputError(
+            "code or settings are not committed; commit them, or use --output development to try them"
+        )
+    return project.writing_to(output)
 
 
 def _refusal(project: Project, events: list) -> str | None:

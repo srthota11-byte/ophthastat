@@ -1,7 +1,7 @@
 # Rscript r/phase6a.R <project folder>
 # Fits the synthetic reference trials with lme4, to check the batched Python routine.
 root <- normalizePath(commandArgs(trailingOnly = TRUE)[1])
-folder <- file.path(root, "artifacts", "phase6a")
+folder <- file.path(Sys.getenv("OPHTHASTAT_ARTIFACTS", file.path(root, "artifacts")), "phase6a")
 trials <- as.data.frame(arrow::read_parquet(file.path(folder, "reference_trials.parquet")))
 fit_one <- function(d) {
   d$patient <- factor(d$patient)

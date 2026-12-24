@@ -15,11 +15,11 @@ import numpy as np
 import pandas as pd
 
 from . import phase4a_figures
-from .access import _git
+from .access import _git, choose_output, uncommitted_code
 from .biomarker_inputs import biomarker_settings, cohorts
 from .biomarker_precision import precision_table
 from .config import Project
-from .phase2 import ModelRunError
+from .phase2 import ModelRunError, r_environment
 from .pipeline import write_csv
 
 VALIDATION = ["validate", "validate_imputation", "validate_coverage"]
@@ -36,7 +36,7 @@ class ValidationGateError(ModelRunError):
 
 
 def folder(project: Project):
-    return project.root / "artifacts" / "phase4a"
+    return project.artifacts / "phase4a"
 
 
 def results(project: Project):
@@ -51,7 +51,9 @@ def run_r(project: Project, step: str, scale: float) -> None:
     command = shlex.split(os.environ.get("OPHTHASTAT_RSCRIPT", "Rscript"), posix=os.name != "nt")
     script = project.root / "r" / "phase4a.R"
     try:
-        done = subprocess.run([*command, str(script), step, str(project.root), str(scale)])
+        done = subprocess.run(
+            [*command, str(script), step, str(project.root), str(scale)], env=r_environment(project)
+        )
     except FileNotFoundError:
         raise ModelRunError("Rscript not found. Add R to PATH or set OPHTHASTAT_RSCRIPT.") from None
     if done.returncode:
@@ -317,7 +319,9 @@ def post_hoc_table(project: Project, settings) -> None:
 
 
 def require_validation(project: Project, settings) -> None:
-    path, rule = results(project) / "validation_gate.json", settings["structure_rule"]
+    # A few synthetic data sets decide nothing, so a quick run relies on the full-size validation.
+    where = project.production_results / "phase4a" if project.output == "smoke" else results(project)
+    path, rule = where / "validation_gate.json", settings["structure_rule"]
     if not path.exists():
         raise ValidationGateError("run the synthetic validation before fitting GRAPE outcomes")
     if not json.loads(path.read_text(encoding="utf-8"))["structures"][rule]["passed"]:
@@ -546,7 +550,8 @@ def _save_json(content, path) -> None:
     path.write_text(json.dumps(content, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
 
 
-def phase4a(project: Project, scale: float = 1.0, stages=None) -> None:
+def phase4a(project: Project, scale: float = 1.0, stages=None, output: str | None = None) -> None:
+    project = choose_output(project, scale != 1, output)
     settings, stages = biomarker_settings(project), stages or STAGES
     path = results(project) / "manifest.json"
     manifest = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"stages": {}}
@@ -554,7 +559,7 @@ def phase4a(project: Project, scale: float = 1.0, stages=None) -> None:
         start = time.monotonic()
         made_by = {
             "commit": _git(project, "rev-parse", "HEAD"),
-            "uncommitted_code": bool(_git(project, "status", "--porcelain", "--", "python", "r", "config")),
+            "uncommitted_code": uncommitted_code(project),
         }
         if stage == "inputs":
             inputs(project, settings)
@@ -583,6 +588,7 @@ def phase4a(project: Project, scale: float = 1.0, stages=None) -> None:
         manifest |= {
             "specification": settings["specification"],
             "sap_version": settings["sap_version"],
+            "output": project.output,
             "dataset": settings["dataset"],
             "seeds": {k: settings[k]["seed"] for k in ("bootstrap", "imputation", "validation")},
             "python": platform.python_version(),

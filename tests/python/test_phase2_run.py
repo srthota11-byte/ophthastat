@@ -9,7 +9,7 @@ import pandas as pd
 import pytest
 import yaml
 
-from conftest import REPO, make_project, uwhvf_frame
+from conftest import REPO, fingerprint, make_project, uwhvf_frame
 from ophthastat import phase2, pipeline
 from ophthastat.forecast_inputs import folder, prepare
 
@@ -32,8 +32,12 @@ def finished(tmp_path_factory):
     settings["h1_power"]["trials"] = 2000
     path.write_text(yaml.safe_dump(settings), encoding="utf-8")
     pipeline.run(project)
+    shutil.copytree(REPO / "results" / "phase2", project.results / "phase2")
+    before = fingerprint(project.results)
     phase2.phase2(project, replicates=3)
-    return project
+    assert fingerprint(project.results) == before, "a quick run changed the production results"
+    assert not (project.artifacts / "phase2").exists()
+    return project.writing_to("smoke")
 
 
 def table(project, name):
@@ -84,7 +88,7 @@ def test_results_are_aggregate_and_traceable(finished):
         assert "uwhvf:" not in path.read_text(encoding="utf-8"), path.name
         assert not {"patient_id", "eye_id"} & set(pd.read_csv(path).columns), path.name
     m = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
-    assert m["status"] == "complete" and m["protected_access_log_exists"] is False
+    assert m["status"] == "smoke run" and m["protected_access_log_exists"] is False
     assert {
         "git_commit",
         "sap_version",

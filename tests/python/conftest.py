@@ -20,6 +20,15 @@ REPO = Path(__file__).resolve().parents[2]
 BLIND = (26, 35)
 
 
+def fingerprint(folder) -> dict:
+    """Every file under a folder with its checksum, to show that nothing was added, removed or changed."""
+    return {
+        p.relative_to(folder).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+        for p in sorted(Path(folder).rglob("*"))
+        if p.is_file()
+    }
+
+
 def uwhvf_frame(patients=60, seed=1) -> pd.DataFrame:
     """Made-up exams. Patients 1 to 3 are special cases the pipeline must handle."""
     rng = np.random.default_rng(seed)

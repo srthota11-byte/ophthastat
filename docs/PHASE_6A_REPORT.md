@@ -254,12 +254,12 @@ All criteria for this phase are met, with one qualification: one of four publish
 uv sync
 Rscript -e "renv::restore(prompt = FALSE)"
 uv run ophthastat phase6a
-uv run python scripts/phase6a_bias_recheck.py
+uv run python scripts/phase6a_rechecks.py
 quarto render report/phase6a.qmd --output-dir ../docs
 uv run pytest
 ```
 
-Set `OPHTHASTAT_RSCRIPT` if `Rscript` is not on the path. `--scale 0.02` runs a quick software test, and `--stages` runs selected steps. No download is needed. Results do not depend on the number of workers.
+Set `OPHTHASTAT_RSCRIPT` if `Rscript` is not on the path. `--scale 0.02` runs a quick software test, which since the initial report writes to `scratch/smoke/`, and `--stages` runs selected steps. No download is needed. Results do not depend on the number of workers.
 
 ## 25. Recommended Phase 4A scope
 

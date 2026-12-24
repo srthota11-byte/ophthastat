@@ -1,6 +1,8 @@
 # Raw and derived data are never committed (see docs/ARCHITECTURE.md)
 data/
 artifacts/
+# Quick trials and development runs (config.py)
+scratch/
 __pycache__/
 *.pyc
 .venv/

@@ -1,6 +1,7 @@
 """Phase 6A: the trial simulator run from start to finish. Every treatment effect is hypothetical."""
 
 import hashlib
+import json
 import multiprocessing
 import os
 import platform
@@ -20,8 +21,9 @@ from . import trial_analysis as analysis
 from . import trial_data as data
 from . import trial_theory as theory
 from . import trial_validation as validation
+from .access import _git, choose_output, uncommitted_code
 from .config import Project
-from .phase2 import ModelRunError, _git, save_json
+from .phase2 import ModelRunError, r_environment, save_json
 from .pipeline import write_csv
 
 STAGES = ("validation", "type_i", "estimation", "power", "designs", "figures")
@@ -36,7 +38,7 @@ def results(project: Project):
 
 def scratch(project: Project):
     """Replicate-level synthetic output. Never committed."""
-    path = project.root / "artifacts" / "phase6a"
+    path = project.artifacts / "phase6a"
     path.mkdir(parents=True, exist_ok=True)
     return path
 
@@ -465,7 +467,9 @@ def design_curves(settings) -> pd.DataFrame:
 def run_r(project: Project) -> None:
     command = shlex.split(os.environ.get("OPHTHASTAT_RSCRIPT", "Rscript"), posix=os.name != "nt")
     try:
-        done = subprocess.run([*command, str(project.root / "r" / "phase6a.R"), str(project.root)])
+        done = subprocess.run(
+            [*command, str(project.root / "r" / "phase6a.R"), str(project.root)], env=r_environment(project)
+        )
     except FileNotFoundError:
         raise ModelRunError("Rscript not found. Add R to PATH or set OPHTHASTAT_RSCRIPT.") from None
     if done.returncode:
@@ -597,7 +601,7 @@ def manifest(project, settings, workers, scale, seconds) -> None:
         "status": "complete" if scale == 1 else f"trial run at {scale:g} of the replicates",
         "label": settings["label"],
         "git_commit": _git(project, "rev-parse", "HEAD"),
-        "uncommitted_code": bool(_git(project, "status", "--porcelain", "--", "python", "r", "config")),
+        "uncommitted_code": uncommitted_code(project),
         "scenario_version": settings["version"],
         "sap_version": project.study["sap_version"],
         "scenario_settings_sha256": hashlib.sha256(text.encode()).hexdigest(),
@@ -615,10 +619,17 @@ def manifest(project, settings, workers, scale, seconds) -> None:
     if versions.is_file():
         r = pd.read_parquet(versions)
         record["software"] |= dict(zip(r.item, r.value, strict=True))
-    save_json(record, results(project) / "manifest.json")
+    path = results(project) / "manifest.json"
+    if set(seconds) != set(STAGES) and path.is_file():
+        # A run of some stages is added to the record of the full run and does not replace it.
+        kept = json.loads(path.read_text(encoding="utf-8"))
+        part = {k: record[k] for k in ("git_commit", "uncommitted_code", "seconds", "software")}
+        record = kept | {"later_partial_runs": [*kept.get("later_partial_runs", []), part]}
+    save_json(record, path)
 
 
-def phase6a(project: Project, workers=None, scale=1.0, stages=STAGES) -> None:
+def phase6a(project: Project, workers=None, scale=1.0, stages=STAGES, output=None) -> None:
+    project = choose_output(project, scale != 1, output)
     settings = data.load_settings(project.root)
     workers = workers or os.cpu_count() or 1
     runner, seconds = Runner(settings, workers, scale), {}

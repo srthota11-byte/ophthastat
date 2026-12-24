@@ -9,7 +9,7 @@ if (requireNamespace("pkgload", quietly = TRUE)) {
   library(ophthastat)
 }
 config <- yaml::read_yaml(file.path(root, "config", "models.yaml"))
-folder <- file.path(root, "artifacts", "phase2")
+folder <- file.path(Sys.getenv("OPHTHASTAT_ARTIFACTS", file.path(root, "artifacts")), "phase2")
 read <- function(name) as.data.frame(arrow::read_parquet(file.path(folder, "inputs", paste0(name, ".parquet"))))
 write <- function(data, name) {
   path <- file.path(folder, "r", paste0(name, ".parquet"))

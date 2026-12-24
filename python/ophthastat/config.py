@@ -1,9 +1,22 @@
-"""Project locations and configuration."""
+"""Project locations and configuration.
 
-from dataclasses import dataclass
+Results have three separate homes, so a quick run cannot touch a validated result:
+
+* ``production``: ``results/`` (in Git) and ``artifacts/``. Full-size runs of committed code only.
+* ``smoke``: ``scratch/smoke/``. Runs with fewer replicates. This is their default.
+* ``development``: ``scratch/development/``. Full-size runs while code is still being changed.
+"""
+
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 import yaml
+
+OUTPUTS = ("production", "smoke", "development")
+
+
+class OutputError(OSError):
+    """The run would have written where it must not."""
 
 
 @dataclass(frozen=True)
@@ -14,6 +27,7 @@ class Project:
     study: dict
     datasets: dict
     access: dict
+    output: str = "production"
 
     @classmethod
     def load(cls, root) -> "Project":
@@ -47,8 +61,27 @@ class Project:
     def private(self) -> Path:
         return self.root / "data" / "private"
 
+    def writing_to(self, output: str) -> "Project":
+        if output not in OUTPUTS:
+            raise ValueError(f"output must be one of {OUTPUTS}, not {output!r}")
+        return replace(self, output=output)
+
+    @property
+    def _outputs(self) -> Path:
+        return self.root if self.output == "production" else self.root / "scratch" / self.output
+
     @property
     def results(self) -> Path:
+        """Aggregate tables and figures of this run."""
+        return self._outputs / "results"
+
+    @property
+    def artifacts(self) -> Path:
+        """Fits, predictions and replicate-level output of this run. Never in Git."""
+        return self._outputs / "artifacts"
+
+    @property
+    def production_results(self) -> Path:
         return self.root / "results"
 
     @property
