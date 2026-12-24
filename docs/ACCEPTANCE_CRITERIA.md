@@ -1,6 +1,6 @@
 # Acceptance criteria
 
-Updated 24 December 2026, with the initial report. A criterion is met only with the evidence named. **A negative or null scientific result never fails a phase.** Missing, hidden or unreproducible work does.
+Updated 24 December 2026, with Phase C0. A criterion is met only with the evidence named. **A negative or null scientific result never fails a phase.** Missing, hidden or unreproducible work does.
 
 ## Phase 0
 
@@ -150,7 +150,7 @@ M5, M6 and GRAPE: **M5 completed but not validated; M6 failed its feasibility te
 
 ## Phase 5
 
-**Done, awaiting the owner's review.** Criteria 5.5 to 5.15 were added when the phase was authorised. Tables are in `results/phase5/`.
+**Conditionally accepted by the owner on 24 December 2026** (documentation review). Completed at commit `96b6fa5`. Criteria 5.5 to 5.15 were added when the phase was authorised. Tables are in `results/phase5/`.
 
 | ID | Criterion | Result | Evidence |
 |---|---|---|---|
@@ -169,6 +169,28 @@ M5, M6 and GRAPE: **M5 completed but not validated; M6 failed its feasibility te
 | 5.13 | Earlier production results are unchanged | **Met** | `git diff bdddcec -- results/phase2 results/phase3 results/phase4a results/phase6a results/report` is empty |
 | 5.14 | No patient-level information is committed | **Met** | Checked before each commit |
 | 5.15 | Results reproduce from documented commands | **Met** on one Linux machine. GitHub's checks did not start, so Windows and macOS are untested | Report, sections 22 and 26 |
+
+## Phase C0
+
+**Done, awaiting the owner's review.** Evidence is in the [rehearsal report](PROTECTED_REHEARSAL_REPORT.md) and `results/rehearsal/`.
+
+| ID | Criterion | Result | Evidence |
+|---|---|---|---|
+| C0.1 | All three hypotheses are unchanged | **Met** | `test_frozen_manifest.py` |
+| C0.2 | The evaluation command exists | **Met** | `ophthastat confirm run` |
+| C0.3 | Frozen checksums match | **Met**, 15 files | `ophthastat confirm preflight` |
+| C0.4 | Development model files are verified | **Met** | `config/protected_execution_manifest.yaml` |
+| C0.5 | The end-to-end rehearsal passes | **Met**, 15 scenarios in 29 cases | `scenarios.csv` |
+| C0.6 | Statistics match independent references | **Met** | `rehearsal.json`; `test_confirmatory.py` |
+| C0.7 | Multiplicity handling is verified | **Met**, with one warning about skewed gains | `multiplicity.csv`; report, section 9 |
+| C0.8 | Failure handling is tested | **Met** | Scenarios 8, 9 and 15; `test_protected_gate.py` |
+| C0.9 | Temporal leakage tests pass | **Met** | Scenario 12; `test_protected_gate.py` |
+| C0.10 | The gate refuses real access | **Met** | `test_the_real_gate_is_closed_and_looking_at_it_changes_nothing` |
+| C0.11 | No protected outcome was opened for evaluation | **Met** | No `governance/` folder; report, section 14 |
+| C0.12 | No `confirm-v1` tag exists | **Met** | `test_the_run_is_not_authorised` |
+| C0.13 | CI limits and local checks are documented | **Met** | Report, section 4 |
+| C0.14 | Earlier production results are unchanged | **Met** | `git diff 96b6fa5 -- results` shows only `results/rehearsal/` |
+| C0.15 | Instructions for the real run are ready | **Met** | Report, section 16 |
 
 ## Protected run
 

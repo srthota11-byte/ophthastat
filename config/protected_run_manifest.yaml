@@ -44,7 +44,7 @@ frozen_code:
 before_the_run:                  # every item must be done, in this order
   - {step: H1 and H2 frozen, done: true}
   - {step: H3 frozen, done: true}
-  - {step: One command that fits on development data and evaluates H1 to H3 together, done: false}
-  - {step: Rehearsal of that command on synthetic data with a known answer, done: false}
+  - {step: One command that fits on development data and evaluates H1 to H3 together, done: true}
+  - {step: Rehearsal of that command on synthetic data with a known answer, done: true}
   - {step: Written approval of the owner recorded in config/protected_access.yaml, done: false}
   - {step: Tag confirm-v1 at the commit that runs, done: false}

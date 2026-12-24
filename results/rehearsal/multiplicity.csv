@@ -1,0 +1,34 @@
+configuration,gains,true_nulls,not_evaluable,families,familywise_error,mcse,within_limit,rejected_H1,rejected_H2,rejected_H3,raw_p_below_0.05_H1,raw_p_below_0.05_H2,raw_p_below_0.05_H3
+"all null, independent",normal,"H1, H2, H3",none,40000,0.016225,0.000631699,True,0.0003,0.007775,0.008225,0.002275,0.02385,0.02575
+"all null, correlated hypotheses",normal,"H1, H2, H3",none,40000,0.014875,0.000605263,True,0.00075,0.008425,0.0078,0.002225,0.024275,0.02365
+"all null, H1 comparisons almost the same",normal,"H1, H2, H3",none,40000,0.023375,0.000755457,True,0.0072,0.00885,0.007725,0.0213,0.025275,0.023725
+H1 null in one comparison only,normal,"H1, H2, H3",none,40000,0.02445,0.000772208,True,0.008075,0.008925,0.0079,0.023725,0.025825,0.0249
+"H1 null in one comparison only, correlated",normal,"H1, H2, H3",none,40000,0.02245,0.000740709,True,0.009775,0.009475,0.009025,0.02585,0.0243,0.025925
+"H1 false, H2 and H3 null",normal,"H2, H3",none,40000,0.025975,0.000795303,True,1,0.01315,0.01335,1,0.02505,0.02455
+"H2 false, H1 and H3 null",normal,"H1, H3",none,40000,0.012925,0.000564755,True,0.00065,1,0.012375,0.002125,1,0.024975
+"H3 false, H1 and H2 null",normal,"H1, H2",none,40000,0.01315,0.000569585,True,0.000825,0.012375,1,0.002375,0.02505,1
+only H1 null,normal,H1,none,40000,0.02465,0.00077528,True,0.02465,1,1,0.02465,1,1
+only H2 null,normal,H2,none,40000,0.02515,0.000782903,True,1,0.02515,1,1,0.02515,1
+only H3 null,normal,H3,none,40000,0.0258,0.000792691,True,1,1,0.0258,1,1,0.0258
+"all null, H2 not evaluable",normal,"H1, H3",H2,40000,0.0087,0.000464336,True,0.000425,0,0.008325,0.0023,0,0.025525
+"all null, none evaluable",normal,none,"H1, H2, H3",40000,0,2.5e-05,True,0,0,0,0,0,0
+"all null, independent",development shapes,"H1, H2, H3",none,40000,0.0069,0.000413896,True,0,0.000225,0.006675,0,0.0025,0.024275
+H1 null in one comparison only,development shapes,"H1, H2, H3",none,40000,0.0113,0.000528496,True,0.00315,0.000125,0.008125,0.0142,0.002875,0.024825
+"H1 false, H2 and H3 null",development shapes,"H2, H3",none,40000,0.01205,0.000545546,True,1,0.0005,0.01165,1,0.002975,0.0234
+"H2 false, H1 and H3 null",development shapes,"H1, H3",none,40000,0.01055,0.00051085,True,0,1,0.01055,0,1,0.02215
+"H3 false, H1 and H2 null",development shapes,"H1, H2",none,40000,0.000425,0.000103056,True,0,0.000425,1,5e-05,0.0027,1
+only H1 null,development shapes,H1,none,40000,0.01435,0.000594644,True,0.01435,1,1,0.01435,1,1
+only H2 null,development shapes,H2,none,40000,0.003025,0.000274584,True,1,0.003025,1,1,0.003025,1
+only H3 null,development shapes,H3,none,40000,0.022925,0.000748322,True,1,1,0.022925,1,1,0.022925
+"all null, H2 not evaluable",development shapes,"H1, H3",H2,40000,0.006875,0.000413151,True,0,0,0.006875,2.5e-05,0,0.022825
+"all null, none evaluable",development shapes,none,"H1, H2, H3",40000,0,2.5e-05,True,0,0,0,0,0,0
+"all null, independent","development shapes, mirrored","H1, H2, H3",none,40000,0.038475,0.0009617,True,2.5e-05,0.030225,0.00865,0.00025,0.077675,0.025925
+H1 null in one comparison only,"development shapes, mirrored","H1, H2, H3",none,40000,0.053425,0.0011244,False,0.0158,0.02995,0.0093,0.0372,0.07565,0.027775
+"H1 false, H2 and H3 null","development shapes, mirrored","H2, H3",none,40000,0.05595,0.00114913,False,1,0.043475,0.014125,1,0.07625,0.0276
+"H2 false, H1 and H3 null","development shapes, mirrored","H1, H3",none,40000,0.0137,0.000581212,True,2.5e-05,0.999925,0.013675,0.000225,1,0.0268
+"H3 false, H1 and H2 null","development shapes, mirrored","H1, H2",none,40000,0.044625,0.0010324,True,0.000225,0.044425,1,0.000425,0.07685,1
+only H1 null,"development shapes, mirrored",H1,none,40000,0.038125,0.00095749,True,0.038125,0.99995,1,0.038125,1,1
+only H2 null,"development shapes, mirrored",H2,none,40000,0.074225,0.00131068,False,1,0.074225,1,1,0.074225,1
+only H3 null,"development shapes, mirrored",H3,none,40000,0.025325,0.000785551,True,1,0.99995,0.025325,1,1,0.025325
+"all null, H2 not evaluable","development shapes, mirrored","H1, H3",H2,40000,0.0086,0.000461683,True,0,0,0.0086,0.000325,0,0.0259
+"all null, none evaluable","development shapes, mirrored",none,"H1, H2, H3",40000,0,2.5e-05,True,0,0,0,0,0,0

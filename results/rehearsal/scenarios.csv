@@ -1,0 +1,30 @@
+scenario,name,expected,passed,H1_gain,H1_p_holm,H1_conclusion,H2_gain,H2_p_holm,H2_conclusion,H3_gain,H3_p_holm,H3_conclusion
+0,generated,Completes and equals the reference,True,0.48095,0.000205917,relevant,0.04246,0.0514996,not_shown,0.12473,0.0404671,uncertain_size
+1,no_improvement,Not shown for all three,True,0.00411,1,not_shown,0.00079,1,not_shown,9e-05,1,not_shown
+2,h1_only,Only H1 supported,True,0.399,8.89726e-05,relevant,-4e-05,1,not_shown,9e-05,1,not_shown
+3,h2_only,Only H2 supported,True,-0.00037,1,not_shown,0.11862,1.44839e-29,relevant,9e-05,1,not_shown
+4,h3_only,Only H3 supported,True,0.00411,1,not_shown,0.00079,1,not_shown,0.1168,1.50591e-24,relevant
+5,all_three,All three supported,True,0.38429,0.000260521,relevant,0.11454,4.04269e-12,relevant,0.1168,1.50591e-24,relevant
+6,small_h1_h3,"H1 and H3 detectable, below the useful size",True,0.04997,1.01322e-06,too_small,0.03487,0.117655,not_shown,0.03501,2.1187e-11,too_small
+6,small_h2,"H2 detectable, below the useful size; practical size of H1 uncertain",True,0.13929,0.00690386,uncertain_size,0.04771,1.99469e-05,too_small,9e-05,0.981636,not_shown
+7,wrong_direction,p = 1 for all three,True,-0.27571,1,not_shown,-0.07866,1,not_shown,-0.11664,1,not_shown
+8,missing_predictor,H3 gets p = 1; H1 and H2 continue,True,0.38429,0.000521043,relevant,0.11454,6.06403e-12,relevant,,1,not_shown
+8,missing_table,Refused,True,,,,,,,,,
+8,missing_eye,Stopped before outcomes,True,,,,,,,,,
+9,no_convergence,H2 gets p = 1; H1 and H3 continue,True,0.38429,0.000521043,relevant,,1,not_shown,0.1168,1.50591e-24,relevant
+10,extreme_loss,Completes; one patient does not make H3 significant,True,0.36785,0.000521043,relevant,0.13461,3.20341e-06,relevant,0.26851,0.0820513,not_shown
+11,two_eyes,Copied second eyes change nothing,True,0.37291,0.0016564,relevant,0.1296,3.08047e-13,relevant,0.11619,1.20068e-23,relevant
+12,late_history,Stopped before outcomes,True,,,,,,,,,
+12,late_predictor,Stopped before outcomes,True,,,,,,,,,
+13,altered_frozen_file,Refused,True,,,,,,,,,
+13,altered_code,Refused,True,,,,,,,,,
+13,altered_model,Refused,True,,,,,,,,,
+13,altered_split,Refused,True,,,,,,,,,
+14,no_tag,Refused,True,,,,,,,,,
+14,old_tag,Refused,True,,,,,,,,,
+14,dirty_tree,Refused,True,,,,,,,,,
+14,no_approval,Refused,True,,,,,,,,,
+14,isolation,Neither namespace opens the other,True,,,,,,,,,
+15,killed_before_outcomes,No result; refused; one approved rerun completes,True,0.38429,0.000260521,relevant,0.11454,4.04269e-12,relevant,0.1168,1.50591e-24,relevant
+15,killed_after_outcomes,No result; refused; one approved rerun completes,True,0.38429,0.000260521,relevant,0.11454,4.04269e-12,relevant,0.1168,1.50591e-24,relevant
+15,killed_during_release,"The finished result is completed, not recalculated",True,0.38429,0.000260521,relevant,0.11454,4.04269e-12,relevant,0.1168,1.50591e-24,relevant

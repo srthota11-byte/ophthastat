@@ -1,0 +1,12 @@
+{
+ "passed": true,
+ "largest_familywise_error": 0.025975,
+ "largest_in_the_mirrored_stress_test": 0.074225,
+ "limit": 0.05,
+ "largest_difference_from_the_frozen_test": 1.942890293094024e-16,
+ "holm_equals_closed_testing_in_every_family": true,
+ "families": 1320000,
+ "commit": "1fd45e43b4b97dd2f7490f4c3eb21f388271b4f5",
+ "uncommitted_code": false,
+ "code_sha256": "ebf2ba2abd286190d30759be5d343c9d8d1e74db1711b22536d7451c923bf98e"
+}

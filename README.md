@@ -6,7 +6,7 @@ A computational study of visual field progression and clinical trial methodology
 2. **Baseline nerve fibre layer thickness** and later functional change, in a small glaucoma dataset.
 3. **Trial design and power** under explicitly hypothetical treatment effects.
 
-**Status: Phase 5, predicting later progression from baseline data, is complete and awaiting review ([report](docs/PHASE_5_REPORT.md)).** All three confirmatory hypotheses are now frozen. Phases 3 and 5 came after the [initial integrated research report](docs/INITIAL_RESEARCH_REPORT.md) ([PDF](docs/INITIAL_RESEARCH_REPORT.pdf), [two-page brief](docs/RESEARCH_BRIEF.md)), which stays as it was accepted. Nothing here is peer reviewed. Forecasting results are internal cross-validation on development patients. No confirmatory hypothesis has been tested, and protected outcomes are unopened.
+**Status: Phase C0 is complete and awaiting review ([rehearsal report](docs/PROTECTED_REHEARSAL_REPORT.md)).** The one protected evaluation of the three frozen hypotheses has been built and rehearsed on made-up data. The real run is not authorised. Phases 3 and 5 came after the [initial integrated research report](docs/INITIAL_RESEARCH_REPORT.md) ([PDF](docs/INITIAL_RESEARCH_REPORT.pdf), [two-page brief](docs/RESEARCH_BRIEF.md)), which stays as it was accepted. Nothing here is peer reviewed. Forecasting results are internal cross-validation on development patients. No confirmatory hypothesis has been tested, and protected outcomes are unopened.
 
 **Baseline RNFL.** In 128 people with open-angle glaucoma, eyes with thinner RNFL at the first visit later lost visual field sensitivity faster, when eyes of equal baseline sensitivity are compared: 0.18 dB/year for each 10 µm (95% interval 0.06 to 0.31). Without that adjustment the interval includes zero. The result is suggestive only: it depends on the model, is imprecise, is unstable under the plan's rule, and is not causal. RNFL was measured once, so nothing here concerns repeated OCT. See the [Phase 4A report](docs/PHASE_4A_REPORT.md).
 
@@ -55,6 +55,8 @@ uv run ophthastat phase3       # Bayesian models, about 11.5 hours; needs CmdSta
 quarto render report/phase3.qmd --output-dir ../docs
 uv run ophthastat phase5       # risk stratification, about 40 minutes; mostly synthetic checks
 quarto render report/phase5.qmd --output-dir ../docs
+uv run ophthastat confirm rehearse      # protected evaluation on made-up data, about 10 minutes; needs CmdStan
+uv run ophthastat confirm preflight     # shows the closed gate; opens nothing
 uv run ophthastat report       # numbers and figures of the integrated report, seconds
 quarto render report/integrated.qmd --output-dir ../docs    # also brief.qmd and portfolio.qmd
 uv run ophthastat report --check   # compares the finished documents with the result files
@@ -70,6 +72,8 @@ Full runs write to `results/` and need committed code. **Shortened runs** (`--sc
 | **[Initial research report](docs/INITIAL_RESEARCH_REPORT.md)** | All three parts together, with evidence types kept apart |
 | [Research brief](docs/RESEARCH_BRIEF.md), [portfolio summary](docs/PORTFOLIO_SUMMARY.md) | Short versions; resume and interview material |
 | [Audit of the initial report](docs/INITIAL_REPORT_AUDIT.md) | How its numbers and references were checked |
+| [Rehearsal report](docs/PROTECTED_REHEARSAL_REPORT.md), [specification](docs/PROTECTED_EVALUATION_SPECIFICATION.md) | The protected evaluation: how it works, how it was tested, what is still needed |
+| [Power statement](docs/POWER_STATEMENT.md), [empty result template](docs/PROTECTED_RESULT_TEMPLATE.md) | What the protected evaluation can and cannot show |
 | [Phase 5 report](docs/PHASE_5_REPORT.md) and [results](docs/PHASE_5_RESULTS.md) | Predicting later slopes from baseline: accuracy, calibration, limits |
 | [Phase 5 specification](docs/PHASE_5_SPECIFICATION.md), [frozen H1, H2 and H3](docs/FROZEN_HYPOTHESES.md) | Choices fixed before fitting; what the protected run will test |
 | [Phase 3 report](docs/PHASE_3_REPORT.md) and [results](docs/PHASE_3_RESULTS.md) | Bayesian models: calibration, slopes, forecasts, limits |

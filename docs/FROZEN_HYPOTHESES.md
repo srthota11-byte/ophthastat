@@ -52,6 +52,6 @@ The table is unchanged since commit `9e72e4d`.
 
 **Not part of any test:** M5, M6, the other eye's history, other tasks, subgroups, prior sensitivity, ridge, gradient boosting, the fast-progression label and decision curves. They stay descriptive, whatever they show in development.
 
-**Still missing before the protected run:** the command that evaluates all three, its rehearsal on synthetic data, the owner's written approval, and the tag `confirm-v1`. The [run manifest](../config/protected_run_manifest.yaml) lists the inputs, the code with its checksums, and the open steps.
+**Still missing before the protected run:** the owner's written approval and the tag `confirm-v1`. Phase C0 built the command and [rehearsed it](PROTECTED_REHEARSAL_REPORT.md) on synthetic data. The [run manifest](../config/protected_run_manifest.yaml) lists the inputs, the code with its checksums, and the open steps.
 
 The commits that froze these are recorded in [`config/protected_access.yaml`](../config/protected_access.yaml). `authorised` stays `false`. A later change to any item above needs a dated plan amendment made before the run.

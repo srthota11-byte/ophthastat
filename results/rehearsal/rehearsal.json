@@ -1,0 +1,1370 @@
+{
+ "passed": true,
+ "made_up_data_only": true,
+ "predictions_identical_for_all_outcomes": {
+  "outcome_sets": 9,
+  "identical": true
+ },
+ "commit": "1fd45e43b4b97dd2f7490f4c3eb21f388271b4f5",
+ "uncommitted_code": false,
+ "code_sha256": "ebf2ba2abd286190d30759be5d343c9d8d1e74db1711b22536d7451c923bf98e",
+ "software": {
+  "system": "Linux",
+  "python": "3.13.18",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "pyarrow": "27.0.0",
+  "scipy": "1.18.1",
+  "R": "4.6.2",
+  "lme4": "2.1.0",
+  "Matrix": "1.7.8",
+  "arrow": "26.0.1",
+  "yaml": "2.3.12"
+ },
+ "protected_cohorts": {
+  "forecasting": [
+   179,
+   284
+  ],
+  "risk": [
+   160,
+   237
+  ]
+ },
+ "scenarios": [
+  {
+   "scenario": 0,
+   "name": "generated",
+   "expected": "Completes and equals the reference",
+   "passed": true,
+   "detail": {
+    "result": {
+     "H1": {
+      "status": "evaluated",
+      "gains": [
+       0.48095,
+       0.84585
+      ],
+      "intervals": [
+       [
+        0.25789,
+        0.71358
+       ],
+       [
+        0.62075,
+        1.0813
+       ]
+      ],
+      "p": 6.863909182859925e-05,
+      "p_holm": 0.00020591727548579776,
+      "conclusion": "relevant"
+     },
+     "H2": {
+      "status": "evaluated",
+      "gains": [
+       0.04246
+      ],
+      "intervals": [
+       [
+        0.00252,
+        0.08777
+       ]
+      ],
+      "p": 0.051499555935454536,
+      "p_holm": 0.051499555935454536,
+      "conclusion": "not_shown"
+     },
+     "H3": {
+      "status": "evaluated",
+      "gains": [
+       0.12473
+      ],
+      "intervals": [
+       [
+        0.02087,
+        0.22794
+       ]
+      ],
+      "p": 0.020233552512811233,
+      "p_holm": 0.040467105025622466,
+      "conclusion": "uncertain_size",
+      "r2": 0.09821
+     }
+    },
+    "reference_difference": {
+     "gain": 1.0162232819133088e-08,
+     "p": 5.5903047940786266e-08,
+     "p_holm": 5.5903047940786266e-08,
+     "r2": 4.85722573273506e-16,
+     "interval_in_widths": 0.015312694946236183,
+     "sign_flip": 0.0021002014979850207
+    },
+    "sealed": {
+     "distributions.parquet": "5b7deaffd45fa224bf4d11cea3b8c44f76caf05930c106d74d6bbb44745f5517",
+     "point_forecasts.parquet": "f3dd0cec84d0a4a746da0b06d117d25375fbb8c90e349798b33beb0e5ac907a9",
+     "slopes.parquet": "aba1a60256dc4f7505fb78a5f1f53966492fae1457749b37e32aecbb25245b67",
+     "comparator.json": "6b99bf5709f1ad3a78555d5d860c9e5de097cdd8c93ef35718b5985979d1c0b8"
+    }
+   }
+  },
+  {
+   "scenario": 1,
+   "name": "no_improvement",
+   "expected": "Not shown for all three",
+   "passed": true,
+   "detail": {
+    "result": {
+     "H1": {
+      "status": "evaluated",
+      "gains": [
+       0.00411,
+       0.98458
+      ],
+      "intervals": [
+       [
+        -0.10798,
+        0.13399
+       ],
+       [
+        0.73417,
+        1.22987
+       ]
+      ],
+      "p": 0.947327313028603,
+      "p_holm": 1.0,
+      "conclusion": "not_shown"
+     },
+     "H2": {
+      "status": "evaluated",
+      "gains": [
+       0.00079
+      ],
+      "intervals": [
+       [
+        -0.02573,
+        0.02486
+       ]
+      ],
+      "p": 0.9515466674598179,
+      "p_holm": 1.0,
+      "conclusion": "not_shown"
+     },
+     "H3": {
+      "status": "evaluated",
+      "gains": [
+       9e-05
+      ],
+      "intervals": [
+       [
+        -0.00792,
+        0.00819
+       ]
+      ],
+      "p": 0.9816359774341347,
+      "p_holm": 1.0,
+      "conclusion": "not_shown",
+      "r2": 0.00042
+     }
+    },
+    "reference_difference": {
+     "gain": 1.0162232791485933e-08,
+     "p": 6.185934123825731e-07,
+     "p_holm": 0.0,
+     "r2": 1.0697822835914472e-15,
+     "interval_in_widths": 0.040063422827269504,
+     "sign_flip": 0.0014904600953989933
+    },
+    "sealed": {
+     "distributions.parquet": "5b7deaffd45fa224bf4d11cea3b8c44f76caf05930c106d74d6bbb44745f5517",
+     "point_forecasts.parquet": "f3dd0cec84d0a4a746da0b06d117d25375fbb8c90e349798b33beb0e5ac907a9",
+     "slopes.parquet": "aba1a60256dc4f7505fb78a5f1f53966492fae1457749b37e32aecbb25245b67",
+     "comparator.json": "6b99bf5709f1ad3a78555d5d860c9e5de097cdd8c93ef35718b5985979d1c0b8"
+    }
+   }
+  },
+  {
+   "scenario": 2,
+   "name": "h1_only",
+   "expected": "Only H1 supported",
+   "passed": true,
+   "detail": {
+    "result": {
+     "H1": {
+      "status": "evaluated",
+      "gains": [
+       0.40528,
+       0.399
+      ],
+      "intervals": [
+       [
+        0.22833,
+        0.59449
+       ],
+       [
+        0.26839,
+        0.53228
+       ]
+      ],
+      "p": 2.9657548413768086e-05,
+      "p_holm": 8.897264524130426e-05,
+      "conclusion": "relevant"
+     },
+     "H2": {
+      "status": "evaluated",
+      "gains": [
+       -4e-05
+      ],
+      "intervals": [
+       [
+        -0.02718,
+        0.02636
+       ]
+      ],
+      "p": 1.0,
+      "p_holm": 1.0,
+      "conclusion": "not_shown"
+     },
+     "H3": {
+      "status": "evaluated",
+      "gains": [
+       9e-05
+      ],
+      "intervals": [
+       [
+        -0.00792,
+        0.00819
+       ]
+      ],
+      "p": 0.9816359774341347,
+      "p_holm": 1.0,
+      "conclusion": "not_shown",
+      "r2": 0.00042
+     }
+    },
+    "reference_difference": {
+     "gain": 1.0162232819363481e-08,
+     "p": 2.864375403532904e-14,
+     "p_holm": 1.7618285302889447e-19,
+     "r2": 1.0697822835914472e-15,
+     "interval_in_widths": 0.025165156729756725,
+     "sign_flip": 0.0006998205017949566
+    },
+    "sealed": {
+     "distributions.parquet": "5b7deaffd45fa224bf4d11cea3b8c44f76caf05930c106d74d6bbb44745f5517",
+     "point_forecasts.parquet": "f3dd0cec84d0a4a746da0b06d117d25375fbb8c90e349798b33beb0e5ac907a9",
+     "slopes.parquet": "aba1a60256dc4f7505fb78a5f1f53966492fae1457749b37e32aecbb25245b67",
+     "comparator.json": "6b99bf5709f1ad3a78555d5d860c9e5de097cdd8c93ef35718b5985979d1c0b8"
+    }
+   }
+  },
+  {
+   "scenario": 3,
+   "name": "h2_only",
+   "expected": "Only H2 supported",
+   "passed": true,
+   "detail": {
+    "result": {
+     "H1": {
+      "status": "evaluated",
+      "gains": [
+       -0.00037,
+       1.35577
+      ],
+      "intervals": [
+       [
+        -0.14575,
+        0.16458
+       ],
+       [
+        1.14511,
+        1.57568
+       ]
+      ],
+      "p": 1.0,
+      "p_holm": 1.0,
+      "conclusion": "not_shown"
+     },
+     "H2": {
+      "status": "evaluated",
+      "gains": [
+       0.11862
+      ],
+      "intervals": [
+       [
+        0.10163,
+        0.13546
+       ]
+      ],
+      "p": 4.8279819301885285e-30,
+      "p_holm": 1.4483945790565586e-29,
+      "conclusion": "relevant"
+     },
+     "H3": {
+      "status": "evaluated",
+      "gains": [
+       9e-05
+      ],
+      "intervals": [
+       [
+        -0.00792,
+        0.00819
+       ]
+      ],
+      "p": 0.9816359774341347,
+      "p_holm": 1.0,
+      "conclusion": "not_shown",
+      "r2": 0.00042
+     }
+    },
+    "reference_difference": {
+     "gain": 1.0162232819133088e-08,
+     "p": 2.864375403532904e-14,
+     "p_holm": 1.0892889934279226e-34,
+     "r2": 1.0697822835914472e-15,
+     "interval_in_widths": 0.013366487255201407,
+     "sign_flip": 0.0006998205017949566
+    },
+    "sealed": {
+     "distributions.parquet": "5b7deaffd45fa224bf4d11cea3b8c44f76caf05930c106d74d6bbb44745f5517",
+     "point_forecasts.parquet": "f3dd0cec84d0a4a746da0b06d117d25375fbb8c90e349798b33beb0e5ac907a9",
+     "slopes.parquet": "aba1a60256dc4f7505fb78a5f1f53966492fae1457749b37e32aecbb25245b67",
+     "comparator.json": "6b99bf5709f1ad3a78555d5d860c9e5de097cdd8c93ef35718b5985979d1c0b8"
+    }
+   }
+  },
+  {
+   "scenario": 4,
+   "name": "h3_only",
+   "expected": "Only H3 supported",
+   "passed": true,
+   "detail": {
+    "result": {
+     "H1": {
+      "status": "evaluated",
+      "gains": [
+       0.00411,
+       0.98458
+      ],
+      "intervals": [
+       [
+        -0.10798,
+        0.13399
+       ],
+       [
+        0.73417,
+        1.22987
+       ]
+      ],
+      "p": 0.947327313028603,
+      "p_holm": 1.0,
+      "conclusion": "not_shown"
+     },
+     "H2": {
+      "status": "evaluated",
+      "gains": [
+       0.00079
+      ],
+      "intervals": [
+       [
+        -0.02573,
+        0.02486
+       ]
+      ],
+      "p": 0.9515466674598179,
+      "p_holm": 1.0,
+      "conclusion": "not_shown"
+     },
+     "H3": {
+      "status": "evaluated",
+      "gains": [
+       0.1168
+      ],
+      "intervals": [
+       [
+        0.09852,
+        0.13537
+       ]
+      ],
+      "p": 5.019694448345604e-25,
+      "p_holm": 1.5059083345036813e-24,
+      "conclusion": "relevant",
+      "r2": 0.37383
+     }
+    },
+    "reference_difference": {
+     "gain": 1.0162232791485933e-08,
+     "p": 6.185934123825731e-07,
+     "p_holm": 9.183549615799121e-38,
+     "r2": 2.7755575615628914e-16,
+     "interval_in_widths": 0.040063422827269504,
+     "sign_flip": 0.0014904600953989933
+    },
+    "sealed": {
+     "distributions.parquet": "5b7deaffd45fa224bf4d11cea3b8c44f76caf05930c106d74d6bbb44745f5517",
+     "point_forecasts.parquet": "f3dd0cec84d0a4a746da0b06d117d25375fbb8c90e349798b33beb0e5ac907a9",
+     "slopes.parquet": "aba1a60256dc4f7505fb78a5f1f53966492fae1457749b37e32aecbb25245b67",
+     "comparator.json": "6b99bf5709f1ad3a78555d5d860c9e5de097cdd8c93ef35718b5985979d1c0b8"
+    }
+   }
+  },
+  {
+   "scenario": 5,
+   "name": "all_three",
+   "expected": "All three supported",
+   "passed": true,
+   "detail": {
+    "result": {
+     "H1": {
+      "status": "evaluated",
+      "gains": [
+       0.38429,
+       0.43063
+      ],
+      "intervals": [
+       [
+        0.19003,
+        0.59312
+       ],
+       [
+        0.27038,
+        0.59268
+       ]
+      ],
+      "p": 0.00026052129506915986,
+      "p_holm": 0.00026052129506915986,
+      "conclusion": "relevant"
+     },
+     "H2": {
+      "status": "evaluated",
+      "gains": [
+       0.11454
+      ],
+      "intervals": [
+       [
+        0.08529,
+        0.1456
+       ]
+      ],
+      "p": 2.021344872207473e-12,
+      "p_holm": 4.042689744414946e-12,
+      "conclusion": "relevant"
+     },
+     "H3": {
+      "status": "evaluated",
+      "gains": [
+       0.1168
+      ],
+      "intervals": [
+       [
+        0.09852,
+        0.13537
+       ]
+      ],
+      "p": 5.019694448345604e-25,
+      "p_holm": 1.5059083345036813e-24,
+      "conclusion": "relevant",
+      "r2": 0.37383
+     }
+    },
+    "reference_difference": {
+     "gain": 1.0162232819133088e-08,
+     "p": 7.944753943557297e-18,
+     "p_holm": 1.5889507887114594e-17,
+     "r2": 2.7755575615628914e-16,
+     "interval_in_widths": 0.0204415593034542,
+     "sign_flip": 0.0002099979000209998
+    },
+    "sealed": {
+     "distributions.parquet": "5b7deaffd45fa224bf4d11cea3b8c44f76caf05930c106d74d6bbb44745f5517",
+     "point_forecasts.parquet": "f3dd0cec84d0a4a746da0b06d117d25375fbb8c90e349798b33beb0e5ac907a9",
+     "slopes.parquet": "aba1a60256dc4f7505fb78a5f1f53966492fae1457749b37e32aecbb25245b67",
+     "comparator.json": "6b99bf5709f1ad3a78555d5d860c9e5de097cdd8c93ef35718b5985979d1c0b8"
+    }
+   }
+  },
+  {
+   "scenario": 6,
+   "name": "small_h1_h3",
+   "expected": "H1 and H3 detectable, below the useful size",
+   "passed": true,
+   "detail": {
+    "result": {
+     "H1": {
+      "status": "evaluated",
+      "gains": [
+       0.04997,
+       1.63581
+      ],
+      "intervals": [
+       [
+        0.03361,
+        0.07024
+       ],
+       [
+        1.42441,
+        1.86135
+       ]
+      ],
+      "p": 5.066106999017066e-07,
+      "p_holm": 1.0132213998034132e-06,
+      "conclusion": "too_small"
+     },
+     "H2": {
+      "status": "evaluated",
+      "gains": [
+       0.03487
+      ],
+      "intervals": [
+       [
+        -0.0132,
+        0.07162
+       ]
+      ],
+      "p": 0.11765476340786707,
+      "p_holm": 0.11765476340786707,
+      "conclusion": "not_shown"
+     },
+     "H3": {
+      "status": "evaluated",
+      "gains": [
+       0.03501
+      ],
+      "intervals": [
+       [
+        0.02569,
+        0.04419
+       ]
+      ],
+      "p": 7.062341070215312e-12,
+      "p_holm": 2.1187023210645938e-11,
+      "conclusion": "too_small",
+      "r2": 0.02344
+     }
+    },
+    "reference_difference": {
+     "gain": 1.0162232798316406e-08,
+     "p": 1.0524895072139273e-07,
+     "p_holm": 1.0524895072139273e-07,
+     "r2": 5.134781488891349e-16,
+     "interval_in_widths": 0.03787267312994983,
+     "sign_flip": 0.00032888671113288914
+    },
+    "sealed": {
+     "distributions.parquet": "5b7deaffd45fa224bf4d11cea3b8c44f76caf05930c106d74d6bbb44745f5517",
+     "point_forecasts.parquet": "f3dd0cec84d0a4a746da0b06d117d25375fbb8c90e349798b33beb0e5ac907a9",
+     "slopes.parquet": "aba1a60256dc4f7505fb78a5f1f53966492fae1457749b37e32aecbb25245b67",
+     "comparator.json": "6b99bf5709f1ad3a78555d5d860c9e5de097cdd8c93ef35718b5985979d1c0b8"
+    }
+   }
+  },
+  {
+   "scenario": 6,
+   "name": "small_h2",
+   "expected": "H2 detectable, below the useful size; practical size of H1 uncertain",
+   "passed": true,
+   "detail": {
+    "result": {
+     "H1": {
+      "status": "evaluated",
+      "gains": [
+       0.13929,
+       1.4069
+      ],
+      "intervals": [
+       [
+        0.06647,
+        0.24302
+       ],
+       [
+        1.1977,
+        1.6222
+       ]
+      ],
+      "p": 0.003451931102455004,
+      "p_holm": 0.006903862204910008,
+      "conclusion": "uncertain_size"
+     },
+     "H2": {
+      "status": "evaluated",
+      "gains": [
+       0.04771
+      ],
+      "intervals": [
+       [
+        0.02553,
+        0.06547
+       ]
+      ],
+      "p": 6.648950450971038e-06,
+      "p_holm": 1.9946851352913116e-05,
+      "conclusion": "too_small"
+     },
+     "H3": {
+      "status": "evaluated",
+      "gains": [
+       9e-05
+      ],
+      "intervals": [
+       [
+        -0.00792,
+        0.00819
+       ]
+      ],
+      "p": 0.9816359774341347,
+      "p_holm": 0.9816359774341347,
+      "conclusion": "not_shown",
+      "r2": 0.00042
+     }
+    },
+    "reference_difference": {
+     "gain": 1.0162232819133088e-08,
+     "p": 2.7922510665430672e-11,
+     "p_holm": 8.376753199375092e-11,
+     "r2": 1.0697822835914472e-15,
+     "interval_in_widths": 0.03387241588553595,
+     "sign_flip": 0.0006998205017949566
+    },
+    "sealed": {
+     "distributions.parquet": "5b7deaffd45fa224bf4d11cea3b8c44f76caf05930c106d74d6bbb44745f5517",
+     "point_forecasts.parquet": "f3dd0cec84d0a4a746da0b06d117d25375fbb8c90e349798b33beb0e5ac907a9",
+     "slopes.parquet": "aba1a60256dc4f7505fb78a5f1f53966492fae1457749b37e32aecbb25245b67",
+     "comparator.json": "6b99bf5709f1ad3a78555d5d860c9e5de097cdd8c93ef35718b5985979d1c0b8"
+    }
+   }
+  },
+  {
+   "scenario": 7,
+   "name": "wrong_direction",
+   "expected": "p = 1 for all three",
+   "passed": true,
+   "detail": {
+    "result": {
+     "H1": {
+      "status": "evaluated",
+      "gains": [
+       -0.27571,
+       0.44441
+      ],
+      "intervals": [
+       [
+        -0.39954,
+        -0.1311
+       ],
+       [
+        0.16364,
+        0.72599
+       ]
+      ],
+      "p": 1.0,
+      "p_holm": 1.0,
+      "conclusion": "not_shown"
+     },
+     "H2": {
+      "status": "evaluated",
+      "gains": [
+       -0.07866
+      ],
+      "intervals": [
+       [
+        -0.11899,
+        -0.04116
+       ]
+      ],
+      "p": 1.0,
+      "p_holm": 1.0,
+      "conclusion": "not_shown"
+     },
+     "H3": {
+      "status": "evaluated",
+      "gains": [
+       -0.11664
+      ],
+      "intervals": [
+       [
+        -0.1359,
+        -0.09809
+       ]
+      ],
+      "p": 1.0,
+      "p_holm": 1.0,
+      "conclusion": "not_shown",
+      "r2": -1.34149
+     }
+    },
+    "reference_difference": {
+     "gain": 1.0162232763621937e-08,
+     "p": 0.0,
+     "p_holm": 0.0,
+     "r2": 1.3322676295501878e-15,
+     "interval_in_widths": 0.04285459924242744,
+     "sign_flip": 0.00011997880021199798
+    },
+    "sealed": {
+     "distributions.parquet": "5b7deaffd45fa224bf4d11cea3b8c44f76caf05930c106d74d6bbb44745f5517",
+     "point_forecasts.parquet": "f3dd0cec84d0a4a746da0b06d117d25375fbb8c90e349798b33beb0e5ac907a9",
+     "slopes.parquet": "aba1a60256dc4f7505fb78a5f1f53966492fae1457749b37e32aecbb25245b67",
+     "comparator.json": "6b99bf5709f1ad3a78555d5d860c9e5de097cdd8c93ef35718b5985979d1c0b8"
+    }
+   }
+  },
+  {
+   "scenario": 8,
+   "name": "missing_predictor",
+   "expected": "H3 gets p = 1; H1 and H2 continue",
+   "passed": true,
+   "detail": {
+    "result": {
+     "H1": {
+      "status": "evaluated",
+      "gains": [
+       0.38429,
+       0.43063
+      ],
+      "intervals": [
+       [
+        0.19003,
+        0.59312
+       ],
+       [
+        0.27038,
+        0.59268
+       ]
+      ],
+      "p": 0.00026052129506915986,
+      "p_holm": 0.0005210425901383197,
+      "conclusion": "relevant"
+     },
+     "H2": {
+      "status": "evaluated",
+      "gains": [
+       0.11454
+      ],
+      "intervals": [
+       [
+        0.08529,
+        0.1456
+       ]
+      ],
+      "p": 2.021344872207473e-12,
+      "p_holm": 6.064034616622419e-12,
+      "conclusion": "relevant"
+     },
+     "H3": {
+      "status": "not evaluable: a baseline predictor is missing",
+      "gains": [],
+      "intervals": [],
+      "p": 1.0,
+      "p_holm": 1.0,
+      "conclusion": "not_shown"
+     }
+    },
+    "reference_difference": {
+     "gain": 1.0162232819133088e-08,
+     "p": 7.944753943557297e-18,
+     "p_holm": 2.383426183067189e-17,
+     "r2": 0.0,
+     "interval_in_widths": 0.015110607471554474,
+     "sign_flip": 0.0002099979000209998
+    },
+    "sealed": {
+     "distributions.parquet": "5b7deaffd45fa224bf4d11cea3b8c44f76caf05930c106d74d6bbb44745f5517",
+     "point_forecasts.parquet": "f3dd0cec84d0a4a746da0b06d117d25375fbb8c90e349798b33beb0e5ac907a9",
+     "comparator.json": "6b99bf5709f1ad3a78555d5d860c9e5de097cdd8c93ef35718b5985979d1c0b8"
+    }
+   }
+  },
+  {
+   "scenario": 8,
+   "name": "missing_table",
+   "expected": "Refused",
+   "passed": true,
+   "detail": {
+    "refused": "protected tables are missing: risk_predictors"
+   }
+  },
+  {
+   "scenario": 8,
+   "name": "missing_eye",
+   "expected": "Stopped before outcomes",
+   "passed": true,
+   "detail": {
+    "stopped_at": "inputs",
+    "reason": "EvaluationError"
+   }
+  },
+  {
+   "scenario": 9,
+   "name": "no_convergence",
+   "expected": "H2 gets p = 1; H1 and H3 continue",
+   "passed": true,
+   "detail": {
+    "result": {
+     "H1": {
+      "status": "evaluated",
+      "gains": [
+       0.38429,
+       0.43063
+      ],
+      "intervals": [
+       [
+        0.19003,
+        0.59312
+       ],
+       [
+        0.27038,
+        0.59268
+       ]
+      ],
+      "p": 0.00026052129506915986,
+      "p_holm": 0.0005210425901383197,
+      "conclusion": "relevant"
+     },
+     "H2": {
+      "status": "not evaluable: M3_stan, M4_stan did not converge on development data",
+      "gains": [],
+      "intervals": [],
+      "p": 1.0,
+      "p_holm": 1.0,
+      "conclusion": "not_shown"
+     },
+     "H3": {
+      "status": "evaluated",
+      "gains": [
+       0.1168
+      ],
+      "intervals": [
+       [
+        0.09852,
+        0.13537
+       ]
+      ],
+      "p": 5.019694448345604e-25,
+      "p_holm": 1.5059083345036813e-24,
+      "conclusion": "relevant",
+      "r2": 0.37383
+     }
+    },
+    "reference_difference": {
+     "gain": 3.0531133177191805e-16,
+     "p": 5.421010862427522e-19,
+     "p_holm": 1.0842021724855044e-18,
+     "r2": 2.7755575615628914e-16,
+     "interval_in_widths": 0.015110607471554474,
+     "sign_flip": 0.0002099979000209998
+    },
+    "sealed": {
+     "point_forecasts.parquet": "f3dd0cec84d0a4a746da0b06d117d25375fbb8c90e349798b33beb0e5ac907a9",
+     "slopes.parquet": "aba1a60256dc4f7505fb78a5f1f53966492fae1457749b37e32aecbb25245b67",
+     "comparator.json": "6b99bf5709f1ad3a78555d5d860c9e5de097cdd8c93ef35718b5985979d1c0b8"
+    }
+   }
+  },
+  {
+   "scenario": 10,
+   "name": "extreme_loss",
+   "expected": "Completes; one patient does not make H3 significant",
+   "passed": true,
+   "detail": {
+    "result": {
+     "H1": {
+      "status": "evaluated",
+      "gains": [
+       0.38429,
+       0.36785
+      ],
+      "intervals": [
+       [
+        0.19003,
+        0.59312
+       ],
+       [
+        0.18122,
+        0.54549
+       ]
+      ],
+      "p": 0.0002605212950691605,
+      "p_holm": 0.000521042590138321,
+      "conclusion": "relevant"
+     },
+     "H2": {
+      "status": "evaluated",
+      "gains": [
+       0.13461
+      ],
+      "intervals": [
+       [
+        0.09011,
+        0.19349
+       ]
+      ],
+      "p": 1.0678040968155869e-06,
+      "p_holm": 3.2034122904467608e-06,
+      "conclusion": "relevant"
+     },
+     "H3": {
+      "status": "evaluated",
+      "gains": [
+       0.26851
+      ],
+      "intervals": [
+       [
+        0.10183,
+        0.5889
+       ]
+      ],
+      "p": 0.08205131786150241,
+      "p_holm": 0.08205131786150241,
+      "conclusion": "not_shown",
+      "r2": 0.05204
+     }
+    },
+    "reference_difference": {
+     "gain": 1.0162232971788754e-08,
+     "p": 1.897215402383524e-12,
+     "p_holm": 5.691646206938813e-12,
+     "r2": 1.942890293094024e-16,
+     "interval_in_widths": 0.016364538944000924,
+     "sign_flip": 0.0002099979000209998
+    },
+    "sealed": {
+     "distributions.parquet": "5b7deaffd45fa224bf4d11cea3b8c44f76caf05930c106d74d6bbb44745f5517",
+     "point_forecasts.parquet": "f3dd0cec84d0a4a746da0b06d117d25375fbb8c90e349798b33beb0e5ac907a9",
+     "slopes.parquet": "aba1a60256dc4f7505fb78a5f1f53966492fae1457749b37e32aecbb25245b67",
+     "comparator.json": "6b99bf5709f1ad3a78555d5d860c9e5de097cdd8c93ef35718b5985979d1c0b8"
+    }
+   }
+  },
+  {
+   "scenario": 11,
+   "name": "two_eyes",
+   "expected": "Copied second eyes change nothing",
+   "passed": true,
+   "detail": {
+    "result": {
+     "H1": {
+      "status": "evaluated",
+      "gains": [
+       0.37291,
+       0.44674
+      ],
+      "intervals": [
+       [
+        0.14989,
+        0.61744
+       ],
+       [
+        0.2781,
+        0.62486
+       ]
+      ],
+      "p": 0.0016564019018490692,
+      "p_holm": 0.0016564019018490692,
+      "conclusion": "relevant"
+     },
+     "H2": {
+      "status": "evaluated",
+      "gains": [
+       0.1296
+      ],
+      "intervals": [
+       [
+        0.0983,
+        0.16255
+       ]
+      ],
+      "p": 1.5402352969148977e-13,
+      "p_holm": 3.0804705938297954e-13,
+      "conclusion": "relevant"
+     },
+     "H3": {
+      "status": "evaluated",
+      "gains": [
+       0.11619
+      ],
+      "intervals": [
+       [
+        0.09756,
+        0.13495
+       ]
+      ],
+      "p": 4.00227391658249e-24,
+      "p_holm": 1.200682174974747e-23,
+      "conclusion": "relevant",
+      "r2": 0.37077
+     }
+    },
+    "one_eye_result": {
+     "H1": {
+      "status": "evaluated",
+      "gains": [
+       0.37291,
+       0.44674
+      ],
+      "intervals": [
+       [
+        0.14989,
+        0.61744
+       ],
+       [
+        0.2781,
+        0.62486
+       ]
+      ],
+      "p": 0.0016564019018490692,
+      "p_holm": 0.0016564019018490692,
+      "conclusion": "relevant"
+     },
+     "H2": {
+      "status": "evaluated",
+      "gains": [
+       0.12915
+      ],
+      "intervals": [
+       [
+        0.09723,
+        0.16276
+       ]
+      ],
+      "p": 5.079453726435735e-13,
+      "p_holm": 1.015890745287147e-12,
+      "conclusion": "relevant"
+     },
+     "H3": {
+      "status": "evaluated",
+      "gains": [
+       0.11619
+      ],
+      "intervals": [
+       [
+        0.09756,
+        0.13495
+       ]
+      ],
+      "p": 4.002273916582963e-24,
+      "p_holm": 1.200682174974889e-23,
+      "conclusion": "relevant",
+      "r2": 0.37077
+     }
+    }
+   }
+  },
+  {
+   "scenario": 12,
+   "name": "late_history",
+   "expected": "Stopped before outcomes",
+   "passed": true,
+   "detail": {
+    "stopped_at": "inputs",
+    "reason": "TemporalLeakageError"
+   }
+  },
+  {
+   "scenario": 12,
+   "name": "late_predictor",
+   "expected": "Stopped before outcomes",
+   "passed": true,
+   "detail": {
+    "stopped_at": "inputs",
+    "reason": "RiskInputError"
+   }
+  },
+  {
+   "scenario": 13,
+   "name": "altered_frozen_file",
+   "expected": "Refused",
+   "passed": true,
+   "detail": {
+    "refused": "frozen file config/models.yaml does not match its checksum; evaluation code is not the recorded code: config/models.yaml"
+   }
+  },
+  {
+   "scenario": 13,
+   "name": "altered_code",
+   "expected": "Refused",
+   "passed": true,
+   "detail": {
+    "refused": "evaluation code is not the recorded code: r/confirm.R"
+   }
+  },
+  {
+   "scenario": 13,
+   "name": "altered_model",
+   "expected": "Refused",
+   "passed": true,
+   "detail": {
+    "refused": "model file M4_stan.rds does not match its checksum"
+   }
+  },
+  {
+   "scenario": 13,
+   "name": "altered_split",
+   "expected": "Refused",
+   "passed": true,
+   "detail": {
+    "refused": "the patient split does not match its recorded hash; could not be checked (SplitError: rate_exams holds protected patients)"
+   }
+  },
+  {
+   "scenario": 14,
+   "name": "no_tag",
+   "expected": "Refused",
+   "passed": true,
+   "detail": {
+    "refused": "tag rehearsal-v1 does not exist"
+   }
+  },
+  {
+   "scenario": 14,
+   "name": "old_tag",
+   "expected": "Refused",
+   "passed": true,
+   "detail": {
+    "refused": "tag rehearsal-v1 is not at the current commit"
+   }
+  },
+  {
+   "scenario": 14,
+   "name": "dirty_tree",
+   "expected": "Refused",
+   "passed": true,
+   "detail": {
+    "refused": "the working tree has uncommitted changes"
+   }
+  },
+  {
+   "scenario": 14,
+   "name": "no_approval",
+   "expected": "Refused",
+   "passed": true,
+   "detail": {
+    "refused": "config/synthetic_access.yaml does not authorise access"
+   }
+  },
+  {
+   "scenario": 14,
+   "name": "isolation",
+   "expected": "Neither namespace opens the other",
+   "passed": true,
+   "detail": {
+    "real_namespace": "config/protected_access.yaml does not authorise access; the frozen specification commit for H1 is not in this history; tag sap-v1.0 does not exist; config/protected_execution_manifest.yaml does not record the plan; evaluation code is not the recorded code: config/bayesian_models.yaml, config/confirmatory_result_schema.json, config/models.yaml; the patient split is not available; the execution manifest records no development models; no rehearsal is recorded; the software is not a rehearsed environment: {'system': 'Linux', 'python': '3.13.18', 'numpy': '2.5.5', 'pandas': '3.1.2', 'pyarrow': '27.0.0', 'scipy': '1.18.1', 'R': '4.6.2', 'lme4': '2.1.0', 'Matrix': '1.7.8', 'arrow': '26.0.1', 'yaml': '2.3.12'}; protected tables are missing: forecast_landmarks, forecast_history, risk_landmarks, risk_predictors, forecast_targets, risk_outcomes",
+    "beside_study_data": "a rehearsal cannot run in a folder with study data: data/protected; the working tree has uncommitted changes"
+   }
+  },
+  {
+   "scenario": 15,
+   "name": "killed_before_outcomes",
+   "expected": "No result; refused; one approved rerun completes",
+   "passed": true,
+   "detail": {
+    "result": {
+     "H1": {
+      "status": "evaluated",
+      "gains": [
+       0.38429,
+       0.43063
+      ],
+      "intervals": [
+       [
+        0.19003,
+        0.59312
+       ],
+       [
+        0.27038,
+        0.59268
+       ]
+      ],
+      "p": 0.00026052129506915986,
+      "p_holm": 0.00026052129506915986,
+      "conclusion": "relevant"
+     },
+     "H2": {
+      "status": "evaluated",
+      "gains": [
+       0.11454
+      ],
+      "intervals": [
+       [
+        0.08529,
+        0.1456
+       ]
+      ],
+      "p": 2.021344872207473e-12,
+      "p_holm": 4.042689744414946e-12,
+      "conclusion": "relevant"
+     },
+     "H3": {
+      "status": "evaluated",
+      "gains": [
+       0.1168
+      ],
+      "intervals": [
+       [
+        0.09852,
+        0.13537
+       ]
+      ],
+      "p": 5.019694448345604e-25,
+      "p_holm": 1.5059083345036813e-24,
+      "conclusion": "relevant",
+      "r2": 0.37383
+     }
+    },
+    "reference_difference": {
+     "gain": 1.0162232819133088e-08,
+     "p": 7.944753943557297e-18,
+     "p_holm": 1.5889507887114594e-17,
+     "r2": 2.7755575615628914e-16,
+     "interval_in_widths": 0.0204415593034542,
+     "sign_flip": 0.0002099979000209998
+    },
+    "sealed": {
+     "distributions.parquet": "5b7deaffd45fa224bf4d11cea3b8c44f76caf05930c106d74d6bbb44745f5517",
+     "point_forecasts.parquet": "f3dd0cec84d0a4a746da0b06d117d25375fbb8c90e349798b33beb0e5ac907a9",
+     "slopes.parquet": "aba1a60256dc4f7505fb78a5f1f53966492fae1457749b37e32aecbb25245b67",
+     "comparator.json": "6b99bf5709f1ad3a78555d5d860c9e5de097cdd8c93ef35718b5985979d1c0b8"
+    },
+    "after_the_kill": "the protected set has already been opened once (run 20261224T225633627945 did not finish)",
+    "after_the_rerun": "a confirmatory result has already been released"
+   }
+  },
+  {
+   "scenario": 15,
+   "name": "killed_after_outcomes",
+   "expected": "No result; refused; one approved rerun completes",
+   "passed": true,
+   "detail": {
+    "result": {
+     "H1": {
+      "status": "evaluated",
+      "gains": [
+       0.38429,
+       0.43063
+      ],
+      "intervals": [
+       [
+        0.19003,
+        0.59312
+       ],
+       [
+        0.27038,
+        0.59268
+       ]
+      ],
+      "p": 0.00026052129506915986,
+      "p_holm": 0.00026052129506915986,
+      "conclusion": "relevant"
+     },
+     "H2": {
+      "status": "evaluated",
+      "gains": [
+       0.11454
+      ],
+      "intervals": [
+       [
+        0.08529,
+        0.1456
+       ]
+      ],
+      "p": 2.021344872207473e-12,
+      "p_holm": 4.042689744414946e-12,
+      "conclusion": "relevant"
+     },
+     "H3": {
+      "status": "evaluated",
+      "gains": [
+       0.1168
+      ],
+      "intervals": [
+       [
+        0.09852,
+        0.13537
+       ]
+      ],
+      "p": 5.019694448345604e-25,
+      "p_holm": 1.5059083345036813e-24,
+      "conclusion": "relevant",
+      "r2": 0.37383
+     }
+    },
+    "reference_difference": {
+     "gain": 1.0162232819133088e-08,
+     "p": 7.944753943557297e-18,
+     "p_holm": 1.5889507887114594e-17,
+     "r2": 2.7755575615628914e-16,
+     "interval_in_widths": 0.0204415593034542,
+     "sign_flip": 0.0002099979000209998
+    },
+    "sealed": {
+     "distributions.parquet": "5b7deaffd45fa224bf4d11cea3b8c44f76caf05930c106d74d6bbb44745f5517",
+     "point_forecasts.parquet": "f3dd0cec84d0a4a746da0b06d117d25375fbb8c90e349798b33beb0e5ac907a9",
+     "slopes.parquet": "aba1a60256dc4f7505fb78a5f1f53966492fae1457749b37e32aecbb25245b67",
+     "comparator.json": "6b99bf5709f1ad3a78555d5d860c9e5de097cdd8c93ef35718b5985979d1c0b8"
+    },
+    "after_the_kill": "the protected set has already been opened once (run 20261224T225642991169 did not finish)",
+    "after_the_rerun": "a confirmatory result has already been released"
+   }
+  },
+  {
+   "scenario": 15,
+   "name": "killed_during_release",
+   "expected": "The finished result is completed, not recalculated",
+   "passed": true,
+   "detail": {
+    "result": {
+     "H1": {
+      "status": "evaluated",
+      "gains": [
+       0.38429,
+       0.43063
+      ],
+      "intervals": [
+       [
+        0.19003,
+        0.59312
+       ],
+       [
+        0.27038,
+        0.59268
+       ]
+      ],
+      "p": 0.00026052129506915986,
+      "p_holm": 0.00026052129506915986,
+      "conclusion": "relevant"
+     },
+     "H2": {
+      "status": "evaluated",
+      "gains": [
+       0.11454
+      ],
+      "intervals": [
+       [
+        0.08529,
+        0.1456
+       ]
+      ],
+      "p": 2.021344872207473e-12,
+      "p_holm": 4.042689744414946e-12,
+      "conclusion": "relevant"
+     },
+     "H3": {
+      "status": "evaluated",
+      "gains": [
+       0.1168
+      ],
+      "intervals": [
+       [
+        0.09852,
+        0.13537
+       ]
+      ],
+      "p": 5.019694448345604e-25,
+      "p_holm": 1.5059083345036813e-24,
+      "conclusion": "relevant",
+      "r2": 0.37383
+     }
+    },
+    "after_the_kill": "the protected set has already been opened once, and its result was released"
+   }
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 # Implementation roadmap
 
-Updated 24 December 2026, with Phase 5. **A phase starts only after the project owner authorises it.** Pass and fail conditions are in [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md).
+Updated 24 December 2026, with Phase C0. **A phase starts only after the project owner authorises it.** Pass and fail conditions are in [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md).
 
 ## Order of work
 
@@ -24,7 +24,7 @@ Updated 24 December 2026, with Phase 5. **A phase starts only after the project 
 **Two consequences of this order**
 
 - **The initial report has no confirmatory results.** It can show development cross-validation, the GRAPE estimate and validated simulations, each labelled. This keeps the protected test valid even if an application deadline comes first.
-- **The protected run is its own step after Phase 5,** because all three specifications must be frozen first. They now are. Its command and rehearsal do not exist yet. The owner's order did not list it separately. It could also wait until after Phase 6B.
+- **The protected run is its own step after Phase 5,** because all three specifications must be frozen first. They now are. Phase C0 built and rehearsed its command on made-up data. Phase C1, the run itself, is not authorised. It could also wait until after Phase 6B.
 
 ## Phase 2: frequentist models
 
@@ -88,12 +88,13 @@ Recorded at the owner's request. Phase 3 has studied F1 to F4 in part. **The oth
 
 ## Phase 5: risk stratification
 
-- **Done, awaiting review.** See the [report](PHASE_5_REPORT.md). Baseline age, MTD and PSD predict later slopes a little (R² 0.038, 0.004 to 0.075; useful from 0.05).
+- **Conditionally accepted** by the owner on 24 December 2026 (documentation review). See the [report](PHASE_5_REPORT.md). Baseline age, MTD and PSD predict later slopes a little (R² 0.038, 0.004 to 0.075; useful from 0.05).
 - **H3 is frozen** at commit `2439229`, unchanged from the plan.
 
 ## Protected run
 
-- **Work:** rehearsal on synthetic data, owner's approval, one run, joint release of all three results.
+- **Phase C0, done, awaiting review:** command, gate, [rehearsal](PROTECTED_REHEARSAL_REPORT.md) on synthetic data, development model files, [power statement](POWER_STATEMENT.md).
+- **Phase C1, not authorised:** owner's approval, one run, joint release of all three results.
 - **Limitations:** one clinic; people who returned.
 
 ## Phase 6B: enrichment

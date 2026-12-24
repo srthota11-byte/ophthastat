@@ -1,0 +1,132 @@
+# What the protected run will use: checksums, sizes and versions. It authorises nothing.
+# Written by `ophthastat confirm manifest`. The gate is config/protected_access.yaml.
+# Models were fitted to development patients only. Their files stay outside Git.
+status: prepared, not authorised
+plan_sha256: c4c5729528f23bf836a3e8a5b4fb057ee741607b0a8c28c89374c88c26718e21
+split_sha256: 7cee8496f378ecd34dd71f2d2de55bc34ce51d2618e112968115359b6776637a
+protected_cohorts:
+  forecasting:
+  - 323
+  - 556
+  risk:
+  - 205
+  - 337
+rehearsal:
+  file: results/rehearsal/rehearsal.json
+  sha256: c621df75f46b0cca6af5e43d7fb03fef32ec48ebc14bb6a9e30a053cb915d825
+  commit: 1fd45e43b4b97dd2f7490f4c3eb21f388271b4f5
+software:
+- system: Linux
+  python: 3.13.18
+  numpy: 2.5.5
+  pandas: 3.1.2
+  pyarrow: 27.0.0
+  scipy: 1.18.1
+  R: 4.6.2
+  lme4: 2.1.0
+  Matrix: 1.7.8
+  arrow: 26.0.1
+  yaml: 2.3.12
+code:
+  python/ophthastat/scoring.py: c253b34b056f2b6d5943b23a029cd8af19d4fb6f419adf367a86924c86f30b1c
+  python/ophthastat/cohorts.py: a13b4ba7cd0f3fad8b91c58f317f0d3d5f845338dd3f2d71039b35ed869623da
+  python/ophthastat/split.py: e0d7fa9d598bb699321c8e406fc191a3573699bece66d90d4bcd99933de761b5
+  config/study.yaml: 5c55d7a084dd2baaf81ba97812016e2c126bdcca775d7a659519b23e0cb643ad
+  r/ophthastat/R/population.R: a7730d26598535b10e359372aa31446a59cd83eb97ddba437cfe026f80e4fdd7
+  r/ophthastat/R/forecast.R: 1341344d000ff7f1a009c241c1e5defeda68521072ba0d83e6878837f1289804
+  config/models.yaml: 55d0f05d3ea8b9686505a18f78a81950efd474c49e8b91fea9cebe9be662401f
+  stan/core.stan: bcad18880168d6001468474916e5cc484c23198f6ea471ac22b770322b1dfc86
+  stan/lines.stanfunctions: 479c278fb7dd061f59161005157b12527b4b1ebad6024042b87e174baa517c61
+  r/ophthastat/R/bayes_forecast.R: 385de13e2f9e175d59faa23a9abc0f1330b01f613b5712c9b2b3da38a3186e0d
+  config/bayesian_models.yaml: 2e151e62ada71e439a3b92f954f29ea08cdb4c8d5f23aea8dfd453806e609696
+  r/ophthastat/R/risk.R: 30d2f2e3133e5c053324c5cbfc0f6d3f00a6245890b7095a0e41a9344f5893d7
+  python/ophthastat/risk_inputs.py: ab849f175aa9962369d9e33283d7cdad7bd46b4c7922ac65f0f427ea16345cd1
+  python/ophthastat/risk_scoring.py: a01300bd638f22f5b1a6d62214f6947e7a909e4bf7b73335028098ce67617bb6
+  config/risk_models.yaml: 542244cf739cc29e9246974d8c58b2b2235f8a50af27a1d5daf14d08d0e3d1ff
+  docs/FROZEN_HYPOTHESES.md: 1f1bf70099e74b911a7e512daaf5268e65cbe27d606a50c8638874e702e19d38
+  config/protected_evaluation.yaml: 3e9d855f7dcc959d50f1dc751af2a1c26246083f795e33f5b8aa0da09fbb129a
+  config/confirmatory_result_schema.json: 80d9fd1901bdb5338183f5a87f065bb89ee69c315648782e57b5a56b0fb9e331
+  python/ophthastat/access.py: f37eb909c38d179285952980ca9b71716522f47821c7ae97d77c6938bc31d976
+  python/ophthastat/config.py: 82c139ac5af65071ee4053c8046a487b3875df07d8ff3e467d907b2e6614dbae
+  python/ophthastat/confirm_models.py: d0ec60bc7941661819135df2cb4a67da0ce61cfb96c873dc69029acfa347051b
+  python/ophthastat/confirm_report.py: 25f6577d315eac4470464441017171b546517d3dd4c7a10b685aeba54898224a
+  python/ophthastat/confirmatory.py: 2aad7bdb177cd5649e0bb08eeaba374a274862821997046b19d6cf163c436e25
+  python/ophthastat/forecast_inputs.py: ba75d6ad8f9fa55586b3dbee31183cb514c9e8e2bedb4d28fc0236e1a9f91f99
+  python/ophthastat/forecasting.py: ec6e0af2a728dcb074ef4caeee24f43aa613ccaac08aa4b10786a3e326d178b4
+  python/ophthastat/phase2.py: 20e32b30f55a688ba747df56a7a5d96ba836698fa2dd1f1abb48e7f2bc629f59
+  python/ophthastat/linkage.py: c3faef9435e4737f4c6eb601fc1fb30a4ac9826cdf0b6bb16a766900ffd32f65
+  python/ophthastat/mixture.py: 676966669ce9c07a3945de93de3b5da82bd9c7da287e4fdbe0a3fec25a62fce6
+  python/ophthastat/phase3_tables.py: 05259ae75b4cb075e8bf8bbd97d6d0289257f45d8ce8ff77c60af011b4060f02
+  python/ophthastat/pipeline.py: 42b43d1d6d89c26398b40ed8d7e71003577028a7b801f7745d62ae7e5c719db1
+  python/ophthastat/protected_gate.py: abfff94f7e34277acd01cda22927c44bfc3f419b31ee91ab73fd20cb8eaa0c40
+  python/ophthastat/reference_model.py: fe65a5a617f216f47d309659f1b973221df21204a5af0471ef3fcb4292030a55
+  python/ophthastat/reliability.py: 5adaed541c0b8f18eeb0818822bb20133526b819e29152cf99b4948e7f8d66ee
+  python/ophthastat/risk_benchmarks.py: ef75bb81ead010ab4fa6d14b3deaf449e5a7e151c3f4edc2cf64d51c76bab1fe
+  r/confirm.R: 347dc498fecf33624fece0a7ba5de2d84532150586ea106871af005d90eb00ac
+  r/ophthastat/DESCRIPTION: e4253c666dea5cc26b2c4893fb717bb5d29881d1b6de60accf984cb06e567ec2
+  r/ophthastat/NAMESPACE: df4bead18fbf180db4ab0be6ad505ab6fdb0289975ae449e95d2fd592e0ea27f
+  r/ophthastat/R/access.R: fbe3ea9fdb12f87779e9f7a38544b3c20772b988e1a44115545dfac9e5ac1dcd
+  r/ophthastat/R/bayes.R: e96bb6ec8212f0369aa60669e766f9cfff59eb408143d528433c5fd99ece1941
+  r/ophthastat/R/bayes_study.R: a450e747a80c49f973ca0a18f99e813c3afcac4000268cca9639454e8a7d8fe3
+  r/ophthastat/R/crossval.R: 92d9053aa266ed524ee030004e3e2c3ec5e4c4c1d4020e521af653a90f8e3953
+models:
+  files:
+    H3.rds: 74c3db2a68958152c718b4cf49cc652f5151ae5e3a18b088696928a0381fe373
+    M3_lme4.rds: 2fa25b2ce91f5abf4048d4dd06a223411ef8af7886f993f8fcc40c81ff999ba5
+    M3_stan.rds: 848822cef332095681406e45323f7b3f2c411bd3469c7f211b17a068bbdfece5
+    M4_stan.rds: 5f17cd1e1ee191f7c79069c754fbefa2430b18994003c5b25edcb10fedc9dfe3
+    comparator.json: a876e39b68c847ff38b805f1a1016a27327eee592d19ba4fafe80d26a369643f
+  training:
+    forecasting:
+      patients: 1423
+      eyes: 2486
+      rows: 12992
+      membership_sha256: 9cb17dd4754f170b8b57e4dbd13eeb861a9c7ca8b6df20871a5d6f8e29611647
+      data_sha256: e56ebbf83a987ef4a3089436d7793e96284c442fa0a875e2b0c3dfbbe0f8221b
+    risk:
+      patients: 456
+      eyes: 769
+      rows: 769
+      membership_sha256: 07cb5cbde3a3aeb8b782de6df5943119770255e4fb97ad6bd18deded788c6992
+      data_sha256: 803ba57a4336746ddc1c5eeb4a720fd5dd91034fb6d228eba32331bc0370a28f
+  status:
+    M3_lme4:
+      usable: true
+      attempts: 1
+      simplification: 0.0
+      singular: false
+    M3_stan:
+      usable: true
+      attempts: 1
+      divergences: 0.0
+      highest_rhat: 1.0013294689
+      lowest_ess: 2585.2059689059
+      same_draws_as_phase3: true
+    M4_stan:
+      usable: true
+      attempts: 1
+      divergences: 0.0
+      highest_rhat: 1.0030126859
+      lowest_ess: 1629.714616627
+      same_draws_as_phase3: true
+    H3:
+      usable: true
+      attempts: 1
+      singular: false
+  software:
+    R: 4.6.2
+    platform: x86_64-conda-linux-gnu
+    BLAS: libopenblasp-r0.3.34.so
+    CmdStan: 2.39.0
+    cmdstanr: 1.0.0
+    posterior: 1.8.1
+    lme4: 2.1.0
+    Matrix: 1.7.8
+    minqa: 1.2.8
+    nloptr: 2.2.1
+    arrow: 26.0.1
+    yaml: 2.3.12
+  seeds:
+    M3_stan: 20270306
+    M4_stan: 20270307
+    after_a_failed_attempt: plus 1
