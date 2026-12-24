@@ -1,0 +1,7 @@
+scenario,estimand,method,replicates,bias,bias_mcse,empirical_se,mean_eyes_missing
+missing_rnfl,beta_star,complete_cases,200,0.0040503,0.00323671,0.045774,17.515
+missing_rnfl,beta_star,imputed,200,0.00355721,0.0031482,0.0445222,17.515
+missing_rnfl,b3,complete_cases,200,-0.000405506,0.00275571,0.0389717,17.515
+missing_rnfl,b3,imputed,200,0.00192994,0.00266657,0.037711,17.515
+missing_rnfl,later,complete_cases,200,0.00558497,0.00378247,0.0534922,17.515
+missing_rnfl,later,imputed,200,0.00529036,0.00363384,0.0513903,17.515

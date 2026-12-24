@@ -3,13 +3,25 @@
   "machine": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
   "protected_uwhvf_outcomes": "not opened; this phase reads GRAPE only",
   "python": "3.13.18",
+  "r_versions": {
+    "BLAS": "libopenblasp-r0.3.34.so",
+    "Matrix": "1.7.8",
+    "R": "R version 4.6.2 (2026-10-29)",
+    "arrow": "26.0.1",
+    "lme4": "2.1.0",
+    "minqa": "1.2.8",
+    "nloptr": "2.2.1",
+    "platform": "x86_64-conda-linux-gnu",
+    "reformulas": "0.4.4",
+    "yaml": "2.3.12"
+  },
   "sap_version": "1.0",
   "seeds": {
     "bootstrap": 20270201,
     "imputation": 20270202,
     "validation": 20270203
   },
-  "specification": "1.0",
+  "specification": "1.1",
   "stages": {
     "inputs": {
       "commit": "f7c84956ae7f6033e8de447b89b155d12aafd11e",
@@ -17,6 +29,29 @@
       "seconds": 2,
       "structure_rule": "plan",
       "uncommitted_code": true
+    },
+    "validate": {
+      "commit": "8af2bdddbe73cdb82f1fdfcd8e1a5ac5a2096772",
+      "note": "Ran as one process with the coverage part, which was stopped and rerun as its own stage with the same seeds",
+      "scale": 1.0,
+      "seconds": 3480,
+      "structure_rule": "plan",
+      "uncommitted_code": false
+    },
+    "validate_coverage": {
+      "commit": "9e87694e0c92d179eca5cd83160a2f829ea8baa0",
+      "scale": 1.0,
+      "seconds": 4734,
+      "structure_rule": "full",
+      "uncommitted_code": false
+    },
+    "validate_imputation": {
+      "commit": "8af2bdddbe73cdb82f1fdfcd8e1a5ac5a2096772",
+      "note": "Ran as one process with the coverage part, which was stopped and rerun as its own stage with the same seeds",
+      "scale": 1.0,
+      "seconds": 1680,
+      "structure_rule": "plan",
+      "uncommitted_code": false
     }
   }
 }
