@@ -1,6 +1,6 @@
 # Architecture
 
-Updated 24 December 2026, with the initial report. The data foundation, frequentist models, scoring, core trial simulator and baseline RNFL analysis exist. Bayesian models are still a plan.
+Updated 24 December 2026, with Phase 3. The data foundation, frequentist and Bayesian models, scoring, core trial simulator and baseline RNFL analysis exist.
 
 ## 1. Decisions
 
@@ -8,10 +8,10 @@ Updated 24 December 2026, with the initial report. The data foundation, frequent
 |---|---|---|
 | Shape | One repository of scripts and two small packages | A study does not need services, a database or a web backend |
 | Python | Ingestion, validation, splits, simulation, scoring | Strong for data checks and fast array simulation |
-| R | Mixed models, Bayesian models, report | `lme4` and `brms` are the most mature free tools for nested random effects |
+| R | Mixed models, Bayesian models, report | `lme4` and Stan are the most mature free tools for nested random effects |
 | Hand-over between languages | Parquet files with a written schema | Each side runs and is tested alone. No `rpy2` or `reticulate` |
-| Bayesian engine | Stan through `brms`, and `cmdstanr` for custom models | One engine to validate. PyMC is left out |
-| Workflow | One command, `ophthastat`, with steps `acquire`, `build`, `explore`, `all`, `phase2`, `phase6a`, `phase4a` or `report` | Works on Windows and macOS. `make` is not standard on Windows |
+| Bayesian engine | Stan programs run by `cmdstanr`, CmdStan 2.39.0 | One engine to validate. The plan named `brms`; the models here need code of their own (skewed slopes, effects integrated out), so `brms` is not used |
+| Workflow | One command, `ophthastat`, with steps `acquire`, `build`, `explore`, `all`, `phase2`, `phase6a`, `phase4a`, `phase3` or `report` | Works on Windows and macOS. `make` is not standard on Windows |
 | Report | Quarto | Runs both languages and builds HTML and PDF |
 | Dashboard | Deferred | Phase 8 only; static Quarto pages may be enough |
 
@@ -32,18 +32,21 @@ python/ophthastat/    config, acquire, schema, readers, linkage, split, access,
                       trial_theory, trial_validation, phase6a, phase6a_figures;
                       Phase 4A: biomarker_inputs, biomarker_precision, phase4a,
                       phase4a_figures;
+                      Phase 3: mixture, phase3, phase3_tables, phase3_figures;
                       Report: evidence, report_figures
 r/ophthastat/         R package: development data access, models, forecasts, folds
 r/phase2.R            fits and forecasts, called by the Python command
 r/phase6a.R           lme4 reference fits that check the Python mixed model
 r/phase4a.R           synthetic validation, then GRAPE models, bootstrap and imputation
+r/phase3.R            every Stan run: simulation checks, fits, folds, prior sensitivity
 scripts/              planning arithmetic
 report/               Quarto source
 tests/python/         pytest, with synthetic raw files made at test time
 .github/workflows/    checks on synthetic fixtures
 results/              in Git: aggregates and figures only
 governance/           in Git: protected access log, created at the first attempt
-stan/                 from Phase 3
+stan/                 core (M3, M4), latent (M3 check), flexible (M5 and extensions),
+                      pointwise (M6)
 data/                 not in Git
   raw/                read-only downloads
   interim/            GRAPE and LEI-SFD tables
@@ -59,6 +62,8 @@ Folders are created when a phase first needs them.
 ## 3. Data flow
 
 `raw files → ingest and validate → interim Parquet → cohort and split → R fits → prediction Parquet → Python scoring → results → Quarto report`
+
+Bayesian forecasts take the same road. For each posterior draw, R writes the mean and SD of the forecast. Python scores the mixture of those normals exactly, without sampling noise.
 
 The trial simulator is separate: `trial_scenarios.yaml → simulated trials in memory → counts and sums per block → results → Quarto report`. It reads no patient data. Simulated patients are not stored.
 

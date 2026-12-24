@@ -192,7 +192,7 @@ show(frame(`True gain` = paste0(f(d$true_gain_db, 4), " dB, ", d$meaning), `Prot
 
 ```{r}
 d <- read("slope_uncertainty")
-show(frame(Model = d$model, `Exams in history` = d$exams_in_history, Eyes = n(d$eyes), `Median posterior SD` = f(d$median_posterior_sd), `Median 95% width` = f(d$median_width95, 2), `Interval includes zero` = pct(d$interval_includes_zero), `Mean probability of faster than −1` = pct(d$mean_probability_faster_than_1), `Probability above half` = pct(d$probability_above_half, 2)), align = "llrrrrrr", caption = "dB/year. True rates of these eyes are unknown.")
+show(frame(Model = d$model, `Years of history` = d$years_of_history, Eyes = n(d$eyes), `Median posterior SD` = f(d$median_posterior_sd), `Median 95% width` = f(d$median_width95, 2), `Interval includes zero` = pct(d$interval_includes_zero), `Mean probability of faster than −1` = pct(d$mean_probability_faster_than_1), `Probability above half` = pct(d$probability_above_half, 2)), align = "llrrrrrr", caption = "dB/year. True rates of these eyes are unknown.")
 ```
 
 ## 5. Prior sensitivity

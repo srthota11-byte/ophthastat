@@ -431,7 +431,12 @@ def calibration(f):
     _style(a, "Coverage minus the nominal level", "forecast interval", "share of eyes")
     _style(b, "Where outcomes fall in the forecast", "forecast probability of a lower value", "share of eyes")
     _legend(a)
-    f.save(fig, "calibration", "Calibration of the forecast distributions", CROSS)
+    f.save(
+        fig,
+        "calibration",
+        "Calibration of the forecast distributions",
+        "UWHVF development patients, internal cross-validation, not confirmatory. Grey lines: perfect calibration.",
+    )
 
 
 def severity(f):
@@ -467,21 +472,21 @@ def severity(f):
 
 def slope_uncertainty(f):
     d = f.table("slope_uncertainty")
-    d = d[d.exams_in_history != "all"]
-    order = ["3", "4", "5 or more"]
+    d = d[d.years_of_history != "all"]
+    order = ["1 to 2", "2 to 3", "over 3"]
     fig, axes = plt.subplots(1, 3, figsize=(10, 3.2), layout="constrained")
     models = [m for m in COLORS if m in set(d.model)]
     for ax, c, title, unit in zip(axes, ("median_width95", "interval_includes_zero", "probability_above_half"),
                                   ("Width of the 95% interval", "Interval includes zero", "Probability above half of -1 dB/year or faster"),
                                   ("dB/year", "share of eyes", "share of eyes"), strict=True):  # fmt: skip
         for i, m in enumerate(models):
-            p = d[d.model == m].set_index("exams_in_history").loc[order]
+            p = d[d.model == m].set_index("years_of_history").loc[order]
             ax.plot(
                 np.arange(3) + (i - (len(models) - 1) / 2) * 0.08, p[c], "o-", color=COLORS[m], label=NAMES[m]
             )
         ax.set_xticks(range(3), order)
-        ax.set_ylim(0, None)
-        _style(ax, title, "exams in the history", unit)
+        ax.set_ylim(0, 1.12 * d[c].max())
+        _style(ax, title, "years spanned by the history", unit)
         ax.set_title(title, fontsize=8.5, color=INK, loc="left")
     _legend(axes[0])
     f.save(

@@ -500,11 +500,12 @@ def slope_uncertainty(t: Tables) -> None:
     for path in sorted((t.source / "r/crossval").glob("*_1_slopes.parquet")):
         d = pd.read_parquet(path)
         d = d[(d.task == MAIN) & (d.use == OWN)]
-        d["exams"] = pd.cut(
-            d.eye_id.map(marks.history_fields), [2, 3, 4, 60], labels=["3", "4", "5 or more"]
+        # Nearly every history has three exams, so the time they span tells more than their number.
+        d["years"] = pd.cut(
+            d.eye_id.map(marks.landmark_t), [0, 2, 3, 60], labels=["1 to 2", "2 to 3", "over 3"]
         ).astype(str)
-        for name, g in [("all", d), *d.groupby("exams")]:
-            rows.append({"model": d.model.iloc[0], "exams_in_history": name, "eyes": len(g), "median_slope": g.slope_mean.median(),
+        for name, g in [("all", d), *d.groupby("years")]:
+            rows.append({"model": d.model.iloc[0], "years_of_history": name, "eyes": len(g), "median_slope": g.slope_mean.median(),
                          "sd_of_slope_means": g.slope_mean.std(), "median_posterior_sd": g.slope_sd.median(),
                          "median_width95": (g.slope_high - g.slope_low).median(), "interval_includes_zero": ((g.slope_low < 0) & (g.slope_high > 0)).mean(),
                          "mean_probability_faster_than_1": g.fast_probability.mean(), "probability_above_half": (g.fast_probability > 0.5).mean(),

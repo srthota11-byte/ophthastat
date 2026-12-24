@@ -19,7 +19,7 @@
     "sensitivity": 20270307,
     "slopes": 20270304
   },
-  "settings_sha256": "1f0e839b35541e2e481063dc2c18bbb2d7465a29c769f86e1dd8c9116839cf8a",
+  "settings_sha256": "4393ba9b1490709d395312db96102344d9ceeda1ff687341853196ffee12787e",
   "software": {
     "CmdStan": "2.39.0",
     "Matrix": "1.7.8",
@@ -30,9 +30,15 @@
     "lme4": "2.1.0",
     "posterior": "1.8.1"
   },
-  "specification": "3.1",
+  "specification": "3.2",
   "split_membership_sha256": "7cee8496f378ecd34dd71f2d2de55bc34ce51d2618e112968115359b6776637a",
   "stages": {
+    "benchmark": {
+      "commit": "4e427c8010e7a8e92478c8775d2deebd2756320c",
+      "scale": 1.0,
+      "seconds": 1148,
+      "uncommitted_code": false
+    },
     "figures": {
       "commit": "8cf1abc622ef9a08a9c31a8996f326df71ec6a82",
       "scale": 1.0,
@@ -40,9 +46,9 @@
       "uncommitted_code": false
     },
     "inputs": {
-      "commit": "152c125ce65dd43185ab8ff5b3f2480dab2721ed",
+      "commit": "4e427c8010e7a8e92478c8775d2deebd2756320c",
       "scale": 1.0,
-      "seconds": 2,
+      "seconds": 5,
       "uncommitted_code": false
     },
     "prior": {
