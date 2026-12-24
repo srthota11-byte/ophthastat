@@ -1,0 +1,121 @@
+# Phase 5 settings. docs/PHASE_5_SPECIFICATION.md gives the reasons.
+# Fixed in a commit before any later slope was computed, summarised or fitted.
+specification: "5.0"
+sap_version: "1.0"
+
+expected:                       # the run stops if the pipeline gives other sizes
+  patients: 456
+  eyes: 769
+
+predictors:                     # the only ones allowed; centre and unit are constants, not estimates
+  baseline_age_years: {short: age, centre: 60.0, unit: 10.0}
+  baseline_mtd_db: {short: mtd, centre: -6.0, unit: 5.0}
+  baseline_psd_db: {short: psd, centre: 4.0, unit: 3.0}
+
+outcome:
+  fast_db_per_year: -1.0        # SAP section 4; an eye is fast if its later slope is below this
+
+models:                         # mixed regressions fitted in R with a random patient intercept
+  H3: [age, mtd, psd]
+  severity_only: [mtd]
+
+fitting:
+  reml: true
+  optimisers: [bobyqa, nloptwrap]   # the second only if the first does not converge
+  singular_tolerance: 0.0001        # a singular fit (patient variance zero) is kept and counted
+
+cross_validation: {folds: 10, repeats: 5, seed: 20270301}    # repeat 1 is the main result
+inner_folds: {folds: 5, seed: 20270302}
+
+benchmarks:
+  ridge: {penalties: [1, 10, 100, 1000, 10000]}  # age, MTD, PSD, their squares and products
+  boosting:                     # scikit-learn HistGradientBoostingRegressor, squared error
+    learning_rate: 0.05
+    trees: [0, 25, 50, 100, 200]    # 0 is the training mean
+    leaves: [2, 4]
+    minimum_leaf: 30
+    l2: 1.0
+    seed: 20270303
+
+intervals: [0.5, 0.8, 0.95]
+bootstrap: {resamples: 10000, seed: 20270304}
+practical_r2: 0.05
+
+classification:
+  thresholds: [0.05, 0.10, 0.20]     # predicted probability of a fast later slope
+  training_quantile: 0.25            # flags the riskiest quarter; cut-off from training folds
+decision_curve: {low: 0.02, high: 0.30, step: 0.01}
+
+selection:                      # inputs for Phase 6B
+  fractions: [0.10, 0.25, 0.50, 0.75]
+  study_eye: faster_predicted   # sensitivity: worse_baseline_mtd
+
+reliability:
+  residual_sd_db: [0.94, 1.5, 1.819, 1.97]   # test-retest, SAP middle value, fitted M3, published
+  slope_sd: 0.4699                           # M3, one eye: sqrt(0.4327^2 + 0.1831^2)
+  mean_slope: -0.1398
+  draws: 200
+  seed: 20270305
+
+subgroups:
+  baseline_mtd_db: [-40, -12, -6, -2]
+  followup_years: [2.0, 3.0, 5.0, 8.0, 20.0]
+  later_exams: [3, 4, 6, 40]        # 4, 5 to 6, 7 or more
+  slope_se_groups: 3
+  minimum_patients: 20
+
+sensitivity:
+  baseline_cutoff_db: -4.0
+  plausible_mtd_db: 100.0       # exams above +5 dB kept
+  one_eye_seed: 20270306
+  weight_limits: [0.01, 0.99]   # truncation of the inverse-probability weights
+
+negative_controls: {mixed: 1000, benchmarks: 100, seed: 20270307}
+
+h3_power:
+  protected_patients: 205
+  alphas: {unadjusted: 0.05, holm_second_step: 0.025, holm_strictest_step: 0.0166666667}
+  trials: 20000
+  seed: 20270308
+
+synthetic:
+  seed: 20270309
+  replicates: 1000
+  benchmark_replicates: 50
+  benchmark_scenarios: [no_signal, moderate, strong, curved]
+  patients: 456
+  new_patients: 205
+  two_eye_share: 0.686
+  base:
+    signal: 0.0                 # share of the variance of true slopes explained by the predictors
+    direction: {age: -1.0, mtd: 1.0, psd: 0.5}
+    shape: linear               # or curved: depends on the square of MTD
+    mean_slope: -0.14
+    slope_sd: 0.47              # total, one eye
+    patient_share: 0.848        # of the unexplained slope variance
+    skewed: false               # patient part exponential instead of normal
+    noise_sd: 1.819
+    noise_shared: 0.44          # share of noise variance common to both eyes on one day
+    noise_growth: 0.0           # log SD per dB of baseline damage
+    timing: 0.0                 # effect of the last change on the next gap, as a multiple of Phase 2
+  scenarios:
+    no_signal: {}
+    weak: {signal: 0.05}
+    moderate: {signal: 0.15}
+    strong: {signal: 0.40}
+    no_signal_similar_eyes: {patient_share: 1.0}
+    rare_fast: {signal: 0.15, skewed: true}
+    no_signal_rare_fast: {skewed: true}
+    noise_grows: {signal: 0.15, noise_growth: 0.05}
+    no_signal_noise_grows: {noise_growth: 0.05}
+    informative_visits: {signal: 0.15, timing: 3.0}
+    no_signal_informative_visits: {timing: 3.0}
+    low_noise: {signal: 0.15, noise_sd: 0.94}
+    curved: {signal: 0.15, shape: curved}
+  gate:                         # must pass before a real outcome is used
+    linear: [weak, moderate, strong]
+    bias_in_mcse: 3.0
+    coverage: [0.925, 0.975]
+    no_signal: [no_signal, no_signal_similar_eyes, no_signal_rare_fast, no_signal_noise_grows, no_signal_informative_visits]
+    chance_in_mcse: 3.0
+    type_one_error: 0.05
