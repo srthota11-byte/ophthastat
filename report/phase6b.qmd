@@ -24,7 +24,7 @@ yes <- function(x) toupper(as.character(x)) == "TRUE"
 show <- function(d, ...) asis_output(paste0("\n\n", paste(kable(d, row.names = FALSE, format = "pipe", ...), collapse = "\n"), "\n\n*Simulated: hypothetical treatment effect.*\n\n"))
 set <- yaml::read_yaml("../config/enrichment_scenarios.yaml")
 errors <- read("type_i_error"); est <- read("estimation"); size <- read("sample_size"); checks <- read("sample_size_checks")
-eff <- read("efficiency"); valid <- read("validation"); signal <- read("signal_accuracy"); old <- read("agreement_with_phase6a")
+eff <- read("efficiency"); valid <- read("validation"); valid$within_3_mcse[valid$within_3_mcse == ""] <- NA; signal <- read("signal_accuracy"); old <- read("agreement_with_phase6a")
 reuse <- read("baseline_reuse"); two <- read("endpoint_multiplicity"); exact <- read("endpoint_exact"); again <- read("rechecks"); direction <- read("flagged_direction"); sizes2 <- read("size_rechecks")
 sched <- read("schedules"); unc <- read("uncertainty"); src <- read("uncertainty_sources"); uwhvf <- read("uwhvf_sizes"); designs <- read("scenarios")
 manifest <- jsonlite::read_json("../results/phase6b/manifest.json")
@@ -60,6 +60,8 @@ t <- aggregate(cbind(Checks = 1, Within = as.numeric(yes(d$within_3_mcse))) ~ pa
 show(data.frame(Part = t$part, Checks = t$Checks, `Within 3 MCSE` = t$Within, check.names = FALSE), align = "lrr")
 ```
 
+One more row is descriptive and has no pass or fail: with persistent noise, the last screening exam and the baseline share noise by design.
+
 **The checks that missed.** Each was repeated once with new random numbers, after the first result was seen.
 
 ```{r}
@@ -93,7 +95,7 @@ if (nrow(d)) show(data.frame(Design = d$design, Method = method[d$method], First
 
 Flagged rows stay in all tables. Their power is not a valid advantage.
 
-**Which way the flagged method errs** (post hoc). The drug does nothing. True fast progressors leave treatment more often. A false effect below zero makes the drug look harmful.
+**Which way the flagged method errs** (post hoc). The drug does nothing. More patients leave the treated arm, and mostly true fast progressors, so those who stay look healthier. A false effect above zero makes the drug look helpful.
 
 ```{r}
 d <- direction
@@ -146,13 +148,34 @@ if (nrow(d)) show(data.frame(Design = d$design, Method = method[d$method], Targe
 
 ### Undominated designs
 
-No other design of this list needs no more patients, screened people, examinations and months, and less of one. Only designs that could be run today are compared. The list is not a ranking.
+A design is undominated if no other in the list needs no more patients, screened people, examinations and months, and less of one. The lists hold only strategies that could be run today. They are not rankings.
 
 ```{r}
-d <- eff[eff$method == "mixed" & eff$target_power == 0.8 & !grepl("/", eff$design) & yes(eff$undominated_available), ]
-d <- d[order(-d$patients_randomised), ]
-show(data.frame(Design = words(d$design), Randomised = n(d$patients_randomised), Screened = n(d$patients_screened), `Total exams` = n(d$total_exams_completed), Months = d$months_per_patient, check.names = FALSE), align = "lrrrr")
+d <- size[size$method == "mixed" & size$target_power == 0.8 & !is.na(size$per_arm), ]
+d$months <- d$screening_months + d$trial_months
+undominated <- function(score) {
+  x <- d[grepl(paste0("^(none|random_[0-9]+|severity_[0-9]+|runin_(12|24)_[0-9]+|", score, "_[0-9]+)$"), d$design), ]
+  m <- as.matrix(x[, c("patients_randomised", "patients_screened", "total_exams_completed", "months")])
+  beaten <- vapply(seq_len(nrow(m)), function(i) any(apply(m, 1, function(o) all(o <= m[i, ]) && any(o < m[i, ]))), NA)
+  x <- x[!beaten, ]
+  x[order(-x$patients_randomised), ]
+}
+table_of <- function(x) show(data.frame(Design = words(x$design), Randomised = n(x$patients_randomised), Screened = n(x$patients_screened), `Total exams` = n(x$total_exams_completed), Months = x$months, check.names = FALSE), align = "lrrrr")
 ```
+
+**If the score is as accurate as in Phase 5 (development data):**
+
+```{r}
+table_of(undominated("risk_weak"))
+```
+
+**If the score has no signal,** which the protected test does not rule out:
+
+```{r}
+table_of(undominated("risk_none"))
+```
+
+Among designs that differ only by chance in simulated size (Monte Carlo interval of 10 to 20 patients per arm), small differences decide which one is listed. `efficiency.csv` also marks the lists named in the specification, which include the limits of the score's accuracy and the hypothetical scores.
 
 ### How accurate must a score be?
 
@@ -190,7 +213,7 @@ show(data.frame(Design = words(d$design), `Per arm` = n(d$per_arm), Screened = n
 ```{r}
 names_r <- c(separate_baseline = "Separate baseline", screening_exam_as_baseline = "WRONG: screening exam as baseline", run_in_exams_in_the_slope = "WRONG: run-in exams in the slope", single_arm_run_in_against_trial_rate = "WRONG: no control group", single_arm_screening_to_baseline_change = "WRONG: no control group")
 d <- reuse
-show(data.frame(Design = d$design, Effect = d$effect, Analysis = names_r[d$analysis], `Control rate, true` = f(d$true_control_rate, 3), `Estimated` = f(d$control_rate, 3), `Error (%)` = f(d$control_rate_bias_percent, 0), `Effect bias` = f(d$bias, 4), `Trials with p < 0.05` = pct(d$rejected_share), check.names = FALSE), align = "lllrrrrr")
+show(data.frame(Design = d$design, Effect = d$effect, Analysis = names_r[d$analysis], `Control rate, true` = f(d$true_control_rate, 3), `Estimated` = f(d$control_rate, 3), `Error (%)` = sub("^-0$", "0", f(d$control_rate_bias_percent, 0)), `Effect bias` = f(d$bias, 4), `Trials with p < 0.05` = pct(d$rejected_share), check.names = FALSE), align = "lllrrrrr")
 ```
 
 ## Dropout

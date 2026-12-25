@@ -279,6 +279,13 @@ def reuse(project, settings, t):
     }
     null = d[d.effect == "none"]
     cases = list(dict.fromkeys(null.design))
+    words = {"severity": "Worse baseline MD", "runin_12": "12-month run-in", "runin_24": "24-month run-in"}
+    noise = {"": "noise 0.94 dB", "noise_197": "noise 1.97 dB", "persistent": "persistent noise"}
+    labels = []
+    for case in cases:
+        stem, _, population = case.partition("/")
+        strategy, share = stem.rsplit("_", 1)
+        labels.append(f"{words[strategy]}, {share}%, {noise[population]}")
     for k, (kind, (name, color, marker)) in enumerate(looks.items()):
         part = null[null.analysis == kind].set_index("design").reindex(cases)
         y = np.arange(len(cases)) + (k - 1) * 0.2
@@ -290,7 +297,7 @@ def reuse(project, settings, t):
     a.axvline(0, color=INK, linewidth=1)
     b.axvline(5, color=INK, linewidth=1)
     for ax in (a, b):
-        ax.set_yticks(range(len(cases)), cases if ax is a else [""] * len(cases))
+        ax.set_yticks(range(len(cases)), labels if ax is a else [""] * len(cases))
         ax.set_ylim(len(cases) - 0.4, -0.5)
     _legend_below(a, 1, -0.13)
     _legend_below(b, 1, -0.13)

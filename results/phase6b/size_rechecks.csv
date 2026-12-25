@@ -1,0 +1,7 @@
+design,per_arm,replicates,power,mcse,low,high,failed,first_power,label
+risk_strong_10,85,10000,0.8244,0.00380479,0.816819,0.831732,0,0.828,Simulated: hypothetical treatment effect.
+risk_oracle_25,70,10000,0.8371,0.00369274,0.829733,0.844208,0,0.837,Simulated: hypothetical treatment effect.
+none/slowing_50,160,10000,0.8103,0.00392064,0.802497,0.817865,0,0.8315,Simulated: hypothetical treatment effect.
+none/delayed_6,695,10000,0.8025,0.00398113,0.794582,0.810186,0,0.7685,Simulated: hypothetical treatment effect.
+risk_strong_25/slowing_50,45,10000,0.8397,0.00366884,0.832379,0.84676,0,0.8365,Simulated: hypothetical treatment effect.
+risk_oracle_25/slowing_50,25,10000,0.8465,0.00360469,0.839302,0.853432,0,0.8325,Simulated: hypothetical treatment effect.

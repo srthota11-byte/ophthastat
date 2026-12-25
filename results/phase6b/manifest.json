@@ -45,5 +45,24 @@
  },
  "workers": 4,
  "processors": 4,
- "peak_memory_mb_per_process": 2913
+ "peak_memory_mb_per_process": 2913,
+ "later_partial_runs": [
+  {
+   "git_commit": "dd5778e919ec0785e5f342533f8da7f288200a41",
+   "uncommitted_code": false,
+   "scenario_settings_sha256": "7fd1e36039617a4621b923c744f7799a559b61559f10f659a9b9cf924c57d479",
+   "seconds": {
+    "rechecks": 115,
+    "figures": 3
+   },
+   "software": {
+    "Python": "3.13.18",
+    "system": "Linux",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+   }
+  }
+ ]
 }

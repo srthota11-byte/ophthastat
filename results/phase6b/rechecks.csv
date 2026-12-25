@@ -1,0 +1,3 @@
+part,design,quantity,setting,found,mcse,within_3_mcse,first_result,label
+closed-form power,risk_weak_25/none,300 per arm,0.889622,0.89105,0.0015668,True,0.9003,Simulated: hypothetical treatment effect.
+independence,runin_12_25/persistent,covariance of true slopes of neighbouring patients,-0.000338596,-0.00042259,9.52842e-05,True,-0.00199981,Simulated: hypothetical treatment effect.
