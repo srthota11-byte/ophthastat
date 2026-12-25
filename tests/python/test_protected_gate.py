@@ -104,15 +104,16 @@ def refusal(project, space=SYNTHETIC) -> str:
 # The study's own gate
 
 
-def test_the_real_gate_is_closed_and_looking_at_it_changes_nothing(capsys):
+def test_looking_at_the_real_gate_changes_nothing(capsys):
     project = Project.load(REPO)
+    places = [REPO / "governance", REPO / "results" / "confirmatory"]
+    before = [sorted((f, f.stat().st_mtime_ns) for f in p.rglob("*")) for p in places]
     checks = preflight(project)
     assert set(checks) == set(CHECKS)
-    assert "does not authorise" in checks["approval"] and "confirm-v1 does not exist" in checks["tags"]
-    assert checks["frozen_files"] is None and checks["hypotheses"] is None and checks["first_use"] is None
+    assert checks["frozen_files"] is None and checks["hypotheses"] is None
     assert cli.main(["--root", str(REPO), "confirm", "preflight"]) == 1
     assert "nothing was opened" in capsys.readouterr().out
-    assert not (REPO / "governance").exists() and not (REPO / "results" / "confirmatory").exists()
+    assert before == [sorted((f, f.stat().st_mtime_ns) for f in p.rglob("*")) for p in places]
 
 
 def test_the_real_files_grant_nothing_to_a_rehearsal():
@@ -186,6 +187,8 @@ def test_refused_without_a_written_approval(ready, change):
 
 
 def test_a_synthetic_approval_opens_nothing_real(ready):
+    closed = read_yaml(ready, REAL.access) | {"authorised": False, "authorised_by": None}
+    rehearsal.dump(ready, REAL.access, closed)
     assert "protected_access.yaml does not authorise" in refusal(ready, REAL)
     # The same approval under the real name is refused because it is marked synthetic.
     rule = read_yaml(ready, SYNTHETIC.access)

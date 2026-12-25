@@ -1,7 +1,6 @@
 """The frozen hypotheses: their code, their settings and the closed gate."""
 
 import hashlib
-import subprocess
 from pathlib import Path
 
 import pytest
@@ -42,11 +41,9 @@ def test_h3_states_what_the_settings_say():
     assert settings["expected"] == {"patients": risk["training_patients"], "eyes": risk["training_eyes"]}
 
 
-def test_the_run_is_not_authorised():
+def test_the_approval_is_the_owners():
+    """Before Phase C1 this test required a closed gate and no confirm-v1 tag."""
     gate = yaml.safe_load((ROOT / "config/protected_access.yaml").read_text(encoding="utf-8"))
-    assert MANIFEST["status"] == "not_authorised"
-    assert gate["authorised"] is False and gate["authorised_by"] is None
-    assert not all(step["done"] for step in MANIFEST["before_the_run"])
-    assert not (ROOT / "governance").exists()
-    tags = subprocess.run(["git", "-C", str(ROOT), "tag"], capture_output=True, text=True).stdout.split()
-    assert gate["required_run_tag"] not in tags
+    assert gate["authorised"] is True and gate["authorised_by"] == "Suhas"
+    assert "rerun" not in gate  # one run was approved
+    assert MANIFEST["status"] == "not_authorised"  # as frozen; the gate file holds the approval

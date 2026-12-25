@@ -121,9 +121,8 @@ def test_no_patient_identifiers_in_published_results():
             assert not re.search(r"(uwhvf|grape|lei_sfd):\d", path.read_text(encoding="utf-8")), path.name
 
 
-def test_protected_data_are_closed_in_this_repository():
+def test_phase_1_code_was_never_granted_protected_data():
     project = Project.load(REPO)
-    assert project.access["authorised"] is False
     if project.access_log.exists():
         events = [json.loads(line) for line in project.access_log.read_text(encoding="utf-8").splitlines()]
         assert not [e for e in events if e["decision"] == "granted"]
