@@ -96,7 +96,7 @@ These numbers come from an exploratory script. The validation below repeats them
 
 ## 9. Validation results (added 25 December 2026)
 
-Sections 1 to 8 are as committed before the code (`2a05859`). The validation ran at `c1c4741`.
+Sections 1 to 8 are as committed before the code (`2a05859`). The validation ran at `c1c4741` and again, with the same numbers, at the final code `864f1bc`.
 
 | Check of section 7 | Result |
 |---|---|

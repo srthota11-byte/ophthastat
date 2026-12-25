@@ -16,8 +16,8 @@
 |---|---|
 | Phase C0, as reviewed | `4f26a5b` |
 | Diagnostics specified, before their code | `2a05859` |
-| **Final evaluation code**, used for all results below | `@CODE@` |
-| Execution manifest and rehearsal record | `@RECORD@` |
+| **Final evaluation code**, used for all results below | `864f1bc` |
+| Execution manifest and rehearsal record | `8f7a24a` |
 | This report | the commit that adds it, on `main` |
 
 The run takes place at a later commit that adds only the approval. The gate compares every checksum again there.
@@ -148,8 +148,8 @@ Repeated because the code changed. **17 scenarios in 31 cases, all as expected.*
 
 | Suite, on the final code | Result |
 |---|---|
-| Linux, Python without R | @FAST@ |
-| Linux, rehearsal test with R and Stan | @REH@ |
+| Linux, Python without R | 398 passed, 0 failed, 0 skipped |
+| Linux, rehearsal test with R and Stan | 1 passed |
 | Linux, R package; Phases 2 to 6A on made-up data | Not repeated: their code has not changed since they passed in C0 (247 checks; 31 tests) |
 | Windows | Passed on the C0 code. **Not repeated on the new code** |
 | macOS | **Never tested** |
