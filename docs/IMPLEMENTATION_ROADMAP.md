@@ -13,10 +13,10 @@ Updated 25 December 2026. **A phase starts only after the project owner authoris
 | 5 | 4A | GRAPE baseline RNFL association | Conditionally accepted; completion commit `5701381`, CI passed |
 | 6 | Report 1 | Initial research report | Accepted at documentation-review level, 24 December 2026; completion commit `c3c1844`, CI passed. Kept unchanged as a milestone |
 | 7 | 3 | Bayesian hierarchical models | Conditionally accepted at documentation-review level, 24 December 2026; completion commit `bdddcec`, CI passed |
-| 8 | 5 | Risk stratification | Done, awaiting review: [report](PHASE_5_REPORT.md). Moved ahead of 4B by the owner |
-| 9 | 4B | Joint model on **synthetic** data | Not authorised |
-| 10 | Confirm | One protected run for H1, H2 and H3 | Done; awaiting the owner's review |
-| 11 | 6B | Enrichment and advanced simulations | Not authorised |
+| 8 | 5 | Risk stratification | Conditionally accepted: [report](PHASE_5_REPORT.md). Moved ahead of 4B by the owner |
+| 9 | C0, C1 | Protected evaluation of H1, H2 and H3: build, rehearse, one run | **Accepted** at documentation-review level, 25 December 2026; run at `c427c13`: [closure](PHASE_C1_CLOSURE.md) |
+| 10 | 6B | Enrichment and advanced simulations | Authorised 25 December 2026; in progress |
+| 11 | 4B | Joint model on **synthetic** data | Not authorised |
 | 12 | 7 | Robustness | Not authorised |
 | 13 | 9 | Full report and reproducibility audit | Not authorised |
 | 14 | 8, 10 | Dashboard and public release | Optional |
@@ -94,7 +94,7 @@ Recorded at the owner's request. Phase 3 has studied F1 to F4 in part. **The oth
 ## Protected run
 
 - **Phase C0, conditionally accepted; [final checks](PROTECTED_EXECUTION_READINESS.md) done:** command, gate, [rehearsal](PROTECTED_REHEARSAL_REPORT.md) on synthetic data, development model files, [power statement](POWER_STATEMENT.md).
-- **Phase C1, done, awaiting the owner's review:** one approved run at `c427c13`, all three results released together ([result](../results/confirmatory/REPORT.md)). H1 supported, practical size uncertain; H2 and H3 not shown. No rerun is approved.
+- **Phase C1, accepted ([closure](PHASE_C1_CLOSURE.md)):** one approved run at `c427c13`, all three results released together ([result](../results/confirmatory/REPORT.md)). H1 supported, practical size uncertain; H2 and H3 not shown. No rerun is approved.
 - **Limitations:** one clinic; people who returned.
 
 ## Phase 6B: enrichment

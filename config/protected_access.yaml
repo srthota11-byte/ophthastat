@@ -1,9 +1,15 @@
 # The gate for protected outcomes.
 # Opening it needs the project owner's written approval, recorded in a commit.
-# Approved by the owner on 25 December 2026 (UTC): one run of H1, H2 and H3 (Phase C1), without an
-# amendment to the plan. A rerun after a failure needs a new approval.
-authorised: true
-authorised_by: "Suhas"
+# CLOSED. The owner approved one run of H1, H2 and H3 (Phase C1), without an amendment. The approval
+# was committed as c427c13, and that run used it up. A further run needs a new written approval.
+authorised: false
+authorised_by: null
+consumed:
+  approved_by: "Suhas"
+  approval_commit: c427c136c2455bd97ddf41af4d14a38f957e1cd0
+  run: "20261225T040452182330"
+  runs_approved: 1
+  runs_used: 1
 required_plan_tag: sap-v1.0
 required_run_tag: confirm-v1
 # All three must be frozen before any of them is evaluated (SAP section 9).

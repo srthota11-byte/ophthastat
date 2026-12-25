@@ -111,6 +111,7 @@ def test_looking_at_the_real_gate_changes_nothing(capsys):
     checks = preflight(project)
     assert set(checks) == set(CHECKS)
     assert checks["frozen_files"] is None and checks["hypotheses"] is None
+    assert "does not authorise" in checks["approval"] and "already been opened" in checks["first_use"]
     assert cli.main(["--root", str(REPO), "confirm", "preflight"]) == 1
     assert "nothing was opened" in capsys.readouterr().out
     assert before == [sorted((f, f.stat().st_mtime_ns) for f in p.rglob("*")) for p in places]

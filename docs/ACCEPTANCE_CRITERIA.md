@@ -210,7 +210,7 @@ M5, M6 and GRAPE: **M5 completed but not validated; M6 failed its feasibility te
 
 ## Phase C1: the protected run
 
-**Done, awaiting the owner's review.** Result: [REPORT.md](../results/confirmatory/REPORT.md).
+**Accepted by the owner at documentation-review level on 25 December 2026** ([closure](PHASE_C1_CLOSURE.md)). Result: [REPORT.md](../results/confirmatory/REPORT.md).
 
 | ID | Criterion | Result | Evidence |
 |---|---|---|---|
