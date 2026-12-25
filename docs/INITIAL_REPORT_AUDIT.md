@@ -1,5 +1,7 @@
 # Audit of the initial integrated report
 
+> **Correction, 25 December 2026.** Where this document says that protected data or outcomes are "unopened", "not opened" or "sealed", read: protected measurements were processed for structural verification, but protected predictive performance and confirmatory results were not examined. See the [audit](PROTECTED_DATA_AUDIT.md). The text below is unchanged.
+
 24 December 2026. This is the completion record of the reporting milestone. It covers the 15 items the owner asked for.
 
 ## 1. Executive summary

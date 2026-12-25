@@ -52,8 +52,10 @@ Updated 24 December 2026, with Phase 3. L = likelihood and I = impact (H high, M
 | S31 | Boosting replaces H3 because it scored higher | L | H | H3 frozen as planned; the difference includes zero; a test guards the frozen files | A change in a frozen file |
 | S32 | Phase 6B assumes good selection | M | H | Export holds the accuracy found; −4 dB subgroup shows almost none | An enrichment gain without a no-prediction case |
 | P7 | GitHub checks do not start (billing or spending limit) | **Happened** through Phase C0 | M | Same tests run locally; rerun when the limit allows | Windows or macOS claimed as tested |
-| S33 | The t-test rejects too often because gains are very skewed | L: development gains skew the safe way. With their skew reversed, the simulated family-wise error reached 7.4% | H | Sign-flip check; reported to the owner before the run | Protected gains with a long lower tail |
+| S33 | The t-test rejects too often because gains are very skewed | L: development gains skew the safe way. With their skew reversed, the simulated family-wise error reached 7.4% | H | Owner kept the test. Descriptive [diagnostics](GAIN_DIAGNOSTICS_SPECIFICATION.md) with fixed texts stand beside the result; the sign-flip check shares the problem | Label "Like the unfavourable shape" |
 | P8 | The model files of the protected run are lost | M: they are outside Git | L | They can be refitted with the same seeds; the gate compares checksums | `preflight` reports a missing or different model file |
+| P9 | Two protected runs start at the same moment | L: found and fixed on 25 December | H | One lock from the checks to the release, shared by all working copies; folder reserved on shared storage for other machines | More than one `granted` entry |
+| P10 | The temporary machine dies during the protected run | L | H | Log copied out every half second by `scripts/protected_run.sh`; no rerun without a new approval | Copied log without `released` |
 | S25 | A resume or brief is read as clinical or confirmatory evidence | M | H | Evidence labels; a "not to be claimed" list; evidence table | "Validated" or "predicts" in an application |
 
 ## Blockers

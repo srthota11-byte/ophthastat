@@ -1,5 +1,7 @@
 # Phase 2 report: frequentist forecasting models
 
+> **Correction, 25 December 2026.** Where this document says that protected data or outcomes are "unopened", "not opened" or "sealed", read: protected measurements were processed for structural verification, but protected predictive performance and confirmatory results were not examined. See the [audit](PROTECTED_DATA_AUDIT.md). The text below is unchanged.
+
 23 December 2026. Development patients only. **H1 is neither confirmed nor rejected.** Tables and figures are in [PHASE_2_RESULTS.md](PHASE_2_RESULTS.md), which is generated from `results/phase2/`. Numbers in brackets are 95% intervals.
 
 ## 1. Executive summary

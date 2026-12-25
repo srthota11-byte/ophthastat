@@ -28,3 +28,5 @@ scenario,name,expected,passed,H1_gain,H1_p_holm,H1_conclusion,H2_gain,H2_p_holm,
 15,killed_before_outcomes,No result; refused; one approved rerun completes,True,0.38429,0.000260521,relevant,0.11454,4.04269e-12,relevant,0.1168,1.50591e-24,relevant
 15,killed_after_outcomes,No result; refused; one approved rerun completes,True,0.38429,0.000260521,relevant,0.11454,4.04269e-12,relevant,0.1168,1.50591e-24,relevant
 15,killed_during_release,"The finished result is completed, not recalculated",True,0.38429,0.000260521,relevant,0.11454,4.04269e-12,relevant,0.1168,1.50591e-24,relevant
+16,failed_diagnostics,Decisions unchanged; diagnostics reported as not available,True,0.38429,0.000260521,relevant,0.11454,4.04269e-12,relevant,0.1168,1.50591e-24,relevant
+17,simultaneous,One run completes; three are refused and logged,True,0.38429,0.000260521,relevant,0.11454,4.04269e-12,relevant,0.1168,1.50591e-24,relevant

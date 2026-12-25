@@ -1,6 +1,6 @@
 # Protected evaluation: specification (Phase C0)
 
-**Status: preparation only. No protected outcome has been opened and the gate is closed.** Written before the evaluation code and before its rehearsal. The [statistical analysis plan](STATISTICAL_ANALYSIS_PLAN.md) and the [frozen hypotheses](FROZEN_HYPOTHESES.md) come first wherever this document differs from them. It changes no hypothesis, model, loss, test or threshold. Section 12 lists what was added after the first version.
+**Status: preparation only. The gate is closed. Protected measurements were processed for structural verification, but no protected forecast, score or test exists ([audit](PROTECTED_DATA_AUDIT.md)).** Version C0.2. The first version was written before the evaluation code and its rehearsal. The [statistical analysis plan](STATISTICAL_ANALYSIS_PLAN.md) and the [frozen hypotheses](FROZEN_HYPOTHESES.md) come first wherever this document differs from them. It changes no hypothesis, model, loss, test or threshold. Sections 12 and 13 list what was added after the first version.
 
 ## 1. What will be tested
 
@@ -40,6 +40,8 @@ One program runs in two namespaces. They share the code and nothing else.
 | `ophthastat confirm prepare` | Fits the population models on development patients | No |
 | `ophthastat confirm rehearse` | Runs every synthetic scenario through the real orchestration | No (made-up data) |
 | `ophthastat confirm multiplicity` | Simulates the family-wise error of the procedure | No |
+| `ophthastat confirm reference` | Writes the development reference ranges of the [descriptive diagnostics](GAIN_DIAGNOSTICS_SPECIFICATION.md) | No |
+| `ophthastat confirm diagnostics` | Validates those diagnostics on made-up studies | No |
 | `ophthastat confirm manifest` | Writes the execution manifest | No |
 | `ophthastat confirm preflight` | Checks every condition of the gate and changes nothing | No |
 | `ophthastat confirm template` | Writes the [empty result report](PROTECTED_RESULT_TEMPLATE.md) | No |
@@ -69,9 +71,10 @@ The files hold population quantities, not patients. The manifest repeats their c
 5. **Seal.** Every prediction file is written, checksummed and logged.
 6. **Outcomes.** Opened only against a valid seal, which is checked again.
 7. **Scores.** All three hypotheses, from the sealed files.
-8. **Release.** Every result file is written to a private folder, then moved into place in one step.
+8. **Shape of the gains.** Descriptive diagnostics, after all decisions. A failure here is reported and stops nothing.
+9. **Release.** Every result file is written to a private folder, then moved into place in one step.
 
-Nothing about size, direction or significance is printed or logged before step 8.
+Nothing about size, direction or significance is printed or logged before step 9.
 
 ## 6. Gate
 
@@ -82,7 +85,7 @@ The run needs **every** item. `preflight` lists all of them and says which fail.
 | Namespace | The authorisation belongs to this namespace; the folder is of the right kind |
 | Approval | `authorised: true` and a named approver |
 | Hypotheses | All three have a frozen commit, and each is in the history |
-| First use | The log holds no earlier opening, or an approved rerun applies (section 9). No files of an unlogged run exist |
+| First use | No other run is in progress. The log holds no earlier opening, or an approved rerun applies (section 9). No files of an unlogged run exist, and no working copy of this repository has opened the tables without this log saying so |
 | Working tree | No uncommitted change, apart from the access log |
 | Tags | The plan tag exists; the run tag is at the current commit |
 | Plan | The plan's checksum is the recorded one |
@@ -160,6 +163,8 @@ One made-up study is generated, passed through the real cohort code, and fitted.
 | 13 | A frozen file, other code, a model or the patient split altered | Refused |
 | 14 | Run tag missing or old; uncommitted file; no approval; synthetic approval used on the real gate | Refused |
 | 15 | Killed before outcomes, after outcomes, and during release | No result; next attempt refused; one approved rerun, or the release, completes |
+| 16 | Every diagnostic fails | Decisions unchanged; diagnostics reported as not available |
+| 17 | Four processes start the same run together | One completes; three are refused and logged |
 
 Planted effects test the program. They say nothing about patients.
 
@@ -189,3 +194,14 @@ The first version was committed before the code (`c28ed51`). Writing the code ad
 - Four more files are checksummed: two Python modules that the run imports, and the R package's `DESCRIPTION` and `NAMESPACE`.
 - The simulation of the family-wise error got a stress test chosen afterwards (post hoc): development gains with their skew reversed. It is reported apart and does not count towards the pass rule above, because no data so far have that shape.
 - One old test was removed. It hashed protected point values to show that no exam lies on both sides of the split. Tests may now read only eye and patient numbers from protected tables.
+
+## 13. Version C0.2, after the review of Phase C0
+
+None of these changes a hypothesis, model, loss, test, interval, threshold or seed.
+
+- **One run at a time.** Synthetic tests showed that two runs started at the same moment could both pass the gate, because the checks and the log entry were separate steps. Both now happen under one lock, which is held until the release. The lock, and a list of opened runs, sit in the repository's shared Git folder, so they also cover other working copies (Git worktrees). The operating system frees the lock if the process dies. `preflight` may create the empty lock files.
+- **Log entries** are written under a second lock, so simultaneous attempts cannot damage the log.
+- **Descriptive diagnostics** of the gains, in [their own specification](GAIN_DIAGNOSTICS_SPECIFICATION.md). The result file has a new part, `diagnostics`, and the report a new section. The program decides everything else first.
+- **A start script**, `scripts/protected_run.sh`, copies the access log to lasting storage while the run goes on.
+- Scenarios 16 and 17.
+- A separate clone, or another computer, cannot see the lock. The start script reserves a folder on shared storage for that reason.

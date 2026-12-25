@@ -1,5 +1,7 @@
 # Phase 4A report: baseline RNFL and later visual field change in GRAPE
 
+> **Correction, 25 December 2026.** Where this document says that protected data or outcomes are "unopened", "not opened" or "sealed", read: protected measurements were processed for structural verification, but protected predictive performance and confirmatory results were not examined. See the [audit](PROTECTED_DATA_AUDIT.md). The text below is unchanged.
+
 23 December 2026. **An observational association study. It shows no cause, and repeated OCT in patients was not analysed, because GRAPE measured RNFL once.** All tables and figures are in [PHASE_4A_RESULTS.md](PHASE_4A_RESULTS.md), which is generated from `results/phase4a/`. Brackets are 95% intervals.
 
 ## 1. Executive summary

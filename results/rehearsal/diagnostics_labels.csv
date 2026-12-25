@@ -1,0 +1,25 @@
+comparison,shape,among,studies,development,mirrored,mixed,undetermined,neither
+H1 against M0,development,all,20000,0.89895,0.00765,0.0244,0,0.069
+H1 against M0,development,false improvements only,334,0.769461,0,0.00299401,0,0.227545
+H1 against M0,mirrored,all,20000,0.00765,0.89895,0.0244,0,0.069
+H1 against M0,mirrored,false improvements only,738,0.097561,0.676152,0.0745257,0,0.151762
+H1 against M0,normal,all,20000,0.12925,0.12935,0.0019,0,0.7395
+H1 against M0,normal,false improvements only,537,0.145251,0.139665,0.0018622,0,0.713222
+H1 against M1,development,all,20000,0.90165,0,0,0,0.09835
+H1 against M1,development,false improvements only,344,0.744186,0,0,0,0.255814
+H1 against M1,mirrored,all,20000,0,0.90165,0,0,0.09835
+H1 against M1,mirrored,false improvements only,726,0,0.662534,0,0,0.337466
+H1 against M1,normal,all,20000,0,0,0,0,1
+H1 against M1,normal,false improvements only,479,0,0,0,0,1
+H2 against M3,development,all,20000,0.85325,0.01395,0.03635,0.047,0.04945
+H2 against M3,development,false improvements only,58,0.448276,0.137931,0.275862,0.137931,0
+H2 against M3,mirrored,all,20000,0.01395,0.85325,0.03635,0.047,0.04945
+H2 against M3,mirrored,false improvements only,1541,0.000648929,0.768332,0.118105,0.00389358,0.10902
+H2 against M3,normal,all,20000,0.24575,0.24855,0,0.5057,0
+H2 against M3,normal,false improvements only,534,0.247191,0.245318,0,0.507491,0
+H3 against development mean slope,development,all,20000,0.70975,0.0299,0.00975,0.20115,0.04945
+H3 against development mean slope,development,false improvements only,451,0.461197,0,0,0,0.538803
+H3 against development mean slope,mirrored,all,20000,0.0299,0.70975,0.00975,0.20115,0.04945
+H3 against development mean slope,mirrored,false improvements only,526,0.490494,0.0228137,0.0247148,0.391635,0.0703422
+H3 against development mean slope,normal,all,20000,0.12315,0.11565,0,0.7612,0
+H3 against development mean slope,normal,false improvements only,468,0.128205,0.111111,0,0.760684,0

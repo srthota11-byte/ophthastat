@@ -1,5 +1,7 @@
 # Phase 6A report: simulated glaucoma trials
 
+> **Correction, 25 December 2026.** Where this document says that protected data or outcomes are "unopened", "not opened" or "sealed", read: protected measurements were processed for structural verification, but protected predictive performance and confirmatory results were not examined. See the [audit](PROTECTED_DATA_AUDIT.md). The text below is unchanged.
+
 23 December 2026. **Simulated: hypothetical treatment effect. Nothing here shows that a treatment works, and no size below is an enrolment requirement.** All tables and figures are in [PHASE_6A_RESULTS.md](PHASE_6A_RESULTS.md), which is generated from `results/phase6a/`. Brackets are 95% intervals for simulation error only.
 
 ## 1. Executive summary

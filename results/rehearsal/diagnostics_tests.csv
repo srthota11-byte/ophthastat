@@ -1,0 +1,49 @@
+comparison,shape,method,studies,false_improvement,mcse
+H1 against M0,development,planned t-test,20000,0.0167,0.000906121
+H1 against M0,development,skewness-adjusted t-test,20000,0.0285,0.0011766
+H1 against M0,development,sign-flip check,3000,0.0186667,0.00247105
+H1 against M0,development,bootstrap-t interval,3000,0.0313333,0.00318075
+H1 against M0,mirrored,planned t-test,20000,0.0369,0.00133301
+H1 against M0,mirrored,skewness-adjusted t-test,20000,0.03205,0.00124545
+H1 against M0,mirrored,sign-flip check,3000,0.038,0.00349075
+H1 against M0,mirrored,bootstrap-t interval,3000,0.034,0.00330878
+H1 against M0,normal,planned t-test,20000,0.02685,0.001143
+H1 against M0,normal,skewness-adjusted t-test,20000,0.02685,0.001143
+H1 against M0,normal,sign-flip check,3000,0.0283333,0.00302933
+H1 against M0,normal,bootstrap-t interval,3000,0.0296667,0.00309766
+H1 against M1,development,planned t-test,20000,0.0172,0.000919352
+H1 against M1,development,skewness-adjusted t-test,20000,0.0248,0.00109966
+H1 against M1,development,sign-flip check,3000,0.0123333,0.00201505
+H1 against M1,development,bootstrap-t interval,3000,0.0206667,0.00259741
+H1 against M1,mirrored,planned t-test,20000,0.0363,0.00132254
+H1 against M1,mirrored,skewness-adjusted t-test,20000,0.0289,0.00118458
+H1 against M1,mirrored,sign-flip check,3000,0.0313333,0.00318075
+H1 against M1,mirrored,bootstrap-t interval,3000,0.0266667,0.0029414
+H1 against M1,normal,planned t-test,20000,0.02395,0.00108112
+H1 against M1,normal,skewness-adjusted t-test,20000,0.02395,0.00108112
+H1 against M1,normal,sign-flip check,3000,0.0246667,0.00283186
+H1 against M1,normal,bootstrap-t interval,3000,0.026,0.0029054
+H2 against M3,development,planned t-test,20000,0.0029,0.000380236
+H2 against M3,development,skewness-adjusted t-test,20000,0.0264,0.00113365
+H2 against M3,development,sign-flip check,3000,0.00433333,0.00119924
+H2 against M3,development,bootstrap-t interval,3000,0.0256667,0.00288721
+H2 against M3,mirrored,planned t-test,20000,0.07705,0.00188565
+H2 against M3,mirrored,skewness-adjusted t-test,20000,0.1121,0.00223085
+H2 against M3,mirrored,sign-flip check,3000,0.0886667,0.00518989
+H2 against M3,mirrored,bootstrap-t interval,3000,0.121667,0.00596836
+H2 against M3,normal,planned t-test,20000,0.0267,0.00113989
+H2 against M3,normal,skewness-adjusted t-test,20000,0.0267,0.00113989
+H2 against M3,normal,sign-flip check,3000,0.0266667,0.0029414
+H2 against M3,normal,bootstrap-t interval,3000,0.0296667,0.00309766
+H3 against development mean slope,development,planned t-test,20000,0.02255,0.0010498
+H3 against development mean slope,development,skewness-adjusted t-test,20000,0.02965,0.00119939
+H3 against development mean slope,development,sign-flip check,3000,0.0216667,0.00265815
+H3 against development mean slope,development,bootstrap-t interval,3000,0.0276667,0.00299451
+H3 against development mean slope,mirrored,planned t-test,20000,0.0263,0.00113155
+H3 against development mean slope,mirrored,skewness-adjusted t-test,20000,0.0313,0.00123127
+H3 against development mean slope,mirrored,sign-flip check,3000,0.021,0.00261782
+H3 against development mean slope,mirrored,bootstrap-t interval,3000,0.026,0.0029054
+H3 against development mean slope,normal,planned t-test,20000,0.0234,0.00106893
+H3 against development mean slope,normal,skewness-adjusted t-test,20000,0.02335,0.00106782
+H3 against development mean slope,normal,sign-flip check,3000,0.031,0.00316433
+H3 against development mean slope,normal,bootstrap-t interval,3000,0.0316667,0.00319708

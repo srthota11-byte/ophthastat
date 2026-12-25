@@ -1,6 +1,6 @@
 # Implementation roadmap
 
-Updated 24 December 2026, with Phase C0. **A phase starts only after the project owner authorises it.** Pass and fail conditions are in [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md).
+Updated 25 December 2026. **A phase starts only after the project owner authorises it.** Pass and fail conditions are in [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md).
 
 ## Order of work
 
@@ -73,7 +73,7 @@ Recorded at the owner's request. Phase 3 has studied F1 to F4 in part. **The oth
 ## Initial research report
 
 - **Work:** Quarto report of Phases 1, 2, 6A and 4A, with patient data and simulation under separate headings.
-- **Tests:** every number comes from `results/`; a statement that protected data are unopened.
+- **Tests:** every number comes from `results/`; a statement of what was done with protected data ([audit](PROTECTED_DATA_AUDIT.md)).
 
 ## Phase 3: Bayesian models
 
@@ -93,7 +93,7 @@ Recorded at the owner's request. Phase 3 has studied F1 to F4 in part. **The oth
 
 ## Protected run
 
-- **Phase C0, done, awaiting review:** command, gate, [rehearsal](PROTECTED_REHEARSAL_REPORT.md) on synthetic data, development model files, [power statement](POWER_STATEMENT.md).
+- **Phase C0, conditionally accepted; [final checks](PROTECTED_EXECUTION_READINESS.md) done:** command, gate, [rehearsal](PROTECTED_REHEARSAL_REPORT.md) on synthetic data, development model files, [power statement](POWER_STATEMENT.md).
 - **Phase C1, not authorised:** owner's approval, one run, joint release of all three results.
 - **Limitations:** one clinic; people who returned.
 

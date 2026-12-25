@@ -1,5 +1,7 @@
 # Phase 1 report: data foundation
 
+> **Correction, 25 December 2026.** Where this document says that protected data or outcomes are "unopened", "not opened" or "sealed", read: protected measurements were processed for structural verification, but protected predictive performance and confirmatory results were not examined. See the [audit](PROTECTED_DATA_AUDIT.md). The text below is unchanged.
+
 23 December 2026. Everything here was observed in Phase 1 unless it is marked **planned**.
 
 ## 1. Summary

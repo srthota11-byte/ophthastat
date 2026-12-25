@@ -1,6 +1,6 @@
 # Leakage prevention
 
-**No protected outcome has been opened.** The gate has never granted access. Rules are in sections 7 to 9 of the [analysis plan](STATISTICAL_ANALYSIS_PLAN.md).
+**Protected measurements were processed for structural verification. Protected predictive performance and confirmatory results were not examined.** The gate has never granted access. The [audit](PROTECTED_DATA_AUDIT.md) lists every use. Rules are in sections 7 to 9 of the [analysis plan](STATISTICAL_ANALYSIS_PLAN.md).
 
 ## Routes for leakage and what blocks them
 
@@ -11,6 +11,7 @@
 | Eyes or visits separated | The unit of assignment is the person | `split.py` | `test_split_and_access.py` |
 | Protected rows read by habit | Stored in a separate folder. `load` has no option for them and checks every table it returns, in Python and R | `access.py`, `access.R` | `test_split_and_access.py`, `test-access.R` |
 | Protected outcomes opened early or twice | The gate below | `protected_gate.py` | `test_protected_gate.py` |
+| Two runs started at the same moment, or from two working copies | A lock and a list of opened runs in the shared Git folder | `single_run.py` | `test_single_run.py` |
 | Protected outcomes reaching the protected predictions | Inputs and outcomes are opened in two steps. Predictions are written and checksummed first | `protected_gate.py`, `confirmatory.py` | `test_protected_gate.py`, `test_rehearsal_run.py` |
 | Future exam in the history | `ForecastTask.build` rejects anything after the landmark | `forecasting.py` | `test_forecasting.py` |
 | Target value reaching a model | The task has no field for it; extra columns are rejected | `forecasting.py` | `test_forecasting.py` |
@@ -35,7 +36,7 @@ Every attempt is added to `governance/protected_access_log.jsonl`, whether grant
 
 Reading, validation, splitting and cohort building run on the whole dataset, because the rules must be the same on both sides. Those steps publish **counts only**: patients, eyes, exams and anomalies. They publish no distribution of a protected outcome.
 
-One exception came earlier. Before the split existed, structural checks printed the spread of PSD and the out-of-range MTD values for all exams. The plan discloses this.
+Two exceptions came earlier. Before the split existed, the Phase 0 audit summarised age and MTD at the first exam for all patients, and structural checks printed the spread of PSD and the out-of-range MTD values for all exams. Until Phase C0, one test also hashed protected point values to compare exams. The [audit](PROTECTED_DATA_AUDIT.md) has the details.
 
 ## Limits
 

@@ -1,5 +1,7 @@
 # Phase 3 report: Bayesian longitudinal models
 
+> **Correction, 25 December 2026.** Where this document says that protected data or outcomes are "unopened", "not opened" or "sealed", read: protected measurements were processed for structural verification, but protected predictive performance and confirmatory results were not examined. See the [audit](PROTECTED_DATA_AUDIT.md). The text below is unchanged.
+
 24 December 2026. Development patients only. Nothing here is confirmatory. The tables are in [PHASE_3_RESULTS.md](PHASE_3_RESULTS.md); the rules set in advance are in [PHASE_3_SPECIFICATION.md](PHASE_3_SPECIFICATION.md).
 
 MD is mean deviation, the overall loss of a visual field in dB. CRPS is an error score for a whole forecast distribution, in dB; lower is better. ESS is the effective number of posterior draws.

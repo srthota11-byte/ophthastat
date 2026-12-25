@@ -1,0 +1,7 @@
+{
+ "passed": true,
+ "largest_share_of_the_opposite_label": 0.0299,
+ "limit": 0.05,
+ "commit": "c1c4741cb22d3848f24d5f63eeb921511dba8f60",
+ "uncommitted_code": false
+}

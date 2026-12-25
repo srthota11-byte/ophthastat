@@ -1,5 +1,7 @@
 # Phase 5 specification: predicting later visual field slopes (H3)
 
+> **Correction, 25 December 2026.** Where this document says that protected data or outcomes are "unopened", "not opened" or "sealed", read: protected measurements were processed for structural verification, but protected predictive performance and confirmatory results were not examined. See the [audit](PROTECTED_DATA_AUDIT.md). The text below is unchanged.
+
 **Version 5.0, 24 December 2026. Committed before any later slope of the risk cohort was computed, summarised or fitted.** It fills in details that the frozen [statistical analysis plan](STATISTICAL_ANALYSIS_PLAN.md) (SAP 1.0) leaves open. Values are in [`config/risk_models.yaml`](../config/risk_models.yaml). The plan wins wherever the two differ.
 
 **This is prognostic research.** It is not a diagnostic tool, not a treatment-response model and not clinically validated. Everything here is internal cross-validation on development patients. H3 is neither confirmed nor rejected by it.

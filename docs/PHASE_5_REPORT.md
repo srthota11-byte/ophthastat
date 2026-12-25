@@ -1,5 +1,7 @@
 # Phase 5 report: can baseline data predict later progression?
 
+> **Correction, 25 December 2026.** Where this document says that protected data or outcomes are "unopened", "not opened" or "sealed", read: protected measurements were processed for structural verification, but protected predictive performance and confirmatory results were not examined. See the [audit](PROTECTED_DATA_AUDIT.md). The text below is unchanged.
+
 24 December 2026. Development patients only. Nothing here is confirmatory, and nothing is clinically validated. The tables are in [PHASE_5_RESULTS.md](PHASE_5_RESULTS.md); the rules set in advance are in [PHASE_5_SPECIFICATION.md](PHASE_5_SPECIFICATION.md).
 
 MTD is mean total deviation, the overall loss of a visual field in dB. PSD is pattern standard deviation, its unevenness. R² is the share of squared error removed, compared with predicting the average slope for everyone. Intervals are 95% intervals from 10,000 resamples of whole patients.

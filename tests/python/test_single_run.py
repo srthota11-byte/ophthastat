@@ -1,5 +1,6 @@
 """Runs started at the same moment. Made-up patients in throwaway repositories, real processes."""
 
+import os
 import subprocess
 import sys
 import time
@@ -155,3 +156,36 @@ def test_a_run_in_progress_refuses_another_and_records_the_attempt(ready, tmp_pa
     assert first.communicate(timeout=60)[0].strip().endswith("done")
     events = names(ready)
     assert "refused" in events and events[-1] == "released"
+
+
+# scripts/protected_run.sh, which copies the log off a temporary machine
+
+STAND_IN = """
+import os, sys
+sys.path.insert(0, {here!r})
+import test_protected_gate as t
+from ophthastat import cli, confirm_models, confirmatory, protected_gate as g
+confirm_models.run_r = t.stand_in
+g.software = lambda project: dict(t.VERSIONS)
+if os.environ.get("DIE"):
+    confirmatory.score = lambda *a: os._exit(9)
+sys.exit(cli.main(["--root", {root!r}, *sys.argv[1:]]))
+"""
+
+
+@pytest.mark.skipif(sys.platform == "win32", reason="the protected run takes place on Linux")
+@pytest.mark.parametrize("die", ["", "1"], ids=["completes", "killed_after_outcomes"])
+def test_the_start_script_keeps_the_log_elsewhere_and_starts_once(ready, tmp_path, die):  # noqa: F811
+    program, place = tmp_path / "program.py", tmp_path / "lasting"
+    program.write_text(STAND_IN.format(here=str(HERE), root=str(ready.root)), encoding="utf-8")
+    script = HERE.parents[1] / "scripts" / "protected_run.sh"
+    environment = dict(os.environ, OPHTHASTAT=f"{sys.executable} {program}", DIE=die)
+    call = ["bash", str(script), str(place), "--synthetic"]
+    done = subprocess.run(call, cwd=ready.root, env=environment, capture_output=True, text=True)
+    assert done.returncode == (9 if die else 0), done.stderr
+    kept = (place / "access_log.jsonl").read_bytes()
+    assert kept == (ready.root / SYNTHETIC.log).read_bytes() and b"outcomes_opened" in kept
+    assert (place / "confirmatory").exists() is not bool(die)
+    assert not list(place.rglob("*.parquet"))  # no patient-level file leaves the machine
+    again = subprocess.run(call, cwd=ready.root, env=environment, capture_output=True, text=True)
+    assert again.returncode == 1 and "Not started" in again.stderr

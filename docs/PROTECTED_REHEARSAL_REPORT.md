@@ -1,5 +1,7 @@
 # Phase C0 report: rehearsal of the protected evaluation
 
+> **Correction, 25 December 2026.** Where this document says that protected data or outcomes are "unopened", "not opened" or "sealed", read: protected measurements were processed for structural verification, but protected predictive performance and confirmatory results were not examined. See the [audit](PROTECTED_DATA_AUDIT.md). The text below is unchanged.
+
 24 December 2026. **Everything here uses made-up patients, development patients, or published counts. No protected outcome was evaluated, the gate is closed, and nothing in this report says whether H1, H2 or H3 is true.**
 
 ## 1. Executive summary

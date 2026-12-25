@@ -1,6 +1,6 @@
 # Acceptance criteria
 
-Updated 24 December 2026, with Phase C0. A criterion is met only with the evidence named. **A negative or null scientific result never fails a phase.** Missing, hidden or unreproducible work does.
+Updated 25 December 2026, with the final checks before the protected run. Where a row says that protected outcomes are "unopened", read: protected measurements were processed for structural verification, but protected predictive performance and confirmatory results were not examined ([audit](PROTECTED_DATA_AUDIT.md)). A criterion is met only with the evidence named. **A negative or null scientific result never fails a phase.** Missing, hidden or unreproducible work does.
 
 ## Phase 0
 
@@ -172,7 +172,7 @@ M5, M6 and GRAPE: **M5 completed but not validated; M6 failed its feasibility te
 
 ## Phase C0
 
-**Done, awaiting the owner's review.** Evidence is in the [rehearsal report](PROTECTED_REHEARSAL_REPORT.md) and `results/rehearsal/`.
+**Conditionally accepted on 24 December 2026.** Evidence is in the [rehearsal report](PROTECTED_REHEARSAL_REPORT.md) and `results/rehearsal/`.
 
 | ID | Criterion | Result | Evidence |
 |---|---|---|---|
@@ -191,6 +191,22 @@ M5, M6 and GRAPE: **M5 completed but not validated; M6 failed its feasibility te
 | C0.13 | CI limits and local checks are documented | **Met** | Report, section 4 |
 | C0.14 | Earlier production results are unchanged | **Met** | `git diff 96b6fa5 -- results` shows only `results/rehearsal/` |
 | C0.15 | Instructions for the real run are ready | **Met** | Report, section 16 |
+
+## Final checks before the protected run
+
+**Done, awaiting the owner's decision on Phase C1.** Evidence is in the [readiness report](PROTECTED_EXECUTION_READINESS.md).
+
+| ID | Criterion | Result | Evidence |
+|---|---|---|---|
+| V.1 | Frozen specifications, split, thresholds and models are unchanged | **Met** | `test_frozen_manifest.py`; `confirm preflight` |
+| V.2 | Diagnostics and their interpretation are specified before their code | **Met**, `2a05859` | [Specification](GAIN_DIAGNOSTICS_SPECIFICATION.md) |
+| V.3 | Diagnostics cannot change a decision or stop a run | **Met** | `test_gain_diagnostics.py`; rehearsal scenario 16 |
+| V.4 | Diagnostics are validated on development and made-up data | **Met** | `results/rehearsal/diagnostics.json` |
+| V.5 | Earlier use of protected data is audited and worded correctly | **Met** | [Audit](PROTECTED_DATA_AUDIT.md) |
+| V.6 | Simultaneous starts give one run | **Met after a fix** | `test_single_run.py`; rehearsal scenario 17 |
+| V.7 | The rehearsal passes again with the final code | **Met**, 17 scenarios in 31 cases | `rehearsal.json` |
+| V.8 | The execution environment is verified | **Met** | Readiness report, section 6 |
+| V.9 | The gate is closed, with no tag, access log or protected result | **Met** | `test_the_run_is_not_authorised` |
 
 ## Protected run
 

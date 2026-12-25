@@ -1,6 +1,6 @@
 # Architecture
 
-Updated 24 December 2026, with Phase C0. The data foundation, frequentist and Bayesian models, scoring, core trial simulator, baseline RNFL analysis and risk models exist.
+Updated 25 December 2026. The data foundation, frequentist and Bayesian models, scoring, core trial simulator, baseline RNFL analysis and risk models exist.
 
 ## 1. Decisions
 
@@ -36,7 +36,8 @@ python/ophthastat/    config, acquire, schema, readers, linkage, split, access,
                       Phase 5: risk_inputs, risk_synthetic, risk_benchmarks,
                       risk_scoring, phase5, phase5_tables, phase5_figures;
                       Protected run: protected_gate (the only reader of protected tables),
-                      confirm_models, confirmatory, confirm_report, confirm_cli;
+                      single_run (one run at a time), confirm_models, confirmatory,
+                      gain_diagnostics (descriptive), confirm_report, confirm_cli;
                       rehearsal, rehearsal_scenarios, multiplicity (made-up data);
                       Report: evidence, report_figures
 r/ophthastat/         R package: development data access, models, forecasts, folds

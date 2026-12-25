@@ -1,5 +1,7 @@
 # Power of the protected evaluation
 
+> **Correction, 25 December 2026.** Where this document says that protected data or outcomes are "unopened", "not opened" or "sealed", read: protected measurements were processed for structural verification, but protected predictive performance and confirmatory results were not examined. See the [audit](PROTECTED_DATA_AUDIT.md). The text below is unchanged.
+
 Written on 24 December 2026, before any protected outcome was opened. **These are planning estimates from development patients, not protected results.** They change no test. All numbers come from earlier phases: `results/phase2/h1_power.csv`, `results/phase3/h2_projection.csv` and `results/phase5/power.csv`.
 
 **In short:** the evaluation can easily miss real improvements. H1 has a fair chance only if the gains seen in development hold. H2 will probably not be shown. H3 has at most about a 48% chance even if its true effect equals the useful size.
