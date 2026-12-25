@@ -1,0 +1,589 @@
+truth,correlation,missing,per_arm,procedure,replicates,failed,claims_md,claims_rnfl,succeeds,false_claim_rate,recheck_replicates,recheck_rate,verdict,mcse,procedure_name,label
+neither,unrelated,base,200,hochberg,10000,0,0.0238,0.0283,0.0488,0.0488,,,at most 5.5%,0.0021545,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+neither,unrelated,base,200,holm,10000,0,0.0232,0.0277,0.0482,0.0482,,,at most 5.5%,0.00214189,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+neither,unrelated,base,200,co_primary,10000,0,0,0,0.0033,0.0033,,,at most 5.5%,0.000573508,Both endpoints required,Simulated: hypothetical treatment effect.
+neither,unrelated,base,200,joint,10000,0,0,0,0.0488,0.0488,,,at most 5.5%,0.0021545,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+neither,unrelated,base,200,joint_closed,10000,0,0.0231,0.0254,0.0488,0.0452,,,at most 5.5%,0.00207743,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+neither,unrelated,base,200,unadjusted,10000,0,0.0478,0.0511,0.0956,0.0956,,,wrong on purpose,0.00294042,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+neither,unrelated,base,200,joint_names_both,10000,0,0.0488,0.0488,0.0488,0.0488,,,wrong on purpose,0.0021545,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+neither,unrelated,base,400,hochberg,10000,0,0.0265,0.0251,0.0492,0.0492,,,at most 5.5%,0.00216285,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+neither,unrelated,base,400,holm,10000,0,0.0261,0.0247,0.0488,0.0488,,,at most 5.5%,0.0021545,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+neither,unrelated,base,400,co_primary,10000,0,0,0,0.0024,0.0024,,,at most 5.5%,0.00048931,Both endpoints required,Simulated: hypothetical treatment effect.
+neither,unrelated,base,400,joint,10000,0,0,0,0.0485,0.0485,,,at most 5.5%,0.0021482,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+neither,unrelated,base,400,joint_closed,10000,0,0.0236,0.0247,0.0485,0.0459,,,at most 5.5%,0.00209268,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+neither,unrelated,base,400,unadjusted,10000,0,0.0492,0.0485,0.0953,0.0953,,,wrong on purpose,0.00293629,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+neither,unrelated,base,400,joint_names_both,10000,0,0.0485,0.0485,0.0485,0.0485,,,wrong on purpose,0.0021482,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+neither,literature,base,200,hochberg,10000,0,0.0295,0.0285,0.0528,0.0528,,,at most 5.5%,0.00223634,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+neither,literature,base,200,holm,10000,0,0.0283,0.0273,0.0516,0.0516,,,at most 5.5%,0.00221218,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+neither,literature,base,200,co_primary,10000,0,0,0,0.0052,0.0052,,,at most 5.5%,0.000719233,Both endpoints required,Simulated: hypothetical treatment effect.
+neither,literature,base,200,joint,10000,0,0,0,0.053,0.053,,,at most 5.5%,0.00224033,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+neither,literature,base,200,joint_closed,10000,0,0.0271,0.0264,0.053,0.0483,,,at most 5.5%,0.00214399,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+neither,literature,base,200,unadjusted,10000,0,0.0548,0.0535,0.1031,0.1031,,,wrong on purpose,0.00304089,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+neither,literature,base,200,joint_names_both,10000,0,0.053,0.053,0.053,0.053,,,wrong on purpose,0.00224033,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+neither,literature,base,400,hochberg,10000,0,0.0264,0.026,0.0483,0.0483,,,at most 5.5%,0.00214399,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+neither,literature,base,400,holm,10000,0,0.0256,0.0252,0.0475,0.0475,,,at most 5.5%,0.00212706,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+neither,literature,base,400,co_primary,10000,0,0,0,0.0041,0.0041,,,at most 5.5%,0.000638998,Both endpoints required,Simulated: hypothetical treatment effect.
+neither,literature,base,400,joint,10000,0,0,0,0.0474,0.0474,,,at most 5.5%,0.00212493,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+neither,literature,base,400,joint_closed,10000,0,0.0232,0.0238,0.0474,0.0429,,,at most 5.5%,0.00202632,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+neither,literature,base,400,unadjusted,10000,0,0.047,0.0506,0.0935,0.0935,,,wrong on purpose,0.00291132,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+neither,literature,base,400,joint_names_both,10000,0,0.0474,0.0474,0.0474,0.0474,,,wrong on purpose,0.00212493,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+neither,high,base,200,hochberg,10000,0,0.0299,0.0303,0.0403,0.0403,,,at most 5.5%,0.00196662,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+neither,high,base,200,holm,10000,0,0.027,0.0274,0.0374,0.0374,,,at most 5.5%,0.0018974,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+neither,high,base,200,co_primary,10000,0,0,0,0.0199,0.0199,,,at most 5.5%,0.00139657,Both endpoints required,Simulated: hypothetical treatment effect.
+neither,high,base,200,joint,10000,0,0,0,0.0471,0.0471,,,at most 5.5%,0.00211853,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+neither,high,base,200,joint_closed,10000,0,0.0239,0.0241,0.0471,0.0341,,,at most 5.5%,0.00181486,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+neither,high,base,200,unadjusted,10000,0,0.0462,0.0476,0.0739,0.0739,,,wrong on purpose,0.00261608,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+neither,high,base,200,joint_names_both,10000,0,0.0471,0.0471,0.0471,0.0471,,,wrong on purpose,0.00211853,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+neither,high,base,400,hochberg,10000,0,0.0318,0.0307,0.0425,0.0425,,,at most 5.5%,0.00201727,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+neither,high,base,400,holm,10000,0,0.0285,0.0274,0.0392,0.0392,,,at most 5.5%,0.00194071,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+neither,high,base,400,co_primary,10000,0,0,0,0.02,0.02,,,at most 5.5%,0.0014,Both endpoints required,Simulated: hypothetical treatment effect.
+neither,high,base,400,joint,10000,0,0,0,0.0492,0.0492,,,at most 5.5%,0.00216285,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+neither,high,base,400,joint_closed,10000,0,0.0238,0.0231,0.0492,0.0336,,,at most 5.5%,0.00180197,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+neither,high,base,400,unadjusted,10000,0,0.0503,0.0497,0.08,0.08,,,wrong on purpose,0.00271293,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+neither,high,base,400,joint_names_both,10000,0,0.0492,0.0492,0.0492,0.0492,,,wrong on purpose,0.00216285,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+neither,opposed,base,200,hochberg,10000,0,0.028,0.0271,0.0437,0.0437,,,at most 5.5%,0.00204427,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+neither,opposed,base,200,holm,10000,0,0.0263,0.0254,0.042,0.042,,,at most 5.5%,0.00200589,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+neither,opposed,base,200,co_primary,10000,0,0,0,0.0114,0.0114,,,at most 5.5%,0.0010616,Both endpoints required,Simulated: hypothetical treatment effect.
+neither,opposed,base,200,joint,10000,0,0,0,0.0477,0.0477,,,at most 5.5%,0.00213131,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+neither,opposed,base,200,joint_closed,10000,0,0.0247,0.0236,0.0477,0.0385,,,at most 5.5%,0.001924,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+neither,opposed,base,200,unadjusted,10000,0,0.0484,0.0499,0.0869,0.0869,,,wrong on purpose,0.00281688,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+neither,opposed,base,200,joint_names_both,10000,0,0.0477,0.0477,0.0477,0.0477,,,wrong on purpose,0.00213131,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+neither,opposed,base,400,hochberg,10000,0,0.0289,0.0303,0.0487,0.0487,,,at most 5.5%,0.0021524,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+neither,opposed,base,400,holm,10000,0,0.0272,0.0286,0.047,0.047,,,at most 5.5%,0.00211639,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+neither,opposed,base,400,co_primary,10000,0,0,0,0.0105,0.0105,,,at most 5.5%,0.0010193,Both endpoints required,Simulated: hypothetical treatment effect.
+neither,opposed,base,400,joint,10000,0,0,0,0.0528,0.0528,,,at most 5.5%,0.00223634,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+neither,opposed,base,400,joint_closed,10000,0,0.0243,0.0271,0.0528,0.0425,,,at most 5.5%,0.00201727,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+neither,opposed,base,400,unadjusted,10000,0,0.0475,0.0512,0.0882,0.0882,,,wrong on purpose,0.00283586,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+neither,opposed,base,400,joint_names_both,10000,0,0.0528,0.0528,0.0528,0.0528,,,wrong on purpose,0.00223634,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+md_only,unrelated,base,200,hochberg,10000,0,0.2678,0.0348,0.2849,0.0348,,,at most 5.5%,0.00183273,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+md_only,unrelated,base,200,holm,10000,0,0.2655,0.0325,0.2826,0.0325,,,at most 5.5%,0.00177324,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+md_only,unrelated,base,200,co_primary,10000,0,0,0,0.0177,0.0177,,,at most 5.5%,0.00131859,Both endpoints required,Simulated: hypothetical treatment effect.
+md_only,unrelated,base,200,joint,10000,0,0,0,0.2841,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+md_only,unrelated,base,200,joint_closed,10000,0,0.2547,0.0397,0.2841,0.0397,,,at most 5.5%,0.00195253,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+md_only,unrelated,base,200,unadjusted,10000,0,0.3631,0.051,0.3964,0.051,,,wrong on purpose,0.00219998,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+md_only,unrelated,base,200,joint_names_both,10000,0,0.2841,0.2841,0.2841,0.2841,,,wrong on purpose,0.00450985,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+md_only,unrelated,base,400,hochberg,10000,0,0.5142,0.0387,0.5225,0.0387,,,at most 5.5%,0.00192879,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+md_only,unrelated,base,400,holm,10000,0,0.5121,0.0366,0.5204,0.0366,,,at most 5.5%,0.00187778,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+md_only,unrelated,base,400,co_primary,10000,0,0,0,0.0304,0.0304,,,at most 5.5%,0.00171685,Both endpoints required,Simulated: hypothetical treatment effect.
+md_only,unrelated,base,400,joint,10000,0,0,0,0.5129,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+md_only,unrelated,base,400,joint_closed,10000,0,0.494,0.0433,0.5129,0.0433,,,at most 5.5%,0.00203532,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+md_only,unrelated,base,400,unadjusted,10000,0,0.6177,0.049,0.6363,0.049,,,wrong on purpose,0.00215868,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+md_only,unrelated,base,400,joint_names_both,10000,0,0.5129,0.5129,0.5129,0.5129,,,wrong on purpose,0.00499834,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+md_only,literature,base,200,hochberg,10000,0,0.2674,0.0327,0.282,0.0327,,,at most 5.5%,0.0017785,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+md_only,literature,base,200,holm,10000,0,0.2654,0.0307,0.28,0.0307,,,at most 5.5%,0.00172504,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+md_only,literature,base,200,co_primary,10000,0,0,0,0.0181,0.0181,,,at most 5.5%,0.00133313,Both endpoints required,Simulated: hypothetical treatment effect.
+md_only,literature,base,200,joint,10000,0,0,0,0.3014,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+md_only,literature,base,200,joint_closed,10000,0,0.2632,0.0374,0.3014,0.0374,,,at most 5.5%,0.0018974,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+md_only,literature,base,200,unadjusted,10000,0,0.3636,0.0487,0.3942,0.0487,,,wrong on purpose,0.0021524,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+md_only,literature,base,200,joint_names_both,10000,0,0.3014,0.3014,0.3014,0.3014,,,wrong on purpose,0.00458866,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+md_only,literature,base,400,hochberg,10000,0,0.5073,0.0382,0.5167,0.0382,,,at most 5.5%,0.00191679,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+md_only,literature,base,400,holm,10000,0,0.505,0.0359,0.5144,0.0359,,,at most 5.5%,0.00186041,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+md_only,literature,base,400,co_primary,10000,0,0,0,0.0288,0.0288,,,at most 5.5%,0.00167244,Both endpoints required,Simulated: hypothetical treatment effect.
+md_only,literature,base,400,joint,10000,0,0,0,0.531,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+md_only,literature,base,400,joint_closed,10000,0,0.4982,0.0424,0.531,0.0424,,,at most 5.5%,0.002015,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+md_only,literature,base,400,unadjusted,10000,0,0.6158,0.0468,0.6338,0.0468,,,wrong on purpose,0.0021121,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+md_only,literature,base,400,joint_names_both,10000,0,0.531,0.531,0.531,0.531,,,wrong on purpose,0.00499038,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+md_only,high,base,200,hochberg,10000,0,0.2673,0.0385,0.281,0.0385,,,at most 5.5%,0.001924,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+md_only,high,base,200,holm,10000,0,0.2666,0.0378,0.2803,0.0378,,,at most 5.5%,0.00190712,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+md_only,high,base,200,co_primary,10000,0,0,0,0.0248,0.0248,,,at most 5.5%,0.00155515,Both endpoints required,Simulated: hypothetical treatment effect.
+md_only,high,base,200,joint,10000,0,0,0,0.5726,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+md_only,high,base,200,joint_closed,10000,0,0.332,0.0453,0.5726,0.0453,,,at most 5.5%,0.00207961,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+md_only,high,base,200,unadjusted,10000,0,0.3719,0.0498,0.3969,0.0498,,,wrong on purpose,0.00217532,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+md_only,high,base,200,joint_names_both,10000,0,0.5726,0.5726,0.5726,0.5726,,,wrong on purpose,0.00494701,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+md_only,high,base,400,hochberg,10000,0,0.5107,0.0391,0.5232,0.0391,,,at most 5.5%,0.00193833,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+md_only,high,base,400,holm,10000,0,0.5102,0.0386,0.5227,0.0386,,,at most 5.5%,0.0019264,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+md_only,high,base,400,co_primary,10000,0,0,0,0.0266,0.0266,,,at most 5.5%,0.00160911,Both endpoints required,Simulated: hypothetical treatment effect.
+md_only,high,base,400,joint,10000,0,0,0,0.868,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+md_only,high,base,400,joint_closed,10000,0,0.6008,0.0514,0.868,0.0514,,,at most 5.5%,0.00220812,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+md_only,high,base,400,unadjusted,10000,0,0.6142,0.0517,0.6393,0.0517,,,wrong on purpose,0.00221421,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+md_only,high,base,400,joint_names_both,10000,0,0.868,0.868,0.868,0.868,,,wrong on purpose,0.00338491,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+md_only,opposed,base,200,hochberg,10000,0,0.2609,0.0366,0.2758,0.0366,,,at most 5.5%,0.00187778,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+md_only,opposed,base,200,holm,10000,0,0.2596,0.0353,0.2745,0.0353,,,at most 5.5%,0.00184537,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+md_only,opposed,base,200,co_primary,10000,0,0,0,0.0217,0.0217,,,at most 5.5%,0.00145702,Both endpoints required,Simulated: hypothetical treatment effect.
+md_only,opposed,base,200,joint,10000,0,0,0,0.4022,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+md_only,opposed,base,200,joint_closed,10000,0,0.2849,0.0427,0.4022,0.0427,,,at most 5.5%,0.0020218,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+md_only,opposed,base,200,unadjusted,10000,0,0.3535,0.0501,0.3819,0.0501,,,wrong on purpose,0.00218151,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+md_only,opposed,base,200,joint_names_both,10000,0,0.4022,0.4022,0.4022,0.4022,,,wrong on purpose,0.00490342,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+md_only,opposed,base,400,hochberg,10000,0,0.5066,0.0378,0.5191,0.0378,,,at most 5.5%,0.00190712,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+md_only,opposed,base,400,holm,10000,0,0.5056,0.0368,0.5181,0.0368,,,at most 5.5%,0.0018827,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+md_only,opposed,base,400,co_primary,10000,0,0,0,0.0253,0.0253,,,at most 5.5%,0.00157035,Both endpoints required,Simulated: hypothetical treatment effect.
+md_only,opposed,base,400,joint,10000,0,0,0,0.6995,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+md_only,opposed,base,400,joint_closed,10000,0,0.5584,0.0488,0.6995,0.0488,,,at most 5.5%,0.0021545,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+md_only,opposed,base,400,unadjusted,10000,0,0.6142,0.0506,0.6395,0.0506,,,wrong on purpose,0.00219179,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+md_only,opposed,base,400,joint_names_both,10000,0,0.6995,0.6995,0.6995,0.6995,,,wrong on purpose,0.00458475,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+md_only_large,unrelated,base,200,hochberg,10000,0,0.9995,0.0522,0.9995,0.0522,,,at most 5.5%,0.0022243,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+md_only_large,unrelated,base,200,holm,10000,0,0.9994,0.0521,0.9994,0.0521,,,at most 5.5%,0.00222229,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+md_only_large,unrelated,base,200,co_primary,10000,0,0,0,0.0522,0.0522,,,at most 5.5%,0.0022243,Both endpoints required,Simulated: hypothetical treatment effect.
+md_only_large,unrelated,base,200,joint,10000,0,0,0,0.9986,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+md_only_large,unrelated,base,200,joint_closed,10000,0,0.9986,0.0522,0.9986,0.0522,,,at most 5.5%,0.0022243,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+md_only_large,unrelated,base,200,unadjusted,10000,0,0.9997,0.0522,0.9997,0.0522,,,wrong on purpose,0.0022243,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+md_only_large,unrelated,base,200,joint_names_both,10000,0,0.9986,0.9986,0.9986,0.9986,,,wrong on purpose,0.000373904,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+md_only_large,unrelated,base,400,hochberg,10000,0,1,0.0501,1,0.0501,,,at most 5.5%,0.00218151,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+md_only_large,unrelated,base,400,holm,10000,0,1,0.0501,1,0.0501,,,at most 5.5%,0.00218151,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+md_only_large,unrelated,base,400,co_primary,10000,0,0,0,0.0501,0.0501,,,at most 5.5%,0.00218151,Both endpoints required,Simulated: hypothetical treatment effect.
+md_only_large,unrelated,base,400,joint,10000,0,0,0,1,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+md_only_large,unrelated,base,400,joint_closed,10000,0,1,0.0501,1,0.0501,,,at most 5.5%,0.00218151,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+md_only_large,unrelated,base,400,unadjusted,10000,0,1,0.0501,1,0.0501,,,wrong on purpose,0.00218151,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+md_only_large,unrelated,base,400,joint_names_both,10000,0,1,1,1,1,,,wrong on purpose,0,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+md_only_large,literature,base,200,hochberg,10000,0,0.9987,0.0509,0.9987,0.0509,,,at most 5.5%,0.00219794,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+md_only_large,literature,base,200,holm,10000,0,0.9987,0.0509,0.9987,0.0509,,,at most 5.5%,0.00219794,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+md_only_large,literature,base,200,co_primary,10000,0,0,0,0.0509,0.0509,,,at most 5.5%,0.00219794,Both endpoints required,Simulated: hypothetical treatment effect.
+md_only_large,literature,base,200,joint,10000,0,0,0,0.9987,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+md_only_large,literature,base,200,joint_closed,10000,0,0.9987,0.0509,0.9987,0.0509,,,at most 5.5%,0.00219794,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+md_only_large,literature,base,200,unadjusted,10000,0,0.9995,0.0509,0.9995,0.0509,,,wrong on purpose,0.00219794,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+md_only_large,literature,base,200,joint_names_both,10000,0,0.9987,0.9987,0.9987,0.9987,,,wrong on purpose,0.000360321,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+md_only_large,literature,base,400,hochberg,10000,0,1,0.0497,1,0.0497,,,at most 5.5%,0.00217324,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+md_only_large,literature,base,400,holm,10000,0,1,0.0497,1,0.0497,,,at most 5.5%,0.00217324,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+md_only_large,literature,base,400,co_primary,10000,0,0,0,0.0497,0.0497,,,at most 5.5%,0.00217324,Both endpoints required,Simulated: hypothetical treatment effect.
+md_only_large,literature,base,400,joint,10000,0,0,0,1,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+md_only_large,literature,base,400,joint_closed,10000,0,1,0.0497,1,0.0497,,,at most 5.5%,0.00217324,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+md_only_large,literature,base,400,unadjusted,10000,0,1,0.0497,1,0.0497,,,wrong on purpose,0.00217324,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+md_only_large,literature,base,400,joint_names_both,10000,0,1,1,1,1,,,wrong on purpose,0,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+md_only_large,high,base,200,hochberg,10000,0,0.9992,0.0458,0.9994,0.0458,,,at most 5.5%,0.00209051,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+md_only_large,high,base,200,holm,10000,0,0.9991,0.0457,0.9993,0.0457,,,at most 5.5%,0.00208834,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+md_only_large,high,base,200,co_primary,10000,0,0,0,0.0456,0.0456,,,at most 5.5%,0.00208616,Both endpoints required,Simulated: hypothetical treatment effect.
+md_only_large,high,base,200,joint,10000,0,0,0,1,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+md_only_large,high,base,200,joint_closed,10000,0,0.9995,0.0458,1,0.0458,,,at most 5.5%,0.00209051,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+md_only_large,high,base,200,unadjusted,10000,0,0.9995,0.0458,0.9997,0.0458,,,wrong on purpose,0.00209051,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+md_only_large,high,base,200,joint_names_both,10000,0,1,1,1,1,,,wrong on purpose,0,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+md_only_large,high,base,400,hochberg,10000,0,1,0.0508,1,0.0508,,,at most 5.5%,0.00219589,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+md_only_large,high,base,400,holm,10000,0,1,0.0508,1,0.0508,,,at most 5.5%,0.00219589,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+md_only_large,high,base,400,co_primary,10000,0,0,0,0.0508,0.0508,,,at most 5.5%,0.00219589,Both endpoints required,Simulated: hypothetical treatment effect.
+md_only_large,high,base,400,joint,10000,0,0,0,1,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+md_only_large,high,base,400,joint_closed,10000,0,1,0.0508,1,0.0508,,,at most 5.5%,0.00219589,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+md_only_large,high,base,400,unadjusted,10000,0,1,0.0508,1,0.0508,,,wrong on purpose,0.00219589,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+md_only_large,high,base,400,joint_names_both,10000,0,1,1,1,1,,,wrong on purpose,0,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+md_only_large,opposed,base,200,hochberg,10000,0,0.9991,0.0447,0.9994,0.0447,,,at most 5.5%,0.00206644,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+md_only_large,opposed,base,200,holm,10000,0,0.9989,0.0445,0.9992,0.0445,,,at most 5.5%,0.00206203,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+md_only_large,opposed,base,200,co_primary,10000,0,0,0,0.0444,0.0444,,,at most 5.5%,0.00205982,Both endpoints required,Simulated: hypothetical treatment effect.
+md_only_large,opposed,base,200,joint,10000,0,0,0,1,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+md_only_large,opposed,base,200,joint_closed,10000,0,0.9996,0.0448,1,0.0448,,,at most 5.5%,0.00206865,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+md_only_large,opposed,base,200,unadjusted,10000,0,0.9996,0.0448,1,0.0448,,,wrong on purpose,0.00206865,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+md_only_large,opposed,base,200,joint_names_both,10000,0,1,1,1,1,,,wrong on purpose,0,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+md_only_large,opposed,base,400,hochberg,10000,0,1,0.0471,1,0.0471,,,at most 5.5%,0.00211853,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+md_only_large,opposed,base,400,holm,10000,0,1,0.0471,1,0.0471,,,at most 5.5%,0.00211853,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+md_only_large,opposed,base,400,co_primary,10000,0,0,0,0.0471,0.0471,,,at most 5.5%,0.00211853,Both endpoints required,Simulated: hypothetical treatment effect.
+md_only_large,opposed,base,400,joint,10000,0,0,0,1,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+md_only_large,opposed,base,400,joint_closed,10000,0,1,0.0471,1,0.0471,,,at most 5.5%,0.00211853,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+md_only_large,opposed,base,400,unadjusted,10000,0,1,0.0471,1,0.0471,,,wrong on purpose,0.00211853,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+md_only_large,opposed,base,400,joint_names_both,10000,0,1,1,1,1,,,wrong on purpose,0,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+rnfl_only,unrelated,base,200,hochberg,10000,0,0.0378,0.4706,0.4806,0.0378,,,at most 5.5%,0.00190712,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+rnfl_only,unrelated,base,200,holm,10000,0,0.0353,0.4681,0.4781,0.0353,,,at most 5.5%,0.00184537,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+rnfl_only,unrelated,base,200,co_primary,10000,0,0,0,0.0278,0.0278,,,at most 5.5%,0.00164399,Both endpoints required,Simulated: hypothetical treatment effect.
+rnfl_only,unrelated,base,200,joint,10000,0,0,0,0.4764,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+rnfl_only,unrelated,base,200,joint_closed,10000,0,0.0446,0.4514,0.4764,0.0446,,,at most 5.5%,0.00206424,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+rnfl_only,unrelated,base,200,unadjusted,10000,0,0.0505,0.5772,0.5999,0.0505,,,wrong on purpose,0.00218974,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+rnfl_only,unrelated,base,200,joint_names_both,10000,0,0.4764,0.4764,0.4764,0.4764,,,wrong on purpose,0.00499443,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+rnfl_only,unrelated,base,400,hochberg,10000,0,0.0464,0.7947,0.798,0.0464,,,at most 5.5%,0.0021035,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+rnfl_only,unrelated,base,400,holm,10000,0,0.0448,0.7931,0.7964,0.0448,,,at most 5.5%,0.00206865,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+rnfl_only,unrelated,base,400,co_primary,10000,0,0,0,0.0431,0.0431,,,at most 5.5%,0.00203082,Both endpoints required,Simulated: hypothetical treatment effect.
+rnfl_only,unrelated,base,400,joint,10000,0,0,0,0.784,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+rnfl_only,unrelated,base,400,joint_closed,10000,0,0.0486,0.7739,0.784,0.0486,,,at most 5.5%,0.0021503,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+rnfl_only,unrelated,base,400,unadjusted,10000,0,0.0497,0.8603,0.8669,0.0497,,,wrong on purpose,0.00217324,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+rnfl_only,unrelated,base,400,joint_names_both,10000,0,0.784,0.784,0.784,0.784,,,wrong on purpose,0.00411514,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+rnfl_only,literature,base,200,hochberg,10000,0,0.0372,0.4696,0.4802,0.0372,,,at most 5.5%,0.00189252,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+rnfl_only,literature,base,200,holm,10000,0,0.0348,0.4672,0.4778,0.0348,,,at most 5.5%,0.00183273,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+rnfl_only,literature,base,200,co_primary,10000,0,0,0,0.0266,0.0266,,,at most 5.5%,0.00160911,Both endpoints required,Simulated: hypothetical treatment effect.
+rnfl_only,literature,base,200,joint,10000,0,0,0,0.5005,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+rnfl_only,literature,base,200,joint_closed,10000,0,0.0421,0.4631,0.5005,0.0421,,,at most 5.5%,0.00200817,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+rnfl_only,literature,base,200,unadjusted,10000,0,0.0473,0.5786,0.5993,0.0473,,,wrong on purpose,0.0021228,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+rnfl_only,literature,base,200,joint_names_both,10000,0,0.5005,0.5005,0.5005,0.5005,,,wrong on purpose,0.005,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+rnfl_only,literature,base,400,hochberg,10000,0,0.0451,0.7912,0.795,0.0451,,,at most 5.5%,0.00207523,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+rnfl_only,literature,base,400,holm,10000,0,0.0433,0.7894,0.7932,0.0433,,,at most 5.5%,0.00203532,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+rnfl_only,literature,base,400,co_primary,10000,0,0,0,0.0413,0.0413,,,at most 5.5%,0.00198983,Both endpoints required,Simulated: hypothetical treatment effect.
+rnfl_only,literature,base,400,joint,10000,0,0,0,0.8096,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+rnfl_only,literature,base,400,joint_closed,10000,0,0.0478,0.7907,0.8096,0.0478,,,at most 5.5%,0.00213343,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+rnfl_only,literature,base,400,unadjusted,10000,0,0.0488,0.8593,0.8668,0.0488,,,wrong on purpose,0.0021545,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+rnfl_only,literature,base,400,joint_names_both,10000,0,0.8096,0.8096,0.8096,0.8096,,,wrong on purpose,0.00392617,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+rnfl_only,high,base,200,hochberg,10000,0,0.0358,0.47,0.4817,0.0358,,,at most 5.5%,0.00185791,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+rnfl_only,high,base,200,holm,10000,0,0.0357,0.4699,0.4816,0.0357,,,at most 5.5%,0.00185541,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+rnfl_only,high,base,200,co_primary,10000,0,0,0,0.0241,0.0241,,,at most 5.5%,0.0015336,Both endpoints required,Simulated: hypothetical treatment effect.
+rnfl_only,high,base,200,joint,10000,0,0,0,0.8682,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+rnfl_only,high,base,200,joint_closed,10000,0,0.0485,0.5671,0.8682,0.0485,,,at most 5.5%,0.0021482,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+rnfl_only,high,base,200,unadjusted,10000,0,0.0489,0.5804,0.6052,0.0489,,,wrong on purpose,0.00215659,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+rnfl_only,high,base,200,joint_names_both,10000,0,0.8682,0.8682,0.8682,0.8682,,,wrong on purpose,0.00338273,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+rnfl_only,high,base,400,hochberg,10000,0,0.0384,0.8011,0.811,0.0384,,,at most 5.5%,0.0019216,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+rnfl_only,high,base,400,holm,10000,0,0.0365,0.7992,0.8091,0.0365,,,at most 5.5%,0.00187531,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+rnfl_only,high,base,400,co_primary,10000,0,0,0,0.0285,0.0285,,,at most 5.5%,0.00166396,Both endpoints required,Simulated: hypothetical treatment effect.
+rnfl_only,high,base,400,joint,10000,0,0,0,0.9919,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+rnfl_only,high,base,400,joint_closed,10000,0,0.0471,0.8674,0.9919,0.0471,,,at most 5.5%,0.00211853,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+rnfl_only,high,base,400,unadjusted,10000,0,0.0471,0.8683,0.8869,0.0471,,,wrong on purpose,0.00211853,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+rnfl_only,high,base,400,joint_names_both,10000,0,0.9919,0.9919,0.9919,0.9919,,,wrong on purpose,0.000896348,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+rnfl_only,opposed,base,200,hochberg,10000,0,0.0371,0.4735,0.4837,0.0371,,,at most 5.5%,0.00189007,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+rnfl_only,opposed,base,200,holm,10000,0,0.0358,0.4722,0.4824,0.0358,,,at most 5.5%,0.00185791,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+rnfl_only,opposed,base,200,co_primary,10000,0,0,0,0.0269,0.0269,,,at most 5.5%,0.00161791,Both endpoints required,Simulated: hypothetical treatment effect.
+rnfl_only,opposed,base,200,joint,10000,0,0,0,0.6774,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+rnfl_only,opposed,base,200,joint_closed,10000,0,0.0468,0.5262,0.6774,0.0468,,,at most 5.5%,0.0021121,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+rnfl_only,opposed,base,200,unadjusted,10000,0,0.0492,0.5823,0.6046,0.0492,,,wrong on purpose,0.00216285,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+rnfl_only,opposed,base,200,joint_names_both,10000,0,0.6774,0.6774,0.6774,0.6774,,,wrong on purpose,0.00467471,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+rnfl_only,opposed,base,400,hochberg,10000,0,0.0432,0.7978,0.8066,0.0432,,,at most 5.5%,0.00203307,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+rnfl_only,opposed,base,400,holm,10000,0,0.0418,0.7964,0.8052,0.0418,,,at most 5.5%,0.00200132,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+rnfl_only,opposed,base,400,co_primary,10000,0,0,0,0.0344,0.0344,,,at most 5.5%,0.00182254,Both endpoints required,Simulated: hypothetical treatment effect.
+rnfl_only,opposed,base,400,joint,10000,0,0,0,0.9416,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+rnfl_only,opposed,base,400,joint_closed,10000,0,0.0503,0.8518,0.9416,0.0503,,,at most 5.5%,0.00218563,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+rnfl_only,opposed,base,400,unadjusted,10000,0,0.0508,0.8655,0.8819,0.0508,,,wrong on purpose,0.00219589,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+rnfl_only,opposed,base,400,joint_names_both,10000,0,0.9416,0.9416,0.9416,0.9416,,,wrong on purpose,0.00234498,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+rnfl_only_large,unrelated,base,200,hochberg,10000,0,0.0502,1,1,0.0502,,,at most 5.5%,0.00218357,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+rnfl_only_large,unrelated,base,200,holm,10000,0,0.0502,1,1,0.0502,,,at most 5.5%,0.00218357,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+rnfl_only_large,unrelated,base,200,co_primary,10000,0,0,0,0.0502,0.0502,,,at most 5.5%,0.00218357,Both endpoints required,Simulated: hypothetical treatment effect.
+rnfl_only_large,unrelated,base,200,joint,10000,0,0,0,1,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+rnfl_only_large,unrelated,base,200,joint_closed,10000,0,0.0502,1,1,0.0502,,,at most 5.5%,0.00218357,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+rnfl_only_large,unrelated,base,200,unadjusted,10000,0,0.0502,1,1,0.0502,,,wrong on purpose,0.00218357,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+rnfl_only_large,unrelated,base,200,joint_names_both,10000,0,1,1,1,1,,,wrong on purpose,0,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+rnfl_only_large,unrelated,base,400,hochberg,10000,0,0.0541,1,1,0.0541,,,at most 5.5%,0.00226215,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+rnfl_only_large,unrelated,base,400,holm,10000,0,0.0541,1,1,0.0541,,,at most 5.5%,0.00226215,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+rnfl_only_large,unrelated,base,400,co_primary,10000,0,0,0,0.0541,0.0541,,,at most 5.5%,0.00226215,Both endpoints required,Simulated: hypothetical treatment effect.
+rnfl_only_large,unrelated,base,400,joint,10000,0,0,0,1,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+rnfl_only_large,unrelated,base,400,joint_closed,10000,0,0.0541,1,1,0.0541,,,at most 5.5%,0.00226215,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+rnfl_only_large,unrelated,base,400,unadjusted,10000,0,0.0541,1,1,0.0541,,,wrong on purpose,0.00226215,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+rnfl_only_large,unrelated,base,400,joint_names_both,10000,0,1,1,1,1,,,wrong on purpose,0,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+rnfl_only_large,literature,base,200,hochberg,10000,0,0.0466,1,1,0.0466,,,at most 5.5%,0.00210781,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+rnfl_only_large,literature,base,200,holm,10000,0,0.0466,1,1,0.0466,,,at most 5.5%,0.00210781,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+rnfl_only_large,literature,base,200,co_primary,10000,0,0,0,0.0466,0.0466,,,at most 5.5%,0.00210781,Both endpoints required,Simulated: hypothetical treatment effect.
+rnfl_only_large,literature,base,200,joint,10000,0,0,0,1,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+rnfl_only_large,literature,base,200,joint_closed,10000,0,0.0466,1,1,0.0466,,,at most 5.5%,0.00210781,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+rnfl_only_large,literature,base,200,unadjusted,10000,0,0.0466,1,1,0.0466,,,wrong on purpose,0.00210781,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+rnfl_only_large,literature,base,200,joint_names_both,10000,0,1,1,1,1,,,wrong on purpose,0,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+rnfl_only_large,literature,base,400,hochberg,10000,0,0.0509,1,1,0.0509,,,at most 5.5%,0.00219794,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+rnfl_only_large,literature,base,400,holm,10000,0,0.0509,1,1,0.0509,,,at most 5.5%,0.00219794,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+rnfl_only_large,literature,base,400,co_primary,10000,0,0,0,0.0509,0.0509,,,at most 5.5%,0.00219794,Both endpoints required,Simulated: hypothetical treatment effect.
+rnfl_only_large,literature,base,400,joint,10000,0,0,0,1,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+rnfl_only_large,literature,base,400,joint_closed,10000,0,0.0509,1,1,0.0509,,,at most 5.5%,0.00219794,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+rnfl_only_large,literature,base,400,unadjusted,10000,0,0.0509,1,1,0.0509,,,wrong on purpose,0.00219794,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+rnfl_only_large,literature,base,400,joint_names_both,10000,0,1,1,1,1,,,wrong on purpose,0,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+rnfl_only_large,high,base,200,hochberg,10000,0,0.053,1,1,0.053,,,at most 5.5%,0.00224033,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+rnfl_only_large,high,base,200,holm,10000,0,0.053,1,1,0.053,,,at most 5.5%,0.00224033,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+rnfl_only_large,high,base,200,co_primary,10000,0,0,0,0.053,0.053,,,at most 5.5%,0.00224033,Both endpoints required,Simulated: hypothetical treatment effect.
+rnfl_only_large,high,base,200,joint,10000,0,0,0,1,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+rnfl_only_large,high,base,200,joint_closed,10000,0,0.053,1,1,0.053,,,at most 5.5%,0.00224033,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+rnfl_only_large,high,base,200,unadjusted,10000,0,0.053,1,1,0.053,,,wrong on purpose,0.00224033,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+rnfl_only_large,high,base,200,joint_names_both,10000,0,1,1,1,1,,,wrong on purpose,0,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+rnfl_only_large,high,base,400,hochberg,10000,0,0.0512,1,1,0.0512,,,at most 5.5%,0.00220405,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+rnfl_only_large,high,base,400,holm,10000,0,0.0512,1,1,0.0512,,,at most 5.5%,0.00220405,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+rnfl_only_large,high,base,400,co_primary,10000,0,0,0,0.0512,0.0512,,,at most 5.5%,0.00220405,Both endpoints required,Simulated: hypothetical treatment effect.
+rnfl_only_large,high,base,400,joint,10000,0,0,0,1,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+rnfl_only_large,high,base,400,joint_closed,10000,0,0.0512,1,1,0.0512,,,at most 5.5%,0.00220405,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+rnfl_only_large,high,base,400,unadjusted,10000,0,0.0512,1,1,0.0512,,,wrong on purpose,0.00220405,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+rnfl_only_large,high,base,400,joint_names_both,10000,0,1,1,1,1,,,wrong on purpose,0,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+rnfl_only_large,opposed,base,200,hochberg,10000,0,0.0488,1,1,0.0488,,,at most 5.5%,0.0021545,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+rnfl_only_large,opposed,base,200,holm,10000,0,0.0488,1,1,0.0488,,,at most 5.5%,0.0021545,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+rnfl_only_large,opposed,base,200,co_primary,10000,0,0,0,0.0488,0.0488,,,at most 5.5%,0.0021545,Both endpoints required,Simulated: hypothetical treatment effect.
+rnfl_only_large,opposed,base,200,joint,10000,0,0,0,1,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+rnfl_only_large,opposed,base,200,joint_closed,10000,0,0.0488,1,1,0.0488,,,at most 5.5%,0.0021545,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+rnfl_only_large,opposed,base,200,unadjusted,10000,0,0.0488,1,1,0.0488,,,wrong on purpose,0.0021545,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+rnfl_only_large,opposed,base,200,joint_names_both,10000,0,1,1,1,1,,,wrong on purpose,0,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+rnfl_only_large,opposed,base,400,hochberg,10000,0,0.0501,1,1,0.0501,,,at most 5.5%,0.00218151,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+rnfl_only_large,opposed,base,400,holm,10000,0,0.0501,1,1,0.0501,,,at most 5.5%,0.00218151,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+rnfl_only_large,opposed,base,400,co_primary,10000,0,0,0,0.0501,0.0501,,,at most 5.5%,0.00218151,Both endpoints required,Simulated: hypothetical treatment effect.
+rnfl_only_large,opposed,base,400,joint,10000,0,0,0,1,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+rnfl_only_large,opposed,base,400,joint_closed,10000,0,0.0501,1,1,0.0501,,,at most 5.5%,0.00218151,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+rnfl_only_large,opposed,base,400,unadjusted,10000,0,0.0501,1,1,0.0501,,,wrong on purpose,0.00218151,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+rnfl_only_large,opposed,base,400,joint_names_both,10000,0,1,1,1,1,,,wrong on purpose,0,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+both,unrelated,base,200,hochberg,10000,0,0.3307,0.5196,0.6327,0,,,at most 5.5%,0,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+both,unrelated,base,200,holm,10000,0,0.3199,0.5088,0.6219,0,,,at most 5.5%,0,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+both,unrelated,base,200,co_primary,10000,0,0,0,0.2176,0,,,at most 5.5%,0,Both endpoints required,Simulated: hypothetical treatment effect.
+both,unrelated,base,200,joint,10000,0,0,0,0.6844,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+both,unrelated,base,200,joint_closed,10000,0,0.35,0.5327,0.6844,0,,,at most 5.5%,0,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+both,unrelated,base,200,unadjusted,10000,0,0.371,0.5867,0.7401,0,,,wrong on purpose,0,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+both,unrelated,base,200,joint_names_both,10000,0,0.6844,0.6844,0.6844,0,,,wrong on purpose,0,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+both,unrelated,base,400,hochberg,10000,0,0.6033,0.8339,0.9044,0,,,at most 5.5%,0,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+both,unrelated,base,400,holm,10000,0,0.5967,0.8273,0.8978,0,,,at most 5.5%,0,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+both,unrelated,base,400,co_primary,10000,0,0,0,0.5328,0,,,at most 5.5%,0,Both endpoints required,Simulated: hypothetical treatment effect.
+both,unrelated,base,400,joint,10000,0,0,0,0.9377,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+both,unrelated,base,400,joint_closed,10000,0,0.6151,0.848,0.9377,0,,,at most 5.5%,0,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+both,unrelated,base,400,unadjusted,10000,0,0.6204,0.8631,0.9507,0,,,wrong on purpose,0,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+both,unrelated,base,400,joint_names_both,10000,0,0.9377,0.9377,0.9377,0,,,wrong on purpose,0,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+both,literature,base,200,hochberg,10000,0,0.3234,0.5023,0.5911,0,,,at most 5.5%,0,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+both,literature,base,200,holm,10000,0,0.312,0.4909,0.5797,0,,,at most 5.5%,0,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+both,literature,base,200,co_primary,10000,0,0,0,0.2346,0,,,at most 5.5%,0,Both endpoints required,Simulated: hypothetical treatment effect.
+both,literature,base,200,joint,10000,0,0,0,0.5875,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+both,literature,base,200,joint_closed,10000,0,0.3259,0.4929,0.5875,0,,,at most 5.5%,0,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+both,literature,base,200,unadjusted,10000,0,0.3612,0.578,0.7046,0,,,wrong on purpose,0,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+both,literature,base,200,joint_names_both,10000,0,0.5875,0.5875,0.5875,0,,,wrong on purpose,0,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+both,literature,base,400,hochberg,10000,0,0.6053,0.8297,0.8819,0,,,at most 5.5%,0,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+both,literature,base,400,holm,10000,0,0.597,0.8214,0.8736,0,,,at most 5.5%,0,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+both,literature,base,400,co_primary,10000,0,0,0,0.5531,0,,,at most 5.5%,0,Both endpoints required,Simulated: hypothetical treatment effect.
+both,literature,base,400,joint,10000,0,0,0,0.8855,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+both,literature,base,400,joint_closed,10000,0,0.6088,0.8287,0.8855,0,,,at most 5.5%,0,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+both,literature,base,400,unadjusted,10000,0,0.6207,0.8622,0.9298,0,,,wrong on purpose,0,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+both,literature,base,400,joint_names_both,10000,0,0.8855,0.8855,0.8855,0,,,wrong on purpose,0,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+both,high,base,200,hochberg,10000,0,0.3473,0.5025,0.5185,0,,,at most 5.5%,0,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+both,high,base,200,holm,10000,0,0.3312,0.4864,0.5024,0,,,at most 5.5%,0,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+both,high,base,200,co_primary,10000,0,0,0,0.3313,0,,,at most 5.5%,0,Both endpoints required,Simulated: hypothetical treatment effect.
+both,high,base,200,joint,10000,0,0,0,0.4797,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+both,high,base,200,joint_closed,10000,0,0.3084,0.4563,0.4797,0,,,at most 5.5%,0,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+both,high,base,200,unadjusted,10000,0,0.365,0.5813,0.615,0,,,wrong on purpose,0,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+both,high,base,200,joint_names_both,10000,0,0.4797,0.4797,0.4797,0,,,wrong on purpose,0,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+both,high,base,400,hochberg,10000,0,0.6143,0.8109,0.8178,0,,,at most 5.5%,0,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+both,high,base,400,holm,10000,0,0.6065,0.8031,0.81,0,,,at most 5.5%,0,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+both,high,base,400,co_primary,10000,0,0,0,0.6074,0,,,at most 5.5%,0,Both endpoints required,Simulated: hypothetical treatment effect.
+both,high,base,400,joint,10000,0,0,0,0.786,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+both,high,base,400,joint_closed,10000,0,0.5908,0.7763,0.786,0,,,at most 5.5%,0,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+both,high,base,400,unadjusted,10000,0,0.6223,0.8634,0.8783,0,,,wrong on purpose,0,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+both,high,base,400,joint_names_both,10000,0,0.786,0.786,0.786,0,,,wrong on purpose,0,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+both,opposed,base,200,hochberg,10000,0,0.3054,0.516,0.706,0,,,at most 5.5%,0,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+both,opposed,base,200,holm,10000,0,0.2908,0.5014,0.6914,0,,,at most 5.5%,0,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+both,opposed,base,200,co_primary,10000,0,0,0,0.1154,0,,,at most 5.5%,0,Both endpoints required,Simulated: hypothetical treatment effect.
+both,opposed,base,200,joint,10000,0,0,0,0.9793,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+both,opposed,base,200,joint_closed,10000,0,0.3579,0.5841,0.9793,0,,,at most 5.5%,0,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+both,opposed,base,200,unadjusted,10000,0,0.3586,0.5853,0.8285,0,,,wrong on purpose,0,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+both,opposed,base,200,joint_names_both,10000,0,0.9793,0.9793,0.9793,0,,,wrong on purpose,0,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+both,opposed,base,400,hochberg,10000,0,0.614,0.8563,0.9766,0,,,at most 5.5%,0,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+both,opposed,base,400,holm,10000,0,0.6085,0.8508,0.9711,0,,,at most 5.5%,0,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+both,opposed,base,400,co_primary,10000,0,0,0,0.4937,0,,,at most 5.5%,0,Both endpoints required,Simulated: hypothetical treatment effect.
+both,opposed,base,400,joint,10000,0,0,0,0.9999,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+both,opposed,base,400,joint_closed,10000,0,0.621,0.8653,0.9999,0,,,at most 5.5%,0,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+both,opposed,base,400,unadjusted,10000,0,0.621,0.8653,0.9926,0,,,wrong on purpose,0,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+both,opposed,base,400,joint_names_both,10000,0,0.9999,0.9999,0.9999,0,,,wrong on purpose,0,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+unequal,unrelated,base,200,hochberg,10000,0,0.2796,0.1416,0.3568,0,,,at most 5.5%,0,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+unequal,unrelated,base,200,holm,10000,0,0.2745,0.1365,0.3517,0,,,at most 5.5%,0,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+unequal,unrelated,base,200,co_primary,10000,0,0,0,0.0644,0,,,at most 5.5%,0,Both endpoints required,Simulated: hypothetical treatment effect.
+unequal,unrelated,base,200,joint,10000,0,0,0,0.388,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+unequal,unrelated,base,200,joint_closed,10000,0,0.2841,0.1536,0.388,0,,,at most 5.5%,0,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+unequal,unrelated,base,200,unadjusted,10000,0,0.3603,0.1815,0.4774,0,,,wrong on purpose,0,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+unequal,unrelated,base,200,joint_names_both,10000,0,0.388,0.388,0.388,0,,,wrong on purpose,0,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+unequal,unrelated,base,400,hochberg,10000,0,0.5437,0.2787,0.6262,0,,,at most 5.5%,0,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+unequal,unrelated,base,400,holm,10000,0,0.5331,0.2681,0.6156,0,,,at most 5.5%,0,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+unequal,unrelated,base,400,co_primary,10000,0,0,0,0.1962,0,,,at most 5.5%,0,Both endpoints required,Simulated: hypothetical treatment effect.
+unequal,unrelated,base,400,joint,10000,0,0,0,0.6719,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+unequal,unrelated,base,400,joint_closed,10000,0,0.5571,0.2947,0.6719,0,,,at most 5.5%,0,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+unequal,unrelated,base,400,unadjusted,10000,0,0.6158,0.3114,0.731,0,,,wrong on purpose,0,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+unequal,unrelated,base,400,joint_names_both,10000,0,0.6719,0.6719,0.6719,0,,,wrong on purpose,0,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+unequal,literature,base,200,hochberg,10000,0,0.2791,0.1478,0.3373,0,,,at most 5.5%,0,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+unequal,literature,base,200,holm,10000,0,0.2707,0.1394,0.3289,0,,,at most 5.5%,0,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+unequal,literature,base,200,co_primary,10000,0,0,0,0.0896,0,,,at most 5.5%,0,Both endpoints required,Simulated: hypothetical treatment effect.
+unequal,literature,base,200,joint,10000,0,0,0,0.326,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+unequal,literature,base,200,joint_closed,10000,0,0.2642,0.1484,0.326,0,,,at most 5.5%,0,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+unequal,literature,base,200,unadjusted,10000,0,0.3572,0.185,0.4526,0,,,wrong on purpose,0,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+unequal,literature,base,200,joint_names_both,10000,0,0.326,0.326,0.326,0,,,wrong on purpose,0,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+unequal,literature,base,400,hochberg,10000,0,0.5443,0.2779,0.6004,0,,,at most 5.5%,0,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+unequal,literature,base,400,holm,10000,0,0.5333,0.2669,0.5894,0,,,at most 5.5%,0,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+unequal,literature,base,400,co_primary,10000,0,0,0,0.2218,0,,,at most 5.5%,0,Both endpoints required,Simulated: hypothetical treatment effect.
+unequal,literature,base,400,joint,10000,0,0,0,0.5911,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+unequal,literature,base,400,joint_closed,10000,0,0.5297,0.2812,0.5911,0,,,at most 5.5%,0,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+unequal,literature,base,400,unadjusted,10000,0,0.6216,0.3101,0.7099,0,,,wrong on purpose,0,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+unequal,literature,base,400,joint_names_both,10000,0,0.5911,0.5911,0.5911,0,,,wrong on purpose,0,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+unequal,high,base,200,hochberg,10000,0,0.2798,0.1597,0.2923,0,,,at most 5.5%,0,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+unequal,high,base,200,holm,10000,0,0.2707,0.1506,0.2832,0,,,at most 5.5%,0,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+unequal,high,base,200,co_primary,10000,0,0,0,0.1472,0,,,at most 5.5%,0,Both endpoints required,Simulated: hypothetical treatment effect.
+unequal,high,base,200,joint,10000,0,0,0,0.283,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+unequal,high,base,200,joint_closed,10000,0,0.2508,0.1355,0.283,0,,,at most 5.5%,0,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+unequal,high,base,200,unadjusted,10000,0,0.3596,0.1778,0.3902,0,,,wrong on purpose,0,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+unequal,high,base,200,joint_names_both,10000,0,0.283,0.283,0.283,0,,,wrong on purpose,0,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+unequal,high,base,400,hochberg,10000,0,0.5252,0.2967,0.5342,0,,,at most 5.5%,0,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+unequal,high,base,400,holm,10000,0,0.5164,0.2879,0.5254,0,,,at most 5.5%,0,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+unequal,high,base,400,co_primary,10000,0,0,0,0.2877,0,,,at most 5.5%,0,Both endpoints required,Simulated: hypothetical treatment effect.
+unequal,high,base,400,joint,10000,0,0,0,0.5167,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+unequal,high,base,400,joint_closed,10000,0,0.4899,0.2698,0.5167,0,,,at most 5.5%,0,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+unequal,high,base,400,unadjusted,10000,0,0.6211,0.3085,0.6419,0,,,wrong on purpose,0,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+unequal,high,base,400,joint_names_both,10000,0,0.5167,0.5167,0.5167,0,,,wrong on purpose,0,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+unequal,opposed,base,200,hochberg,10000,0,0.2729,0.1253,0.3829,0,,,at most 5.5%,0,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+unequal,opposed,base,200,holm,10000,0,0.2706,0.123,0.3806,0,,,at most 5.5%,0,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+unequal,opposed,base,200,co_primary,10000,0,0,0,0.0153,0,,,at most 5.5%,0,Both endpoints required,Simulated: hypothetical treatment effect.
+unequal,opposed,base,200,joint,10000,0,0,0,0.7606,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+unequal,opposed,base,200,joint_closed,10000,0,0.3517,0.1787,0.7606,0,,,at most 5.5%,0,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+unequal,opposed,base,200,unadjusted,10000,0,0.3644,0.1843,0.5334,0,,,wrong on purpose,0,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+unequal,opposed,base,200,joint_names_both,10000,0,0.7606,0.7606,0.7606,0,,,wrong on purpose,0,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+unequal,opposed,base,400,hochberg,10000,0,0.5422,0.2722,0.7027,0,,,at most 5.5%,0,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+unequal,opposed,base,400,holm,10000,0,0.5284,0.2584,0.6889,0,,,at most 5.5%,0,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+unequal,opposed,base,400,co_primary,10000,0,0,0,0.1117,0,,,at most 5.5%,0,Both endpoints required,Simulated: hypothetical treatment effect.
+unequal,opposed,base,400,joint,10000,0,0,0,0.9714,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+unequal,opposed,base,400,joint_closed,10000,0,0.613,0.3224,0.9714,0,,,at most 5.5%,0,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+unequal,opposed,base,400,unadjusted,10000,0,0.6145,0.3231,0.8259,0,,,wrong on purpose,0,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+unequal,opposed,base,400,joint_names_both,10000,0,0.9714,0.9714,0.9714,0,,,wrong on purpose,0,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+neither,literature,rnfl_more,200,hochberg,10000,0,0.0246,0.0287,0.0498,0.0498,,,at most 5.5%,0.00217532,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+neither,literature,rnfl_more,200,holm,10000,0,0.0236,0.0277,0.0488,0.0488,,,at most 5.5%,0.0021545,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+neither,literature,rnfl_more,200,co_primary,10000,0,0,0,0.0035,0.0035,,,at most 5.5%,0.000590572,Both endpoints required,Simulated: hypothetical treatment effect.
+neither,literature,rnfl_more,200,joint,10000,0,0,0,0.0504,0.0504,,,at most 5.5%,0.00218769,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+neither,literature,rnfl_more,200,joint_closed,10000,0,0.0216,0.0252,0.0504,0.0438,,,at most 5.5%,0.0020465,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+neither,literature,rnfl_more,200,unadjusted,10000,0,0.0483,0.0518,0.0966,0.0966,,,wrong on purpose,0.00295412,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+neither,literature,rnfl_more,200,joint_names_both,10000,0,0.0504,0.0504,0.0504,0.0504,,,wrong on purpose,0.00218769,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+neither,literature,rnfl_more,400,hochberg,10000,0,0.0258,0.0261,0.0484,0.0484,,,at most 5.5%,0.0021461,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+neither,literature,rnfl_more,400,holm,10000,0,0.0253,0.0256,0.0479,0.0479,,,at most 5.5%,0.00213555,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+neither,literature,rnfl_more,400,co_primary,10000,0,0,0,0.0035,0.0035,,,at most 5.5%,0.000590572,Both endpoints required,Simulated: hypothetical treatment effect.
+neither,literature,rnfl_more,400,joint,10000,0,0,0,0.0501,0.0501,,,at most 5.5%,0.00218151,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+neither,literature,rnfl_more,400,joint_closed,10000,0,0.0228,0.026,0.0501,0.0453,,,at most 5.5%,0.00207961,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+neither,literature,rnfl_more,400,unadjusted,10000,0,0.052,0.0518,0.1003,0.1003,,,wrong on purpose,0.003004,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+neither,literature,rnfl_more,400,joint_names_both,10000,0,0.0501,0.0501,0.0501,0.0501,,,wrong on purpose,0.00218151,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+neither,literature,latent_20,200,hochberg,10000,0,0.0259,0.0284,0.0507,0.0507,,,at most 5.5%,0.00219384,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+neither,literature,latent_20,200,holm,10000,0,0.0252,0.0277,0.05,0.05,,,at most 5.5%,0.00217945,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+neither,literature,latent_20,200,co_primary,10000,0,0,0,0.0036,0.0036,,,at most 5.5%,0.000598919,Both endpoints required,Simulated: hypothetical treatment effect.
+neither,literature,latent_20,200,joint,10000,0,0,0,0.052,0.052,,,at most 5.5%,0.00222027,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+neither,literature,latent_20,200,joint_closed,10000,0,0.0231,0.0276,0.052,0.0471,,,at most 5.5%,0.00211853,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+neither,literature,latent_20,200,unadjusted,10000,0,0.0452,0.0574,0.099,0.099,,,wrong on purpose,0.00298662,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+neither,literature,latent_20,200,joint_names_both,10000,0,0.052,0.052,0.052,0.052,,,wrong on purpose,0.00222027,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+neither,literature,latent_20,400,hochberg,10000,0,0.0231,0.0234,0.044,0.044,,,at most 5.5%,0.00205095,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+neither,literature,latent_20,400,holm,10000,0,0.0224,0.0227,0.0433,0.0433,,,at most 5.5%,0.00203532,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+neither,literature,latent_20,400,co_primary,10000,0,0,0,0.0025,0.0025,,,at most 5.5%,0.000499375,Both endpoints required,Simulated: hypothetical treatment effect.
+neither,literature,latent_20,400,joint,10000,0,0,0,0.0453,0.0453,,,at most 5.5%,0.00207961,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+neither,literature,latent_20,400,joint_closed,10000,0,0.0209,0.0223,0.0453,0.0407,,,at most 5.5%,0.00197594,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+neither,literature,latent_20,400,unadjusted,10000,0,0.0485,0.0472,0.0932,0.0932,,,wrong on purpose,0.00290713,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+neither,literature,latent_20,400,joint_names_both,10000,0,0.0453,0.0453,0.0453,0.0453,,,wrong on purpose,0.00207961,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+md_only,literature,rnfl_more,200,hochberg,10000,0,0.2745,0.0353,0.2909,0.0353,,,at most 5.5%,0.00184537,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+md_only,literature,rnfl_more,200,holm,10000,0,0.2723,0.0331,0.2887,0.0331,,,at most 5.5%,0.00178898,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+md_only,literature,rnfl_more,200,co_primary,10000,0,0,0,0.0189,0.0189,,,at most 5.5%,0.00136172,Both endpoints required,Simulated: hypothetical treatment effect.
+md_only,literature,rnfl_more,200,joint,10000,0,0,0,0.2779,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+md_only,literature,rnfl_more,200,joint_closed,10000,0,0.241,0.04,0.2779,0.04,,,at most 5.5%,0.00195959,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+md_only,literature,rnfl_more,200,unadjusted,10000,0,0.3657,0.0508,0.3976,0.0508,,,wrong on purpose,0.00219589,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+md_only,literature,rnfl_more,200,joint_names_both,10000,0,0.2779,0.2779,0.2779,0.2779,,,wrong on purpose,0.00447964,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+md_only,literature,rnfl_more,400,hochberg,10000,0,0.5126,0.0388,0.5231,0.0388,,,at most 5.5%,0.00193118,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+md_only,literature,rnfl_more,400,holm,10000,0,0.5101,0.0363,0.5206,0.0363,,,at most 5.5%,0.00187036,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+md_only,literature,rnfl_more,400,co_primary,10000,0,0,0,0.0283,0.0283,,,at most 5.5%,0.00165829,Both endpoints required,Simulated: hypothetical treatment effect.
+md_only,literature,rnfl_more,400,joint,10000,0,0,0,0.5004,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+md_only,literature,rnfl_more,400,joint_closed,10000,0,0.471,0.0422,0.5004,0.0422,,,at most 5.5%,0.00201045,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+md_only,literature,rnfl_more,400,unadjusted,10000,0,0.6199,0.0467,0.6383,0.0467,,,wrong on purpose,0.00210996,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+md_only,literature,rnfl_more,400,joint_names_both,10000,0,0.5004,0.5004,0.5004,0.5004,,,wrong on purpose,0.005,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+md_only,literature,latent_20,200,hochberg,10000,0,0.1911,0.0355,0.2104,0.0355,,,at most 5.5%,0.0018504,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+md_only,literature,latent_20,200,holm,10000,0,0.1885,0.0329,0.2078,0.0329,,,at most 5.5%,0.00178375,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+md_only,literature,latent_20,200,co_primary,10000,0,0,0,0.0162,0.0162,,,at most 5.5%,0.00126244,Both endpoints required,Simulated: hypothetical treatment effect.
+md_only,literature,latent_20,200,joint,10000,0,0,0,0.222,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+md_only,literature,latent_20,200,joint_closed,10000,0,0.1852,0.0404,0.222,0.0404,,,at most 5.5%,0.00196896,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+md_only,literature,latent_20,200,unadjusted,10000,0,0.2715,0.0525,0.3078,0.0525,,,wrong on purpose,0.00223033,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+md_only,literature,latent_20,200,joint_names_both,10000,0,0.222,0.222,0.222,0.222,,,wrong on purpose,0.00415591,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+md_only,literature,latent_20,400,hochberg,10000,0,0.3498,0.0365,0.3656,0.0365,,,at most 5.5%,0.00187531,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+md_only,literature,latent_20,400,holm,10000,0,0.3479,0.0346,0.3637,0.0346,,,at most 5.5%,0.00182764,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+md_only,literature,latent_20,400,co_primary,10000,0,0,0,0.0207,0.0207,,,at most 5.5%,0.00142378,Both endpoints required,Simulated: hypothetical treatment effect.
+md_only,literature,latent_20,400,joint,10000,0,0,0,0.38,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+md_only,literature,latent_20,400,joint_closed,10000,0,0.3425,0.043,0.38,0.043,,,at most 5.5%,0.00202857,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+md_only,literature,latent_20,400,unadjusted,10000,0,0.4524,0.0524,0.4841,0.0524,,,wrong on purpose,0.00222832,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+md_only,literature,latent_20,400,joint_names_both,10000,0,0.38,0.38,0.38,0.38,,,wrong on purpose,0.00485386,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+md_only_large,literature,rnfl_more,200,hochberg,10000,0,0.9991,0.0522,0.9991,0.0522,,,at most 5.5%,0.0022243,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+md_only_large,literature,rnfl_more,200,holm,10000,0,0.9991,0.0522,0.9991,0.0522,,,at most 5.5%,0.0022243,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+md_only_large,literature,rnfl_more,200,co_primary,10000,0,0,0,0.0522,0.0522,,,at most 5.5%,0.0022243,Both endpoints required,Simulated: hypothetical treatment effect.
+md_only_large,literature,rnfl_more,200,joint,10000,0,0,0,0.9982,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+md_only_large,literature,rnfl_more,200,joint_closed,10000,0,0.9981,0.0522,0.9982,0.0522,,,at most 5.5%,0.0022243,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+md_only_large,literature,rnfl_more,200,unadjusted,10000,0,0.9996,0.0522,0.9996,0.0522,,,wrong on purpose,0.0022243,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+md_only_large,literature,rnfl_more,200,joint_names_both,10000,0,0.9982,0.9982,0.9982,0.9982,,,wrong on purpose,0.000423882,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+md_only_large,literature,rnfl_more,400,hochberg,10000,0,1,0.0492,1,0.0492,,,at most 5.5%,0.00216285,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+md_only_large,literature,rnfl_more,400,holm,10000,0,1,0.0492,1,0.0492,,,at most 5.5%,0.00216285,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+md_only_large,literature,rnfl_more,400,co_primary,10000,0,0,0,0.0492,0.0492,,,at most 5.5%,0.00216285,Both endpoints required,Simulated: hypothetical treatment effect.
+md_only_large,literature,rnfl_more,400,joint,10000,0,0,0,1,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+md_only_large,literature,rnfl_more,400,joint_closed,10000,0,1,0.0492,1,0.0492,,,at most 5.5%,0.00216285,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+md_only_large,literature,rnfl_more,400,unadjusted,10000,0,1,0.0492,1,0.0492,,,wrong on purpose,0.00216285,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+md_only_large,literature,rnfl_more,400,joint_names_both,10000,0,1,1,1,1,,,wrong on purpose,0,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+md_only_large,literature,latent_20,200,hochberg,10000,0,0.997,0.0547,0.997,0.0547,,,at most 5.5%,0.00227394,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+md_only_large,literature,latent_20,200,holm,10000,0,0.9968,0.0545,0.9968,0.0545,,,at most 5.5%,0.00227002,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+md_only_large,literature,latent_20,200,co_primary,10000,0,0,0,0.0547,0.0547,,,at most 5.5%,0.00227394,Both endpoints required,Simulated: hypothetical treatment effect.
+md_only_large,literature,latent_20,200,joint,10000,0,0,0,0.9963,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+md_only_large,literature,latent_20,200,joint_closed,10000,0,0.9961,0.0549,0.9963,0.0549,,,at most 5.5%,0.00227785,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+md_only_large,literature,latent_20,200,unadjusted,10000,0,0.9987,0.0549,0.9989,0.0549,,,wrong on purpose,0.00227785,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+md_only_large,literature,latent_20,200,joint_names_both,10000,0,0.9963,0.9963,0.9963,0.9963,,,wrong on purpose,0.00060715,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+md_only_large,literature,latent_20,400,hochberg,10000,0,1,0.0609,1,0.0609,40000,0.062525,FLAGGED: above 5.5% twice,0.00239147,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+md_only_large,literature,latent_20,400,holm,10000,0,1,0.0609,1,0.0609,40000,0.062525,FLAGGED: above 5.5% twice,0.00239147,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+md_only_large,literature,latent_20,400,co_primary,10000,0,0,0,0.0609,0.0609,40000,0.062525,FLAGGED: above 5.5% twice,0.00239147,Both endpoints required,Simulated: hypothetical treatment effect.
+md_only_large,literature,latent_20,400,joint,10000,0,0,0,1,0,40000,0,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+md_only_large,literature,latent_20,400,joint_closed,10000,0,1,0.0609,1,0.0609,40000,0.062525,FLAGGED: above 5.5% twice,0.00239147,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+md_only_large,literature,latent_20,400,unadjusted,10000,0,1,0.0609,1,0.0609,40000,0.062525,wrong on purpose,0.00239147,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+md_only_large,literature,latent_20,400,joint_names_both,10000,0,1,1,1,1,40000,1,wrong on purpose,0,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+rnfl_only,literature,rnfl_more,200,hochberg,10000,0,0.0378,0.2909,0.3081,0.0378,,,at most 5.5%,0.00190712,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+rnfl_only,literature,rnfl_more,200,holm,10000,0,0.0347,0.2878,0.305,0.0347,,,at most 5.5%,0.00183019,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+rnfl_only,literature,rnfl_more,200,co_primary,10000,0,0,0,0.0206,0.0206,,,at most 5.5%,0.00142041,Both endpoints required,Simulated: hypothetical treatment effect.
+rnfl_only,literature,rnfl_more,200,joint,10000,0,0,0,0.3156,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+rnfl_only,literature,rnfl_more,200,joint_closed,10000,0,0.0401,0.2822,0.3156,0.0401,,,at most 5.5%,0.00196194,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+rnfl_only,literature,rnfl_more,200,unadjusted,10000,0,0.0518,0.3921,0.4233,0.0518,,,wrong on purpose,0.00221623,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+rnfl_only,literature,rnfl_more,200,joint_names_both,10000,0,0.3156,0.3156,0.3156,0.3156,,,wrong on purpose,0.00464754,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+rnfl_only,literature,rnfl_more,400,hochberg,10000,0,0.0405,0.543,0.5531,0.0405,,,at most 5.5%,0.00197129,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+rnfl_only,literature,rnfl_more,400,holm,10000,0,0.0376,0.5401,0.5502,0.0376,,,at most 5.5%,0.00190227,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+rnfl_only,literature,rnfl_more,400,co_primary,10000,0,0,0,0.0304,0.0304,,,at most 5.5%,0.00171685,Both endpoints required,Simulated: hypothetical treatment effect.
+rnfl_only,literature,rnfl_more,400,joint,10000,0,0,0,0.5616,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+rnfl_only,literature,rnfl_more,400,joint_closed,10000,0,0.0435,0.5326,0.5616,0.0435,,,at most 5.5%,0.0020398,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+rnfl_only,literature,rnfl_more,400,unadjusted,10000,0,0.0484,0.6486,0.6666,0.0484,,,wrong on purpose,0.0021461,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+rnfl_only,literature,rnfl_more,400,joint_names_both,10000,0,0.5616,0.5616,0.5616,0.5616,,,wrong on purpose,0.00496191,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+rnfl_only,literature,latent_20,200,hochberg,10000,0,0.0335,0.3578,0.3701,0.0335,,,at most 5.5%,0.00179938,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+rnfl_only,literature,latent_20,200,holm,10000,0,0.0308,0.3551,0.3674,0.0308,,,at most 5.5%,0.00172775,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+rnfl_only,literature,latent_20,200,co_primary,10000,0,0,0,0.0212,0.0212,,,at most 5.5%,0.00144051,Both endpoints required,Simulated: hypothetical treatment effect.
+rnfl_only,literature,latent_20,200,joint,10000,0,0,0,0.3755,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+rnfl_only,literature,latent_20,200,joint_closed,10000,0,0.0391,0.3428,0.3755,0.0391,,,at most 5.5%,0.00193833,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+rnfl_only,literature,latent_20,200,unadjusted,10000,0,0.0471,0.4652,0.4911,0.0471,,,wrong on purpose,0.00211853,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+rnfl_only,literature,latent_20,200,joint_names_both,10000,0,0.3755,0.3755,0.3755,0.3755,,,wrong on purpose,0.00484252,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+rnfl_only,literature,latent_20,400,hochberg,10000,0,0.043,0.6643,0.6701,0.043,,,at most 5.5%,0.00202857,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+rnfl_only,literature,latent_20,400,holm,10000,0,0.0403,0.6616,0.6674,0.0403,,,at most 5.5%,0.00196662,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+rnfl_only,literature,latent_20,400,co_primary,10000,0,0,0,0.0372,0.0372,,,at most 5.5%,0.00189252,Both endpoints required,Simulated: hypothetical treatment effect.
+rnfl_only,literature,latent_20,400,joint,10000,0,0,0,0.6751,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+rnfl_only,literature,latent_20,400,joint_closed,10000,0,0.0477,0.6551,0.6751,0.0477,,,at most 5.5%,0.00213131,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+rnfl_only,literature,latent_20,400,unadjusted,10000,0,0.0497,0.7594,0.7719,0.0497,,,wrong on purpose,0.00217324,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+rnfl_only,literature,latent_20,400,joint_names_both,10000,0,0.6751,0.6751,0.6751,0.6751,,,wrong on purpose,0.00468337,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+rnfl_only_large,literature,rnfl_more,200,hochberg,10000,0,0.0516,0.9994,0.9995,0.0516,,,at most 5.5%,0.00221218,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+rnfl_only_large,literature,rnfl_more,200,holm,10000,0,0.0516,0.9994,0.9995,0.0516,,,at most 5.5%,0.00221218,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+rnfl_only_large,literature,rnfl_more,200,co_primary,10000,0,0,0,0.0515,0.0515,,,at most 5.5%,0.00221015,Both endpoints required,Simulated: hypothetical treatment effect.
+rnfl_only_large,literature,rnfl_more,200,joint,10000,0,0,0,0.9987,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+rnfl_only_large,literature,rnfl_more,200,joint_closed,10000,0,0.0515,0.9987,0.9987,0.0515,,,at most 5.5%,0.00221015,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+rnfl_only_large,literature,rnfl_more,200,unadjusted,10000,0,0.0516,0.9998,0.9999,0.0516,,,wrong on purpose,0.00221218,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+rnfl_only_large,literature,rnfl_more,200,joint_names_both,10000,0,0.9987,0.9987,0.9987,0.9987,,,wrong on purpose,0.000360321,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+rnfl_only_large,literature,rnfl_more,400,hochberg,10000,0,0.0537,1,1,0.0537,,,at most 5.5%,0.00225425,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+rnfl_only_large,literature,rnfl_more,400,holm,10000,0,0.0537,1,1,0.0537,,,at most 5.5%,0.00225425,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+rnfl_only_large,literature,rnfl_more,400,co_primary,10000,0,0,0,0.0537,0.0537,,,at most 5.5%,0.00225425,Both endpoints required,Simulated: hypothetical treatment effect.
+rnfl_only_large,literature,rnfl_more,400,joint,10000,0,0,0,1,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+rnfl_only_large,literature,rnfl_more,400,joint_closed,10000,0,0.0537,1,1,0.0537,,,at most 5.5%,0.00225425,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+rnfl_only_large,literature,rnfl_more,400,unadjusted,10000,0,0.0537,1,1,0.0537,,,wrong on purpose,0.00225425,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+rnfl_only_large,literature,rnfl_more,400,joint_names_both,10000,0,1,1,1,1,,,wrong on purpose,0,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+rnfl_only_large,literature,latent_20,200,hochberg,10000,0,0.048,1,1,0.048,,,at most 5.5%,0.00213766,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+rnfl_only_large,literature,latent_20,200,holm,10000,0,0.048,1,1,0.048,,,at most 5.5%,0.00213766,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+rnfl_only_large,literature,latent_20,200,co_primary,10000,0,0,0,0.048,0.048,,,at most 5.5%,0.00213766,Both endpoints required,Simulated: hypothetical treatment effect.
+rnfl_only_large,literature,latent_20,200,joint,10000,0,0,0,1,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+rnfl_only_large,literature,latent_20,200,joint_closed,10000,0,0.048,1,1,0.048,,,at most 5.5%,0.00213766,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+rnfl_only_large,literature,latent_20,200,unadjusted,10000,0,0.048,1,1,0.048,,,wrong on purpose,0.00213766,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+rnfl_only_large,literature,latent_20,200,joint_names_both,10000,0,1,1,1,1,,,wrong on purpose,0,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+rnfl_only_large,literature,latent_20,400,hochberg,10000,0,0.0497,1,1,0.0497,,,at most 5.5%,0.00217324,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+rnfl_only_large,literature,latent_20,400,holm,10000,0,0.0497,1,1,0.0497,,,at most 5.5%,0.00217324,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+rnfl_only_large,literature,latent_20,400,co_primary,10000,0,0,0,0.0497,0.0497,,,at most 5.5%,0.00217324,Both endpoints required,Simulated: hypothetical treatment effect.
+rnfl_only_large,literature,latent_20,400,joint,10000,0,0,0,1,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+rnfl_only_large,literature,latent_20,400,joint_closed,10000,0,0.0497,1,1,0.0497,,,at most 5.5%,0.00217324,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+rnfl_only_large,literature,latent_20,400,unadjusted,10000,0,0.0497,1,1,0.0497,,,wrong on purpose,0.00217324,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+rnfl_only_large,literature,latent_20,400,joint_names_both,10000,0,1,1,1,1,,,wrong on purpose,0,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+both,literature,rnfl_more,200,hochberg,10000,0,0.2967,0.3198,0.4594,0,,,at most 5.5%,0,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+both,literature,rnfl_more,200,holm,10000,0,0.287,0.3101,0.4497,0,,,at most 5.5%,0,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+both,literature,rnfl_more,200,co_primary,10000,0,0,0,0.1571,0,,,at most 5.5%,0,Both endpoints required,Simulated: hypothetical treatment effect.
+both,literature,rnfl_more,200,joint,10000,0,0,0,0.4482,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+both,literature,rnfl_more,200,joint_closed,10000,0,0.2816,0.3144,0.4482,0,,,at most 5.5%,0,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+both,literature,rnfl_more,200,unadjusted,10000,0,0.3552,0.3856,0.5837,0,,,wrong on purpose,0,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+both,literature,rnfl_more,200,joint_names_both,10000,0,0.4482,0.4482,0.4482,0,,,wrong on purpose,0,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+both,literature,rnfl_more,400,hochberg,10000,0,0.5735,0.6176,0.7681,0,,,at most 5.5%,0,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+both,literature,rnfl_more,400,holm,10000,0,0.5606,0.6047,0.7552,0,,,at most 5.5%,0,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+both,literature,rnfl_more,400,co_primary,10000,0,0,0,0.423,0,,,at most 5.5%,0,Both endpoints required,Simulated: hypothetical treatment effect.
+both,literature,rnfl_more,400,joint,10000,0,0,0,0.7656,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+both,literature,rnfl_more,400,joint_closed,10000,0,0.5666,0.6153,0.7656,0,,,at most 5.5%,0,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+both,literature,rnfl_more,400,unadjusted,10000,0,0.6115,0.6588,0.8473,0,,,wrong on purpose,0,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+both,literature,rnfl_more,400,joint_names_both,10000,0,0.7656,0.7656,0.7656,0,,,wrong on purpose,0,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+both,literature,latent_20,200,hochberg,10000,0,0.2236,0.395,0.4728,0,,,at most 5.5%,0,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+both,literature,latent_20,200,holm,10000,0,0.2141,0.3855,0.4633,0,,,at most 5.5%,0,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+both,literature,latent_20,200,co_primary,10000,0,0,0,0.1458,0,,,at most 5.5%,0,Both endpoints required,Simulated: hypothetical treatment effect.
+both,literature,latent_20,200,joint,10000,0,0,0,0.474,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+both,literature,latent_20,200,joint_closed,10000,0,0.2276,0.3877,0.474,0,,,at most 5.5%,0,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+both,literature,latent_20,200,unadjusted,10000,0,0.2641,0.4755,0.5938,0,,,wrong on purpose,0,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+both,literature,latent_20,200,joint_names_both,10000,0,0.474,0.474,0.474,0,,,wrong on purpose,0,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+both,literature,latent_20,400,hochberg,10000,0,0.4313,0.6996,0.7638,0,,,at most 5.5%,0,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+both,literature,latent_20,400,holm,10000,0,0.4207,0.689,0.7532,0,,,at most 5.5%,0,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+both,literature,latent_20,400,co_primary,10000,0,0,0,0.3671,0,,,at most 5.5%,0,Both endpoints required,Simulated: hypothetical treatment effect.
+both,literature,latent_20,400,joint,10000,0,0,0,0.7747,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+both,literature,latent_20,400,joint_closed,10000,0,0.4392,0.6995,0.7747,0,,,at most 5.5%,0,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+both,literature,latent_20,400,unadjusted,10000,0,0.4584,0.755,0.8463,0,,,wrong on purpose,0,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+both,literature,latent_20,400,joint_names_both,10000,0,0.7747,0.7747,0.7747,0,,,wrong on purpose,0,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+unequal,literature,rnfl_more,200,hochberg,10000,0,0.2743,0.0997,0.3151,0,,,at most 5.5%,0,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+unequal,literature,rnfl_more,200,holm,10000,0,0.268,0.0934,0.3088,0,,,at most 5.5%,0,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+unequal,literature,rnfl_more,200,co_primary,10000,0,0,0,0.0589,0,,,at most 5.5%,0,Both endpoints required,Simulated: hypothetical treatment effect.
+unequal,literature,rnfl_more,200,joint,10000,0,0,0,0.2915,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+unequal,literature,rnfl_more,200,joint_closed,10000,0,0.2429,0.0995,0.2915,0,,,at most 5.5%,0,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+unequal,literature,rnfl_more,200,unadjusted,10000,0,0.357,0.1279,0.426,0,,,wrong on purpose,0,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+unequal,literature,rnfl_more,200,joint_names_both,10000,0,0.2915,0.2915,0.2915,0,,,wrong on purpose,0,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+unequal,literature,rnfl_more,400,hochberg,10000,0,0.5349,0.1909,0.5756,0,,,at most 5.5%,0,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+unequal,literature,rnfl_more,400,holm,10000,0,0.5257,0.1817,0.5664,0,,,at most 5.5%,0,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+unequal,literature,rnfl_more,400,co_primary,10000,0,0,0,0.1502,0,,,at most 5.5%,0,Both endpoints required,Simulated: hypothetical treatment effect.
+unequal,literature,rnfl_more,400,joint,10000,0,0,0,0.5374,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+unequal,literature,rnfl_more,400,joint_closed,10000,0,0.4883,0.1925,0.5374,0,,,at most 5.5%,0,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+unequal,literature,rnfl_more,400,unadjusted,10000,0,0.617,0.2142,0.681,0,,,wrong on purpose,0,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+unequal,literature,rnfl_more,400,joint_names_both,10000,0,0.5374,0.5374,0.5374,0,,,wrong on purpose,0,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+unequal,literature,latent_20,200,hochberg,10000,0,0.1966,0.1012,0.249,0,,,at most 5.5%,0,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+unequal,literature,latent_20,200,holm,10000,0,0.1903,0.0949,0.2427,0,,,at most 5.5%,0,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+unequal,literature,latent_20,200,co_primary,10000,0,0,0,0.0488,0,,,at most 5.5%,0,Both endpoints required,Simulated: hypothetical treatment effect.
+unequal,literature,latent_20,200,joint,10000,0,0,0,0.2434,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+unequal,literature,latent_20,200,joint_closed,10000,0,0.1863,0.1018,0.2434,0,,,at most 5.5%,0,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+unequal,literature,latent_20,200,unadjusted,10000,0,0.2671,0.1391,0.3574,0,,,wrong on purpose,0,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+unequal,literature,latent_20,200,joint_names_both,10000,0,0.2434,0.2434,0.2434,0,,,wrong on purpose,0,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.
+unequal,literature,latent_20,400,hochberg,10000,0,0.387,0.1967,0.4545,0,,,at most 5.5%,0,"Either endpoint, Hochberg",Simulated: hypothetical treatment effect.
+unequal,literature,latent_20,400,holm,10000,0,0.3778,0.1875,0.4453,0,,,at most 5.5%,0,"Either endpoint, Holm",Simulated: hypothetical treatment effect.
+unequal,literature,latent_20,400,co_primary,10000,0,0,0,0.1292,0,,,at most 5.5%,0,Both endpoints required,Simulated: hypothetical treatment effect.
+unequal,literature,latent_20,400,joint,10000,0,0,0,0.4526,0,,,at most 5.5%,0,"Joint test, no endpoint named",Simulated: hypothetical treatment effect.
+unequal,literature,latent_20,400,joint_closed,10000,0,0.3771,0.2008,0.4526,0,,,at most 5.5%,0,"Joint test first, then each endpoint at 5%",Simulated: hypothetical treatment effect.
+unequal,literature,latent_20,400,unadjusted,10000,0,0.4717,0.2324,0.5749,0,,,wrong on purpose,0,"Each endpoint at 5%, no correction (wrong on purpose)",Simulated: hypothetical treatment effect.
+unequal,literature,latent_20,400,joint_names_both,10000,0,0.4526,0.4526,0.4526,0,,,wrong on purpose,0,Joint test read as proof for both (wrong on purpose),Simulated: hypothetical treatment effect.

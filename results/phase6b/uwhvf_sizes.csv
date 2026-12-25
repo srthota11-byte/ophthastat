@@ -1,0 +1,7 @@
+design,target_power,patients_screened,eyes_screened,patients_eligible,patients_randomised,per_arm,pre_randomisation_exams,trial_exams_planned,trial_exams_completed,total_exams_planned,total_exams_completed,power_mixed,power_two_stage,replicates,label
+none/uwhvf,0.8,5660,11320,5660,5660,2830,11320,50940,48393,62260,59713,0.7945,0.6485,2000,Simulated: hypothetical treatment effect.
+none/uwhvf,0.9,7580,15160,7580,7580,3790,15160,68220,64809,83380,79969,0.907,0.781,2000,Simulated: hypothetical treatment effect.
+risk_weak_25/uwhvf,0.8,10080,20160,2520,2520,1260,20160,22680,21546,42840,41706,0.7865,0.6345,2000,Simulated: hypothetical treatment effect.
+risk_weak_25/uwhvf,0.9,13480,26960,3370,3370,1685,26960,30330,28814,57290,55774,0.9,0.7685,2000,Simulated: hypothetical treatment effect.
+risk_strong_25/uwhvf,0.8,3920,7840,980,980,490,7840,8820,8379,16660,16219,0.7855,0.6275,2000,Simulated: hypothetical treatment effect.
+risk_strong_25/uwhvf,0.9,5240,10480,1310,1310,655,10480,11790,11200,22270,21680,0.8875,0.729,2000,Simulated: hypothetical treatment effect.

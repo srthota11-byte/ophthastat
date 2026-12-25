@@ -1,0 +1,25 @@
+part,design,quantity,setting,found,mcse,within_3_mcse,label
+Phase 6A,"none, mixed",estimate,0.11361,0.113414,0.000607379,True,Simulated: hypothetical treatment effect.
+Phase 6A,"none, mixed",power,0.7555,0.7528,0.00608943,True,Simulated: hypothetical treatment effect.
+Phase 6A,"none, two_stage",estimate,0.113787,0.113164,0.000707595,True,Simulated: hypothetical treatment effect.
+Phase 6A,"none, two_stage",power,0.6237,0.6168,0.00686335,True,Simulated: hypothetical treatment effect.
+Phase 6A,"none/clustered_9_24, mixed",estimate,0.113538,0.113503,0.000516868,True,Simulated: hypothetical treatment effect.
+Phase 6A,"none/clustered_9_24, mixed",power,0.8794,0.879,0.00460885,True,Simulated: hypothetical treatment effect.
+Phase 6A,"none/clustered_9_24, two_stage",estimate,0.113756,0.113113,0.0006349,True,Simulated: hypothetical treatment effect.
+Phase 6A,"none/clustered_9_24, two_stage",power,0.7191,0.716,0.00636663,True,Simulated: hypothetical treatment effect.
+Phase 6A,"none/latent_20, mixed",estimate,0.0810777,0.0812673,0.000591423,True,Simulated: hypothetical treatment effect.
+Phase 6A,"none/latent_20, mixed",power,0.4942,0.4942,0.00707059,True,Simulated: hypothetical treatment effect.
+Phase 6A,"none/latent_20, two_stage",estimate,0.103348,0.103822,0.000790972,True,Simulated: hypothetical treatment effect.
+Phase 6A,"none/latent_20, two_stage",power,0.4626,0.4647,0.00705234,True,Simulated: hypothetical treatment effect.
+Phase 6A,"none/random_20, mixed",estimate,0.113373,0.113572,0.000632535,True,Simulated: hypothetical treatment effect.
+Phase 6A,"none/random_20, mixed",power,0.7133,0.7222,0.00636498,True,Simulated: hypothetical treatment effect.
+Phase 6A,"none/random_20, two_stage",estimate,0.113211,0.113727,0.00082384,True,Simulated: hypothetical treatment effect.
+Phase 6A,"none/random_20, two_stage",power,0.4938,0.4994,0.0070708,True,Simulated: hypothetical treatment effect.
+Phase 6A,"none/persistent, mixed",estimate,0.112854,0.112677,0.00064721,True,Simulated: hypothetical treatment effect.
+Phase 6A,"none/persistent, mixed",power,0.7009,0.6958,0.00649078,True,Simulated: hypothetical treatment effect.
+Phase 6A,"none/persistent, two_stage",estimate,0.112791,0.112243,0.000700761,True,Simulated: hypothetical treatment effect.
+Phase 6A,"none/persistent, two_stage",power,0.6278,0.6246,0.00684209,True,Simulated: hypothetical treatment effect.
+Phase 6A,"none/slowing_50, mixed",estimate,0.188576,0.188862,0.000590941,True,Simulated: hypothetical treatment effect.
+Phase 6A,"none/slowing_50, mixed",power,0.9946,0.9958,0.000977405,True,Simulated: hypothetical treatment effect.
+Phase 6A,"none/slowing_50, two_stage",estimate,0.188637,0.188849,0.000696164,True,Simulated: hypothetical treatment effect.
+Phase 6A,"none/slowing_50, two_stage",power,0.9681,0.9689,0.00247013,True,Simulated: hypothetical treatment effect.

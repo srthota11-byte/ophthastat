@@ -1,0 +1,95 @@
+part,design,quantity,setting,found,mcse,within_3_mcse,label
+selection,"weak score, 10% selected, one eye",mean true slope (dB/year),-0.379183,-0.37804,0.00160292,True,Simulated: hypothetical treatment effect.
+selection,"weak score, 10% selected, one eye",SD of true slopes (dB/year),0.453285,0.452746,0.00115453,True,Simulated: hypothetical treatment effect.
+selection,"weak score, 25% selected, one eye",mean true slope (dB/year),-0.313237,-0.31381,0.000956884,True,Simulated: hypothetical treatment effect.
+selection,"weak score, 25% selected, one eye",SD of true slopes (dB/year),0.454768,0.454462,0.000723899,True,Simulated: hypothetical treatment effect.
+selection,"weak score, 50% selected, one eye",mean true slope (dB/year),-0.248742,-0.249367,0.000655412,True,Simulated: hypothetical treatment effect.
+selection,"weak score, 50% selected, one eye",SD of true slopes (dB/year),0.457247,0.456525,0.000504023,True,Simulated: hypothetical treatment effect.
+selection,"strong score, 10% selected, one eye",mean true slope (dB/year),-0.723251,-0.722514,0.00208691,True,Simulated: hypothetical treatment effect.
+selection,"strong score, 10% selected, one eye",SD of true slopes (dB/year),0.359348,0.359677,0.00094523,True,Simulated: hypothetical treatment effect.
+selection,"strong score, 25% selected, one eye",mean true slope (dB/year),-0.56244,-0.562339,0.00104075,True,Simulated: hypothetical treatment effect.
+selection,"strong score, 25% selected, one eye",SD of true slopes (dB/year),0.370323,0.369758,0.000604758,True,Simulated: hypothetical treatment effect.
+selection,"strong score, 50% selected, one eye",mean true slope (dB/year),-0.405169,-0.405028,0.000608544,True,Simulated: hypothetical treatment effect.
+selection,"strong score, 50% selected, one eye",SD of true slopes (dB/year),0.388053,0.387344,0.000434305,True,Simulated: hypothetical treatment effect.
+negative control,random_10,mean true slope of the enrolled (dB/year),-0.377,-0.375699,0.00119181,True,Simulated: hypothetical treatment effect.
+negative control,random_25,mean true slope of the enrolled (dB/year),-0.377,-0.376109,0.000753991,True,Simulated: hypothetical treatment effect.
+negative control,random_50,mean true slope of the enrolled (dB/year),-0.377,-0.376053,0.000532286,True,Simulated: hypothetical treatment effect.
+negative control,random_75,mean true slope of the enrolled (dB/year),-0.377,-0.376453,0.000434284,True,Simulated: hypothetical treatment effect.
+negative control,random_100,mean true slope of the enrolled (dB/year),-0.377,-0.37662,0.000376604,True,Simulated: hypothetical treatment effect.
+negative control,risk_none_10,mean true slope of the enrolled (dB/year),-0.377,-0.377209,0.00118318,True,Simulated: hypothetical treatment effect.
+negative control,risk_none_25,mean true slope of the enrolled (dB/year),-0.377,-0.376942,0.000751631,True,Simulated: hypothetical treatment effect.
+negative control,risk_none_50,mean true slope of the enrolled (dB/year),-0.377,-0.377115,0.000532011,True,Simulated: hypothetical treatment effect.
+negative control,risk_none_75,mean true slope of the enrolled (dB/year),-0.377,-0.376922,0.00043495,True,Simulated: hypothetical treatment effect.
+negative control,risk_none_100,mean true slope of the enrolled (dB/year),-0.377,-0.376591,0.000376167,True,Simulated: hypothetical treatment effect.
+negative control,severity_10,mean true slope of the enrolled (dB/year),-0.377,-0.377225,0.00118463,True,Simulated: hypothetical treatment effect.
+negative control,severity_25,mean true slope of the enrolled (dB/year),-0.377,-0.376653,0.000750226,True,Simulated: hypothetical treatment effect.
+negative control,severity_50,mean true slope of the enrolled (dB/year),-0.377,-0.376573,0.000531579,True,Simulated: hypothetical treatment effect.
+negative control,severity_75,mean true slope of the enrolled (dB/year),-0.377,-0.376389,0.000433912,True,Simulated: hypothetical treatment effect.
+negative control,severity_100,mean true slope of the enrolled (dB/year),-0.377,-0.376447,0.00037589,True,Simulated: hypothetical treatment effect.
+negative control,low_variability_10/unequal_noise,mean true slope of the enrolled (dB/year),-0.377,-0.378267,0.00119644,True,Simulated: hypothetical treatment effect.
+negative control,low_variability_25/unequal_noise,mean true slope of the enrolled (dB/year),-0.377,-0.378007,0.000754939,True,Simulated: hypothetical treatment effect.
+negative control,low_variability_50/unequal_noise,mean true slope of the enrolled (dB/year),-0.377,-0.376635,0.000531078,True,Simulated: hypothetical treatment effect.
+negative control,low_variability_75/unequal_noise,mean true slope of the enrolled (dB/year),-0.377,-0.376787,0.000434697,True,Simulated: hypothetical treatment effect.
+negative control,low_variability_100/unequal_noise,mean true slope of the enrolled (dB/year),-0.377,-0.376599,0.000376167,True,Simulated: hypothetical treatment effect.
+negative control,low_variability_10,mean true slope of the enrolled (dB/year),-0.377,-0.376236,0.00117994,True,Simulated: hypothetical treatment effect.
+negative control,low_variability_25,mean true slope of the enrolled (dB/year),-0.377,-0.376248,0.000750806,True,Simulated: hypothetical treatment effect.
+negative control,low_variability_50,mean true slope of the enrolled (dB/year),-0.377,-0.376742,0.00053121,True,Simulated: hypothetical treatment effect.
+negative control,low_variability_75,mean true slope of the enrolled (dB/year),-0.377,-0.37628,0.000433443,True,Simulated: hypothetical treatment effect.
+negative control,low_variability_100,mean true slope of the enrolled (dB/year),-0.377,-0.376391,0.000375955,True,Simulated: hypothetical treatment effect.
+negative control,"study eye, no signal","study eye minus fellow eye, true slope",0,-0.000802379,0.000463776,True,Simulated: hypothetical treatment effect.
+randomisation,severity_25/noise_197,"true slope, treated minus control",0,0.00306707,0.00153567,True,Simulated: hypothetical treatment effect.
+randomisation,severity_25/noise_197,"true baseline MD, treated minus control",0,0.00914019,0.00972855,True,Simulated: hypothetical treatment effect.
+screening,severity_25/noise_197,people screened per trial,3200,3202.72,7.9196,True,Simulated: hypothetical treatment effect.
+independence,severity_25/noise_197,covariance of true slopes of neighbouring patients,-0.000179928,-0.000158745,0.000300917,True,Simulated: hypothetical treatment effect.
+separation,severity_25/noise_197,noise shared by last screening and baseline exam (dB^2),0,-0.00548997,0.00871949,True,Simulated: hypothetical treatment effect.
+separation,severity_25/noise_197,mean noise of the trial baseline exam (dB),0,0.00433534,0.00390803,True,Simulated: hypothetical treatment effect.
+randomisation,runin_12_25/noise_197,"true slope, treated minus control",0,-0.00251388,0.00184216,True,Simulated: hypothetical treatment effect.
+randomisation,runin_12_25/noise_197,"true baseline MD, treated minus control",0,-0.00288199,0.0147254,True,Simulated: hypothetical treatment effect.
+screening,runin_12_25/noise_197,people screened per trial,3200,3212.13,7.9196,True,Simulated: hypothetical treatment effect.
+independence,runin_12_25/noise_197,covariance of true slopes of neighbouring patients,-0.000258367,5.49193e-05,0.000446777,True,Simulated: hypothetical treatment effect.
+separation,runin_12_25/noise_197,noise shared by last screening and baseline exam (dB^2),0,0.00197377,0.00975482,True,Simulated: hypothetical treatment effect.
+separation,runin_12_25/noise_197,mean noise of the trial baseline exam (dB),0,-0.00174213,0.00383464,True,Simulated: hypothetical treatment effect.
+randomisation,risk_strong_25,"true slope, treated minus control",0,0.000980082,0.00202065,True,Simulated: hypothetical treatment effect.
+randomisation,risk_strong_25,"true baseline MD, treated minus control",0,-0.0107942,0.0154051,True,Simulated: hypothetical treatment effect.
+screening,risk_strong_25,people screened per trial,3200,3209.51,7.9196,True,Simulated: hypothetical treatment effect.
+independence,risk_strong_25,covariance of true slopes of neighbouring patients,-0.000290251,0.000146888,0.000452745,True,Simulated: hypothetical treatment effect.
+randomisation,runin_12_25/persistent,"true slope, treated minus control",0,0.000176433,0.00213875,True,Simulated: hypothetical treatment effect.
+randomisation,runin_12_25/persistent,"true baseline MD, treated minus control",0,-0.00912865,0.0148612,True,Simulated: hypothetical treatment effect.
+screening,runin_12_25/persistent,people screened per trial,3200,3201.03,7.9196,True,Simulated: hypothetical treatment effect.
+independence,runin_12_25/persistent,covariance of true slopes of neighbouring patients,-0.000337955,-0.00199981,0.000509016,False,Simulated: hypothetical treatment effect.
+separation,runin_12_25/persistent,noise shared by last screening and baseline exam (dB^2),0.423777,0.547923,0.0024407,,Simulated: hypothetical treatment effect.
+effect,none,extra MD kept at 24 months (dB),0.225972,0.229769,0.00505077,True,Simulated: hypothetical treatment effect.
+course,none,MD change of controls at 24 months (dB),-0.753241,-0.758069,0.00360216,True,Simulated: hypothetical treatment effect.
+effect,risk_strong_25,extra MD kept at 24 months (dB),0.482423,0.480077,0.00527037,True,Simulated: hypothetical treatment effect.
+course,risk_strong_25,MD change of controls at 24 months (dB),-1.60808,-1.61306,0.00400863,True,Simulated: hypothetical treatment effect.
+effect,risk_strong_25/constant,extra MD kept at 24 months (dB),0.2262,0.212024,0.00550885,True,Simulated: hypothetical treatment effect.
+course,risk_strong_25/constant,MD change of controls at 24 months (dB),-1.60808,-1.60206,0.00406891,True,Simulated: hypothetical treatment effect.
+effect,risk_strong_25/responders_slow,extra MD kept at 24 months (dB),0.148137,0.159049,0.00567802,True,Simulated: hypothetical treatment effect.
+course,risk_strong_25/responders_slow,MD change of controls at 24 months (dB),-1.60808,-1.61711,0.00370634,True,Simulated: hypothetical treatment effect.
+effect,none/delayed_12,extra MD kept at 24 months (dB),0.112986,0.120535,0.00472797,True,Simulated: hypothetical treatment effect.
+course,none/delayed_12,MD change of controls at 24 months (dB),-0.753241,-0.759034,0.00341396,True,Simulated: hypothetical treatment effect.
+effect,none/accelerating,extra MD kept at 24 months (dB),0.225972,0.226355,0.00459696,True,Simulated: hypothetical treatment effect.
+course,none/accelerating,MD change of controls at 24 months (dB),-0.753241,-0.754285,0.00341186,True,Simulated: hypothetical treatment effect.
+effect,none/decelerating,extra MD kept at 24 months (dB),0.225972,0.231864,0.00440248,True,Simulated: hypothetical treatment effect.
+course,none/decelerating,MD change of controls at 24 months (dB),-0.753241,-0.757808,0.00355774,True,Simulated: hypothetical treatment effect.
+effect,none/episodic,extra MD kept at 24 months (dB),0.225972,0.22043,0.00453682,True,Simulated: hypothetical treatment effect.
+course,none/episodic,MD change of controls at 24 months (dB),-0.753241,-0.747866,0.00343489,True,Simulated: hypothetical treatment effect.
+effect,none/delayed_6/accelerating,extra MD kept at 24 months (dB),0.211849,0.210547,0.00434081,True,Simulated: hypothetical treatment effect.
+course,none/delayed_6/accelerating,MD change of controls at 24 months (dB),-0.753241,-0.75326,0.00324057,True,Simulated: hypothetical treatment effect.
+dropout,random_10,unselected controls who left,0.1,0.09915,0.000813133,True,Simulated: hypothetical treatment effect.
+dropout,none,unselected controls who left,0,0,0,True,Simulated: hypothetical treatment effect.
+dropout,random_20,unselected controls who left,0.2,0.199292,0.00116338,True,Simulated: hypothetical treatment effect.
+dropout,observed_20,unselected controls who left,0.2,0.202933,0.00115648,True,Simulated: hypothetical treatment effect.
+dropout,latent_20,unselected controls who left,0.2,0.199408,0.00121165,True,Simulated: hypothetical treatment effect.
+dropout,random_10_30,unselected controls who left,0.1,0.0996,0.00085413,True,Simulated: hypothetical treatment effect.
+dropout,latent_10_30,unselected controls who left,0.1,0.0995583,0.000862383,True,Simulated: hypothetical treatment effect.
+closed-form power,none/none,400 per arm,0.779906,0.787,0.0041431,True,Simulated: hypothetical treatment effect.
+closed-form power,random_25/none,400 per arm,0.778516,0.7769,0.00415246,True,Simulated: hypothetical treatment effect.
+closed-form power,risk_weak_25/none,300 per arm,0.889622,0.9003,0.00313361,False,Simulated: hypothetical treatment effect.
+closed-form power,risk_strong_25/none,150 per arm,0.903428,0.9054,0.00295374,True,Simulated: hypothetical treatment effect.
+closed-form power,runin_24_25/none,200 per arm,0.939188,0.9374,0.00238986,True,Simulated: hypothetical treatment effect.
+closed-form power,none/none/clustered_9_24,400 per arm,0.900938,0.9029,0.00298745,True,Simulated: hypothetical treatment effect.
+closed-form power,none/uwhvf/none,2000 per arm,0.683231,0.6804,0.00465217,True,Simulated: hypothetical treatment effect.
+closed-form power,risk_strong_25/uwhvf/none,800 per arm,0.960627,0.9613,0.0019448,True,Simulated: hypothetical treatment effect.
+closed-form power,risk_strong_25/constant/none,400 per arm,0.647669,0.6383,0.00477696,True,Simulated: hypothetical treatment effect.
+closed-form power,none/responders/none,400 per arm,0.745356,0.7453,0.00435661,True,Simulated: hypothetical treatment effect.

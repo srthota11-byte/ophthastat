@@ -96,6 +96,10 @@ Updated in Phase 6A, 23 December 2026: five papers used by the trial simulator w
 | Bates D, Mächler M, Bolker B, Walker S. Fitting Linear Mixed-Effects Models Using lme4. *J Stat Softw*. 2015;67(1). [10.18637/jss.v067.i01](https://doi.org/10.18637/jss.v067.i01) C | Record |
 | Carpenter B, Gelman A, Hoffman MD, et al. Stan: A Probabilistic Programming Language. *J Stat Softw*. 2017;76(1). [10.18637/jss.v076.i01](https://doi.org/10.18637/jss.v076.i01) | Abstract |
 | Bürkner PC. brms: An R Package for Bayesian Multilevel Models Using Stan. *J Stat Softw*. 2017;80(1). [10.18637/jss.v080.i01](https://doi.org/10.18637/jss.v080.i01) C | Record |
+| Hochberg Y. A sharper Bonferroni procedure for multiple tests of significance. *Biometrika*. 1988;75(4):800-802. [10.1093/biomet/75.4.800](https://doi.org/10.1093/biomet/75.4.800) C | Record |
+| Simes RJ. An improved Bonferroni procedure for multiple tests of significance. *Biometrika*. 1986;73(3):751-754. [10.1093/biomet/73.3.751](https://doi.org/10.1093/biomet/73.3.751) C | Record |
+| Sarkar SK, Chang CK. The Simes method for multiple hypothesis testing with positively dependent test statistics. *J Am Stat Assoc*. 1997;92(440):1601-1608. [10.1080/01621459.1997.10473682](https://doi.org/10.1080/01621459.1997.10473682) C | Record |
+| Wu MC, Bailey KR. Estimation and comparison of changes in the presence of informative right censoring: conditional linear model. *Biometrics*. 1989;45(3):939-955. [10.2307/2531694](https://doi.org/10.2307/2531694). Correction: 1990;46:889, [10.2307/2532126](https://doi.org/10.2307/2532126), not opened | Abstract |
 
 ## Datasets
 

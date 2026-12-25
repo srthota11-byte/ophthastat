@@ -1,0 +1,49 @@
+{
+ "status": "complete",
+ "label": "Simulated: hypothetical treatment effect.",
+ "scenario_version": "1.0",
+ "sap_version": "1.0",
+ "seed": 20270615,
+ "git_commit": "234447e1fce127a34f6564ac583bc83d31e321a0",
+ "uncommitted_code": false,
+ "scenario_settings_sha256": "7fd1e36039617a4621b923c744f7799a559b61559f10f659a9b9cf924c57d479",
+ "seconds": {
+  "validation": 60,
+  "type_i": 969,
+  "reuse": 127,
+  "estimation": 964,
+  "power": 2477,
+  "multiplicity": 157,
+  "planning": 337,
+  "figures": 4
+ },
+ "software": {
+  "Python": "3.13.18",
+  "system": "Linux",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "scipy": "1.18.1",
+  "matplotlib": "3.11.2"
+ },
+ "patient_level_data_read": "none",
+ "fits": {
+  "type_i_error": {
+   "replicates": 3140000,
+   "failed": 0,
+   "singular": 391
+  },
+  "estimation": {
+   "replicates": 3760000,
+   "failed": 0,
+   "singular": 1881
+  },
+  "power": {
+   "replicates": 6020000,
+   "failed": 0,
+   "singular": 3359
+  }
+ },
+ "workers": 4,
+ "processors": 4,
+ "peak_memory_mb_per_process": 2913
+}

@@ -28,6 +28,9 @@ TABLES = (
     "uncertainty_sources",
     "burden_map",
     "uwhvf_sizes",
+    "rechecks",
+    "flagged_direction",
+    "size_rechecks",
     "scenarios",
 )
 QUICK = ("phase6b", "--scale", "0.005", "--workers")

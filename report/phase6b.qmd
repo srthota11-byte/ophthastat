@@ -1,0 +1,269 @@
+---
+title: "Enrichment in simulated glaucoma trials"
+subtitle: "OphthaStat Phase 6B. Simulated: hypothetical treatment effect. No result here shows that a treatment works."
+format:
+  gfm:
+    output-file: PHASE_6B_RESULTS.md
+  html:
+    output-file: PHASE_6B_RESULTS.html
+    embed-resources: true
+    toc: true
+execute:
+  echo: false
+  warning: false
+---
+
+```{r}
+library(knitr)
+options(knitr.kable.NA = "")
+read <- function(name) read.csv(file.path("..", "results", "phase6b", paste0(name, ".csv")), check.names = FALSE)
+f <- function(x, d = 2) ifelse(is.na(x), "", formatC(as.numeric(x), format = "f", digits = d))
+n <- function(x) ifelse(is.na(x), "", trimws(format(round(as.numeric(x)), big.mark = ",", scientific = FALSE)))
+pct <- function(x, d = 1) ifelse(is.na(x), "", paste0(f(100 * as.numeric(x), d), "%"))
+yes <- function(x) toupper(as.character(x)) == "TRUE"
+show <- function(d, ...) asis_output(paste0("\n\n", paste(kable(d, row.names = FALSE, format = "pipe", ...), collapse = "\n"), "\n\n*Simulated: hypothetical treatment effect.*\n\n"))
+set <- yaml::read_yaml("../config/enrichment_scenarios.yaml")
+errors <- read("type_i_error"); est <- read("estimation"); size <- read("sample_size"); checks <- read("sample_size_checks")
+eff <- read("efficiency"); valid <- read("validation"); signal <- read("signal_accuracy"); old <- read("agreement_with_phase6a")
+reuse <- read("baseline_reuse"); two <- read("endpoint_multiplicity"); exact <- read("endpoint_exact"); again <- read("rechecks"); direction <- read("flagged_direction"); sizes2 <- read("size_rechecks")
+sched <- read("schedules"); unc <- read("uncertainty"); src <- read("uncertainty_sources"); uwhvf <- read("uwhvf_sizes"); designs <- read("scenarios")
+manifest <- jsonlite::read_json("../results/phase6b/manifest.json")
+method <- c(mixed = "Mixed model", two_stage = "Two-stage slopes", leaving_adjusted = "Adjusted for leaving time (exploratory)")
+part_of <- function(d, i) vapply(strsplit(d, "/"), function(x) if (length(x) >= i) x[i] else "", "")
+word <- function(design) {
+  first <- part_of(design, 1)
+  if (first == "none") return("No enrichment")
+  share <- sub(".*_", "", first); stem <- sub("_[0-9]+$", "", first)
+  name <- if (startsWith(stem, "risk_")) paste0("Risk score, ", gsub("_", " ", sub("risk_", "", stem))) else set$strategies[[stem]]$name
+  paste0(name, ", ", share, "%")
+}
+words <- function(d) vapply(d, word, "", USE.NAMES = FALSE)
+label_of <- function(kind, key) vapply(key, function(k) set[[kind]][[k]]$name, "", USE.NAMES = FALSE)
+pick <- function(d, s, m = "mixed", target = 0.8) d[d$design == s & d$method == m & d$target_power == target, ][1, ]
+need <- function(s, m = "mixed", target = 0.8) { d <- pick(size, s, m, target); if (is.na(d$per_arm)) "not bracketed" else paste0(n(d$per_arm), " (", n(d$per_arm_low), " to ", n(d$per_arm_high), ")") }
+ratio <- function(s, column = "randomised_ratio", ...) f(pick(eff, s, ...)[[column]], 2)
+flag <- function(x) ifelse(yes(x), "flagged", "")
+burden_table <- function(d) show(data.frame(Design = words(d$design), Screened = n(d$patients_screened), Randomised = n(d$patients_randomised), `Per arm` = paste0(n(d$per_arm), " (", n(d$per_arm_low), " to ", n(d$per_arm_high), ")"), `Exams before` = n(d$pre_randomisation_exams), `Trial exams, planned` = n(d$trial_exams_planned), `Trial exams, completed` = n(d$trial_exams_completed), `Total completed` = n(d$total_exams_completed), Months = paste0(d$screening_months, " + ", d$trial_months), `Type I error` = flag(d$type_i_flag), check.names = FALSE), align = "lrrrrrrrrl")
+```
+
+> **Simulated: hypothetical treatment effect.** Every patient is made of random numbers. Counts are planning approximations under stated assumptions. A larger effect among selected patients is a property of the selection, not of a drug.
+
+The [specification](PHASE_6B_SPECIFICATION.md) was committed before the run. The base case is Phase 6A's: mean decline 0.377 dB/year, noise SD 0.94 dB, 9 even exams in 24 months, 10% dropout at random, 30% slowing in proportion to each patient's own decline. "Risk score, weak" has the accuracy found in Phase 5. The protected test did not show that accuracy to be useful, so "no signal" is an equally valid reading.
+
+## Checks before any result
+
+`r sum(yes(valid$within_3_mcse))` of `r sum(!is.na(valid$within_3_mcse))` checks are within 3 Monte Carlo standard errors (MCSE). `r sum(yes(old$within_3_mcse))` of `r nrow(old)` comparisons with Phase 6A agree.
+
+```{r}
+d <- valid[!is.na(valid$within_3_mcse), ]
+t <- aggregate(cbind(Checks = 1, Within = as.numeric(yes(d$within_3_mcse))) ~ part, d, sum)
+show(data.frame(Part = t$part, Checks = t$Checks, `Within 3 MCSE` = t$Within, check.names = FALSE), align = "lrr")
+```
+
+**The checks that missed.** Each was repeated once with new random numbers, after the first result was seen.
+
+```{r}
+show(data.frame(Check = again$quantity, Design = again$design, Expected = f(again$setting, 4), First = f(again$first_result, 4), Repeat = f(again$found, 4), `MCSE of repeat` = f(again$mcse, 4), check.names = FALSE), align = "llrrrr")
+```
+
+**Accuracy of the risk scores.** Observed R² is against noisy later slopes, as in Phase 5. `r pct(signal$reliability[1])` of the variance of those slopes is true variation.
+
+```{r}
+show(data.frame(Score = gsub("_", " ", signal$signal), Basis = signal$basis, `Observed R², target` = f(signal$target_observed_r2, 3), `Observed R², simulated` = f(signal$simulated_observed_r2, 3), `True R²` = f(signal$simulated_latent_r2, 3), `AUROC, fast` = f(signal$simulated_auroc_fast, 2), check.names = FALSE), align = "llrrrr")
+```
+
+**Selection that knows nothing finds nobody faster.**
+
+```{r}
+d <- valid[valid$part == "negative control", ]
+show(data.frame(Control = d$design, `Everyone` = f(d$setting, 4), Enrolled = f(d$found, 4), MCSE = f(d$mcse, 4), check.names = FALSE), align = "lrrr")
+```
+
+## Type I error
+
+`r n(errors$replicates[1])` trials without an effect for each design. Accepted: 4.5% to 5.5%.
+
+![](../results/phase6b/figures/type_i_error.png)
+
+```{r}
+show(as.data.frame.matrix(table(method[errors$method], errors$verdict)) |> (\(x) cbind(Method = rownames(x), x))(), align = "lrrrr")
+d <- errors[startsWith(errors$verdict, "FLAGGED"), ]
+if (nrow(d)) show(data.frame(Design = d$design, Method = method[d$method], First = pct(d$type_i_error, 2), Recheck = pct(d$recheck_error, 2), check.names = FALSE), align = "llrr")
+```
+
+Flagged rows stay in all tables. Their power is not a valid advantage.
+
+**Which way the flagged method errs** (post hoc). The drug does nothing. True fast progressors leave treatment more often. A false effect below zero makes the drug look harmful.
+
+```{r}
+d <- direction
+show(data.frame(Design = d$design, Method = method[d$method], `False effect, dB/year` = paste0(f(d$false_effect, 4), " ± ", f(1.96 * d$false_effect_mcse, 4)), `Claims benefit` = pct(d$claims_benefit), `Claims harm` = pct(d$claims_harm), check.names = FALSE), align = "llrrr")
+```
+
+## How selection changes the patients
+
+![](../results/phase6b/figures/selection.png)
+
+```{r}
+keep <- c("none", "random_25", "severity_25", "risk_none_25", "risk_pessimistic_25", "risk_weak_50", "risk_weak_25", "risk_weak_10", "risk_moderate_25", "risk_strong_25", "risk_oracle_25", "runin_12_25", "runin_24_25")
+d <- designs[match(keep, designs$design), ]
+show(data.frame(Design = words(d$design), `Mean true rate, enrolled` = f(d$enrolled_rate, 3), `Effect in the enrolled` = f(d$enrolled, 3), `Effect in everyone screened` = f(d$screened, 3), `SD of true rates` = f(d$enrolled_slope_sd, 3), check.names = FALSE), align = "lrrrr")
+```
+
+## Sample size and total burden
+
+Mixed model, 80% power, 30% proportional slowing. Months are screening plus trial, per patient. Brackets are simulation error only.
+
+```{r}
+base <- size[size$method == "mixed" & size$target_power == 0.8 & !grepl("/", size$design) & !is.na(size$per_arm), ]
+burden_table(base)
+```
+
+![](../results/phase6b/figures/examinations.png)
+
+![](../results/phase6b/figures/trade_off.png)
+
+**90% power**
+
+```{r}
+burden_table(size[size$method == "mixed" & size$target_power == 0.9 & !grepl("/", size$design) & !is.na(size$per_arm) & size$fraction %in% c(0.25, 0.5, 1), ])
+```
+
+**Two-stage slopes, 80% power**
+
+```{r}
+burden_table(size[size$method == "two_stage" & size$target_power == 0.8 & !grepl("/", size$design) & !is.na(size$per_arm) & size$fraction %in% c(0.25, 0.5, 1), ])
+```
+
+**Independent check.** At each mixed-model size for 80% power, `r n(checks$replicates[1])` new trials gave `r pct(min(checks$power))` to `r pct(max(checks$power))` power. `r sum(yes(checks$within_3_mcse))` of `r nrow(checks)` are within 3 MCSE of 80%.
+
+```{r}
+d <- checks[!yes(checks$within_3_mcse), ]
+if (nrow(d)) show(data.frame(Design = d$design, `Per arm` = d$per_arm, `Power, first check` = pct(d$power), `Power, repeat (post hoc)` = pct(sizes2$power[match(d$design, sizes2$design)]), check.names = FALSE), align = "lrrr")
+d <- size[is.na(size$per_arm), ]
+if (nrow(d)) show(data.frame(Design = d$design, Method = method[d$method], Target = pct(d$target_power, 0), `Power seen` = d$simulated_power, check.names = FALSE), align = "llrr", caption = "Sizes that could not be bracketed")
+```
+
+### Undominated designs
+
+No other design of this list needs no more patients, screened people, examinations and months, and less of one. Only designs that could be run today are compared. The list is not a ranking.
+
+```{r}
+d <- eff[eff$method == "mixed" & eff$target_power == 0.8 & !grepl("/", eff$design) & yes(eff$undominated_available), ]
+d <- d[order(-d$patients_randomised), ]
+show(data.frame(Design = words(d$design), Randomised = n(d$patients_randomised), Screened = n(d$patients_screened), `Total exams` = n(d$total_exams_completed), Months = d$months_per_patient, check.names = FALSE), align = "lrrrr")
+```
+
+### How accurate must a score be?
+
+![](../results/phase6b/figures/accuracy_needed.png)
+
+## The form of the effect decides
+
+![](../results/phase6b/figures/effect_forms.png)
+
+```{r}
+d <- eff[eff$method == "mixed" & eff$target_power == 0.8 & grepl("^risk_(weak|strong)_25", eff$design) & eff$population == "literature" & eff$schedule == "even_9_24", ]
+show(data.frame(Effect = label_of("effects", d$effect), Design = words(d$design), `Per arm` = n(d$per_arm), `Randomised, ratio` = paste0(f(d$randomised_ratio), " (", f(d$randomised_ratio_low), " to ", f(d$randomised_ratio_high), ")"), `Screened, ratio` = f(d$patients_screened_ratio), `Total exams, ratio` = f(d$total_exams_completed_ratio), check.names = FALSE), align = "llrrrr")
+```
+
+Ratios compare with the same drug and no enrichment.
+
+## Other populations
+
+```{r}
+d <- eff[eff$method == "mixed" & eff$target_power == 0.8 & eff$population != "literature" & eff$schedule == "even_9_24", ]
+show(data.frame(Population = label_of("populations", d$population), Design = words(d$design), `Per arm` = n(d$per_arm), `Randomised, ratio` = f(d$randomised_ratio), `Screened, ratio` = f(d$patients_screened_ratio), `Total exams, ratio` = f(d$total_exams_completed_ratio), `Type I error` = flag(d$type_i_flag), check.names = FALSE), align = "llrrrrl")
+```
+
+**UWHVF-informed trials** (closed-form sizes, then simulated). Observational population under unrecorded care: not a plan for a glaucoma trial.
+
+```{r}
+d <- uwhvf[uwhvf$target_power == 0.8, ]
+show(data.frame(Design = words(d$design), `Per arm` = n(d$per_arm), Screened = n(d$patients_screened), `Total exams` = n(d$total_exams_completed), `Power, mixed` = pct(d$power_mixed), `Power, two-stage` = pct(d$power_two_stage), check.names = FALSE), align = "lrrrrr")
+```
+
+## Screening values used again
+
+![](../results/phase6b/figures/regression_to_the_mean.png)
+
+```{r}
+names_r <- c(separate_baseline = "Separate baseline", screening_exam_as_baseline = "WRONG: screening exam as baseline", run_in_exams_in_the_slope = "WRONG: run-in exams in the slope", single_arm_run_in_against_trial_rate = "WRONG: no control group", single_arm_screening_to_baseline_change = "WRONG: no control group")
+d <- reuse
+show(data.frame(Design = d$design, Effect = d$effect, Analysis = names_r[d$analysis], `Control rate, true` = f(d$true_control_rate, 3), `Estimated` = f(d$control_rate, 3), `Error (%)` = f(d$control_rate_bias_percent, 0), `Effect bias` = f(d$bias, 4), `Trials with p < 0.05` = pct(d$rejected_share), check.names = FALSE), align = "lllrrrrr")
+```
+
+## Dropout
+
+![](../results/phase6b/figures/dropout.png)
+
+```{r}
+order <- c("none", "random_10", "random_20", "observed_20", "latent_20", "random_10_30", "latent_10_30")
+d <- est[est$population == "literature" & est$effect == "slowing_30" & est$schedule == "even_9_24" & est$course == "linear" & grepl("^(none|risk_weak_25|risk_strong_25|runin_12_25)(/|$)", est$design), ]
+d$stem <- part_of(d$design, 1)
+d <- d[order(match(d$stem, c("none", "risk_weak_25", "runin_12_25", "risk_strong_25")), match(d$missing, order)), ]
+e <- errors[match(paste(d$design, d$method), paste(errors$design, errors$method)), ]
+show(data.frame(Design = words(d$stem), Dropout = label_of("missing", d$missing), Method = method[d$method], `Left, control / treated` = paste(pct(d$left_control, 0), "/", pct(d$left_treated, 0)), `Bias (%)` = f(d$bias_percent, 1), `Type I error` = pct(e$type_i_error), Power = pct(d$power), Coverage = pct(d$coverage), `Effective per arm` = n(d$effective_per_arm), `Exams completed` = pct(d$completed_share), check.names = FALSE), align = "lllrrrrrrr")
+```
+
+`r n(est$per_arm[1])` per arm. Effective size is measured against the same design without dropout; it says nothing about bias.
+
+## Two endpoints when one responds
+
+![](../results/phase6b/figures/endpoints.png)
+
+```{r}
+d <- two[two$per_arm == 400 & two$missing == "base" & !two$truth %in% c("both", "unequal"), ]
+wide <- reshape(d[, c("truth", "correlation", "procedure", "false_claim_rate")], idvar = c("truth", "correlation"), timevar = "procedure", direction = "wide")
+g <- function(p) pct(wide[[paste0("false_claim_rate.", p)]])
+show(data.frame(Truth = gsub("_", " ", wide$truth), Correlation = wide$correlation, Hochberg = g("hochberg"), Holm = g("holm"), `Joint, then each` = g("joint_closed"), `Both required` = g("co_primary"), `Joint alone` = g("joint"), `WRONG: no correction` = g("unadjusted"), `WRONG: joint as both` = g("joint_names_both"), check.names = FALSE), align = "llrrrrrrr")
+bad <- two[!two$verdict %in% c("at most 5.5%", "wrong on purpose"), ]
+if (nrow(bad)) show(data.frame(Truth = gsub("_", " ", bad$truth), Correlation = bad$correlation, Dropout = gsub("_", " ", bad$missing), `Per arm` = bad$per_arm, Procedure = bad$procedure_name, First = pct(bad$false_claim_rate, 2), Recheck = pct(bad$recheck_rate, 2), Verdict = bad$verdict, check.names = FALSE), align = "lllrlrrl")
+```
+
+Highest rate over all `r nrow(unique(two[, c("truth", "correlation", "missing", "per_arm")]))` settings: Hochberg `r pct(max(two$false_claim_rate[two$procedure == "hochberg"]), 2)`, Holm `r pct(max(two$false_claim_rate[two$procedure == "holm"]), 2)`, joint test then each `r pct(max(two$false_claim_rate[two$procedure == "joint_closed"]), 2)`, each from `r n(two$replicates[1])` trials.
+
+**Large-sample calculation**, `r nrow(exact)` pairs of correlation and effect: highest family-wise error `r pct(max(exact$hochberg_fwer), 2)` for Hochberg and `r pct(max(exact$holm_fwer), 2)` for Holm.
+
+**When both respond**
+
+```{r}
+d <- two[two$per_arm == 400 & two$missing == "base" & two$truth %in% c("both", "unequal") & two$procedure %in% c("hochberg", "holm", "joint_closed", "co_primary"), ]
+show(data.frame(Truth = d$truth, Correlation = d$correlation, Procedure = d$procedure_name, `Claims MD` = pct(d$claims_md), `Claims RNFL` = pct(d$claims_rnfl), `Trial succeeds` = pct(d$succeeds), check.names = FALSE), align = "lllrrr")
+```
+
+## Clustered schedules
+
+![](../results/phase6b/figures/schedules.png)
+
+```{r}
+d <- sched[sched$target_power == 0.8, ]
+cond <- paste(ifelse(d$population == "literature", "", label_of("populations", d$population)), ifelse(d$effect == "slowing_30", "", label_of("effects", d$effect)), ifelse(d$missing == "random_10", "", label_of("missing", d$missing)), ifelse(d$course == "linear", "", label_of("courses", d$course)))
+cond <- trimws(gsub(" +", " ", cond)); cond[cond == ""] <- "Phase 6A assumptions"
+show(data.frame(Condition = cond, Method = method[d$method], Exams = d$exams, Even = n(d$per_arm_even), Clustered = n(d$per_arm_clustered), Ratio = paste0(f(d$ratio), " (", f(d$low), " to ", f(d$high), ")"), Verdict = d$verdict, `Type I error` = flag(d$type_i_flag), check.names = FALSE), align = "llrrrrll")
+b <- est[est$strategy == "No enrichment" & grepl("schedules", est$groups) & est$method == "mixed" & (est$course != "linear" | est$effect %in% c("delayed_6", "delayed_12") | est$missing == "latent_20"), ]
+show(data.frame(Design = b$design, `Bias (%)` = paste0(f(b$bias_percent, 1), " ± ", f(1.96 * abs(b$bias_percent_mcse), 1)), Coverage = pct(b$coverage), check.names = FALSE), align = "lrr")
+```
+
+## Uncertainty by source
+
+![](../results/phase6b/figures/uncertainty.png)
+
+```{r}
+d <- src[src$target_power == 0.8, ]
+show(data.frame(Design = words(d$design), Source = d$source, Low = n(d$low), Middle = n(d$middle), High = n(d$high), check.names = FALSE), align = "llrrr")
+d <- unc[unc$target_power == 0.8 & unc$strategy != "none", ]
+show(data.frame(`Inputs varied` = d$source, Strategy = d$strategy, Share = pct(d$fraction, 0), `Randomised, ratio` = paste0(f(d$per_arm_ratio_median), " (", f(d$per_arm_ratio_low), " to ", f(d$per_arm_ratio_high), ")"), `Total exams, ratio` = paste0(f(d$total_exams_ratio_median), " (", f(d$total_exams_ratio_low), " to ", f(d$total_exams_ratio_high), ")"), `Draws with fewer exams` = pct(d$share_with_fewer_total_exams, 0), check.names = FALSE), align = "llrrrr")
+```
+
+Patients per arm, 80% power. Ranges for the inputs are our choices, so these are not confidence intervals, and the share of draws is not a probability that enrichment works.
+
+## Failed fits and run details
+
+`r n(manifest$fits$type_i_error$replicates + manifest$fits$estimation$replicates + manifest$fits$power$replicates)` analyses in the three main stages, counting each method. `r n(manifest$fits$type_i_error$failed + manifest$fits$estimation$failed + manifest$fits$power$failed)` failed. `r n(manifest$fits$type_i_error$singular + manifest$fits$estimation$singular + manifest$fits$power$singular)` mixed-model fits had a slope variance on the boundary and are kept.
+
+```{r}
+show(data.frame(Stage = names(manifest$seconds), Minutes = f(unlist(manifest$seconds) / 60, 1)), align = "lr")
+```
+
+Code version `r substr(manifest$git_commit, 1, 7)`, seed `r manifest$seed`, `r manifest$workers` processes, up to `r n(manifest$peak_memory_mb_per_process)` MB each. All tables are in `results/phase6b/`, and settings are in `config/enrichment_scenarios.yaml`.

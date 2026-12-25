@@ -1,6 +1,6 @@
 # Phase 6B specification: enrichment and advanced trial simulation
 
-**Version 1.0, 25 December 2026, committed before any production run.** Settings are in [`config/enrichment_scenarios.yaml`](../config/enrichment_scenarios.yaml), which holds the full scenario matrix. The [statistical analysis plan](STATISTICAL_ANALYSIS_PLAN.md) (SAP 1.0, section 13) takes precedence over everything here. This study is prespecified inside the project. It is not externally preregistered.
+**Version 1.1, 25 December 2026. Version 1.0 was committed before any production run (`234447e`); the change log lists what was added after it.** Settings are in [`config/enrichment_scenarios.yaml`](../config/enrichment_scenarios.yaml), which holds the full scenario matrix. The [statistical analysis plan](STATISTICAL_ANALYSIS_PLAN.md) (SAP 1.0, section 13) takes precedence over everything here. This study is prespecified inside the project. It is not externally preregistered.
 
 **Every treatment effect is hypothetical.** Every table and figure says "Simulated: hypothetical treatment effect." A result that enrichment does not help is as acceptable as any other.
 
@@ -212,3 +212,4 @@ Same architecture as Phase 6A. Every trial has its own random stream, fixed by s
 | Version | Date | Change |
 |---|---|---|
 | 1.0 | 2026-12-25 | First version. Written after software trial runs with at most 2.5% of the replicates and other seeds, which checked code and speed. Closed-form sizes and rough simulated ones were visible in them. The scenario matrix was fixed before and has not changed |
+| 1.1 | 2026-12-25 | **Post hoc, written after the results were seen.** Added a stage `rechecks`: the two validation checks that missed (40,000 and 10,000 new trials), the sample sizes whose independent check missed 80% power (10,000 new trials each), and the direction of the false effect of the flagged method (10,000 new trials for each design). The first results stand and stay in their tables. No setting, scenario, method or rule changed |

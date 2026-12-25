@@ -24,7 +24,17 @@ from .phase2 import save_json
 from .phase6a import Runner, _summary, add_rate, peak_memory_mb, round_up, solve_size
 from .pipeline import write_csv
 
-STAGES = ("validation", "type_i", "reuse", "estimation", "power", "multiplicity", "planning", "figures")
+STAGES = (
+    "validation",
+    "type_i",
+    "reuse",
+    "estimation",
+    "power",
+    "multiplicity",
+    "planning",
+    "rechecks",
+    "figures",
+)
 
 
 def results(project: Project):
@@ -387,7 +397,7 @@ def run_estimation(project, settings, runner):
     d["completed_exams"] = d.completed_exams / d.replicates
     write_csv(labelled(settings, runner, d[keep]), results(project) / "estimation.csv")
     lost.to_csv(scratch(project) / "failed_estimation.csv", index=False)
-    old = pd.read_csv(project.root / "results" / "phase6a" / "estimation.csv")
+    old = pd.read_csv(project.production_results / "phase6a" / "estimation.csv")
     write_csv(
         validation.against_phase6a(settings, d, old).assign(label=settings["label"]),
         results(project) / "agreement_with_phase6a.csv",
@@ -547,6 +557,65 @@ def run_planning(project, settings, runner):
     write_csv(planning.burden_map(settings), out / "burden_map.csv")
     write_csv(planning.fixed_formula_sizes(settings, runner), out / "uwhvf_sizes.csv")
     write_csv(planning.scenario_table(settings, runner), out / "scenarios.csv")
+
+
+def run_rechecks(project, settings, runner):
+    """Post hoc. Written after the first validation result was seen; the first result stands."""
+    d = validation.missed_again(settings, runner)
+    first = pd.read_csv(results(project) / "validation.csv").set_index(["design", "quantity"]).found
+    d["first_result"] = [first[k] for k in zip(d.design, d.quantity, strict=True)]
+    write_csv(d.assign(label=settings["label"]), results(project) / "rechecks.csv")
+    d = flagged_direction(project, settings, runner)
+    write_csv(d.assign(label=settings["label"]), results(project) / "flagged_direction.csv")
+    d = sizes_again(project, settings, runner)
+    write_csv(d.assign(label=settings["label"]), results(project) / "size_rechecks.csv")
+
+
+def sizes_again(project, settings, runner) -> pd.DataFrame:
+    """Every sample size whose independent check missed 80% power, once more with 10,000 new trials."""
+    first = pd.read_csv(results(project) / "sample_size_checks.csv")
+    first = first[~first.within_3_mcse]
+    if first.empty:
+        return pd.DataFrame(columns=["design", "per_arm", "replicates", "power", "mcse", "first_power"])
+    asked = [("recheck", d.design, False, d.per_arm, 10000) for d in first.itertuples()]
+    found, _ = runner.trials(asked)
+    found = add_rate(found[found.method == "mixed"], "power")
+    found = found.merge(first[["design", "per_arm", "power"]].rename(columns={"power": "first_power"}))
+    return found[["design", "per_arm", "replicates", "power", "mcse", "low", "high", "failed", "first_power"]]
+
+
+def flagged_block(settings, spec, per_arm, first, count) -> list[dict]:
+    seed = settings["run"]["seed"]
+    label = f"direction {spec['name']}"
+    trial = data.simulate(spec, per_arm, [base.stream(seed, "recheck", label, per_arm, r)
+                                          for r in range(first, first + count)])  # fmt: skip
+    return [{"design": spec["name"], "method": m} | _summary(f, 0.0) for m, f in analyse(trial, True).items()]
+
+
+def flagged_direction(project, settings, runner) -> pd.DataFrame:
+    """Which way the flagged method errs when the drug does nothing."""
+    names = sorted({name for name, _ in flagged(project, runner)})
+    per_arm, total, jobs = settings["run"]["per_arm"], runner.count(10000), []
+    for name in names:
+        jobs += [
+            (flagged_block, (runner.spec(name, True), per_arm, *b)) for b in runner.split(total, per_arm)
+        ]
+    d = pd.DataFrame([r for rows in runner.map(jobs) for r in rows])
+    d = (
+        d.groupby(["design", "method"], sort=False)
+        .sum()
+        .reset_index()
+        .assign(replicates=total, per_arm=per_arm)
+    )
+    d["false_effect"] = d.estimate_sum / total
+    d["false_effect_mcse"] = np.sqrt((d.estimate_squares / total - d.false_effect**2) / total)
+    truth = {name: data.estimands(runner.spec(name))["enrolled"] for name in names}
+    d["percent_of_a_30_percent_effect"] = 100 * d.false_effect / d.design.map(truth)
+    d["claims_benefit"] = (d.rejected - d.wrong_direction) / total
+    d["claims_harm"] = d.wrong_direction / total
+    keep = ["design", "method", "per_arm", "replicates", "false_effect", "false_effect_mcse",
+            "percent_of_a_30_percent_effect", "claims_benefit", "claims_harm"]  # fmt: skip
+    return d[keep]
 
 
 def run_figures(project, settings, runner):

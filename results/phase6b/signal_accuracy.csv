@@ -1,0 +1,11 @@
+signal,basis,target_observed_r2,simulated_observed_r2,target_latent_r2,simulated_latent_r2,latent_r2_exponential_slopes,simulated_auroc_fast,share_fast_observed,reliability,observed_r2_error,latent_r2_error,auroc_inside_phase5_interval
+none,Negative control,,2.19825e-07,0,1.50648e-08,0,0.501554,0.0994745,0.454182,,1.50648e-08,
+pessimistic,"Phase 5, eyes with baseline MTD -4 dB or worse",0.009,0.00876382,0.0198159,0.0196014,0.0198159,0.54788,0.09896,0.454182,-0.000236176,-0.000214438,
+weak,"Phase 5, H3, development cross-validation",0.03819,0.0385519,0.0840853,0.0850097,0.0840853,0.601995,0.0991785,0.454182,0.000361924,0.000924391,True
+moderate,Hypothetical,,0.113851,0.25,0.24945,0.25,0.672706,0.0991475,0.454182,,-0.000549947,
+strong,Hypothetical,,0.227217,0.5,0.500761,0.5,0.73974,0.0990205,0.454182,,0.000761356,
+oracle,Theoretical benchmark. True progression can't be known; not achievable,,0.454272,1,1,1,0.826142,0.09941,0.454182,,0,
+weak_low,"Phase 5, lower limit of the 95% interval",0.00413,0.00410379,0.00909328,0.00906462,0.00909328,0.532101,0.099086,0.454182,-2.62111e-05,-2.86594e-05,
+weak_high,"Phase 5, upper limit of the 95% interval",0.07478,0.0746983,0.164648,0.164562,0.164648,0.641068,0.0989645,0.454182,-8.17303e-05,-8.5402e-05,
+weak_uncorrected,Phase 5 value used as if it were latent; lower bound on the correction,,0.0172239,0.03819,0.0380584,0.03819,0.56742,0.0991385,0.454182,,-0.000131571,
+protected_context,Published aggregate of the protected H3 result. Context only,0.045,0.0454144,0.0990793,0.0992745,0.0990793,0.608747,0.0991455,0.454182,0.000414432,0.000195211,

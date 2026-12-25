@@ -54,7 +54,7 @@ jobs:
       - uses: astral-sh/setup-uv@v6
       - run: Rscript -e "pkgload::load_all('r/ophthastat'); testthat::test_dir('r/ophthastat/tests/testthat', load_package = 'none')"
       - run: uv sync --locked
-      - run: uv run pytest tests/python/test_phase2_run.py tests/python/test_phase4a_run.py tests/python/test_phase5_run.py tests/python/test_phase6a_run.py
+      - run: uv run pytest tests/python/test_phase2_run.py tests/python/test_phase4a_run.py tests/python/test_phase5_run.py tests/python/test_phase6a_run.py tests/python/test_phase6b_run.py
   # Bayesian models: compiles the Stan programs, checks them against lme4, runs Phase 3 on
   # made-up data, and rehearses the protected evaluation.
   stan:

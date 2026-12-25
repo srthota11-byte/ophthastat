@@ -343,3 +343,46 @@ def against_phase6a(settings, estimation: pd.DataFrame, old: pd.DataFrame) -> pd
                     rows.append(_row("Phase 6A", f"{new_name}, {method}", what, b[what], a[what],
                                      np.hypot(a[se], b[se])))  # fmt: skip
     return pd.DataFrame(rows)
+
+
+# Post hoc: the two checks of the production run that missed, once more with new random numbers ------
+
+CLOSED_AGAIN, NEIGHBOURS_AGAIN = 2, ("runin_12", 0.25, "persistent")
+
+
+def closed_again_block(settings, spec, first, count) -> int:
+    per_arm = CLOSED[CLOSED_AGAIN][1]
+    t = data.simulate(spec, per_arm, _streams(settings, "closed form again", per_arm, first, count))
+    return int((analysis.two_stage(t.t, t.y, t.seen).p < 0.05).sum())
+
+
+def neighbours_block(settings, spec, first, count, per_arm=400) -> tuple:
+    t = data.simulate(spec, per_arm, _streams(settings, "neighbours again", per_arm, first, count))
+    near = t.slope - t.slope.mean(1, keepdims=True)
+    return (near[:, 1:] * near[:, :-1]).mean(1), -(near**2).mean(1) / (2 * per_arm - 1)
+
+
+def missed_again(settings, runner) -> pd.DataFrame:
+    spec, per_arm = closed_spec(settings, CLOSED_AGAIN)
+    total = runner.count(40000)
+    found = sum(
+        runner.map([(closed_again_block, (data.prepared(spec), *b)) for b in runner.split(total, per_arm)])
+    )
+    power = trial_theory.t_test_power(data.estimands(spec)["enrolled"], theory.planning_sd(spec), per_arm)
+    se = np.sqrt(power * (1 - power) / total)
+    rows = [_row("closed-form power", spec["name"], f"{per_arm} per arm", power, found / total, se)]
+    strategy, fraction, population = NEIGHBOURS_AGAIN
+    d = data.DEFAULTS | {"strategy": strategy, "fraction": fraction, "population": population}
+    spec = data.prepared(data.resolve(settings, d, null=True))
+    parts = runner.map([(neighbours_block, (spec, *b)) for b in runner.split(runner.count(10000), 400)])
+    products, expected = (np.concatenate([p[i] for p in parts]) for i in (0, 1))
+    rows.append(
+        _row(
+            "independence",
+            data.design_name(d),
+            "covariance of true slopes of neighbouring patients",
+            expected.mean(),
+            *_mean(products),
+        )
+    )
+    return pd.DataFrame(rows)
