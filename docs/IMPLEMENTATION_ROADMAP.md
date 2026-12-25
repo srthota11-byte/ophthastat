@@ -15,7 +15,7 @@ Updated 25 December 2026. **A phase starts only after the project owner authoris
 | 7 | 3 | Bayesian hierarchical models | Conditionally accepted at documentation-review level, 24 December 2026; completion commit `bdddcec`, CI passed |
 | 8 | 5 | Risk stratification | Done, awaiting review: [report](PHASE_5_REPORT.md). Moved ahead of 4B by the owner |
 | 9 | 4B | Joint model on **synthetic** data | Not authorised |
-| 10 | Confirm | One protected run for H1, H2 and H3 | Not authorised |
+| 10 | Confirm | One protected run for H1, H2 and H3 | Done; awaiting the owner's review |
 | 11 | 6B | Enrichment and advanced simulations | Not authorised |
 | 12 | 7 | Robustness | Not authorised |
 | 13 | 9 | Full report and reproducibility audit | Not authorised |
@@ -24,7 +24,7 @@ Updated 25 December 2026. **A phase starts only after the project owner authoris
 **Two consequences of this order**
 
 - **The initial report has no confirmatory results.** It can show development cross-validation, the GRAPE estimate and validated simulations, each labelled. This keeps the protected test valid even if an application deadline comes first.
-- **The protected run is its own step after Phase 5,** because all three specifications must be frozen first. They now are. Phase C0 built and rehearsed its command on made-up data. Phase C1, the run itself, is not authorised. It could also wait until after Phase 6B.
+- **The protected run is its own step after Phase 5,** because all three specifications must be frozen first. They now are. Phase C0 built and rehearsed its command on made-up data. Phase C1, the run itself, was approved and done on 25 December 2026 (UTC).
 
 ## Phase 2: frequentist models
 
@@ -94,7 +94,7 @@ Recorded at the owner's request. Phase 3 has studied F1 to F4 in part. **The oth
 ## Protected run
 
 - **Phase C0, conditionally accepted; [final checks](PROTECTED_EXECUTION_READINESS.md) done:** command, gate, [rehearsal](PROTECTED_REHEARSAL_REPORT.md) on synthetic data, development model files, [power statement](POWER_STATEMENT.md).
-- **Phase C1, not authorised:** owner's approval, one run, joint release of all three results.
+- **Phase C1, done, awaiting the owner's review:** one approved run at `c427c13`, all three results released together ([result](../results/confirmatory/REPORT.md)). H1 supported, practical size uncertain; H2 and H3 not shown. No rerun is approved.
 - **Limitations:** one clinic; people who returned.
 
 ## Phase 6B: enrichment

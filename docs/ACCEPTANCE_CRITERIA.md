@@ -31,7 +31,7 @@ Updated 25 December 2026, with the final checks before the protected run. Where 
 | 1.7 | Exploration uses development patients only | **Met** | `test_exploration_ignores_protected_patients` |
 | 1.8 | Plan version 1.0 is tagged before any outcome model | **Met** | Tag `sap-v1.0`; no model code existed at that tag |
 | 1.9 | No patient-level data are in Git history | **Met** | `test_no_data_files_are_tracked_by_git`; history scan in the [Phase 1 report](PHASE_1_REPORT.md) |
-| 1.10 | Protected outcomes are unopened | **Met** | `test_protected_data_are_closed_in_this_repository` |
+| 1.10 | Protected outcomes are unopened | **Met** | Gate closed until Phase C1; no access log before it |
 | 1.11 | Tests pass on Linux | **Met** | [Phase 1 report](PHASE_1_REPORT.md), section 11 |
 | 1.12 | Tests pass on Windows | **Met** | [Phase 1 report](PHASE_1_REPORT.md), section 13 |
 | 1.13 | Tests pass on macOS | **Met** for synthetic fixtures; real-data run not done on a Mac | GitHub Actions, [Phase 1 report](PHASE_1_REPORT.md), section 11 |
@@ -51,7 +51,7 @@ Planned criteria:
 | 2.3 | M0 to M3 are compared on the same eyes and folds | **Met**; scoring stops if eyes differ | `scoring.py`, `test_phase2_statistics.py` |
 | 2.4 | Every convergence warning is recorded | **Met**; none on patient data | `cv_convergence.csv`, `population_convergence.csv` |
 | 2.5 | The SD of patient-level loss differences is reported, with H1's expected power | **Met**, including joint power | `h1_loss_differences.csv`, `h1_power.csv` |
-| 2.6 | The protected set is unopened | **Met** | `test_protected_data_are_closed_in_this_repository` |
+| 2.6 | The protected set is unopened | **Met** | Gate closed until Phase C1; no access log before it |
 
 The owner's conditions:
 
@@ -185,16 +185,16 @@ M5, M6 and GRAPE: **M5 completed but not validated; M6 failed its feasibility te
 | C0.7 | Multiplicity handling is verified | **Met**, with one warning about skewed gains | `multiplicity.csv`; report, section 9 |
 | C0.8 | Failure handling is tested | **Met** | Scenarios 8, 9 and 15; `test_protected_gate.py` |
 | C0.9 | Temporal leakage tests pass | **Met** | Scenario 12; `test_protected_gate.py` |
-| C0.10 | The gate refuses real access | **Met** | `test_the_real_gate_is_closed_and_looking_at_it_changes_nothing` |
+| C0.10 | The gate refuses real access | **Met** | `test_looking_at_the_real_gate_changes_nothing`; 12 of 14 checks before approval |
 | C0.11 | No protected outcome was opened for evaluation | **Met** | No `governance/` folder; report, section 14 |
-| C0.12 | No `confirm-v1` tag exists | **Met** | `test_the_run_is_not_authorised` |
+| C0.12 | No `confirm-v1` tag exists | **Met** | Preflight at `ff8a1e7`: 12 of 14 |
 | C0.13 | CI limits and local checks are documented | **Met** | Report, section 4 |
 | C0.14 | Earlier production results are unchanged | **Met** | `git diff 96b6fa5 -- results` shows only `results/rehearsal/` |
 | C0.15 | Instructions for the real run are ready | **Met** | Report, section 16 |
 
 ## Final checks before the protected run
 
-**Done, awaiting the owner's decision on Phase C1.** Evidence is in the [readiness report](PROTECTED_EXECUTION_READINESS.md).
+**Done; the owner then approved Phase C1.** V.9 describes the state before the run. Evidence is in the [readiness report](PROTECTED_EXECUTION_READINESS.md).
 
 | ID | Criterion | Result | Evidence |
 |---|---|---|---|
@@ -206,7 +206,20 @@ M5, M6 and GRAPE: **M5 completed but not validated; M6 failed its feasibility te
 | V.6 | Simultaneous starts give one run | **Met after a fix** | `test_single_run.py`; rehearsal scenario 17 |
 | V.7 | The rehearsal passes again with the final code | **Met**, 17 scenarios in 31 cases | `rehearsal.json` |
 | V.8 | The execution environment is verified | **Met** | Readiness report, section 6 |
-| V.9 | The gate is closed, with no tag, access log or protected result | **Met** | `test_the_run_is_not_authorised` |
+| V.9 | The gate is closed, with no tag, access log or protected result | **Met** | Preflight at `ff8a1e7`: 12 of 14 |
+
+## Phase C1: the protected run
+
+**Done, awaiting the owner's review.** Result: [REPORT.md](../results/confirmatory/REPORT.md).
+
+| ID | Criterion | Result | Evidence |
+|---|---|---|---|
+| C1.1 | The owner's approval is committed before the run | **Met** | `c427c13` |
+| C1.2 | All 14 gate checks hold at the start | **Met** | Log event `granted` |
+| C1.3 | Predictions are sealed before outcomes are opened | **Met** | `governance/protected_access_log.jsonl` |
+| C1.4 | Exactly one run | **Met** | `test_protected_outcomes_were_opened_by_one_approved_run_only` |
+| C1.5 | All three results are released together, unchanged | **Met** | Checksums in `results/confirmatory/manifest.json` |
+| C1.6 | No patient-level data in Git | **Met** | `test_no_patient_identifiers_in_published_results` |
 
 ## Protected run
 
@@ -245,7 +258,7 @@ The owner's conditions:
 | 6A.15 | Exam burden is reported with enrolment and duration | **Met** | [Results](PHASE_6A_RESULTS.md), visit schedules |
 | 6A.16 | Failed fits are accounted for | **Met** | `failed` and `singular` columns; `manifest.json` |
 | 6A.17 | Parallel execution is deterministic | **Met** | `test_workers_do_not_change_results` |
-| 6A.18 | Protected outcomes are unopened | **Met** | `test_protected_data_are_closed_in_this_repository` |
+| 6A.18 | Protected outcomes are unopened | **Met** | Gate closed until Phase C1; no access log before it |
 | 6A.19 | No simulated efficacy is presented as clinical evidence | **Met**, subject to the owner's review | [Report](PHASE_6A_REPORT.md) |
 
 ## Phase 6B

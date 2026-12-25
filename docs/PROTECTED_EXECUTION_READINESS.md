@@ -1,5 +1,7 @@
 # Readiness for the protected evaluation (Phase C1)
 
+**Later note:** the owner approved one run without an amendment, and it finished on 25 December 2026 (UTC) at `c427c13` ([result](../results/confirmatory/REPORT.md)). The text below describes the state before that and is unchanged. One correction: four tests guarded the closed gate, not two.
+
 25 December 2026. **The gate is closed, nothing protected was evaluated, and Phase C1 is not authorised.** Everything here uses made-up patients, development patients, checksums or published counts.
 
 **Summary**

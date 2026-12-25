@@ -121,11 +121,13 @@ def test_no_patient_identifiers_in_published_results():
             assert not re.search(r"(uwhvf|grape|lei_sfd):\d", path.read_text(encoding="utf-8")), path.name
 
 
-def test_phase_1_code_was_never_granted_protected_data():
+def test_protected_outcomes_were_opened_by_one_approved_run_only():
     project = Project.load(REPO)
-    if project.access_log.exists():
-        events = [json.loads(line) for line in project.access_log.read_text(encoding="utf-8").splitlines()]
-        assert not [e for e in events if e["decision"] == "granted"]
+    events = [json.loads(line) for line in project.access_log.read_text(encoding="utf-8").splitlines()]
+    granted = [e for e in events if e.get("event") == "granted" or e.get("decision") == "granted"]
+    assert [e["approved_by"] for e in granted] == ["Suhas"]
+    assert [e["event"] for e in events].count("outcomes_opened") == 1
+    assert events[-1]["event"] == "released" and len({e["run"] for e in events}) == 1
 
 
 @pytest.mark.real_data
