@@ -219,7 +219,7 @@ def body(**changes):
     return {
         "namespace": "synthetic", "run": "r", "finished_utc": "t", "commit": "c", "interval_note": "n",
         "cohorts": {"forecasting": [10, 12], "risk": [5, 6]},
-        "hypotheses": confirmatory.family(comparisons, DONE, THRESHOLDS),
+        "hypotheses": confirmatory.family(comparisons, DONE, THRESHOLDS), "diagnostics": [],
     } | changes  # fmt: skip
 
 
@@ -253,6 +253,6 @@ def test_report_has_every_required_column_and_marks_made_up_data():
 def test_the_committed_template_is_empty_and_current():
     text = (REPO / "docs/PROTECTED_RESULT_TEMPLATE.md").read_text(encoding="utf-8")
     assert text == confirm_report.render(None)
-    rows = [line for line in text.splitlines() if line.startswith("| H")]
+    rows = [line for line in text.split("## Interpretation")[0].splitlines() if line.startswith("| H")]
     assert len(rows) == 5 and all(row.count(confirm_report.BLANK) == 9 for row in rows[1:])
     assert "not evidence that the models perform equally" in text

@@ -23,6 +23,7 @@ import yaml
 
 from .access import ProtectedAccessError, _git
 from .config import Project
+from .single_run import RunInProgressError, log_access, only_run, opened_runs, record_opened
 from .split import DEVELOPMENT, SplitError, assign, membership_hash
 
 HYPOTHESES = ("H1", "H2", "H3")
@@ -166,8 +167,10 @@ def read_log(project: Project, space: Namespace) -> list[dict]:
     path = project.root / space.log
     if not path.exists():
         return []
+    with log_access(project, space.name):
+        lines = path.read_text(encoding="utf-8").splitlines()
     events, last = [], ""
-    for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
+    for number, line in enumerate(lines, start=1):
         try:
             event = json.loads(line)
         except json.JSONDecodeError:
@@ -182,18 +185,19 @@ def read_log(project: Project, space: Namespace) -> list[dict]:
 def write_event(project: Project, space: Namespace, **event) -> None:
     path = project.root / space.log
     path.parent.mkdir(parents=True, exist_ok=True)
-    lines = path.read_text(encoding="utf-8").splitlines() if path.exists() else []
-    event = {
-        "time_utc": datetime.now(UTC).isoformat(timespec="seconds"),
-        "namespace": space.name,
-        **event,
-        "commit": _git(project, "rev-parse", "HEAD"),
-        "previous": hashlib.sha256(lines[-1].encode()).hexdigest() if lines else "",
-    }
-    with open(path, "a", encoding="utf-8", newline="\n") as f:
-        f.write(json.dumps(event) + "\n")
-        f.flush()
-        os.fsync(f.fileno())
+    with log_access(project, space.name):  # the checksum and the new line belong together
+        lines = path.read_text(encoding="utf-8").splitlines() if path.exists() else []
+        event = {
+            "time_utc": datetime.now(UTC).isoformat(timespec="seconds"),
+            "namespace": space.name,
+            **event,
+            "commit": _git(project, "rev-parse", "HEAD"),
+            "previous": hashlib.sha256(lines[-1].encode()).hexdigest() if lines else "",
+        }
+        with open(path, "a", encoding="utf-8", newline="\n") as f:
+            f.write(json.dumps(event) + "\n")
+            f.flush()
+            os.fsync(f.fileno())
 
 
 # ---- Checks ------------------------------------------------------------------------------------
@@ -242,6 +246,8 @@ class Gate:
         except ProtectedAccessError as problem:
             return str(problem)
         runs = [e["run"] for e in events if e["event"] == OPENED]
+        if unknown := sorted(set(opened_runs(self.project, self.space.name)) - set(runs)):
+            return f"run {unknown[-1]} opened the protected set, and this log does not mention it"
         if not runs:
             if self.path("results/confirmatory").exists() or any(
                 self.path("artifacts/confirm/runs").glob("*")
@@ -436,7 +442,20 @@ class Vault:
 
 
 def open_protected(project: Project, space: Namespace = REAL) -> Vault:
-    """Open the protected set once, if every check passes. Every attempt is logged."""
+    """Open the protected set once, if every check passes. Every attempt is logged.
+
+    The checks and the entry that uses up the run happen under one lock, so of several attempts at
+    the same moment at most one can pass.
+    """
+    try:
+        with only_run(project, space.name):
+            return _open(project, space)
+    except RunInProgressError as busy:
+        write_event(project, space, run=None, event="refused", failed=["first_use"], reason=str(busy))
+        raise
+
+
+def _open(project: Project, space: Namespace) -> Vault:
     failed = {k: v for k, v in preflight(project, space).items() if v}
     if failed:
         reason = next(iter(failed.values()))
@@ -450,6 +469,7 @@ def open_protected(project: Project, space: Namespace = REAL) -> Vault:
     if rerun := rule.get("rerun"):
         details |= {"rerun_of": rerun["of"], "amendment": rerun["amendment"]}
     write_event(project, space, run=run, event=OPENED, **details)
+    record_opened(project, space.name, run)
     return Vault(project, space, run, seals[-1] if seals else None)
 
 

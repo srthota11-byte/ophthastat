@@ -3,7 +3,7 @@
   "title": "Result of the protected evaluation of H1, H2 and H3",
   "type": "object",
   "additionalProperties": false,
-  "required": ["namespace", "run", "finished_utc", "commit", "cohorts", "hypotheses", "interval_note"],
+  "required": ["namespace", "run", "finished_utc", "commit", "cohorts", "hypotheses", "interval_note", "diagnostics"],
   "properties": {
     "namespace": {"enum": ["real", "synthetic"]},
     "run": {"type": "string"},
@@ -17,6 +17,39 @@
       "properties": {
         "forecasting": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer"}},
         "risk": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer"}}
+      }
+    },
+    "diagnostics": {
+      "description": "Descriptive only; see docs/GAIN_DIAGNOSTICS_SPECIFICATION.md",
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["hypothesis", "comparator", "available"],
+        "properties": {
+          "hypothesis": {"enum": ["H1", "H2", "H3"]},
+          "comparator": {"type": "string"},
+          "available": {"type": "boolean"},
+          "reason": {"type": "string"},
+          "patients": {"type": "integer", "minimum": 2},
+          "skewness": {"type": "number"},
+          "bulk_asymmetry": {"type": "number", "minimum": -1, "maximum": 1},
+          "excess_kurtosis": {"type": "number"},
+          "tail_asymmetry": {"type": "number", "minimum": -1, "maximum": 1},
+          "median_gain": {"type": "number"},
+          "share_with_gain": {"type": "number", "minimum": 0, "maximum": 1},
+          "extreme_patients": {"type": "integer", "minimum": 3},
+          "extreme_share_of_variation": {"type": "number", "minimum": 0, "maximum": 1},
+          "mean_without_largest_gains": {"type": "number"},
+          "mean_without_smallest_gains": {"type": "number"},
+          "patients_to_zero": {"type": "integer", "minimum": 1},
+          "p_minus_sign_flip": {"type": "number", "minimum": -1, "maximum": 1},
+          "break_even_loss": {"type": "number", "minimum": 0},
+          "development_absolute_gain_p99": {"type": "number", "minimum": 0},
+          "resemblance": {"enum": ["development", "mirrored", "mixed", "undetermined", "neither"]},
+          "texts": {"type": "array", "items": {"type": "string"}}
+        }
       }
     },
     "hypotheses": {

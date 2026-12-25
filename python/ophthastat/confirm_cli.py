@@ -5,7 +5,7 @@ import sys
 
 import yaml
 
-from . import confirm_models, confirm_report, confirmatory, multiplicity, rehearsal_scenarios
+from . import confirm_models, confirm_report, confirmatory, gain_validation, multiplicity, rehearsal_scenarios
 from .access import DEVELOPMENT, uncommitted_code
 from .config import OutputError, Project
 from .protected_gate import (
@@ -25,6 +25,8 @@ ACTIONS = (
     "prepare",
     "rehearse",
     "multiplicity",
+    "reference",
+    "diagnostics",
     "manifest",
     "template",
     "preflight",
@@ -109,9 +111,16 @@ def main(project: Project, action: str, synthetic: bool = False, output: str | N
         text = confirm_report.render(None)
         (project.root / TEMPLATE).write_text(text, encoding="utf-8", newline="\n")
         return 0
-    if action in ("rehearse", "multiplicity"):
-        run = rehearsal_scenarios.rehearse if action == "rehearse" else multiplicity.multiplicity
-        passed = run(project, output)
+    if action == "reference":
+        gain_validation.write_reference(project)
+        return 0
+    studies = {
+        "rehearse": rehearsal_scenarios.rehearse,
+        "multiplicity": multiplicity.multiplicity,
+        "diagnostics": gain_validation.validate,
+    }
+    if action in studies:
+        passed = studies[action](project, output)
         print(f"{action}: {'passed' if passed else 'FAILED'}")
         return 0 if passed else 1
     run = confirmatory.evaluate if action == "run" else confirmatory.finish_release

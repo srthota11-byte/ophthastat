@@ -1,6 +1,6 @@
 # Settings of the one protected evaluation that the plan and the frozen files leave open.
 # docs/PROTECTED_EVALUATION_SPECIFICATION.md, section 7. Fixed before any protected outcome was read.
-specification: "C0.1"
+specification: "C0.2"
 
 seeds: {h2_forecasts: 20270401, sign_flips: 20270402}
 sign_flips: 100000
@@ -10,6 +10,7 @@ sign_flips: 100000
 evaluation_code:
   - config/protected_evaluation.yaml
   - config/confirmatory_result_schema.json
+  - config/gain_shape_reference.json
   - python/ophthastat/access.py
   - python/ophthastat/config.py
   - python/ophthastat/confirm_models.py
@@ -18,6 +19,7 @@ evaluation_code:
   - python/ophthastat/forecast_inputs.py
   - python/ophthastat/forecasting.py
   - python/ophthastat/phase2.py
+  - python/ophthastat/gain_diagnostics.py
   - python/ophthastat/linkage.py
   - python/ophthastat/mixture.py
   - python/ophthastat/phase3_tables.py
@@ -26,6 +28,7 @@ evaluation_code:
   - python/ophthastat/reference_model.py
   - python/ophthastat/reliability.py
   - python/ophthastat/risk_benchmarks.py
+  - python/ophthastat/single_run.py
   - r/confirm.R
   - r/ophthastat/DESCRIPTION
   - r/ophthastat/NAMESPACE
@@ -38,5 +41,8 @@ evaluation_code:
 software:
   python: [numpy, pandas, pyarrow, scipy]
   r: [lme4, Matrix, arrow, yaml]
+
+# Reference ranges and validation of the descriptive diagnostics (docs/GAIN_DIAGNOSTICS_SPECIFICATION.md).
+diagnostics: {seed: 20270404, studies: 20000, slow_studies: 3000, resamples: 999}
 
 multiplicity: {seed: 20270403, replicates: 40000, patients: {forecasting: 323, risk: 205}}

@@ -56,6 +56,42 @@ if (exists_("slopes")) {
   rows$h3 <- compare("H3", "development mean slope", f$patient_id, (constant - observed)^2 - (f$mean - observed)^2, (constant - observed)^2)
 }
 
+# Shape of the gains, for the descriptive diagnostics.
+shape <- function(d) {
+  n <- length(d)
+  k <- max(3, ceiling(n / 100))
+  s <- sort(d)
+  z <- d - mean(d)
+  bowley <- function(q) {
+    e <- unname(stats::quantile(d, c(q, 0.5, 1 - q)))
+    (e[3] + e[1] - 2 * e[2]) / (e[3] - e[1])
+  }
+  positive <- mean(d) > 0
+  few <- NA
+  if (positive) for (m in seq_len(n)) if (sum(s[seq_len(n - m)]) <= 0) {
+    few <- m
+    break
+  }
+  loss <- NA
+  p_with <- function(x) stats::t.test(c(d, -x))$p.value
+  if (positive && stats::t.test(d)$p.value < 0.05) {
+    loss <- if (p_with(0) >= 0.05) 0 else stats::uniroot(function(x) p_with(x) - 0.05, c(0, sum(d)), tol = 1e-13)$root
+  }
+  data.frame(
+    skewness = mean(z^3) / mean(z^2)^1.5, excess_kurtosis = mean(z^4) / mean(z^2)^2 - 3,
+    bulk_asymmetry = bowley(0.10), tail_asymmetry = bowley(0.05), median_gain = stats::median(d), share_with_gain = mean(d > 0),
+    extreme_patients = k, extreme_share_of_variation = sum(sort(z^2, decreasing = TRUE)[seq_len(k)]) / sum(z^2),
+    mean_without_largest_gains = mean(s[seq_len(n - k)]), mean_without_smallest_gains = mean(s[(k + 1):n]),
+    patients_to_zero = few, break_even_loss = loss
+  )
+}
+# The gains themselves come from the run, so that this checks the shape and not the losses again.
+if (exists_("gains")) {
+  g <- read("gains")
+  parts <- split(g$gain, g$comparison)
+  arrow::write_parquet(cbind(comparison = names(parts), do.call(rbind, lapply(parts, shape))), file.path(folder, "reference_shapes.parquet"))
+}
+
 raw <- vapply(c("H1", "H2", "H3"), function(h) {
   p <- unlist(lapply(rows, function(r) if (r$hypothesis == h) r$p))
   if (is.null(p)) 1 else max(p)

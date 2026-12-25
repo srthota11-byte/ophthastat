@@ -26,6 +26,7 @@ agreement:                      # with the separate R program
   r2: 1.0e-8
   interval_in_widths: 0.10      # both intervals are simulated
   sign_flip: 0.04               # 4,000 against 100,000 flips
+  diagnostics: 1.0e-6           # relative; descriptive measures of the gains
 
 # Planted outcomes. target: wanted mean gain of H1 against M0, of H1 against M1, and of H2 (null: free).
 # slope: share of the distance from the constant to the H3 prediction that the outcome really covers.

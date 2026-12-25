@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from . import confirmatory, rehearsal
+from . import confirmatory, gain_diagnostics, rehearsal
 from .access import ProtectedAccessError, _git, choose_output, uncommitted_code
 from .config import Project
 from .pipeline import write_csv
@@ -20,6 +20,7 @@ from .protected_gate import (
     REAL,
     SYNTHETIC,
     code_digest,
+    code_digests,
     file_digest,
     preflight,
     read_log,
@@ -105,9 +106,9 @@ def stopped(project: Project, step: str, kind: str) -> dict:
     raise Failed("the run did not stop")
 
 
-def killed(project: Project, where: str) -> None:
+def killed(project: Project, where: str, first: str = "") -> None:
     """Run in another process that dies without warning when ``where`` is called."""
-    code = (
+    code = first + (
         "import os, sys\n"
         "from ophthastat import confirmatory as c, protected_gate as g\n"
         "from ophthastat.config import Project\n"
@@ -139,6 +140,8 @@ class Rehearsal:
         self.predictions = rehearsal.pilot(self.base, place / "pilot")
         self.choice = rehearsal.options(self.predictions)
         self.all = self.planted("all_three", place / "with_effects")
+        self.with_diagnostics = self.copy("with_diagnostics", self.all)
+        confirmatory.evaluate(self.with_diagnostics, SYNTHETIC)
 
     def copy(self, name: str, of: Project | None = None) -> Project:
         return rehearsal.copy(of or self.base, self.place / name)
@@ -350,6 +353,46 @@ class Rehearsal:
         need(conclusions(result_of(project)) == ["relevant"] * 3, "other conclusions")
         return {"result": short(result_of(project)), "after_the_kill": first}
 
+    # 16 and 17: added after Phase C0
+
+    def failed_diagnostics(self):
+        """Without its reference file no diagnostic works. The decisions must not notice."""
+        project = self.copy("failed_diagnostics", self.all)
+        (project.root / gain_diagnostics.REFERENCE).write_text("not a reference", encoding="utf-8")
+        self.change(project, code=code_digests(project))
+        confirmatory.evaluate(project, SYNTHETIC)
+        found, normal = result_of(project), result_of(self.with_diagnostics)
+        need(not any(d["available"] for d in found["diagnostics"]), "a diagnostic was calculated")
+        need(all(d["available"] for d in normal["diagnostics"]), "the comparison run has no diagnostics")
+        need(found["hypotheses"] == normal["hypotheses"], "a decision depends on the diagnostics")
+        return {"result": short(found), "diagnostics": [d["reason"] for d in found["diagnostics"]]}
+
+    def simultaneous(self):
+        """Four processes start the same run together. One may open the tables; the others open nothing."""
+        project, start = self.copy("simultaneous", self.all), self.place / "simultaneous_start"
+        code = (
+            "import sys, time\nfrom pathlib import Path\n"
+            "from ophthastat import confirmatory as c, protected_gate as g\n"
+            "from ophthastat.config import Project\n"
+            "print('ready', flush=True)\n"
+            "while not Path(sys.argv[2]).exists(): time.sleep(0.001)\n"
+            "try: c.evaluate(Project.load(sys.argv[1]), g.SYNTHETIC); print('done')\n"
+            "except g.ProtectedAccessError as e: print('refused')\n"
+        )
+        processes = [
+            subprocess.Popen([sys.executable, "-c", code, str(project.root), str(start)], stdout=subprocess.PIPE, text=True)
+            for _ in range(4)
+        ]  # fmt: skip
+        for p in processes:
+            need(p.stdout.readline().strip() == "ready", "a process did not start")
+        start.touch()
+        said = sorted(p.communicate()[0].strip() for p in processes)
+        need(said == ["done", "refused", "refused", "refused"], f"the processes said {said}")
+        events = [e["event"] for e in read_log(project, SYNTHETIC)]
+        need(events.count("granted") == events.count("outcomes_opened") == 1, "opened more than once")
+        need(events.count("refused") == 3, "a refused attempt was not logged")
+        return {"result": short(result_of(project)), "processes": said}
+
 
 def seal_of_first(project: Project) -> dict:
     return [e for e in read_log(project, SYNTHETIC) if e["event"] == "predictions_sealed"][0]["files"]
@@ -394,6 +437,8 @@ def scenarios(r: Rehearsal) -> list[tuple]:
         (15, "killed_after_outcomes", "No result; refused; one approved rerun completes",
          lambda: r.interrupted("killed_after_outcomes", "c.score", True)),
         (15, "killed_during_release", "The finished result is completed, not recalculated", r.interrupted_release),
+        (16, "failed_diagnostics", "Decisions unchanged; diagnostics reported as not available", r.failed_diagnostics),
+        (17, "simultaneous", "One run completes; three are refused and logged", r.simultaneous),
     ]  # fmt: skip
 
 

@@ -14,7 +14,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from . import confirm_models, confirm_report, phase3_tables, risk_inputs, scoring
+from . import confirm_models, confirm_report, gain_diagnostics, phase3_tables, risk_inputs, scoring
 from .access import _git
 from .cohorts import EPS
 from .config import Project
@@ -36,6 +36,7 @@ from .protected_gate import (
     write_event,
 )
 from .risk_scoring import Resampler, continuous, summary
+from .single_run import RunInProgressError, only_run
 
 ALPHA = 0.05
 OWN = "own_eye"
@@ -297,6 +298,30 @@ def score(project: Project, work: Path, outcomes: dict, inputs: dict, status: di
     return evaluated, pd.concat(losses, ignore_index=True) if losses else None
 
 
+def patient_gains(losses: pd.DataFrame) -> dict[str, np.ndarray]:
+    """One gain per patient for each comparison, from the losses that were scored."""
+    pairs = {"H1": ("M3", {"M0": "M0", "M1": "M1"}), "H2": ("M4_stan", {"M3": "M3_stan"}),
+             "H3": ("H3", {"development mean slope": "mean_slope"})}  # fmt: skip
+    out = {}
+    for h, rows in losses.assign(use=OWN).groupby("hypothesis"):
+        model, comparators = pairs[h]
+        for shown, comparator in comparators.items():
+            d = scoring.paired(rows, (model, OWN), (comparator, OWN), "loss")
+            out[gain_diagnostics.name_of(h, shown)] = d.to_numpy(float)
+    return out
+
+
+def shape_of_gains(project: Project, hypotheses: list[dict], losses: pd.DataFrame | None) -> list[dict]:
+    """The descriptive diagnostics. Never raises: the decisions stand with or without them."""
+    try:
+        gains = patient_gains(losses) if losses is not None else {}
+    except Exception:
+        gains = {}  # each diagnostic is then reported as not available
+    return confirm_report.usable_diagnostics(
+        gain_diagnostics.all_comparisons(project, hypotheses, gains), project
+    )
+
+
 # ---- The run -----------------------------------------------------------------------------------
 
 
@@ -346,6 +371,15 @@ def publish(project: Project, space: Namespace, run: str, folder: Path) -> None:
 
 def evaluate(project: Project, space: Namespace = REAL) -> Path:
     """The whole evaluation, once. Returns the folder with the released result."""
+    try:
+        with only_run(project, space.name):
+            return _evaluate(project, space)
+    except RunInProgressError as busy:
+        write_event(project, space, run=None, event="refused", failed=["first_use"], reason=str(busy))
+        raise
+
+
+def _evaluate(project: Project, space: Namespace) -> Path:
     if released(project).exists():
         raise ProtectedAccessError("a confirmatory result has already been released")
     vault = open_protected(project, space)
@@ -379,6 +413,8 @@ def evaluate(project: Project, space: Namespace = REAL) -> Path:
             ),
             "interval_note": confirm_report.INTERVAL_NOTE,
         }  # fmt: skip
+        # Descriptive. The decisions above are final, and a failure here is reported, not raised.
+        body["diagnostics"] = shape_of_gains(project, body["hypotheses"], losses)
         reached = "release"
         folder = stage(project, space, vault, work, body)
         if losses is not None:
@@ -406,6 +442,11 @@ def manifest_commit(project: Project) -> str:
 
 def finish_release(project: Project, space: Namespace = REAL) -> Path:
     """Complete a release that was interrupted between the last calculation and the rename."""
+    with only_run(project, space.name):
+        return _finish(project, space)
+
+
+def _finish(project: Project, space: Namespace) -> Path:
     events = [e for e in read_log(project, space) if e["event"] != "refused"]  # attempts in between
     if not events or events[-1]["event"] != "releasing":
         raise ProtectedAccessError("no release is waiting to be completed")

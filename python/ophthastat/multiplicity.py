@@ -73,8 +73,8 @@ def draw_normal(rng, sets, n, c):
     return rng.standard_normal((sets, n, 4)) @ np.linalg.cholesky(c).T
 
 
-def shapes(project: Project) -> dict[str, np.ndarray]:
-    """Development gains per patient, centred at zero and scaled to SD 1. They stay in memory."""
+def development_gains(project: Project) -> dict[str, np.ndarray]:
+    """Development gains per patient from cross-validation. They stay in memory."""
     phase2, phase3, phase5 = (project.production_artifacts / f"phase{k}" for k in (2, 3, 5))
     rows = pd.read_parquet(phase2 / "scored.parquet")
     rows = rows[rows.task == "min3"]
@@ -92,10 +92,12 @@ def shapes(project: Project) -> dict[str, np.ndarray]:
     outside = {f: d[d.fold != f].groupby("patient_id").y.mean().mean() for f in d.fold.unique()}
     gain = (d.fold.map(outside) - d.y) ** 2 - (d["mean"] - d.y) ** 2
     risk = gain.groupby(d.patient_id).mean().to_numpy()[:, None]
-    return {
-        k: (x - x.mean(axis=0)) / x.std(axis=0, ddof=1)
-        for k, x in (("forecasting", forecasting), ("risk", risk))
-    }
+    return {"forecasting": forecasting, "risk": risk}
+
+
+def shapes(project: Project) -> dict[str, np.ndarray]:
+    """The same gains, centred at zero and scaled to SD 1."""
+    return {k: (x - x.mean(axis=0)) / x.std(axis=0, ddof=1) for k, x in development_gains(project).items()}
 
 
 def simulate(name: str, how: str, rule: dict, resampled: dict | None, seed: int) -> dict:

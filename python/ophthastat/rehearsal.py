@@ -17,7 +17,7 @@ import pandas as pd
 import yaml
 from scipy.special import ndtr
 
-from . import confirm_models, confirmatory, mixture
+from . import confirm_models, confirmatory, gain_diagnostics, mixture
 from .cohorts import UWHVF_COHORTS
 from .config import Project
 from .pipeline import write_table
@@ -299,6 +299,10 @@ def reference(project: Project, run: str) -> dict:
         write_table(protected(project, name), place / f"{name}.parquet")
     constant = json.loads((work / "models" / "comparator.json").read_text(encoding="utf-8"))
     write_table(pd.DataFrame([constant]), place / "comparator.parquet")
+    if (work / "losses.parquet").exists():
+        gains = confirmatory.patient_gains(pd.read_parquet(work / "losses.parquet"))
+        rows = [pd.DataFrame({"comparison": k, "gain": v}) for k, v in gains.items()]
+        write_table(pd.concat(rows), place / "gains.parquet")
     script = project.root / "r" / "confirm_reference.R"
     subprocess.run([*r_command(), str(script), str(place)], check=True)
     result = json.loads((confirmatory.released(project) / "result.json").read_text(encoding="utf-8"))
@@ -308,7 +312,15 @@ def reference(project: Project, run: str) -> dict:
 def compare(result: dict, place: Path) -> dict:
     """Largest differences between the released result and the reference."""
     family = pd.read_parquet(place / "reference_family.parquet").set_index("hypothesis")
-    out = {"gain": 0.0, "p": 0.0, "p_holm": 0.0, "r2": 0.0, "interval_in_widths": 0.0, "sign_flip": 0.0}
+    out = {
+        "gain": 0.0,
+        "p": 0.0,
+        "p_holm": 0.0,
+        "r2": 0.0,
+        "interval_in_widths": 0.0,
+        "sign_flip": 0.0,
+        "diagnostics": 0.0,
+    }
     path = place / "reference_comparisons.parquet"
     comparisons = pd.read_parquet(path).set_index(["hypothesis", "comparator"]) if path.exists() else None
 
@@ -326,6 +338,15 @@ def compare(result: dict, place: Path) -> dict:
             keep("interval_in_widths", max(abs(c["gain_low"] - r.low), abs(c["gain_high"] - r.high)) / width)
             if "r2" in c:
                 keep("r2", c["r2"] - r.r2)
+    if (place / "reference_shapes.parquet").exists():
+        shapes = pd.read_parquet(place / "reference_shapes.parquet").set_index("comparison")
+        for d in result["diagnostics"]:
+            r = shapes.loc[gain_diagnostics.name_of(d["hypothesis"], d["comparator"])]
+            for field in shapes.columns if d["available"] else ():
+                if (field in d) == pd.isna(r[field]):
+                    keep("diagnostics", np.inf)  # one program has a value and the other has none
+                elif field in d:
+                    keep("diagnostics", (d[field] - r[field]) / max(1e-3, abs(r[field])))
     return out
 
 

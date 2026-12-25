@@ -1,0 +1,130 @@
+{
+ "about": "Aggregates of development gains (cross-validation), resampled to the protected size. Written by `ophthastat confirm reference`. docs/GAIN_DIAGNOSTICS_SPECIFICATION.md, section 4.",
+ "studies": 20000,
+ "comparisons": {
+  "H1 against M0": {
+   "studied_patients": 323,
+   "development_patients": 752,
+   "ranges": {
+    "skewness": {
+     "development": [
+      0.1496,
+      4.868
+     ],
+     "mirrored": [
+      -4.868,
+      -0.1496
+     ]
+    },
+    "bulk_asymmetry": {
+     "development": [
+      -0.07895,
+      0.1849
+     ],
+     "mirrored": [
+      -0.1849,
+      0.07895
+     ]
+    }
+   },
+   "false_improvement": {
+    "development": 0.0154,
+    "mirrored": 0.0368
+   },
+   "absolute_gain_p99": 2.598
+  },
+  "H1 against M1": {
+   "studied_patients": 323,
+   "development_patients": 752,
+   "ranges": {
+    "skewness": {
+     "development": [
+      0.7185,
+      3.381
+     ],
+     "mirrored": [
+      -3.381,
+      -0.7185
+     ]
+    },
+    "bulk_asymmetry": {
+     "development": [
+      0.1582,
+      0.4414
+     ],
+     "mirrored": [
+      -0.4414,
+      -0.1582
+     ]
+    }
+   },
+   "false_improvement": {
+    "development": 0.0161,
+    "mirrored": 0.0353
+   },
+   "absolute_gain_p99": 7.539
+  },
+  "H2 against M3": {
+   "studied_patients": 323,
+   "development_patients": 752,
+   "ranges": {
+    "skewness": {
+     "development": [
+      -6.898,
+      13.95
+     ],
+     "mirrored": [
+      -13.95,
+      6.898
+     ]
+    },
+    "bulk_asymmetry": {
+     "development": [
+      -0.3212,
+      0.0391
+     ],
+     "mirrored": [
+      -0.0391,
+      0.3212
+     ]
+    }
+   },
+   "false_improvement": {
+    "development": 0.0028,
+    "mirrored": 0.07355
+   },
+   "absolute_gain_p99": 0.5241
+  },
+  "H3 against development mean slope": {
+   "studied_patients": 205,
+   "development_patients": 456,
+   "ranges": {
+    "skewness": {
+     "development": [
+      -1.453,
+      1.888
+     ],
+     "mirrored": [
+      -1.888,
+      1.453
+     ]
+    },
+    "bulk_asymmetry": {
+     "development": [
+      -0.08534,
+      0.4333
+     ],
+     "mirrored": [
+      -0.4333,
+      0.08534
+     ]
+    }
+   },
+   "false_improvement": {
+    "development": 0.02445,
+    "mirrored": 0.0281
+   },
+   "absolute_gain_p99": 0.6304
+  }
+ }
+}
