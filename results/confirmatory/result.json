@@ -1,0 +1,199 @@
+{
+  "namespace": "real",
+  "run": "20261225T040452182330",
+  "finished_utc": "2026-12-25T04:05:18+00:00",
+  "commit": "c427c136c2455bd97ddf41af4d14a38f957e1cd0",
+  "cohorts": {
+    "forecasting": [
+      323,
+      556
+    ],
+    "risk": [
+      205,
+      337
+    ]
+  },
+  "hypotheses": [
+    {
+      "hypothesis": "H1",
+      "status": "evaluated",
+      "comparisons": [
+        {
+          "comparator": "M0",
+          "patients": 323,
+          "gain": 0.1614413278081768,
+          "gain_low": 0.07269348042413638,
+          "gain_high": 0.2601175508740882,
+          "p": 0.0008847753661866522,
+          "p_sign_flip": 0.0002999970000299997
+        },
+        {
+          "comparator": "M1",
+          "patients": 323,
+          "gain": 0.8749338945477785,
+          "gain_low": 0.6943582205337334,
+          "gain_high": 1.0647208456030905,
+          "p": 1.6826832679080337e-18,
+          "p_sign_flip": 9.99990000099999e-06
+        }
+      ],
+      "p": 0.0008847753661866522,
+      "p_holm": 0.0026543260985599565,
+      "p_sign_flip_holm": 0.0008999910000899991,
+      "significant": true,
+      "sign_flip_agrees": true,
+      "threshold": 0.1,
+      "conclusion": "uncertain_size",
+      "conclusion_text": "Supported; practical size uncertain"
+    },
+    {
+      "hypothesis": "H2",
+      "status": "evaluated",
+      "comparisons": [
+        {
+          "comparator": "M3",
+          "patients": 323,
+          "gain": 0.007971113883250724,
+          "gain_low": -0.02365106468515787,
+          "gain_high": 0.04741270157713935,
+          "p": 0.6636022035099911,
+          "p_sign_flip": 0.7183328166718332
+        }
+      ],
+      "p": 0.6636022035099911,
+      "p_holm": 0.6636022035099911,
+      "p_sign_flip_holm": 0.7183328166718332,
+      "significant": false,
+      "sign_flip_agrees": true,
+      "threshold": 0.05,
+      "conclusion": "not_shown",
+      "conclusion_text": "Not shown"
+    },
+    {
+      "hypothesis": "H3",
+      "status": "evaluated",
+      "comparisons": [
+        {
+          "comparator": "development mean slope",
+          "patients": 205,
+          "gain": 0.03596261874567592,
+          "gain_low": 0.0015742564928166256,
+          "gain_high": 0.06926556438019833,
+          "p": 0.040723371187006294,
+          "p_sign_flip": 0.036809631903680966,
+          "r2": 0.045362461399726106,
+          "r2_low": 0.0019156474034506574,
+          "r2_high": 0.10664370648217429
+        }
+      ],
+      "p": 0.040723371187006294,
+      "p_holm": 0.08144674237401259,
+      "p_sign_flip_holm": 0.07361926380736193,
+      "significant": false,
+      "sign_flip_agrees": true,
+      "threshold": 0.05,
+      "conclusion": "not_shown",
+      "conclusion_text": "Not shown"
+    }
+  ],
+  "interval_note": "95% intervals resample test patients 10,000 times with the development models held fixed. They do not include uncertainty about the models. The decision follows the test, not the interval.",
+  "diagnostics": [
+    {
+      "hypothesis": "H1",
+      "comparator": "M0",
+      "available": true,
+      "patients": 323,
+      "skewness": 4.504796988187777,
+      "bulk_asymmetry": 0.05446565350096252,
+      "excess_kurtosis": 33.58142872463224,
+      "tail_asymmetry": 0.19956455092633718,
+      "median_gain": 0.06910102522633621,
+      "share_with_gain": 0.5851393188854489,
+      "extreme_patients": 4,
+      "extreme_share_of_variation": 0.5629740191524778,
+      "mean_without_largest_gains": 0.09232229005759451,
+      "mean_without_smallest_gains": 0.18367013119432926,
+      "patients_to_zero": 23,
+      "p_minus_sign_flip": 0.0005847783661566525,
+      "break_even_loss": 12.595638803864704,
+      "development_absolute_gain_p99": 2.598,
+      "resemblance": "development",
+      "texts": [
+        "The shape resembles development gains. With that shape the test falsely found an improvement in 1.5% of made-up studies; 2.5% is expected for symmetric gains."
+      ]
+    },
+    {
+      "hypothesis": "H1",
+      "comparator": "M1",
+      "available": true,
+      "patients": 323,
+      "skewness": 2.1184792503785133,
+      "bulk_asymmetry": 0.351572441392914,
+      "excess_kurtosis": 12.971620024449146,
+      "tail_asymmetry": 0.33371658226089757,
+      "median_gain": 0.5448847871845679,
+      "share_with_gain": 0.739938080495356,
+      "extreme_patients": 4,
+      "extreme_share_of_variation": 0.33208852545377426,
+      "mean_without_largest_gains": 0.7752421951441277,
+      "mean_without_smallest_gains": 0.9314868273366302,
+      "patients_to_zero": 117,
+      "p_minus_sign_flip": -9.999900000998309e-06,
+      "break_even_loss": 91.45269238238522,
+      "development_absolute_gain_p99": 7.539,
+      "resemblance": "development",
+      "texts": [
+        "The shape resembles development gains. With that shape the test falsely found an improvement in 1.6% of made-up studies; 2.5% is expected for symmetric gains."
+      ]
+    },
+    {
+      "hypothesis": "H2",
+      "comparator": "M3",
+      "available": true,
+      "patients": 323,
+      "skewness": 7.813525300313954,
+      "bulk_asymmetry": -0.08101000652251954,
+      "excess_kurtosis": 119.86841124389278,
+      "tail_asymmetry": -0.2244025510703967,
+      "median_gain": 0.0046865839138495735,
+      "share_with_gain": 0.5572755417956656,
+      "extreme_patients": 4,
+      "extreme_share_of_variation": 0.8772759962976763,
+      "mean_without_largest_gains": -0.017839366196748096,
+      "mean_without_smallest_gains": 0.02350846525490023,
+      "patients_to_zero": 1,
+      "p_minus_sign_flip": -0.054730613161842134,
+      "development_absolute_gain_p99": 0.5241,
+      "resemblance": "development",
+      "texts": [
+        "The shape resembles development gains. With that shape the test falsely found an improvement in 0.3% of made-up studies; 2.5% is expected for symmetric gains.",
+        "The average gain depends on very few patients."
+      ]
+    },
+    {
+      "hypothesis": "H3",
+      "comparator": "development mean slope",
+      "available": true,
+      "patients": 205,
+      "skewness": -1.2516052833168927,
+      "bulk_asymmetry": 0.2752902321321896,
+      "excess_kurtosis": 30.205461726859355,
+      "tail_asymmetry": 0.32074471665426935,
+      "median_gain": 0.010280387367035793,
+      "share_with_gain": 0.5902439024390244,
+      "extreme_patients": 3,
+      "extreme_share_of_variation": 0.584833673307851,
+      "mean_without_largest_gains": 0.019886390649477566,
+      "mean_without_smallest_gains": 0.0513361674684623,
+      "patients_to_zero": 11,
+      "p_minus_sign_flip": 0.003913739283325328,
+      "break_even_loss": 0.2859841758425379,
+      "development_absolute_gain_p99": 0.6304,
+      "resemblance": "development",
+      "texts": [
+        "The shape resembles development gains. With that shape the test falsely found an improvement in 2.4% of made-up studies; 2.5% is expected for symmetric gains.",
+        "One more patient with a loss of a size seen in development would raise the unadjusted p-value above 0.05."
+      ]
+    }
+  ]
+}

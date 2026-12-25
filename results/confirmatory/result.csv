@@ -1,0 +1,5 @@
+Hypothesis,Evaluated cohort,Comparator,Loss improvement,95% interval,Raw p,Holm p,Sign-flip check,Useful size,Statistical conclusion,Practical interpretation,Model status
+H1,"323 patients, 556 eyes",M0,0.1614 dB,0.0727 to 0.2601,0.0009,0.0027,p 0.0003; agrees,0.10 dB,Significant,Supported; practical size uncertain,evaluated
+H1,"323 patients, 556 eyes",M1,0.8749 dB,0.6944 to 1.0647,< 0.0001,0.0027,p < 0.0001; agrees,0.10 dB,Significant,Supported; practical size uncertain,evaluated
+H2,"323 patients, 556 eyes",M3,0.0080 dB,−0.0237 to 0.0474,0.6636,0.6636,p 0.7183; agrees,0.05 dB,Not significant,Not shown,evaluated
+H3,"205 patients, 337 eyes",development mean slope,0.0360 (dB/year)²; R² 0.045,0.0016 to 0.0693; R² 0.002 to 0.107,0.0407,0.0814,p 0.0368; agrees,R² of 0.05,Not significant,Not shown,evaluated

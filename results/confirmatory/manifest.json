@@ -1,0 +1,17 @@
+{
+  "run": "20261225T040452182330",
+  "namespace": "real",
+  "commit": "c427c136c2455bd97ddf41af4d14a38f957e1cd0",
+  "execution_manifest_sha256": "1f1872a4705991d6d582ab261ebc1901d1201e53d9177fd3fbd292ad98516244",
+  "sealed_predictions": {
+    "distributions.parquet": "f315c6994c5c1135abd61adff58fdf9ccb7194c966fd7e1ae41a354400824b6b",
+    "point_forecasts.parquet": "042b0b7510026e05ec5dce6e8fba84c64d9b5ca785ac53dfec8900afee69b209",
+    "slopes.parquet": "dd287bd60dcb94741cac65aa6e3fd4737adf1016ceeba510b12c36181e5b794e",
+    "comparator.json": "a876e39b68c847ff38b805f1a1016a27327eee592d19ba4fafe80d26a369643f"
+  },
+  "files": {
+    "REPORT.md": "92055613eebeeb31b11bdb4c24389988538c8c3ad1735dbc172484513138e393",
+    "result.csv": "d96016f173b9ea702828162a59a84f860bce531568367839c7da8dd0e959f8e3",
+    "result.json": "7bef6c4ab8e73316cb86b72f6be4328701269886ad20b8896a5b4ff837b7532d"
+  }
+}
