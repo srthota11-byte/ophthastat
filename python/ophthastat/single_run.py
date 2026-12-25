@@ -24,7 +24,7 @@ _held: dict[Path, int] = {}  # locks of this process, with the thread that holds
 
 def shared_folder(project) -> Path:
     git = _git(project, "rev-parse", "--git-common-dir")
-    folder = (project.root / git) if git else (project.root / "artifacts")
+    folder = (project.root / git) if git else project.artifacts
     folder = folder.resolve() / "ophthastat"
     folder.mkdir(parents=True, exist_ok=True)
     return folder

@@ -200,7 +200,11 @@ QUANTITIES = (  # field, row title, how it is shown
         lambda x: number(x, 4),
     ),
     ("patients_to_zero", "Fewest patients who carry the whole gain", str),
-    ("p_minus_sign_flip", "p of the t-test minus p of the sign-flip check", lambda x: number(x, 4)),
+    (
+        "p_minus_sign_flip",
+        "p of the t-test minus p of the sign-flip check",
+        lambda x: number(round(x, 4) + 0.0, 4),
+    ),
     ("break_even_loss", "Break-even loss of one more patient", lambda x: number(x, 3)),
     (
         "development_absolute_gain_p99",

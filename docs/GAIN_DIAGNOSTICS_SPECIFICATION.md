@@ -93,3 +93,40 @@ These numbers come from an exploratory script. The validation below repeats them
 ## 8. Is an amendment to the analysis plan needed?
 
 **No, in our reading.** The plan fixes the tests and conclusions, and none changes. Its section 11 already allows other quantities as estimates without claims of significance. These are recorded here and in the [execution specification](PROTECTED_EVALUATION_SPECIFICATION.md) instead. The owner may still want an entry in the amendment log. The [readiness report](PROTECTED_EXECUTION_READINESS.md) holds a proposed text for that. It has not been entered.
+
+## 9. Validation results (added 25 December 2026)
+
+Sections 1 to 8 are as committed before the code (`2a05859`). The validation ran at `c1c4741`.
+
+| Check of section 7 | Result |
+|---|---|
+| 1. Decisions unchanged | **Passed.** Every number of the C0 rehearsal is identical in all 16 cases that give a result. With failing diagnostics the decisions are identical too |
+| 2. Separate R program | **Passed.** Largest relative difference 8 × 10⁻¹⁴ |
+| 3. Opposite label in at most 5% of studies | **Passed.** At most 3.0% (H3); 1.4% for H2 |
+
+**How often each label appears for H2** (20,000 made-up studies without any effect; 1,541 false improvements)
+
+| Label | Development shape | Mirrored shape | Mirrored, false improvements only |
+|---|---|---|---|
+| Like development | 85.3% | 1.4% | 0.1% |
+| Like the unfavourable shape | 1.4% | 85.3% | 76.8% |
+| Mixed or undetermined | 8.3% | 8.3% | 12.2% |
+| Unlike either | 4.9% | 4.9% | 10.9% |
+
+- **For H2 the label is informative.** A false improvement under the mirrored shape almost never looked harmless.
+- **It is weaker for the others.** Under the mirrored shape, 9.8% of false improvements of H1 against M0 looked "like development". For H3 it was 49%, but there the shape costs nothing: 2.6% false improvements.
+- **Symmetric gains have no label of their own.** Normal gains count as "Unlike either" in 74% (H1 against M0) and 100% (H1 against M1) of studies, although the t-test is exact for them. So that label means "not covered", not "bad".
+- **The references have no effect in them.** A real improvement can change the shape itself, not only the average. The label compares shapes and cannot say why they differ.
+
+**False improvements in studies without effect** (planned test: 20,000 studies, others 3,000 or 20,000; 2.5% wanted)
+
+| Mirrored shape | Planned t-test | Sign-flip check | Skewness-adjusted t-test | Bootstrap-t interval |
+|---|---|---|---|---|
+| H1 against M0 | 3.7% | 3.8% | 3.2% | 3.4% |
+| H1 against M1 | 3.6% | 3.1% | 2.9% | 2.7% |
+| H2 | **7.7%** | 8.9% | 11.2% | 12.2% |
+| H3 | 2.6% | 2.1% | 3.1% | 2.6% |
+
+This confirms section 6: no alternative helps H2, and none was added. The rates quoted by the program come from the reference file, whose independent draws give 7.4% for H2. The family-wise figure of 7.4% in the rehearsal report is a separate simulation that happens to agree.
+
+Tables: `results/rehearsal/diagnostics_labels.csv`, `diagnostics_tests.csv`.
