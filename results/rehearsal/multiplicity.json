@@ -6,7 +6,7 @@
  "largest_difference_from_the_frozen_test": 1.942890293094024e-16,
  "holm_equals_closed_testing_in_every_family": true,
  "families": 1320000,
- "commit": "c1c4741cb22d3848f24d5f63eeb921511dba8f60",
+ "commit": "864f1bc26035b20f6d8cae3ada805e3fff7444f6",
  "uncommitted_code": false,
- "code_sha256": "767ab6686852b90969dda5a431b5af0e3741c73a300925c999d0f326e7da4c11"
+ "code_sha256": "403a202475817f190ee412c72e8bb6b59ef3ba319e365f0e095185dd29712c2a"
 }

@@ -5,9 +5,9 @@
   "outcome_sets": 9,
   "identical": true
  },
- "commit": "c1c4741cb22d3848f24d5f63eeb921511dba8f60",
+ "commit": "864f1bc26035b20f6d8cae3ada805e3fff7444f6",
  "uncommitted_code": false,
- "code_sha256": "767ab6686852b90969dda5a431b5af0e3741c73a300925c999d0f326e7da4c11",
+ "code_sha256": "403a202475817f190ee412c72e8bb6b59ef3ba319e365f0e095185dd29712c2a",
  "software": {
   "system": "Linux",
   "python": "3.13.18",
@@ -1158,7 +1158,7 @@
    "expected": "Neither namespace opens the other",
    "passed": true,
    "detail": {
-    "real_namespace": "config/protected_access.yaml does not authorise access; the frozen specification commit for H1 is not in this history; tag sap-v1.0 does not exist; evaluation code is not the recorded code: config/confirmatory_result_schema.json, config/gain_shape_reference.json, config/protected_evaluation.yaml; the patient split is not available; model file H3.rds does not match its checksum; no rehearsal is recorded; protected tables are missing: forecast_landmarks, forecast_history, risk_landmarks, risk_predictors, forecast_targets, risk_outcomes",
+    "real_namespace": "config/protected_access.yaml does not authorise access; the frozen specification commit for H1 is not in this history; tag sap-v1.0 does not exist; evaluation code is not the recorded code: python/ophthastat/confirm_report.py, python/ophthastat/single_run.py; the patient split is not available; model file H3.rds does not match its checksum; no rehearsal is recorded; protected tables are missing: forecast_landmarks, forecast_history, risk_landmarks, risk_predictors, forecast_targets, risk_outcomes",
     "beside_study_data": "a rehearsal cannot run in a folder with study data: data/protected; the working tree has uncommitted changes"
    }
   },
@@ -1236,7 +1236,7 @@
      "slopes.parquet": "aba1a60256dc4f7505fb78a5f1f53966492fae1457749b37e32aecbb25245b67",
      "comparator.json": "6b99bf5709f1ad3a78555d5d860c9e5de097cdd8c93ef35718b5985979d1c0b8"
     },
-    "after_the_kill": "the protected set has already been opened once (run 20261225T032440250935 did not finish)",
+    "after_the_kill": "the protected set has already been opened once (run 20261225T033717830056 did not finish)",
     "after_the_rerun": "a confirmatory result has already been released"
    }
   },
@@ -1314,7 +1314,7 @@
      "slopes.parquet": "aba1a60256dc4f7505fb78a5f1f53966492fae1457749b37e32aecbb25245b67",
      "comparator.json": "6b99bf5709f1ad3a78555d5d860c9e5de097cdd8c93ef35718b5985979d1c0b8"
     },
-    "after_the_kill": "the protected set has already been opened once (run 20261225T032450067358 did not finish)",
+    "after_the_kill": "the protected set has already been opened once (run 20261225T033725826419 did not finish)",
     "after_the_rerun": "a confirmatory result has already been released"
    }
   },

@@ -13,8 +13,8 @@ protected_cohorts:
   - 337
 rehearsal:
   file: results/rehearsal/rehearsal.json
-  sha256: 127627c1d04982dff23ef725b5012a0d4984e789f1198e778447ca97934ec0de
-  commit: c1c4741cb22d3848f24d5f63eeb921511dba8f60
+  sha256: 257c04743de82ffa439691ac2897cc2addd5f24f08fad015cefce901312c27a1
+  commit: 864f1bc26035b20f6d8cae3ada805e3fff7444f6
 software:
 - system: Linux
   python: 3.13.18
@@ -50,7 +50,7 @@ code:
   python/ophthastat/access.py: f37eb909c38d179285952980ca9b71716522f47821c7ae97d77c6938bc31d976
   python/ophthastat/config.py: 82c139ac5af65071ee4053c8046a487b3875df07d8ff3e467d907b2e6614dbae
   python/ophthastat/confirm_models.py: d0ec60bc7941661819135df2cb4a67da0ce61cfb96c873dc69029acfa347051b
-  python/ophthastat/confirm_report.py: bd8ad99b95f70c179c2ef3e553a711a3220f60bd32d7cb2d1f02e08f681625e9
+  python/ophthastat/confirm_report.py: c91c8e10c1e9b5ab1fb7d6a3a7cd04138349684adc888de69df4890d448a21c9
   python/ophthastat/confirmatory.py: 7a040777becb015e1d0ab44ee10ab0cc33ac58dbc6d6b7aab774968c5b1f29d2
   python/ophthastat/forecast_inputs.py: ba75d6ad8f9fa55586b3dbee31183cb514c9e8e2bedb4d28fc0236e1a9f91f99
   python/ophthastat/forecasting.py: ec6e0af2a728dcb074ef4caeee24f43aa613ccaac08aa4b10786a3e326d178b4
@@ -64,7 +64,7 @@ code:
   python/ophthastat/reference_model.py: fe65a5a617f216f47d309659f1b973221df21204a5af0471ef3fcb4292030a55
   python/ophthastat/reliability.py: 5adaed541c0b8f18eeb0818822bb20133526b819e29152cf99b4948e7f8d66ee
   python/ophthastat/risk_benchmarks.py: ef75bb81ead010ab4fa6d14b3deaf449e5a7e151c3f4edc2cf64d51c76bab1fe
-  python/ophthastat/single_run.py: 334ba740e647ad5d5a0d3ca989c1ef57158b6e76c451d8bb49580fa3e03cf620
+  python/ophthastat/single_run.py: 16fe0679dc88560ab830d490de0cc9ebf99bd804f19196ea3b873418847ecbe6
   r/confirm.R: 347dc498fecf33624fece0a7ba5de2d84532150586ea106871af005d90eb00ac
   r/ophthastat/DESCRIPTION: e4253c666dea5cc26b2c4893fb717bb5d29881d1b6de60accf984cb06e567ec2
   r/ophthastat/NAMESPACE: df4bead18fbf180db4ab0be6ad505ab6fdb0289975ae449e95d2fd592e0ea27f
