@@ -235,6 +235,31 @@ plus trial, per patient. Brackets are simulation error only.
 
 *Simulated: hypothetical treatment effect.*
 
+**Everything about the designs that the report interprets.** Everyone
+eligible is assumed to take part. Bias and coverage come from separate
+trials at 400 per arm; power is the independent check at the size shown.
+
+| Design | Screened | Eyes screened | Eligible | Randomised | Per arm | Screening exams | Run-in exams | Trial exams, completed | Total | Screening, months | Follow-up, months | Power | Bias (%) | Coverage |
+|:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| No enrichment | 910 | 1,820 | 910 | 910 | 455 | 1,820 | 0 | 7,780 | 9,600 | 1 | 24 | 80.4% | 0.4 | 94.8% |
+| Random selection (negative control), 25% | 3,600 | 7,200 | 900 | 900 | 450 | 7,200 | 0 | 7,695 | 14,895 | 1 | 24 | 78.5% | 0.3 | 95.5% |
+| Worse baseline MD, 25% | 3,640 | 7,280 | 910 | 910 | 455 | 7,280 | 0 | 7,781 | 15,061 | 1 | 24 | 82.0% | -0.3 | 95.3% |
+| Risk score, none, 25% | 3,600 | 7,200 | 900 | 900 | 450 | 7,200 | 0 | 7,694 | 14,894 | 1 | 24 | 79.2% | 0.2 | 95.2% |
+| Risk score, none, 50% | 1,840 | 3,680 | 920 | 920 | 460 | 3,680 | 0 | 7,866 | 11,546 | 1 | 24 | 81.6% | -0.2 | 94.9% |
+| Risk score, pessimistic, 25% | 2,680 | 5,360 | 670 | 670 | 335 | 5,360 | 0 | 5,729 | 11,089 | 1 | 24 | 80.0% | 0.5 | 95.2% |
+| Risk score, pessimistic, 50% | 1,500 | 3,000 | 750 | 750 | 375 | 3,000 | 0 | 6,412 | 9,412 | 1 | 24 | 81.6% | 0.0 | 95.3% |
+| Risk score, weak, 10% | 4,200 | 8,400 | 420 | 420 | 210 | 8,400 | 0 | 3,591 | 11,991 | 1 | 24 | 81.8% | 0.3 | 95.2% |
+| Risk score, weak, 25% | 2,000 | 4,000 | 500 | 500 | 250 | 4,000 | 0 | 4,275 | 8,275 | 1 | 24 | 80.3% | 0.0 | 94.9% |
+| Risk score, weak, 50% | 1,220 | 2,440 | 610 | 610 | 305 | 2,440 | 0 | 5,215 | 7,655 | 1 | 24 | 79.7% | 0.2 | 94.8% |
+| Risk score, strong, 25% | 960 | 1,920 | 240 | 240 | 120 | 1,920 | 0 | 2,052 | 3,972 | 1 | 24 | 80.0% | 0.2 | 94.9% |
+| Risk score, oracle, 25% | 560 | 1,120 | 140 | 140 | 70 | 1,120 | 0 | 1,197 | 2,317 | 1 | 24 | 83.7% | 0.4 | 94.8% |
+| Observed run-in slope, 12 months, 25% | 2,040 | 4,080 | 510 | 510 | 255 | 0 | 20,400 | 4,361 | 24,761 | 12 | 24 | 80.3% | 0.6 | 94.9% |
+| Observed run-in slope, 12 months, 50% | 1,260 | 2,520 | 630 | 630 | 315 | 0 | 12,600 | 5,386 | 17,986 | 12 | 24 | 79.2% | -0.1 | 95.2% |
+| Observed run-in slope, 24 months, 25% | 1,120 | 2,240 | 280 | 280 | 140 | 0 | 20,160 | 2,394 | 22,554 | 24 | 24 | 79.8% | 0.5 | 95.0% |
+| Observed run-in slope, 24 months, 50% | 900 | 1,800 | 450 | 450 | 225 | 0 | 16,200 | 3,847 | 20,047 | 24 | 24 | 79.0% | -0.4 | 94.9% |
+
+*Simulated: hypothetical treatment effect.*
+
 ![](../results/phase6b/figures/examinations.png)
 
 ![](../results/phase6b/figures/trade_off.png)

@@ -124,6 +124,17 @@ def trade_off(project, settings, t):
                 if stem in ("risk_weak", "runin_24"):
                     ax.annotate(f"{r.fraction:.0%}", (getattr(r, column), r.patients_randomised), (5, 4),
                                 textcoords="offset points", fontsize=7, color=MUTED)  # fmt: skip
+        if ax is axes[1]:
+            part = d[(d.stem == "risk_weak") & (d.fraction < 1)].sort_values("fraction")
+            ax.plot(
+                part[column] + part.eyes_screened,
+                part.patients_randomised,
+                "--o",
+                color=BLUE,
+                markersize=6,
+                linewidth=1.4,
+                markerfacecolor="white",
+            )
         ax.plot(
             plain[column], plain.patients_randomised, "*", color=INK, markersize=13, label="No enrichment"
         )
@@ -136,6 +147,8 @@ def trade_off(project, settings, t):
         ax.set_ylim(0)
         _style(ax, f"Enrolment against {label}", f"{label} (log scale)", "patients randomised, both arms")
     handles = axes[0].get_legend_handles_labels()
+    handles[0].insert(3, plt.Line2D([], [], color=BLUE, linestyle="--", marker="o", markerfacecolor="white"))
+    handles[1].insert(3, "Same, two fields per eye,\nas the Phase 5 score needs")
     fig.legend(*handles, loc="outside right center", fontsize=8, frameon=False)
     _save(
         fig,
@@ -188,12 +201,16 @@ def burden(project, settings, t):
         label="in the trial, completed",
         edgecolor="white",
     )
+    real = d.stem.isin(["risk_none", "risk_pessimistic", "risk_weak"])
+    second = d.eyes_screened.where(real, 0).astype(float)
+    ax.barh(place, second, left=d.total_exams_completed.astype(float), color="#ffd2b3", height=0.62,
+            label="second screening field, which the Phase 5 score needs", edgecolor="white")  # fmt: skip
     ax.axvline(d.total_exams_completed.iloc[0], color=INK, linewidth=1)
     for i, r in enumerate(d.itertuples()):
         text = f"{r.patients_randomised:,.0f} randomised, {r.patients_screened:,.0f} screened"
         ax.annotate(
             text,
-            (r.total_exams_completed, i),
+            (r.total_exams_completed + second.iloc[i], i),
             (5, 0),
             textcoords="offset points",
             va="center",
@@ -207,7 +224,7 @@ def burden(project, settings, t):
     ax.invert_yaxis()
     ax.margins(x=0.32)
     ax.xaxis.set_major_formatter("{x:,.0f}")
-    _legend_below(ax, 2, -0.1)
+    _legend_below(ax, 3, -0.1)
     _style(ax, "Examinations of one eye, 80% power", "visual field examinations")
     _save(
         fig,
@@ -258,14 +275,20 @@ def effects(project, settings, t):
         ax.minorticks_off()
         _style(ax, f"Ratio of {label}", "enriched / not enriched (log scale)")
     axes[0].invert_yaxis()
-    _legend_below(axes[0], 3, -0.13)
+    two = t("two_field_screening")
+    two = _pick(two[two.design.str.startswith("risk_weak_25") & (two.population == "literature")])
+    two = two.drop_duplicates("effect").set_index("effect").reindex(order)
+    axes[1].plot(two.ratio_two_fields, np.arange(len(order)) - 0.2, "o", color=SIGNALS["risk_weak"][1],
+                 markerfacecolor="white", markersize=7, label="Weak, two screening fields")  # fmt: skip
+    _legend_below(axes[1], 2, -0.13)
     _save(
         fig,
         project,
         settings,
         "effect_forms",
         "Whether enrichment helps depends on how the drug is assumed to work",
-        "25% of screened people enrolled, 80% power, mixed model. Below 1: enrichment needs fewer.",
+        "25% of screened people enrolled, 80% power, mixed model. Below 1: enrichment needs fewer. "
+        "Hollow: with the second field that the Phase 5 score needs.",
     )
 
 
@@ -445,12 +468,20 @@ def schedules(project, settings, t):
 def accuracy(project, settings, t):
     d = t("burden_map")
     d = d[(d.target_power == 0.8) & (d.fraction < 1)]
-    fig, axes = plt.subplots(1, 2, figsize=(12, 4.6), layout="constrained", sharey=True)
-    for ax, column, title in (
-        (axes[0], "per_arm_ratio", "Patients randomised"),
-        (axes[1], "total_exams_completed_ratio", "Total examinations"),
+    two = t("two_field_map")
+    two = two[two.target_power == 0.8]
+    fig, axes = plt.subplots(3, 1, figsize=(8.6, 11), layout="constrained", sharex=True)
+    for ax, table, column, title in (
+        (axes[0], d, "per_arm_ratio", "Patients randomised"),
+        (axes[1], d, "total_exams_completed_ratio", "Total examinations, one screening field per eye"),
+        (
+            axes[2],
+            two,
+            "ratio_two_fields",
+            "Total examinations, two fields per eye, as the Phase 5 score needs",
+        ),
     ):
-        grid = d.pivot(index="latent_r2", columns="fraction", values=column)
+        grid = table.pivot(index="latent_r2", columns="fraction", values=column)
         shown = ax.imshow(np.log2(grid), cmap="PuOr_r", vmin=-2, vmax=2, aspect="auto")
         for i, j in np.ndindex(grid.shape):
             v = grid.iloc[i, j]
@@ -458,9 +489,9 @@ def accuracy(project, settings, t):
             ax.text(j, i, f"{v:.2f}", ha="center", va="center", fontsize=7, color="white" if dark else INK)
         ax.set_xticks(range(grid.shape[1]), [f"{x:.0%}" for x in grid.columns])
         ax.set_yticks(range(grid.shape[0]), [f"{x:g}" for x in grid.index])
-        _style(ax, f"{title}, relative to no enrichment", "share of screened people enrolled")
+        _style(ax, title, "share of screened people enrolled" if ax is axes[2] else "")
         ax.grid(visible=False)
-    axes[0].set_ylabel("true progression explained by the score (latent R²)", fontsize=8, color=MUTED)
+    axes[1].set_ylabel("true progression explained by the score (latent R²)", fontsize=8, color=MUTED)
     bar = fig.colorbar(shown, ax=axes, ticks=[-2, -1, 0, 1, 2], shrink=0.8)
     bar.ax.set_yticklabels(["¼", "½", "1", "2", "4"], fontsize=8, color=MUTED)
     bar.outline.set_visible(False)
@@ -470,7 +501,7 @@ def accuracy(project, settings, t):
         settings,
         "accuracy_needed",
         "How accurate a risk score must be before it saves anything",
-        "Closed form, 80% power, 30% proportional slowing, one screening exam of each eye. "
+        "Closed form, 80% power, 30% proportional slowing. Below 1: fewer than without enrichment.\n"
         "Phase 5's score sits near 0.084, with 0.009 to 0.165 inside its interval.",
     )
 

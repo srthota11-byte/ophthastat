@@ -31,6 +31,9 @@ TABLES = (
     "rechecks",
     "flagged_direction",
     "size_rechecks",
+    "two_field_screening",
+    "two_field_map",
+    "two_field_uncertainty",
     "scenarios",
 )
 QUICK = ("phase6b", "--scale", "0.005", "--workers")
@@ -91,3 +94,15 @@ def test_workers_do_not_change_results(finished, tmp_path):
     for name in ("baseline_reuse", "endpoint_multiplicity"):
         again = tmp_path / "scratch" / "smoke" / "results" / "phase6b" / f"{name}.csv"
         assert again.read_bytes() == (finished / f"{name}.csv").read_bytes()
+
+
+def test_a_second_screening_field_adds_one_exam_of_each_screened_eye(finished):
+    """Phase 5's score averages two fields. Only the count of examinations may change."""
+    d = pd.read_csv(finished / "two_field_screening.csv")
+    assert len(d) and d.design.str.startswith("risk_").all()
+    added = d.total_two_fields - d.total_one_field
+    assert (added == 2 * d.patients_screened).all()
+    assert (d.before_two_fields == 4 * d.patients_screened).all()
+    assert (
+        d.ratio_two_fields / d.ratio_one_field - d.total_two_fields / d.total_one_field
+    ).abs().max() < 1e-4

@@ -121,6 +121,16 @@ base <- size[size$method == "mixed" & size$target_power == 0.8 & !grepl("/", siz
 burden_table(base)
 ```
 
+**Everything about the designs that the report interprets.** Everyone eligible is assumed to take part. Bias and coverage come from separate trials at `r n(est$per_arm[1])` per arm; power is the independent check at the size shown.
+
+```{r}
+keep <- c("none", "random_25", "severity_25", "risk_none_25", "risk_none_50", "risk_pessimistic_25", "risk_pessimistic_50", "risk_weak_10", "risk_weak_25", "risk_weak_50", "risk_strong_25", "risk_oracle_25", "runin_12_25", "runin_12_50", "runin_24_25", "runin_24_50")
+d <- base[match(keep, base$design), ]
+e <- est[est$method == "mixed", ]; e <- e[match(keep, e$design), ]; k <- checks[match(keep, checks$design), ]
+before <- n(d$pre_randomisation_exams); long <- startsWith(d$design, "runin")
+show(data.frame(Design = words(d$design), Screened = n(d$patients_screened), `Eyes screened` = n(d$eyes_screened), Eligible = n(d$patients_eligible), Randomised = n(d$patients_randomised), `Per arm` = n(d$per_arm), `Screening exams` = ifelse(long, "0", before), `Run-in exams` = ifelse(long, before, "0"), `Trial exams, completed` = n(d$trial_exams_completed), `Total` = n(d$total_exams_completed), `Screening, months` = d$screening_months, `Follow-up, months` = d$trial_months, Power = pct(k$power), `Bias (%)` = sub("^-0.0$", "0.0", f(e$bias_percent, 1)), Coverage = pct(e$coverage), check.names = FALSE), align = "lrrrrrrrrrrrrrr")
+```
+
 ![](../results/phase6b/figures/examinations.png)
 
 ![](../results/phase6b/figures/trade_off.png)

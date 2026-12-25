@@ -329,3 +329,71 @@ def sources(sizes: pd.DataFrame, draws: pd.DataFrame) -> pd.DataFrame:
                     }
                 )
     return pd.DataFrame(rows)
+
+
+# Post hoc: the Phase 5 score needs two fields of each eye -----------------------------------------
+
+
+def two_fields(efficiency) -> pd.DataFrame:
+    """Risk-score designs again, with a second screening field of each eye.
+
+    Phase 5 averages the first two fields, so its accuracy can't be had from one. Sizes do not change,
+    because the simulated score has a stated accuracy. Only the count of examinations does.
+    The comparison trial without enrichment keeps one field of each eye.
+    """
+    d = efficiency[efficiency.design.str.startswith("risk_") & efficiency.per_arm.notna()]
+    plain = d.total_exams_completed / d.total_exams_completed_ratio
+    more = 2 * d.patients_screened
+    out = d[
+        [
+            "design",
+            "method",
+            "target_power",
+            "fraction",
+            "effect",
+            "population",
+            "per_arm",
+            "patients_randomised",
+            "patients_screened",
+            "trial_exams_completed",
+            "type_i_flag",
+        ]
+    ].copy()
+    out["before_one_field"], out["before_two_fields"] = more, 2 * more
+    out["total_one_field"], out["total_two_fields"] = d.total_exams_completed, d.total_exams_completed + more
+    out["ratio_one_field"] = d.total_exams_completed_ratio
+    out["ratio_two_fields"] = out.total_two_fields / plain
+    return out
+
+
+def two_fields_map(table) -> pd.DataFrame:
+    """The map of the accuracy needed, with the same correction."""
+    d = table.copy()
+    plain = d[d.fraction == 1].set_index(["latent_r2", "target_power"]).total_exams_completed
+    index = pd.MultiIndex.from_frame(d[["latent_r2", "target_power"]])
+    d = d[["latent_r2", "observed_r2_at_phase5_noise", "fraction", "target_power", "per_arm_ratio",
+           "eyes_screened", "total_exams_completed"]]  # fmt: skip
+    d = d.assign(total_two_fields=d.total_exams_completed + d.eyes_screened)
+    d["ratio_two_fields"] = d.total_two_fields / plain.reindex(index).to_numpy()
+    return d[d.fraction < 1]
+
+
+def two_fields_uncertainty(runner, count) -> pd.DataFrame:
+    """The same draws as in ``uncertainty``, for the score only."""
+    sources = ["accuracy of the score", "all together"]
+    jobs = [(draw_block, (s, f, min(25, count - f))) for s in sources for f in range(0, count, 25)]
+    d = pd.DataFrame([r for rows in runner.map(jobs) for r in rows])
+    keys = ["source", "draw", "target_power"]
+    plain = d[d.strategy == "none"].set_index(keys).total_exams
+    d = d[d.strategy == "risk"]
+    total = d.total_exams + 2 * d.patients_screened
+    d = d.assign(ratio=total / plain.reindex(pd.MultiIndex.from_frame(d[keys])).to_numpy())
+    rows = []
+    for key, part in d.groupby(["source", "fraction", "target_power"], sort=False):
+        rows.append(dict(zip(["source", "fraction", "target_power"], key, strict=True)) | {
+            "draws": len(part), "ratio_two_fields_median": part.ratio.median(),
+            "ratio_two_fields_low": part.ratio.quantile(0.025),
+            "ratio_two_fields_high": part.ratio.quantile(0.975),
+            "share_with_fewer_total_exams": (part.ratio < 1).mean(),
+        })  # fmt: skip
+    return pd.DataFrame(rows)

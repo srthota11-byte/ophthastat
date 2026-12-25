@@ -33,6 +33,7 @@ STAGES = (
     "multiplicity",
     "planning",
     "rechecks",
+    "two_fields",
     "figures",
 )
 
@@ -569,6 +570,17 @@ def run_rechecks(project, settings, runner):
     write_csv(d.assign(label=settings["label"]), results(project) / "flagged_direction.csv")
     d = sizes_again(project, settings, runner)
     write_csv(d.assign(label=settings["label"]), results(project) / "size_rechecks.csv")
+
+
+def run_two_fields(project, settings, runner):
+    """Post hoc correction of the screening count of the Phase 5 score. See the specification, 1.2."""
+    out, label = results(project), settings["label"]
+    d = planning.two_fields(pd.read_csv(out / "efficiency.csv"))
+    write_csv(d.assign(label=label), out / "two_field_screening.csv")
+    d = planning.two_fields_map(pd.read_csv(out / "burden_map.csv"))
+    write_csv(d.assign(label=label), out / "two_field_map.csv")
+    d = planning.two_fields_uncertainty(runner, runner.count(settings["uncertainty"]["draws"]))
+    write_csv(d.assign(label=label), out / "two_field_uncertainty.csv")
 
 
 def sizes_again(project, settings, runner) -> pd.DataFrame:
