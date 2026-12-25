@@ -18,6 +18,8 @@ from .phase4a import phase4a
 from .phase5 import STAGES as RISK_STAGES
 from .phase5 import phase5
 from .phase6a import STAGES, phase6a
+from .phase6b import STAGES as ENRICHMENT_STAGES
+from .phase6b import phase6b
 from .risk_inputs import RiskInputError
 from .schema import SchemaError
 from .split import SplitError
@@ -44,6 +46,12 @@ def main(argv=None) -> int:
     trials.add_argument("--workers", type=int, help="processes; does not change any result")
     trials.add_argument("--scale", type=float, default=1.0, help="share of the replicates, for a quick trial")
     trials.add_argument("--stages", nargs="+", choices=STAGES, default=STAGES)
+    enrich = steps.add_parser(
+        "phase6b", help="enrichment and advanced trial simulation, hypothetical effects"
+    )
+    enrich.add_argument("--workers", type=int, help="processes; does not change any result")
+    enrich.add_argument("--scale", type=float, default=1.0, help="share of the replicates, for a quick trial")
+    enrich.add_argument("--stages", nargs="+", choices=ENRICHMENT_STAGES, default=ENRICHMENT_STAGES)
     baseline = steps.add_parser("phase4a", help="baseline RNFL and later change in GRAPE (needs R)")
     baseline.add_argument(
         "--scale", type=float, default=1.0, help="share of the replicates, for a quick trial"
@@ -61,7 +69,7 @@ def main(argv=None) -> int:
     write.add_argument(
         "--check", action="store_true", help="only compare the finished report with its sources"
     )
-    for phase in (models, trials, baseline, bayes, write, risk):
+    for phase in (models, trials, enrich, baseline, bayes, write, risk):
         phase.add_argument(
             "--output",
             choices=OUTPUTS,
@@ -106,6 +114,10 @@ def main(argv=None) -> int:
         if args.step == "phase6a":
             phase6a(project, args.workers, args.scale, args.stages, args.output)
             print("phase6a: done")
+            return 0
+        if args.step == "phase6b":
+            phase6b(project, args.workers, args.scale, args.stages, args.output)
+            print("phase6b: done")
             return 0
         for name in STEPS if args.step == "all" else [args.step]:
             STEPS[name][0](project)

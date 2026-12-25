@@ -1,0 +1,192 @@
+# Phase 6B: enrichment and advanced trial simulation. docs/PHASE_6B_SPECIFICATION.md gives the reasons.
+# Committed before any production comparison. Every treatment effect here is HYPOTHETICAL.
+# Families, schedules and the severity shape of the noise come from config/trial_scenarios.yaml (Phase 6A).
+version: "1.0"
+sap_version: "1.0"
+label: "Simulated: hypothetical treatment effect."
+
+run:
+  seed: 20270615                # software trial runs used 20270601 and other seeds
+  block: 100                     # replicates handled together; does not change any result
+  type_i_replicates: 10000
+  type_i_recheck_replicates: 40000
+  type_i_band: [0.045, 0.055]
+  estimation_replicates: 10000
+  power_replicates: 2000
+  per_arm: 400                   # fixed size for Type I error, bias and coverage
+  people: 1000000                # simulated candidates for cut-offs and estimands
+
+sample_size:
+  targets: [0.8, 0.9]
+  grid: [0.55, 0.75, 0.9, 1.0, 1.15, 1.35, 1.6, 2.0, 2.6, 3.4]
+  verify_replicates: 2000
+  bootstrap: 2000
+
+fractions: [0.10, 0.25, 0.50, 0.75, 1.0]
+
+# Two eyes per candidate are screened; one study eye is followed (Phase 6A correlations).
+eyes: {slope_correlation: 0.870, baseline_correlation: 0.5, predictor_error_correlation: 0.5}
+
+# Accuracy of the risk score. observed_r2 is accuracy against noisy later slopes, as in Phase 5; it is
+# turned into latent accuracy with the measurement model below. latent_r2 is set directly.
+signals:
+  none:               {latent_r2: 0.0, basis: "Negative control"}
+  pessimistic:        {observed_r2: 0.009, basis: "Phase 5, eyes with baseline MTD -4 dB or worse"}
+  weak:               {observed_r2: 0.03819, basis: "Phase 5, H3, development cross-validation"}
+  moderate:           {latent_r2: 0.25, basis: "Hypothetical"}
+  strong:             {latent_r2: 0.50, basis: "Hypothetical"}
+  oracle:             {latent_r2: 1.0, basis: "Theoretical benchmark. True progression can't be known; not achievable"}
+  weak_low:           {observed_r2: 0.00413, basis: "Phase 5, lower limit of the 95% interval"}
+  weak_high:          {observed_r2: 0.07478, basis: "Phase 5, upper limit of the 95% interval"}
+  weak_uncorrected:   {latent_r2: 0.03819, basis: "Phase 5 value used as if it were latent; lower bound on the correction"}
+  protected_context:  {observed_r2: 0.045, basis: "Published aggregate of the protected H3 result. Context only"}
+
+# How noisy the later slopes of Phase 5 were: eyes and median standard error by follow-up, noise SD 1.819 dB
+# (results/phase5/reliability.csv). True slopes: SD 0.4699, mean -0.1398 (Phase 2, M3).
+phase5_outcome:
+  eyes: [94, 280, 90, 305]
+  standard_error: [0.878996, 0.62545, 0.391601, 0.162937]
+  slope_mean: -0.1398
+  slope_sd: 0.4699
+  fast_below: -1.0
+  observed_auroc: {estimate: 0.6496, low: 0.5633, high: 0.7324}
+
+# Screening happens before randomisation and never supplies the trial baseline. Years before baseline.
+strategies:
+  none:            {score: none, screening: [-0.0833], name: "No enrichment"}
+  random:          {score: random, screening: [-0.0833], name: "Random selection (negative control)"}
+  severity:        {score: severity, screening: [-0.0833], name: "Worse baseline MD"}
+  risk:            {score: risk, screening: [-0.0833], name: "Predicted fast progression"}
+  runin_12:        {score: runin, screening: [-1.0, -0.75, -0.5, -0.25, -0.0833], name: "Observed run-in slope, 12 months"}
+  runin_24:        {score: runin, screening: [-2.0, -1.75, -1.5, -1.25, -1.0, -0.75, -0.5, -0.25, -0.0833], name: "Observed run-in slope, 24 months"}
+  low_variability: {score: variability, screening: [-0.0833, -0.0833, -0.0833, -0.0833], name: "Low test-retest variability"}
+
+populations:                     # changes to a Phase 6A family
+  literature:   {family: literature, name: "Literature, as Phase 6A"}
+  unequal_noise: {family: literature, name: "Noise differs between patients (SD of log noise 0.35)", set: {noise: {patient_log_sd: 0.35}}}
+  linked:       {family: literature, name: "Noise grows with damage; damage weakly linked to progression", set: {noise: {shape: severity}, baseline: {slope_correlation: 0.10}}, risk_baseline_correlation: 0.30}
+  linked_030:   {family: literature, name: "Noise grows with damage; damage clearly linked to progression", set: {noise: {shape: severity}, baseline: {slope_correlation: 0.30}}, risk_baseline_correlation: 0.30}
+  noise_197:    {family: literature, name: "Noise SD 1.97 dB", set: {noise: {sd: 1.97}}}
+  persistent:   {family: literature, name: "Half of the noise persists between visits", set: {noise: {serial_share: 0.5, serial_years: 2.0}}}
+  severity_noise: {family: literature, name: "Noise grows with damage", set: {noise: {shape: severity}}}
+  uwhvf:        {family: uwhvf, name: "UWHVF-informed: observational, unrecorded care", set: {effect: {form: proportional}}}
+
+effects:
+  slowing_30:    {name: "30% proportional slowing (base case)", set: {}}
+  slowing_20:    {name: "20% proportional slowing", set: {effect: {size: 0.20}}}
+  slowing_50:    {name: "50% proportional slowing", set: {effect: {size: 0.50}}}
+  constant:      {name: "Same benefit for all, 0.113 dB/year", set: {effect: {form: shift}}}
+  responders:    {name: "30% of patients fully halted, unrelated to rate", set: {effect: {form: responders}}}
+  responders_slow: {name: "30% fully halted, response less likely in fast progressors", set: {effect: {form: responders_slow, log_odds: -1.0}}}
+  delayed_6:     {name: "30% slowing after 6 months", set: {effect: {onset_years: 0.5}}}
+  delayed_12:    {name: "30% slowing after 12 months", set: {effect: {onset_years: 1.0}}}
+
+missing:                         # shares refer to unselected controls
+  random_10:     {name: "10% at random (base case)", set: {}}
+  none:          {name: "No dropout", set: {missing: {dropout: 0.0}}}
+  random_20:     {name: "20% at random", set: {missing: {dropout: 0.20}}}
+  observed_20:   {name: "20%, more after observed worsening", set: {missing: {dropout: 0.20, mechanism: observed, log_odds: 0.5}}}
+  latent_20:     {name: "20%, more in true fast progressors", set: {missing: {dropout: 0.20, mechanism: latent, log_odds: 1.0}}}
+  random_10_30:  {name: "At random, 10% control and 30% treated", set: {missing: {dropout: 0.10, treated_dropout: 0.30}}}
+  latent_10_30:  {name: "More in true fast progressors, 10% control and 30% treated", set: {missing: {dropout: 0.10, treated_dropout: 0.30, mechanism: latent, log_odds: 1.0}}}
+
+courses:                         # all reach the same true change at 24 months without treatment
+  linear:        {name: "Straight decline"}
+  accelerating:  {name: "Accelerating decline"}
+  decelerating:  {name: "Decelerating decline"}
+  episodic:      {name: "One sudden loss at a random time"}
+
+# Designs. Everything not named is the base case: literature, none, 30% slowing, 10% dropout, 9 even exams.
+# size: true means that a sample size is searched. status sap: in SAP 1.0 section 13; extension: exploratory.
+designs:
+  - {group: strategies, status: sap, size: true, strategy: [none]}
+  - {group: strategies, status: extension, size: true, strategy: [random], fraction: [0.10, 0.25, 0.50, 0.75]}
+  - {group: strategies, status: sap, size: true, strategy: [severity, runin_12], fraction: all}
+  - {group: strategies, status: extension, size: true, strategy: [runin_24], fraction: all}
+  - {group: strategies, status: sap, size: true, strategy: [risk], signal: [none, pessimistic, weak], fraction: all}
+  - {group: strategies, status: extension, size: true, strategy: [risk], signal: [moderate, strong, oracle], fraction: all}
+  - {group: signal_range, status: extension, size: true, strategy: [risk], signal: [weak_low, weak_high, weak_uncorrected, protected_context], fraction: [0.25, 0.50]}
+  - {group: unequal_noise, status: extension, size: true, population: unequal_noise, strategy: [none]}
+  - {group: unequal_noise, status: sap, size: true, population: unequal_noise, strategy: [low_variability], fraction: all}
+  - {group: unequal_noise, status: extension, size: true, population: unequal_noise, strategy: [severity, runin_12], fraction: [0.25, 0.50]}
+  - {group: unequal_noise, status: extension, size: true, population: unequal_noise, strategy: [risk], signal: [weak], fraction: [0.25, 0.50]}
+  - {group: linked, status: extension, size: true, population: linked, strategy: [none]}
+  - {group: linked, status: extension, size: true, population: linked, strategy: [severity, runin_12, low_variability], fraction: [0.25, 0.50]}
+  - {group: linked, status: extension, size: true, population: linked, strategy: [risk], signal: [weak], fraction: [0.25, 0.50]}
+  - {group: linked, status: extension, size: true, population: linked_030, strategy: [none]}
+  - {group: linked, status: extension, size: true, population: linked_030, strategy: [severity], fraction: [0.25, 0.50]}
+  - {group: noisier, status: extension, size: true, population: noise_197, strategy: [none]}
+  - {group: noisier, status: extension, size: true, population: noise_197, strategy: [runin_12, runin_24], fraction: [0.25, 0.50]}
+  - {group: noisier, status: extension, size: true, population: noise_197, strategy: [risk], signal: [weak], fraction: [0.25, 0.50]}
+  - {group: persistent, status: extension, size: true, population: persistent, strategy: [none]}
+  - {group: persistent, status: extension, size: true, population: persistent, strategy: [runin_12, runin_24], fraction: [0.25]}
+  - {group: persistent, status: extension, size: true, population: persistent, strategy: [risk], signal: [weak], fraction: [0.25]}
+  - {group: effects, status: extension, size: true, effect: [slowing_20, slowing_50, constant, responders, responders_slow, delayed_6], strategy: [none]}
+  - {group: effects, status: extension, size: true, effect: [slowing_20, slowing_50, constant, responders, responders_slow, delayed_6], strategy: [risk], signal: [weak, strong, oracle], fraction: [0.25]}
+  - {group: dropout, status: extension, size: false, missing: [none, random_20, observed_20, latent_20, random_10_30, latent_10_30], strategy: [none]}
+  - {group: dropout, status: extension, size: false, missing: [none, random_20, observed_20, latent_20, random_10_30, latent_10_30], strategy: [runin_12], fraction: [0.25]}
+  - {group: dropout, status: extension, size: false, missing: [none, random_20, observed_20, latent_20, random_10_30, latent_10_30], strategy: [risk], signal: [weak, strong], fraction: [0.25]}
+  - {group: schedules, status: sap, size: true, schedule: [even_9_24, clustered_9_24, even_5_24, clustered_5_24], strategy: [none]}
+  - {group: schedules, status: extension, size: true, schedule: [even_9_24, clustered_9_24, even_5_24, clustered_5_24], strategy: [none], population: persistent}
+  - {group: schedules, status: extension, size: true, schedule: [even_9_24, clustered_9_24, even_5_24, clustered_5_24], strategy: [none], population: severity_noise}
+  - {group: schedules, status: extension, size: true, schedule: [even_9_24, clustered_9_24, even_5_24, clustered_5_24], strategy: [none], course: [accelerating, decelerating, episodic]}
+  - {group: schedules, status: extension, size: true, schedule: [even_9_24, clustered_9_24, even_5_24, clustered_5_24], strategy: [none], effect: [delayed_6, delayed_12]}
+  - {group: schedules, status: extension, size: true, schedule: [even_9_24, clustered_9_24, even_5_24, clustered_5_24], strategy: [none], missing: [latent_20]}
+  - {group: uwhvf, status: extension, size: false, population: uwhvf, strategy: [none]}
+  - {group: uwhvf, status: extension, size: false, population: uwhvf, strategy: [risk], signal: [weak, strong], fraction: [0.25]}
+
+# Deliberately wrong: a screening value used again as the trial baseline.
+reuse:
+  replicates: 10000
+  per_arm: 400
+  cases:
+    - {population: literature, strategy: severity, fraction: 0.25}
+    - {population: noise_197, strategy: severity, fraction: 0.25}
+    - {population: noise_197, strategy: severity, fraction: 0.10}
+    - {population: literature, strategy: runin_12, fraction: 0.25}
+    - {population: noise_197, strategy: runin_12, fraction: 0.25}
+    - {population: noise_197, strategy: runin_12, fraction: 0.10}
+    - {population: noise_197, strategy: runin_24, fraction: 0.25}
+    - {population: persistent, strategy: runin_12, fraction: 0.25}
+
+# Two simulated endpoints. Rates, noise and baseline of RNFL as in Phase 6A.
+multiplicity:
+  replicates: 10000
+  recheck_replicates: 40000
+  per_arm: [200, 400]
+  truths:                        # hypothetical slowing of MD and of RNFL
+    neither:        {md: 0.0, rnfl: 0.0}
+    md_only:        {md: 0.30, rnfl: 0.0}
+    md_only_large:  {md: 1.0, rnfl: 0.0}
+    rnfl_only:      {md: 0.0, rnfl: 0.30}
+    rnfl_only_large: {md: 0.0, rnfl: 1.0}
+    both:           {md: 0.30, rnfl: 0.30}
+    unequal:        {md: 0.30, rnfl: 0.15}
+  correlations:                  # latent correlation of rates; correlation of noise
+    unrelated:      {slope_correlation: 0.0, noise_correlation: 0.0}
+    literature:     {slope_correlation: 0.782, noise_correlation: 0.0}
+    high:           {slope_correlation: 0.95, noise_correlation: 0.70}
+    opposed:        {slope_correlation: 0.0, noise_correlation: -0.90}
+  missing:                       # beyond the 10% random dropout
+    base:           {}
+    rnfl_more:      {rnfl_extra_dropout: 0.25}
+    latent_20:      {missing: {dropout: 0.20, mechanism: latent, log_odds: 1.0}}
+  missing_at: literature         # the last two patterns are run for this correlation only
+  exact_correlations: [-0.99, -0.9, -0.6, -0.3, 0.0, 0.3, 0.6, 0.9, 0.99]
+  exact_shifts: [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 4.0, 6.0, 10.0]
+
+# Plausible ranges for closed-form sizes. They are our choices, except where a source is given.
+uncertainty:
+  draws: 2000
+  people: 40000
+  slope_mean: {normal: [-0.377, 0.0094]}      # Montesano 2024, 95% CI -0.396 to -0.359
+  slope_cv: {uniform: [0.71, 1.25]}           # gamma slopes; Phase 6A range
+  noise_sd: {uniform: [0.94, 1.97]}           # test-retest to clinical series
+  dropout: {uniform: [0.05, 0.20]}
+  observed_r2: {normal: [0.03819, 0.01802]}   # Phase 5 interval, cut at zero
+  effect: {uniform: [0.20, 0.40]}             # an assumption about the drug, kept separate
+  fractions: [0.25, 0.50]
+
+burden_map:                      # closed form: how good must a risk score be?
+  latent_r2: [0, 0.02, 0.05, 0.088, 0.15, 0.25, 0.35, 0.5, 0.75, 1.0]
+  fractions: [0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.40, 0.50, 0.60, 0.75, 0.90, 1.0]

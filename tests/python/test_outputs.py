@@ -8,7 +8,7 @@ import subprocess
 import pytest
 
 from conftest import REPO, fingerprint
-from ophthastat import phase2, phase4a, phase6a
+from ophthastat import phase2, phase4a, phase6a, phase6b
 from ophthastat.access import choose_output
 from ophthastat.cli import main
 from ophthastat.config import OutputError
@@ -20,7 +20,7 @@ def stand_ins(monkeypatch):
 
     def write(project, *_):
         for folder in (project.results, project.artifacts):
-            for phase in ("phase2", "phase4a", "phase6a"):
+            for phase in ("phase2", "phase4a", "phase6a", "phase6b"):
                 (folder / phase).mkdir(parents=True, exist_ok=True)
                 (folder / phase / "manifest.json").write_text('{"stages": {}}')
         (project.results / "phase4a" / "estimates.csv").write_text("overwritten")
@@ -37,11 +37,13 @@ def stand_ins(monkeypatch):
     monkeypatch.setattr(phase4a, "require_validation", write)
     for stage in phase6a.STAGES:
         monkeypatch.setattr(phase6a, f"run_{stage}", write)
+    for stage in phase6b.STAGES:
+        monkeypatch.setattr(phase6b, f"run_{stage}", write)
 
 
 def production(project):
     """Copy the committed results into the project, and add private files that must survive as well."""
-    for phase in ("phase2", "phase4a", "phase6a"):
+    for phase in ("phase2", "phase4a", "phase6a", "phase6b"):
         shutil.copytree(REPO / "results" / phase, project.results / phase)
         (project.artifacts / phase).mkdir(parents=True)
         (project.artifacts / phase / "predictions.parquet").write_text("full run")
@@ -53,6 +55,7 @@ QUICK = {
     "phase4a": ["phase4a", "--scale", "0.01"],
     "phase4a, one stage": ["phase4a", "--scale", "0.01", "--stages", "fit"],
     "phase6a": ["phase6a", "--scale", "0.02", "--workers", "1"],
+    "phase6b": ["phase6b", "--scale", "0.02", "--workers", "1"],
     "phase6a, more than full size": ["phase6a", "--scale", "2", "--workers", "1"],
     "development": ["phase4a", "--output", "development"],
 }
@@ -69,7 +72,7 @@ def test_a_quick_or_development_run_leaves_the_committed_results_alone(fresh, st
     assert (fresh.root / "scratch" / home / "results" / command[0]).is_dir()
 
 
-@pytest.mark.parametrize("command", [QUICK["phase2"], QUICK["phase4a"], QUICK["phase6a"]])
+@pytest.mark.parametrize("command", [QUICK["phase2"], QUICK["phase4a"], QUICK["phase6a"], QUICK["phase6b"]])
 def test_a_quick_run_cannot_be_sent_to_production(fresh, stand_ins, command, capsys):
     state = production(fresh)
     before = state()
