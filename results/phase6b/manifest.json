@@ -79,6 +79,23 @@
     "scipy": "1.18.1",
     "matplotlib": "3.11.2"
    }
+  },
+  {
+   "git_commit": "d36b0fceae6766de903b470833bd3bc3778d426f",
+   "uncommitted_code": false,
+   "scenario_settings_sha256": "7fd1e36039617a4621b923c744f7799a559b61559f10f659a9b9cf924c57d479",
+   "seconds": {
+    "two_fields": 112,
+    "figures": 3
+   },
+   "software": {
+    "Python": "3.13.18",
+    "system": "Linux",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+   }
   }
  ]
 }

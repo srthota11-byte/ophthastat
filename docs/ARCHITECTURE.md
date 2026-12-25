@@ -11,7 +11,7 @@ Updated 25 December 2026. The data foundation, frequentist and Bayesian models, 
 | R | Mixed models, Bayesian models, report | `lme4` and Stan are the most mature free tools for nested random effects |
 | Hand-over between languages | Parquet files with a written schema | Each side runs and is tested alone. No `rpy2` or `reticulate` |
 | Bayesian engine | Stan programs run by `cmdstanr`, CmdStan 2.39.0 | One engine to validate. The plan named `brms`; the models here need code of their own (skewed slopes, effects integrated out), so `brms` is not used |
-| Workflow | One command, `ophthastat`, with steps `acquire`, `build`, `explore`, `all`, `phase2`, `phase6a`, `phase4a`, `phase3`, `phase5` or `report` | Works on Windows and macOS. `make` is not standard on Windows |
+| Workflow | One command, `ophthastat`, with steps `acquire`, `build`, `explore`, `all`, `phase2`, `phase6a`, `phase6b`, `phase4a`, `phase3`, `phase5` or `report` | Works on Windows and macOS. `make` is not standard on Windows |
 | Report | Quarto | Runs both languages and builds HTML and PDF |
 | Dashboard | Deferred | Phase 8 only; static Quarto pages may be enough |
 
@@ -30,6 +30,9 @@ python/ophthastat/    config, acquire, schema, readers, linkage, split, access,
                       visit_timing, reliability, phase2, phase2_figures;
                       Phase 6A: trial_calibration, trial_data, trial_analysis,
                       trial_theory, trial_validation, phase6a, phase6a_figures;
+                      Phase 6B (extends 6A): enrichment_data, enrichment_theory,
+                      enrichment_validation, enrichment_endpoints,
+                      enrichment_planning, phase6b, phase6b_figures;
                       Phase 4A: biomarker_inputs, biomarker_precision, phase4a,
                       phase4a_figures;
                       Phase 3: mixture, phase3, phase3_tables, phase3_figures;

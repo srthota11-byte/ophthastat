@@ -12,6 +12,8 @@ A computational study of visual field progression and clinical trial methodology
 
 **Trial simulator.** All treatment effects are hypothetical. To detect a 30% slowing over 24 months with 80% power takes about 450 patients per arm if the noise of one exam is 0.94 dB, and about 1,515 if it is 1.97 dB. The simulator matches closed forms and one published design. It does not show that any treatment works. See the [Phase 6A report](docs/PHASE_6A_REPORT.md).
 
+**Enrichment.** In simulated trials, choosing likely fast progressors with a score as weak as the one found in Phase 5 cuts randomised patients by 33% to 45% if the drug slows everyone's own decline by the same share. It saves no examinations: the total is 5% to 28% higher, because more people are screened. If the score has no signal, which the protected test does not rule out, nothing is saved. If the drug gives everyone the same benefit, enrichment makes the trial larger. See the [Phase 6B report](docs/PHASE_6B_REPORT.md).
+
 **Forecasting.** A nested mixed model forecast later fields with a mean absolute error of 1.61 dB, against 1.70 dB for the average of an eye's earlier exams. The gain is small, and several of the model's assumptions do not hold. See the [Phase 2 report](docs/PHASE_2_REPORT.md).
 
 > For research only. Not for clinical decisions, and not validated for regulatory use.
@@ -49,6 +51,8 @@ quarto render report/phase2.qmd --output-dir ../docs
 quarto render report/exploration.qmd --output-dir ../docs
 uv run ophthastat phase6a      # trial simulator, about 40 minutes; needs no data
 quarto render report/phase6a.qmd --output-dir ../docs
+uv run ophthastat phase6b      # trial enrichment, about 90 minutes; needs no data
+quarto render report/phase6b.qmd --output-dir ../docs
 uv run ophthastat phase4a      # baseline RNFL in GRAPE, about 3 hours; mostly synthetic checks
 quarto render report/phase4a.qmd --output-dir ../docs
 uv run ophthastat phase3       # Bayesian models, about 11.5 hours; needs CmdStan 2.39.0 and a C++ compiler
@@ -81,6 +85,8 @@ Full runs write to `results/` and need committed code. **Shortened runs** (`--sc
 | [Phase 3 specification](docs/PHASE_3_SPECIFICATION.md) | Choices fixed before fitting |
 | [Phase 4A report](docs/PHASE_4A_REPORT.md) and [results](docs/PHASE_4A_RESULTS.md) | Baseline RNFL and later field change: estimates, checks, limits |
 | [Phase 4A specification](docs/PHASE_4A_SPECIFICATION.md) | Choices fixed before fitting, and what changed since |
+| [Phase 6B report](docs/PHASE_6B_REPORT.md) and [results](docs/PHASE_6B_RESULTS.md) | Enrichment: patients, screening and examinations; dropout, two endpoints, clustered exams |
+| [Phase 6B specification](docs/PHASE_6B_SPECIFICATION.md) and [scenarios](config/enrichment_scenarios.yaml) | Rules fixed before the run, and what was corrected after it |
 | [Phase 6A report](docs/PHASE_6A_REPORT.md) and [results](docs/PHASE_6A_RESULTS.md) | Trial simulator: validation, power, sample sizes, limits |
 | [Phase 6A specification](docs/PHASE_6A_SPECIFICATION.md) and [scenarios](config/trial_scenarios.yaml) | Designs and rules fixed before the run |
 | [Phase 2 report](docs/PHASE_2_REPORT.md) and [results](docs/PHASE_2_RESULTS.md) | Forecasting models: results, checks and limits |

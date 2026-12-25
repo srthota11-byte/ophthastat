@@ -15,7 +15,7 @@ Updated 25 December 2026. **A phase starts only after the project owner authoris
 | 7 | 3 | Bayesian hierarchical models | Conditionally accepted at documentation-review level, 24 December 2026; completion commit `bdddcec`, CI passed |
 | 8 | 5 | Risk stratification | Conditionally accepted: [report](PHASE_5_REPORT.md). Moved ahead of 4B by the owner |
 | 9 | C0, C1 | Protected evaluation of H1, H2 and H3: build, rehearse, one run | **Accepted** at documentation-review level, 25 December 2026; run at `c427c13`: [closure](PHASE_C1_CLOSURE.md) |
-| 10 | 6B | Enrichment and advanced simulations | Authorised 25 December 2026; in progress |
+| 10 | 6B | Enrichment and advanced simulations | **Finished 25 December 2026, awaits the owner's review:** [report](PHASE_6B_REPORT.md) |
 | 11 | 4B | Joint model on **synthetic** data | Not authorised |
 | 12 | 7 | Robustness | Not authorised |
 | 13 | 9 | Full report and reproducibility audit | Not authorised |
@@ -62,10 +62,10 @@ Recorded at the owner's request. Phase 3 has studied F1 to F4 in part. **The oth
 | F6 | RNFL measurement error | One RNFL value per eye, treated as exact | 3 or 7 |
 | F7 | Bootstrap intervals that cover too rarely | 92% to 93% in place of 95% for the primary RNFL estimate | 3 or 7 |
 | F8 | Synthetic joint structural-functional modelling | No open data with repeated OCT and fields | 4B |
-| F9 | Patient enrichment | Depends on how well fast progressors can be recognised. Phase 5: poorly (R² 0.04, AUROC 0.65), and hardly at all in eyes with more damage | 6B |
-| F10 | Informative dropout, and dropout that differs between arms | The mixed model is biased by the first; the second was not simulated | 6B, 7 |
-| F11 | Multiplicity when only one of two endpoints responds | Not validated under a partial null | 6B |
-| F12 | Nonlinear progression with clustered schedules | Clustering was tested with straight decline only | 6B |
+| F9 | Patient enrichment | Depends on how well fast progressors can be recognised. Phase 5: poorly (R² 0.04, AUROC 0.65), and hardly at all in eyes with more damage. Phase 6B: a smaller trial, but no fewer examinations, and only if the effect is proportional | Done, 6B |
+| F10 | Informative dropout, and dropout that differs between arms | The mixed model is biased by the first; the second was not simulated. Phase 6B: confirmed for both, and slightly worse under enrichment. The mixed model then finds effects of an inactive drug in 11% to 14% of trials | 6B; a sensitivity method is open, 7 |
+| F11 | Multiplicity when only one of two endpoints responds | Phase 6B: Hochberg, Holm and closed testing hold in 83 of 84 settings; informative dropout breaks the endpoint's own test in one | Done, 6B |
+| F12 | Nonlinear progression with clustered schedules | Phase 6B: clustering kept its advantage in 35 of 36 comparisons, none harmful; more bias with delayed effects and informative dropout | Done, 6B |
 | F14 | Predictors that H3 lacks | Eye pressure, corneal thickness, OCT and treatment are not in the UWHVF | Needs other data |
 | F15 | Coefficient intervals when noise grows with damage | Too narrow for MTD and PSD in simulation; predictions are unaffected | 7 |
 | F13 | Protected confirmatory testing | One run, only after all three specifications are frozen | Protected run |
@@ -99,13 +99,14 @@ Recorded at the owner's request. Phase 3 has studied F1 to F4 in part. **The oth
 
 ## Phase 6B: enrichment
 
-- **Work:** S3, using the prediction accuracy actually found. The mixed model's bias when fast progressors drop out must be examined again, because enrichment selects fast progressors.
-- **Tests:** no enrichment gain when prediction is useless.
+- **Finished, awaits review.** See the [report](PHASE_6B_REPORT.md) and the [specification](PHASE_6B_SPECIFICATION.md).
+- **Result:** with Phase 5's accuracy and a proportional effect, 33% to 45% fewer patients are randomised and 5% to 28% more examinations are made. Without signal, nothing is gained.
+- **Open for Phase 7:** a sensitivity analysis for dropout that depends on unseen values; the gap needed between screening and baseline when noise persists; learning during a run-in.
 
 ## Phase 7: robustness
 
 - **Work:** R1 to R6; direction across datasets; review of claims.
-- **Simulator questions left open by Phase 6A,** recorded at the owner's request and not started:
+- **Simulator questions left open by Phase 6A.** Phase 6B answered 1 and 2 for its settings and studied 3 to 5. Still open: a method for 3 and 4 that states its assumption:
   1. combined endpoint procedures when only one endpoint responds;
   2. clustered exams with persistent noise and curved progression;
   3. informative dropout and other estimators;

@@ -25,7 +25,8 @@ show <- function(d, ...) asis_output(paste0("\n\n", paste(kable(d, row.names = F
 set <- yaml::read_yaml("../config/enrichment_scenarios.yaml")
 errors <- read("type_i_error"); est <- read("estimation"); size <- read("sample_size"); checks <- read("sample_size_checks")
 eff <- read("efficiency"); valid <- read("validation"); valid$within_3_mcse[valid$within_3_mcse == ""] <- NA; signal <- read("signal_accuracy"); old <- read("agreement_with_phase6a")
-reuse <- read("baseline_reuse"); two <- read("endpoint_multiplicity"); exact <- read("endpoint_exact"); again <- read("rechecks"); direction <- read("flagged_direction"); sizes2 <- read("size_rechecks")
+reuse <- read("baseline_reuse"); two <- read("endpoint_multiplicity"); exact <- read("endpoint_exact"); again <- read("rechecks"); direction <- read("flagged_direction"); sizes2 <- read("size_rechecks"); two_f <- read("two_field_screening"); two_u <- read("two_field_uncertainty")
+fields2 <- function(design, method = "mixed", target = 0.8, column = "ratio_two_fields") { x <- two_f[two_f$method == method & two_f$target_power == target, ]; x[[column]][match(design, x$design)] }
 sched <- read("schedules"); unc <- read("uncertainty"); src <- read("uncertainty_sources"); uwhvf <- read("uwhvf_sizes"); designs <- read("scenarios")
 manifest <- jsonlite::read_json("../results/phase6b/manifest.json")
 method <- c(mixed = "Mixed model", two_stage = "Two-stage slopes", leaving_adjusted = "Adjusted for leaving time (exploratory)")
@@ -131,6 +132,15 @@ before <- n(d$pre_randomisation_exams); long <- startsWith(d$design, "runin")
 show(data.frame(Design = words(d$design), Screened = n(d$patients_screened), `Eyes screened` = n(d$eyes_screened), Eligible = n(d$patients_eligible), Randomised = n(d$patients_randomised), `Per arm` = n(d$per_arm), `Screening exams` = ifelse(long, "0", before), `Run-in exams` = ifelse(long, before, "0"), `Trial exams, completed` = n(d$trial_exams_completed), `Total` = n(d$total_exams_completed), `Screening, months` = d$screening_months, `Follow-up, months` = d$trial_months, Power = pct(k$power), `Bias (%)` = sub("^-0.0$", "0.0", f(e$bias_percent, 1)), Coverage = pct(e$coverage), check.names = FALSE), align = "lrrrrrrrrrrrrrr")
 ```
 
+### The second screening field
+
+**Correction, post hoc.** The specification first counted one screening field per eye for every risk score. The Phase 5 score averages the first **two** fields, so its accuracy can't be had from one. The tables above and below count one field for risk scores unless they say otherwise. This table counts both. Sample sizes do not change. **For scores with Phase 5 accuracy, the last column is the one to use.**
+
+```{r}
+d <- two_f[two_f$method == "mixed" & two_f$target_power == 0.8 & !grepl("/", two_f$design), ]
+show(data.frame(Design = words(d$design), Randomised = n(d$patients_randomised), Screened = n(d$patients_screened), `Total exams, one field` = n(d$total_one_field), `Total exams, two fields` = n(d$total_two_fields), `Ratio to no enrichment, one field` = f(d$ratio_one_field), `Ratio, two fields` = f(d$ratio_two_fields), check.names = FALSE), align = "lrrrrrr")
+```
+
 ![](../results/phase6b/figures/examinations.png)
 
 ![](../results/phase6b/figures/trade_off.png)
@@ -158,11 +168,13 @@ if (nrow(d)) show(data.frame(Design = d$design, Method = method[d$method], Targe
 
 ### Undominated designs
 
-A design is undominated if no other in the list needs no more patients, screened people, examinations and months, and less of one. The lists hold only strategies that could be run today. They are not rankings.
+A design is undominated if no other in the list needs no more patients, screened people, examinations and months, and less of one. The lists hold only strategies that could be run today. They are not rankings. Risk scores are counted with two screening fields.
 
 ```{r}
 d <- size[size$method == "mixed" & size$target_power == 0.8 & !is.na(size$per_arm), ]
 d$months <- d$screening_months + d$trial_months
+second <- grepl("^risk_", d$design)
+d$total_exams_completed[second] <- d$total_exams_completed[second] + d$eyes_screened[second]
 undominated <- function(score) {
   x <- d[grepl(paste0("^(none|random_[0-9]+|severity_[0-9]+|runin_(12|24)_[0-9]+|", score, "_[0-9]+)$"), d$design), ]
   m <- as.matrix(x[, c("patients_randomised", "patients_screened", "total_exams_completed", "months")])
@@ -197,7 +209,7 @@ Among designs that differ only by chance in simulated size (Monte Carlo interval
 
 ```{r}
 d <- eff[eff$method == "mixed" & eff$target_power == 0.8 & grepl("^risk_(weak|strong)_25", eff$design) & eff$population == "literature" & eff$schedule == "even_9_24", ]
-show(data.frame(Effect = label_of("effects", d$effect), Design = words(d$design), `Per arm` = n(d$per_arm), `Randomised, ratio` = paste0(f(d$randomised_ratio), " (", f(d$randomised_ratio_low), " to ", f(d$randomised_ratio_high), ")"), `Screened, ratio` = f(d$patients_screened_ratio), `Total exams, ratio` = f(d$total_exams_completed_ratio), check.names = FALSE), align = "llrrrr")
+show(data.frame(Effect = label_of("effects", d$effect), Design = words(d$design), `Per arm` = n(d$per_arm), `Randomised, ratio` = paste0(f(d$randomised_ratio), " (", f(d$randomised_ratio_low), " to ", f(d$randomised_ratio_high), ")"), `Screened, ratio` = f(d$patients_screened_ratio), `Total exams, ratio` = f(d$total_exams_completed_ratio), `Same, two fields` = f(fields2(d$design)), check.names = FALSE), align = "llrrrrr")
 ```
 
 Ratios compare with the same drug and no enrichment.
@@ -206,7 +218,7 @@ Ratios compare with the same drug and no enrichment.
 
 ```{r}
 d <- eff[eff$method == "mixed" & eff$target_power == 0.8 & eff$population != "literature" & eff$schedule == "even_9_24", ]
-show(data.frame(Population = label_of("populations", d$population), Design = words(d$design), `Per arm` = n(d$per_arm), `Randomised, ratio` = f(d$randomised_ratio), `Screened, ratio` = f(d$patients_screened_ratio), `Total exams, ratio` = f(d$total_exams_completed_ratio), `Type I error` = flag(d$type_i_flag), check.names = FALSE), align = "llrrrrl")
+show(data.frame(Population = label_of("populations", d$population), Design = words(d$design), `Per arm` = n(d$per_arm), `Randomised, ratio` = f(d$randomised_ratio), `Screened, ratio` = f(d$patients_screened_ratio), `Total exams, ratio` = f(d$total_exams_completed_ratio), `Same, two fields` = f(fields2(d$design)), `Type I error` = flag(d$type_i_flag), check.names = FALSE), align = "llrrrrrl")
 ```
 
 **UWHVF-informed trials** (closed-form sizes, then simulated). Observational population under unrecorded care: not a plan for a glaucoma trial.
@@ -289,6 +301,13 @@ d <- unc[unc$target_power == 0.8 & unc$strategy != "none", ]
 show(data.frame(`Inputs varied` = d$source, Strategy = d$strategy, Share = pct(d$fraction, 0), `Randomised, ratio` = paste0(f(d$per_arm_ratio_median), " (", f(d$per_arm_ratio_low), " to ", f(d$per_arm_ratio_high), ")"), `Total exams, ratio` = paste0(f(d$total_exams_ratio_median), " (", f(d$total_exams_ratio_low), " to ", f(d$total_exams_ratio_high), ")"), `Draws with fewer exams` = pct(d$share_with_fewer_total_exams, 0), check.names = FALSE), align = "llrrrr")
 ```
 
+**The risk score with its two screening fields** (post hoc correction; same draws):
+
+```{r}
+d <- two_u[two_u$target_power == 0.8, ]
+show(data.frame(`Inputs varied` = d$source, Share = pct(d$fraction, 0), `Total exams, ratio` = paste0(f(d$ratio_two_fields_median), " (", f(d$ratio_two_fields_low), " to ", f(d$ratio_two_fields_high), ")"), `Draws with fewer exams` = pct(d$share_with_fewer_total_exams, 0), check.names = FALSE), align = "lrrr")
+```
+
 Patients per arm, 80% power. Ranges for the inputs are our choices, so these are not confidence intervals, and the share of draws is not a probability that enrichment works.
 
 ## Failed fits and run details
@@ -299,4 +318,4 @@ Patients per arm, 80% power. Ranges for the inputs are our choices, so these are
 show(data.frame(Stage = names(manifest$seconds), Minutes = f(unlist(manifest$seconds) / 60, 1)), align = "lr")
 ```
 
-Code version `r substr(manifest$git_commit, 1, 7)`, seed `r manifest$seed`, `r manifest$workers` processes, up to `r n(manifest$peak_memory_mb_per_process)` MB each. All tables are in `results/phase6b/`, and settings are in `config/enrichment_scenarios.yaml`.
+Code version `r substr(manifest$git_commit, 1, 7)`, with later post hoc stages listed in `manifest.json`, seed `r manifest$seed`, `r manifest$workers` processes, up to `r n(manifest$peak_memory_mb_per_process)` MB each. All tables are in `results/phase6b/`, and settings are in `config/enrichment_scenarios.yaml`.

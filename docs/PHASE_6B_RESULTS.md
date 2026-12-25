@@ -260,6 +260,58 @@ trials at 400 per arm; power is the independent check at the size shown.
 
 *Simulated: hypothetical treatment effect.*
 
+### The second screening field
+
+**Correction, post hoc.** The specification first counted one screening
+field per eye for every risk score. The Phase 5 score averages the first
+**two** fields, so its accuracy can’t be had from one. The tables above
+and below count one field for risk scores unless they say otherwise.
+This table counts both. Sample sizes do not change. **For scores with
+Phase 5 accuracy, the last column is the one to use.**
+
+| Design | Randomised | Screened | Total exams, one field | Total exams, two fields | Ratio to no enrichment, one field | Ratio, two fields |
+|:---|---:|---:|---:|---:|---:|---:|
+| Risk score, none, 10% | 920 | 9,200 | 26,266 | 44,666 | 2.74 | 4.65 |
+| Risk score, none, 25% | 900 | 3,600 | 14,894 | 22,094 | 1.55 | 2.30 |
+| Risk score, none, 50% | 920 | 1,840 | 11,546 | 15,226 | 1.20 | 1.59 |
+| Risk score, none, 75% | 910 | 1,214 | 10,209 | 12,637 | 1.06 | 1.32 |
+| Risk score, none, 100% | 910 | 910 | 9,601 | 11,421 | 1.00 | 1.19 |
+| Risk score, pessimistic, 10% | 620 | 6,200 | 17,701 | 30,101 | 1.84 | 3.14 |
+| Risk score, pessimistic, 25% | 670 | 2,680 | 11,089 | 16,449 | 1.16 | 1.71 |
+| Risk score, pessimistic, 50% | 750 | 1,500 | 9,412 | 12,412 | 0.98 | 1.29 |
+| Risk score, pessimistic, 75% | 800 | 1,067 | 8,974 | 11,108 | 0.93 | 1.16 |
+| Risk score, pessimistic, 100% | 890 | 890 | 9,389 | 11,169 | 0.98 | 1.16 |
+| Risk score, weak, 10% | 420 | 4,200 | 11,991 | 20,391 | 1.25 | 2.12 |
+| Risk score, weak, 25% | 500 | 2,000 | 8,275 | 12,275 | 0.86 | 1.28 |
+| Risk score, weak, 50% | 610 | 1,220 | 7,655 | 10,095 | 0.80 | 1.05 |
+| Risk score, weak, 75% | 720 | 960 | 8,076 | 9,996 | 0.84 | 1.04 |
+| Risk score, weak, 100% | 860 | 860 | 9,073 | 10,793 | 0.95 | 1.12 |
+| Risk score, moderate, 10% | 260 | 2,600 | 7,423 | 12,623 | 0.77 | 1.31 |
+| Risk score, moderate, 25% | 350 | 1,400 | 5,793 | 8,593 | 0.60 | 0.90 |
+| Risk score, moderate, 50% | 480 | 960 | 6,024 | 7,944 | 0.63 | 0.83 |
+| Risk score, moderate, 75% | 620 | 827 | 6,955 | 8,609 | 0.72 | 0.90 |
+| Risk score, moderate, 100% | 830 | 830 | 8,757 | 10,417 | 0.91 | 1.09 |
+| Risk score, strong, 10% | 170 | 1,700 | 4,854 | 8,254 | 0.51 | 0.86 |
+| Risk score, strong, 25% | 240 | 960 | 3,972 | 5,892 | 0.41 | 0.61 |
+| Risk score, strong, 50% | 370 | 740 | 4,644 | 6,124 | 0.48 | 0.64 |
+| Risk score, strong, 75% | 540 | 720 | 6,057 | 7,497 | 0.63 | 0.78 |
+| Risk score, strong, 100% | 790 | 790 | 8,334 | 9,914 | 0.87 | 1.03 |
+| Risk score, oracle, 10% | 70 | 700 | 1,999 | 3,399 | 0.21 | 0.35 |
+| Risk score, oracle, 25% | 140 | 560 | 2,317 | 3,437 | 0.24 | 0.36 |
+| Risk score, oracle, 50% | 250 | 500 | 3,138 | 4,138 | 0.33 | 0.43 |
+| Risk score, oracle, 75% | 420 | 560 | 4,711 | 5,831 | 0.49 | 0.61 |
+| Risk score, oracle, 100% | 700 | 700 | 7,385 | 8,785 | 0.77 | 0.92 |
+| Risk score, weak low, 25% | 740 | 2,960 | 12,247 | 18,167 | 1.28 | 1.89 |
+| Risk score, weak low, 50% | 790 | 1,580 | 9,914 | 13,074 | 1.03 | 1.36 |
+| Risk score, weak high, 25% | 410 | 1,640 | 6,785 | 10,065 | 0.71 | 1.05 |
+| Risk score, weak high, 50% | 530 | 1,060 | 6,652 | 8,772 | 0.69 | 0.91 |
+| Risk score, weak uncorrected, 25% | 610 | 2,440 | 10,096 | 14,976 | 1.05 | 1.56 |
+| Risk score, weak uncorrected, 50% | 690 | 1,380 | 8,660 | 11,420 | 0.90 | 1.19 |
+| Risk score, protected context, 25% | 480 | 1,920 | 7,944 | 11,784 | 0.83 | 1.23 |
+| Risk score, protected context, 50% | 590 | 1,180 | 7,404 | 9,764 | 0.77 | 1.02 |
+
+*Simulated: hypothetical treatment effect.*
+
 ![](../results/phase6b/figures/examinations.png)
 
 ![](../results/phase6b/figures/trade_off.png)
@@ -381,18 +433,20 @@ Sizes that could not be bracketed
 A design is undominated if no other in the list needs no more patients,
 screened people, examinations and months, and less of one. The lists
 hold only strategies that could be run today. They are not rankings.
+Risk scores are counted with two screening fields.
 
 **If the score is as accurate as in Phase 5 (development data):**
 
 | Design                                | Randomised | Screened | Total exams | Months |
 |:--------------------------------------|-----------:|---------:|------------:|-------:|
-| Risk score, weak, 100%                |        860 |      860 |       9,073 |     25 |
-| Risk score, weak, 75%                 |        720 |      960 |       8,076 |     25 |
+| Worse baseline MD, 100%               |        900 |      900 |       9,495 |     25 |
+| Risk score, weak, 100%                |        860 |      860 |      10,793 |     25 |
+| Risk score, weak, 75%                 |        720 |      960 |       9,996 |     25 |
 | Observed run-in slope, 24 months, 75% |        620 |      827 |      20,187 |     48 |
-| Risk score, weak, 50%                 |        610 |    1,220 |       7,655 |     25 |
-| Risk score, weak, 25%                 |        500 |    2,000 |       8,275 |     25 |
+| Risk score, weak, 50%                 |        610 |    1,220 |      10,095 |     25 |
+| Risk score, weak, 25%                 |        500 |    2,000 |      12,275 |     25 |
 | Observed run-in slope, 24 months, 50% |        450 |      900 |      20,047 |     48 |
-| Risk score, weak, 10%                 |        420 |    4,200 |      11,991 |     25 |
+| Risk score, weak, 10%                 |        420 |    4,200 |      20,391 |     25 |
 | Observed run-in slope, 12 months, 10% |        400 |    4,000 |      43,420 |     36 |
 | Observed run-in slope, 24 months, 25% |        280 |    1,120 |      22,554 |     48 |
 | Observed run-in slope, 24 months, 10% |        160 |    1,600 |      30,168 |     48 |
@@ -431,22 +485,22 @@ hypothetical scores.
 
 ![](../results/phase6b/figures/effect_forms.png)
 
-| Effect | Design | Per arm | Randomised, ratio | Screened, ratio | Total exams, ratio |
-|:---|:---|---:|---:|---:|---:|
-| 30% proportional slowing (base case) | Risk score, weak, 25% | 250 | 0.55 (0.54 to 0.56) | 2.20 | 0.86 |
-| 30% proportional slowing (base case) | Risk score, strong, 25% | 120 | 0.26 (0.26 to 0.27) | 1.05 | 0.41 |
-| 20% proportional slowing | Risk score, weak, 25% | 585 | 0.56 (0.55 to 0.58) | 2.25 | 0.88 |
-| 50% proportional slowing | Risk score, weak, 25% | 85 | 0.53 (0.52 to 0.54) | 2.12 | 0.83 |
-| Same benefit for all, 0.113 dB/year | Risk score, weak, 25% | 590 | 1.18 (1.15 to 1.21) | 4.72 | 1.85 |
-| 30% of patients fully halted, unrelated to rate | Risk score, weak, 25% | 285 | 0.56 (0.55 to 0.58) | 2.26 | 0.89 |
-| 30% fully halted, response less likely in fast progressors | Risk score, weak, 25% | 1,525 | 0.97 (0.95 to 1.00) | 3.90 | 1.53 |
-| 30% slowing after 6 months | Risk score, weak, 25% | 395 | 0.57 (0.55 to 0.58) | 2.27 | 0.89 |
-| 20% proportional slowing | Risk score, strong, 25% | 275 | 0.26 (0.26 to 0.27) | 1.06 | 0.41 |
-| 50% proportional slowing | Risk score, strong, 25% | 45 | 0.28 (0.26 to 0.30) | 1.12 | 0.44 |
-| Same benefit for all, 0.113 dB/year | Risk score, strong, 25% | 610 | 1.22 (1.19 to 1.25) | 4.88 | 1.91 |
-| 30% of patients fully halted, unrelated to rate | Risk score, strong, 25% | 150 | 0.30 (0.29 to 0.30) | 1.19 | 0.47 |
-| 30% fully halted, response less likely in fast progressors | Risk score, strong, 25% | 1,540 | 0.98 (0.96 to 1.01) | 3.94 | 1.54 |
-| 30% slowing after 6 months | Risk score, strong, 25% | 185 | 0.27 (0.26 to 0.27) | 1.06 | 0.42 |
+| Effect | Design | Per arm | Randomised, ratio | Screened, ratio | Total exams, ratio | Same, two fields |
+|:---|:---|---:|---:|---:|---:|---:|
+| 30% proportional slowing (base case) | Risk score, weak, 25% | 250 | 0.55 (0.54 to 0.56) | 2.20 | 0.86 | 1.28 |
+| 30% proportional slowing (base case) | Risk score, strong, 25% | 120 | 0.26 (0.26 to 0.27) | 1.05 | 0.41 | 0.61 |
+| 20% proportional slowing | Risk score, weak, 25% | 585 | 0.56 (0.55 to 0.58) | 2.25 | 0.88 | 1.31 |
+| 50% proportional slowing | Risk score, weak, 25% | 85 | 0.53 (0.52 to 0.54) | 2.12 | 0.83 | 1.24 |
+| Same benefit for all, 0.113 dB/year | Risk score, weak, 25% | 590 | 1.18 (1.15 to 1.21) | 4.72 | 1.85 | 2.75 |
+| 30% of patients fully halted, unrelated to rate | Risk score, weak, 25% | 285 | 0.56 (0.55 to 0.58) | 2.26 | 0.89 | 1.31 |
+| 30% fully halted, response less likely in fast progressors | Risk score, weak, 25% | 1,525 | 0.97 (0.95 to 1.00) | 3.90 | 1.53 | 2.27 |
+| 30% slowing after 6 months | Risk score, weak, 25% | 395 | 0.57 (0.55 to 0.58) | 2.27 | 0.89 | 1.32 |
+| 20% proportional slowing | Risk score, strong, 25% | 275 | 0.26 (0.26 to 0.27) | 1.06 | 0.41 | 0.62 |
+| 50% proportional slowing | Risk score, strong, 25% | 45 | 0.28 (0.26 to 0.30) | 1.12 | 0.44 | 0.65 |
+| Same benefit for all, 0.113 dB/year | Risk score, strong, 25% | 610 | 1.22 (1.19 to 1.25) | 4.88 | 1.91 | 2.84 |
+| 30% of patients fully halted, unrelated to rate | Risk score, strong, 25% | 150 | 0.30 (0.29 to 0.30) | 1.19 | 0.47 | 0.69 |
+| 30% fully halted, response less likely in fast progressors | Risk score, strong, 25% | 1,540 | 0.98 (0.96 to 1.01) | 3.94 | 1.54 | 2.29 |
+| 30% slowing after 6 months | Risk score, strong, 25% | 185 | 0.27 (0.26 to 0.27) | 1.06 | 0.42 | 0.62 |
 
 *Simulated: hypothetical treatment effect.*
 
@@ -454,44 +508,44 @@ Ratios compare with the same drug and no enrichment.
 
 ## Other populations
 
-| Population | Design | Per arm | Randomised, ratio | Screened, ratio | Total exams, ratio | Type I error |
-|:---|:---|---:|---:|---:|---:|:---|
-| Noise differs between patients (SD of log noise 0.35) | No enrichment | 450 | 1.00 | 1.00 | 1.00 |  |
-| Noise differs between patients (SD of log noise 0.35) | Low test-retest variability, 10% | 305 | 0.68 | 6.78 | 5.69 |  |
-| Noise differs between patients (SD of log noise 0.35) | Low test-retest variability, 25% | 325 | 0.72 | 2.89 | 2.78 |  |
-| Noise differs between patients (SD of log noise 0.35) | Low test-retest variability, 50% | 350 | 0.78 | 1.56 | 1.81 |  |
-| Noise differs between patients (SD of log noise 0.35) | Low test-retest variability, 75% | 385 | 0.86 | 1.14 | 1.56 |  |
-| Noise differs between patients (SD of log noise 0.35) | Low test-retest variability, 100% | 450 | 1.00 | 1.00 | 1.57 |  |
-| Noise differs between patients (SD of log noise 0.35) | Worse baseline MD, 25% | 455 | 1.01 | 4.04 | 1.59 |  |
-| Noise differs between patients (SD of log noise 0.35) | Worse baseline MD, 50% | 455 | 1.01 | 2.02 | 1.20 |  |
-| Noise differs between patients (SD of log noise 0.35) | Observed run-in slope, 12 months, 25% | 300 | 0.67 | 2.67 | 3.07 |  |
-| Noise differs between patients (SD of log noise 0.35) | Observed run-in slope, 12 months, 50% | 325 | 0.72 | 1.44 | 1.95 |  |
-| Noise differs between patients (SD of log noise 0.35) | Risk score, weak, 25% | 255 | 0.57 | 2.27 | 0.89 |  |
-| Noise differs between patients (SD of log noise 0.35) | Risk score, weak, 50% | 305 | 0.68 | 1.36 | 0.81 |  |
-| Noise grows with damage; damage weakly linked to progression | No enrichment | 470 | 1.00 | 1.00 | 1.00 |  |
-| Noise grows with damage; damage weakly linked to progression | Worse baseline MD, 25% | 590 | 1.26 | 5.02 | 1.97 |  |
-| Noise grows with damage; damage weakly linked to progression | Worse baseline MD, 50% | 580 | 1.23 | 2.47 | 1.47 |  |
-| Noise grows with damage; damage weakly linked to progression | Observed run-in slope, 12 months, 25% | 290 | 0.62 | 2.47 | 2.84 |  |
-| Noise grows with damage; damage weakly linked to progression | Observed run-in slope, 12 months, 50% | 350 | 0.74 | 1.49 | 2.02 |  |
-| Noise grows with damage; damage weakly linked to progression | Low test-retest variability, 25% | 410 | 0.87 | 3.49 | 3.35 |  |
-| Noise grows with damage; damage weakly linked to progression | Low test-retest variability, 50% | 415 | 0.88 | 1.77 | 2.05 |  |
-| Noise grows with damage; damage weakly linked to progression | Risk score, weak, 25% | 300 | 0.64 | 2.55 | 1.00 |  |
-| Noise grows with damage; damage weakly linked to progression | Risk score, weak, 50% | 345 | 0.73 | 1.47 | 0.87 |  |
-| Noise grows with damage; damage clearly linked to progression | No enrichment | 470 | 1.00 | 1.00 | 1.00 |  |
-| Noise grows with damage; damage clearly linked to progression | Worse baseline MD, 25% | 400 | 0.85 | 3.40 | 1.34 |  |
-| Noise grows with damage; damage clearly linked to progression | Worse baseline MD, 50% | 450 | 0.96 | 1.91 | 1.14 |  |
-| Noise SD 1.97 dB | No enrichment | 1,520 | 1.00 | 1.00 | 1.00 |  |
-| Noise SD 1.97 dB | Observed run-in slope, 12 months, 25% | 1,040 | 0.68 | 2.74 | 3.15 |  |
-| Noise SD 1.97 dB | Observed run-in slope, 12 months, 50% | 1,205 | 0.79 | 1.59 | 2.15 |  |
-| Noise SD 1.97 dB | Observed run-in slope, 24 months, 25% | 640 | 0.42 | 1.68 | 3.21 |  |
-| Noise SD 1.97 dB | Observed run-in slope, 24 months, 50% | 915 | 0.60 | 1.20 | 2.54 |  |
-| Noise SD 1.97 dB | Risk score, weak, 25% | 775 | 0.51 | 2.04 | 0.80 |  |
-| Noise SD 1.97 dB | Risk score, weak, 50% | 965 | 0.63 | 1.27 | 0.76 |  |
-| Half of the noise persists between visits | No enrichment | 495 | 1.00 | 1.00 | 1.00 |  |
-| Half of the noise persists between visits | Observed run-in slope, 12 months, 25% | 260 | 0.53 | 2.10 | 2.42 |  |
-| Half of the noise persists between visits | Observed run-in slope, 24 months, 25% | 170 | 0.34 | 1.37 | 2.62 |  |
-| Half of the noise persists between visits | Risk score, weak, 25% | 275 | 0.56 | 2.22 | 0.87 |  |
-| Noise grows with damage | No enrichment | 470 | 1.00 | 1.00 | 1.00 |  |
+| Population | Design | Per arm | Randomised, ratio | Screened, ratio | Total exams, ratio | Same, two fields | Type I error |
+|:---|:---|---:|---:|---:|---:|---:|:---|
+| Noise differs between patients (SD of log noise 0.35) | No enrichment | 450 | 1.00 | 1.00 | 1.00 |  |  |
+| Noise differs between patients (SD of log noise 0.35) | Low test-retest variability, 10% | 305 | 0.68 | 6.78 | 5.69 |  |  |
+| Noise differs between patients (SD of log noise 0.35) | Low test-retest variability, 25% | 325 | 0.72 | 2.89 | 2.78 |  |  |
+| Noise differs between patients (SD of log noise 0.35) | Low test-retest variability, 50% | 350 | 0.78 | 1.56 | 1.81 |  |  |
+| Noise differs between patients (SD of log noise 0.35) | Low test-retest variability, 75% | 385 | 0.86 | 1.14 | 1.56 |  |  |
+| Noise differs between patients (SD of log noise 0.35) | Low test-retest variability, 100% | 450 | 1.00 | 1.00 | 1.57 |  |  |
+| Noise differs between patients (SD of log noise 0.35) | Worse baseline MD, 25% | 455 | 1.01 | 4.04 | 1.59 |  |  |
+| Noise differs between patients (SD of log noise 0.35) | Worse baseline MD, 50% | 455 | 1.01 | 2.02 | 1.20 |  |  |
+| Noise differs between patients (SD of log noise 0.35) | Observed run-in slope, 12 months, 25% | 300 | 0.67 | 2.67 | 3.07 |  |  |
+| Noise differs between patients (SD of log noise 0.35) | Observed run-in slope, 12 months, 50% | 325 | 0.72 | 1.44 | 1.95 |  |  |
+| Noise differs between patients (SD of log noise 0.35) | Risk score, weak, 25% | 255 | 0.57 | 2.27 | 0.89 | 1.32 |  |
+| Noise differs between patients (SD of log noise 0.35) | Risk score, weak, 50% | 305 | 0.68 | 1.36 | 0.81 | 1.06 |  |
+| Noise grows with damage; damage weakly linked to progression | No enrichment | 470 | 1.00 | 1.00 | 1.00 |  |  |
+| Noise grows with damage; damage weakly linked to progression | Worse baseline MD, 25% | 590 | 1.26 | 5.02 | 1.97 |  |  |
+| Noise grows with damage; damage weakly linked to progression | Worse baseline MD, 50% | 580 | 1.23 | 2.47 | 1.47 |  |  |
+| Noise grows with damage; damage weakly linked to progression | Observed run-in slope, 12 months, 25% | 290 | 0.62 | 2.47 | 2.84 |  |  |
+| Noise grows with damage; damage weakly linked to progression | Observed run-in slope, 12 months, 50% | 350 | 0.74 | 1.49 | 2.02 |  |  |
+| Noise grows with damage; damage weakly linked to progression | Low test-retest variability, 25% | 410 | 0.87 | 3.49 | 3.35 |  |  |
+| Noise grows with damage; damage weakly linked to progression | Low test-retest variability, 50% | 415 | 0.88 | 1.77 | 2.05 |  |  |
+| Noise grows with damage; damage weakly linked to progression | Risk score, weak, 25% | 300 | 0.64 | 2.55 | 1.00 | 1.49 |  |
+| Noise grows with damage; damage weakly linked to progression | Risk score, weak, 50% | 345 | 0.73 | 1.47 | 0.87 | 1.15 |  |
+| Noise grows with damage; damage clearly linked to progression | No enrichment | 470 | 1.00 | 1.00 | 1.00 |  |  |
+| Noise grows with damage; damage clearly linked to progression | Worse baseline MD, 25% | 400 | 0.85 | 3.40 | 1.34 |  |  |
+| Noise grows with damage; damage clearly linked to progression | Worse baseline MD, 50% | 450 | 0.96 | 1.91 | 1.14 |  |  |
+| Noise SD 1.97 dB | No enrichment | 1,520 | 1.00 | 1.00 | 1.00 |  |  |
+| Noise SD 1.97 dB | Observed run-in slope, 12 months, 25% | 1,040 | 0.68 | 2.74 | 3.15 |  |  |
+| Noise SD 1.97 dB | Observed run-in slope, 12 months, 50% | 1,205 | 0.79 | 1.59 | 2.15 |  |  |
+| Noise SD 1.97 dB | Observed run-in slope, 24 months, 25% | 640 | 0.42 | 1.68 | 3.21 |  |  |
+| Noise SD 1.97 dB | Observed run-in slope, 24 months, 50% | 915 | 0.60 | 1.20 | 2.54 |  |  |
+| Noise SD 1.97 dB | Risk score, weak, 25% | 775 | 0.51 | 2.04 | 0.80 | 1.19 |  |
+| Noise SD 1.97 dB | Risk score, weak, 50% | 965 | 0.63 | 1.27 | 0.76 | 1.00 |  |
+| Half of the noise persists between visits | No enrichment | 495 | 1.00 | 1.00 | 1.00 |  |  |
+| Half of the noise persists between visits | Observed run-in slope, 12 months, 25% | 260 | 0.53 | 2.10 | 2.42 |  |  |
+| Half of the noise persists between visits | Observed run-in slope, 24 months, 25% | 170 | 0.34 | 1.37 | 2.62 |  |  |
+| Half of the noise persists between visits | Risk score, weak, 25% | 275 | 0.56 | 2.22 | 0.87 | 1.29 |  |
+| Noise grows with damage | No enrichment | 470 | 1.00 | 1.00 | 1.00 |  |  |
 
 *Simulated: hypothetical treatment effect.*
 
@@ -879,6 +933,18 @@ highest family-wise error 5.00% for Hochberg and 5.00% for Holm.
 
 *Simulated: hypothetical treatment effect.*
 
+**The risk score with its two screening fields** (post hoc correction;
+same draws):
+
+| Inputs varied         | Share |  Total exams, ratio | Draws with fewer exams |
+|:----------------------|------:|--------------------:|-----------------------:|
+| accuracy of the score |   25% | 1.25 (1.03 to 1.93) |                     1% |
+| accuracy of the score |   50% | 1.05 (0.92 to 1.38) |                    25% |
+| all together          |   25% | 1.22 (0.91 to 1.90) |                    10% |
+| all together          |   50% | 1.03 (0.85 to 1.37) |                    38% |
+
+*Simulated: hypothetical treatment effect.*
+
 Patients per arm, 80% power. Ranges for the inputs are our choices, so
 these are not confidence intervals, and the share of draws is not a
 probability that enrichment works.
@@ -902,6 +968,7 @@ are kept.
 
 *Simulated: hypothetical treatment effect.*
 
-Code version 234447e, seed 20270615, 4 processes, up to 2,913 MB each.
-All tables are in `results/phase6b/`, and settings are in
+Code version 234447e, with later post hoc stages listed in
+`manifest.json`, seed 20270615, 4 processes, up to 2,913 MB each. All
+tables are in `results/phase6b/`, and settings are in
 `config/enrichment_scenarios.yaml`.

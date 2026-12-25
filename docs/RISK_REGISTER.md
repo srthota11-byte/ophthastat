@@ -1,6 +1,6 @@
 # Risk register
 
-Updated 24 December 2026, with Phase 3. L = likelihood and I = impact (H high, M medium, L low). Review at the start of each phase.
+Updated 25 December 2026, with Phase 6B. L = likelihood and I = impact (H high, M medium, L low). Review at the start of each phase.
 
 | ID | Risk | L | I | Response | Trigger |
 |---|---|---|---|---|---|
@@ -17,7 +17,7 @@ Updated 24 December 2026, with Phase 3. L = likelihood and I = impact (H high, M
 | S1 | Test-retest noise hides real change | H | H | Report reliability and a noise ceiling | Intervals span all plausible slopes |
 | S2 | Patient or time leakage | M | H | Automated tests; a single loading path | Unexpectedly good performance |
 | S3 | Test set reused after seeing results | M | H | One joint run; gate refuses a second; log | A refused attempt in the log |
-| S4 | Regression to the mean mistaken for enrichment | H | H | Measure selection and baseline separately | Large gain under no real prediction |
+| S4 | Regression to the mean mistaken for enrichment | H | H | Selection and baseline measured separately. **Measured in Phase 6B:** reuse makes controls look 21% to 143% too slow; an inactive drug "works" in 96% or more of studies without a control group | Large gain under no real prediction |
 | S5 | Joint-model gain is only pooling | H | H | Pooled field-only comparator | Comparison lacks that model |
 | S6 | Synthetic data favour the joint model | H | M | Add correlated noise; label | V1 quoted as patient evidence |
 | S7 | Bayesian models do not converge | **Happened for M5**; M3 and M4 converge every time | M | Effects integrated out where possible; one repeat, then reported as failed | R-hat or divergences |
@@ -30,8 +30,8 @@ Updated 24 December 2026, with Phase 3. L = likelihood and I = impact (H high, M
 | S13 | E1 depends on how baseline damage is adjusted for | **Happened in part**: both adjusted estimates agree (0.18 and 0.14), but the one without baseline adjustment includes zero | M | Three estimands reported together | One estimand quoted alone |
 | S19 | β\* is unstable: 29% of its bootstrap refits are singular | **Happened**, as expected | M | Plan's label shown; later-exams estimate beside it; amendment 1 | The estimate quoted without its label |
 | S20 | The GRAPE association is read as a cause, or as evidence for repeated OCT | M | H | Stated in every document; three wide intervals; no second dataset | "Predicts" or "OCT improves" in a draft |
-| S21 | Phase 6A leaves simulator questions open: combined endpoints when only one responds, clustered exams with persistent noise and curved progression, informative dropout, dropout that differs between arms, uncertainty in clinical assumptions | H | M | Listed in the roadmap for Phase 7 or 6B | A size quoted for one of these cases |
-| S16 | The mixed model is biased when fast progressors drop out | **Confirmed** in simulation: 21% to 28% too small | H | Report two-stage slopes beside it; vary the dropout pattern; plan exams after stopping treatment | A trial size quoted from the mixed model with random dropout only |
+| S21 | Phase 6A left simulator questions open | **Mostly closed** in Phase 6B: partial nulls, clustered exams, dropout by arm, uncertainty of inputs | M | A method for dropout that depends on unseen values remains for Phase 7 | A size quoted for one of these cases without its caveat |
+| S16 | The mixed model is biased when fast progressors drop out | **Confirmed** in simulation (6A, 6B): 21% to 28% too small, 31% to 35% in enriched trials | H | Report two-stage slopes beside it; vary the dropout pattern; plan exams after stopping treatment | A trial size quoted from the mixed model with random dropout only |
 | S17 | Simulated results are read as evidence that a treatment or endpoint works | M | H | Label on every table and figure; effects called hypothetical | A sample size or power quoted without the label |
 | S18 | Assumed values (dropout strength, learning, surgery, 30% slowing) drive conclusions | H | M | Mark them as assumed; show several patterns | An assumed value cited as a finding |
 | S11 | Too many analyses | M | M | Three confirmatory tests; the rest estimation | New test without amendment |
@@ -50,7 +50,11 @@ Updated 24 December 2026, with Phase 3. L = likelihood and I = impact (H high, M
 | S29 | H3 is read as a useful prediction because its interval excludes zero | M | H | R² and the 0.05 threshold stated together; no accuracy figure without the prevalence | "Predicts progression" without a size |
 | S30 | The protected test of H3 misses a small real effect | **H**: power is 17% to 31% at the development gain | M | Said before the run; R² reported with its interval whatever the p-value | "Baseline data do not matter" after a null result |
 | S31 | Boosting replaces H3 because it scored higher | L | H | H3 frozen as planned; the difference includes zero; a test guards the frozen files | A change in a frozen file |
-| S32 | Phase 6B assumes good selection | M | H | Export holds the accuracy found; −4 dB subgroup shows almost none | An enrichment gain without a no-prediction case |
+| S32 | Phase 6B assumes good selection | **Handled**: weak, pessimistic and no-signal cases stand side by side | H | Always quote the no-signal case with the weak one, and examinations with patients | "Enrichment halves the trial" |
+| S34 | More treated fast progressors leave, and the mixed model finds an effect that is not there | M | **H**: 11% to 14% false claims | Flagged in every table; two-stage slopes beside it; dropout compared between arms | Unequal dropout between arms |
+| S35 | The gain from enrichment comes from assuming a proportional effect | **H** | H | Constant and unfavourable effects shown beside it; there enrichment does not reduce enrolment | A gain quoted without the form of the effect |
+| S36 | A resource is counted too low, and the conclusion flips | **Happened**: one screening field was counted for a score that needs two | H | Corrected and recorded in specification 1.2; both counts shown; test added | A ratio near 1 |
+| S37 | Code for Phases 5 to 6B fails on Windows or macOS | L | M | Hosted checks do not start (billing); Linux tests pass; no claim made for the others | First run on either system |
 | P7 | GitHub checks do not start (billing or spending limit) | **Happened** through Phase C0 | M | Same tests run locally; rerun when the limit allows | Windows or macOS claimed as tested |
 | S33 | The t-test rejects too often because gains are very skewed | L: development gains skew the safe way. With their skew reversed, the simulated family-wise error reached 7.4% | H | Owner kept the test. Descriptive [diagnostics](GAIN_DIAGNOSTICS_SPECIFICATION.md) with fixed texts stand beside the result; the sign-flip check shares the problem | Label "Like the unfavourable shape" |
 | P8 | The model files of the protected run are lost | M: they are outside Git | L | They can be refitted with the same seeds; the gate compares checksums | `preflight` reports a missing or different model file |

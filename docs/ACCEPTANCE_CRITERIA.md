@@ -263,11 +263,36 @@ The owner's conditions:
 
 ## Phase 6B
 
-1. Type I error is within 4.5% to 5.5%, or the method is flagged.
-2. Simulated power agrees with the closed form within 3 Monte Carlo standard errors where the formula applies.
-3. Selection and baseline measurements are separate in every enrichment design.
-4. Screened, randomised, tests and duration appear together.
-5. Every table and figure carries the hypothetical-effect label.
+**Finished 25 December 2026; awaits the owner's review.** Tables are in `results/phase6b/`.
+
+Planned criteria:
+
+| # | Criterion | Result | Evidence |
+|---|---|---|---|
+| 6B.1 | Type I error is within 4.5% to 5.5%, or the method is flagged | **Met**; the mixed model is **flagged** in 4 designs, all with more dropout of treated fast progressors | `type_i_error.csv` |
+| 6B.2 | Simulated power agrees with the closed form within 3 Monte Carlo standard errors where the formula applies | **Met with a note**: 9 of 10 at first; the tenth agreed on repeat | `validation.csv`, `rechecks.csv` |
+| 6B.3 | Selection and baseline measurements are separate in every enrichment design | **Met** | `test_enrichment.py`; `validation.csv`, part "separation" |
+| 6B.4 | Screened, randomised, tests and duration appear together | **Met** | `sample_size.csv`; test in `test_phase6b_run.py` |
+| 6B.5 | Every table and figure carries the hypothetical-effect label | **Met** | `label` column; figure footers; test |
+
+The owner's conditions:
+
+| # | Condition | Result | Evidence |
+|---|---|---|---|
+| 6B.6 | Prediction scenarios reflect the weak accuracy observed | **Met**: 0.039 simulated for 0.038 | `signal_accuracy.csv` |
+| 6B.7 | Screening and randomised baseline measurements are separate | **Met** | As 6B.3; `baseline_reuse.csv` |
+| 6B.8 | Null prediction produces no systematic enrichment | **Met**, 26 of 26 controls | `validation.csv` |
+| 6B.9 | Screening burden is reported with randomised enrolment | **Met after a correction**: the risk score's second field was missing at first | `two_field_screening.csv`; [specification](PHASE_6B_SPECIFICATION.md), 1.2 |
+| 6B.10 | Treatment-policy and missing-data assumptions are explicit | **Met** | Specification, sections 8 and 11 |
+| 6B.11 | Informative dropout is evaluated | **Met** | `estimation.csv`, `flagged_direction.csv` |
+| 6B.12 | Partial-null multiplicity is investigated | **Met**; one setting of 84 fails and is kept | `endpoint_multiplicity.csv` |
+| 6B.13 | Clustered schedule robustness is evaluated | **Met** | `schedules.csv` |
+| 6B.14 | Statistical failures are retained | **Met** | [Report](PHASE_6B_REPORT.md), section 20 |
+| 6B.15 | All effects are labelled hypothetical | **Met** | As 6B.5 |
+| 6B.16 | Production results remain unchanged | **Met**: same checksum over all other results before and after | [Report](PHASE_6B_REPORT.md), section 22 |
+| 6B.17 | No patient-level protected outcomes are accessed | **Met** | `patient_level_data_read: none` in `manifest.json` |
+| 6B.18 | The confirmatory evaluation is not rerun | **Met** | One granted entry in the access log; test |
+| 6B.19 | All numerical results reproduce from documented commands | **Met on Linux**: seeded streams, same result for any number of processes. Windows and macOS untested | `test_phase6b_run.py`; report, section 25 |
 
 ## Phase 7
 
