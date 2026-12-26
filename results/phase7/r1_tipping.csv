@@ -1,0 +1,9 @@
+horizon_years,kind,measure,value,extrapolated,label
+5,shift,mean slope is zero,1.41868,False,"Real development data, not confirmatory"
+5,shift,interval includes zero,1.05979,False,"Real development data, not confirmatory"
+5,drift,mean slope is zero,0.811449,True,"Real development data, not confirmatory"
+5,drift,interval includes zero,0.613662,True,"Real development data, not confirmatory"
+8,shift,mean slope is zero,1.20482,False,"Real development data, not confirmatory"
+8,shift,interval includes zero,0.933893,False,"Real development data, not confirmatory"
+8,drift,mean slope is zero,0.349883,True,"Real development data, not confirmatory"
+8,drift,interval includes zero,0.273616,True,"Real development data, not confirmatory"

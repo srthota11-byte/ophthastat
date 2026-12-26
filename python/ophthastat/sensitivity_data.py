@@ -61,7 +61,7 @@ class Inputs:
             self.visits, dict(zip(links.patient_id, links.person_id, strict=True))
         )
         self.linked = set(links.patient_id)
-        home = project.root / "artifacts"  # folds are always those of the accepted runs
+        home = project.production_artifacts  # folds are always those of the accepted runs
         folds = pd.read_parquet(home / "phase2/inputs/folds.parquet")
         self.folds = folds[folds.repeat_id == 1].set_index("patient_id").fold
         folds = pd.read_parquet(home / "phase5/inputs/folds.parquet")

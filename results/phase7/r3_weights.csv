@@ -1,0 +1,9 @@
+weights,predictors,truncation,rows,effective_rows,smallest,largest,share_above_3,raw_smallest,raw_largest,sd,share_seen,smallest_probability,label
+inverse intensity,plan,1% to 99%,12992,12921.7,0.730153,1.11115,0,0.649884,1.15412,0.0737578,,,"Real development data, not confirmatory"
+inverse intensity,plan,5% to 95%,12992,12938.2,0.835444,1.09186,0,0.649884,1.15412,0.0644878,,,"Real development data, not confirmatory"
+inverse intensity,plan,0% to 100%,12992,12919,0.649884,1.15412,0,0.649884,1.15412,0.0751471,,,"Real development data, not confirmatory"
+inverse intensity,wider,1% to 99%,12992,12509.1,0.499015,1.73267,0,0.170498,2.61409,0.196481,,,"Real development data, not confirmatory"
+inverse intensity,wider,5% to 95%,12992,12663.4,0.690615,1.40037,0,0.170498,2.61409,0.161076,,,"Real development data, not confirmatory"
+inverse intensity,wider,0% to 100%,12992,12444.8,0.170498,2.61409,0,0.170498,2.61409,0.209692,,,"Real development data, not confirmatory"
+inverse probability: target,plan,1% to 99%,1301,1291.6,0.844721,1.40781,0,0.775226,2.51289,0.0853272,0.523331,0.205402,"Real development data, not confirmatory"
+inverse probability: entry,extension,1% to 99%,2486,2483.59,0.954428,1.11334,0,0.919302,1.2151,0.0311397,0.568229,0.466359,"Real development data, not confirmatory"

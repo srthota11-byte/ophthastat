@@ -1,0 +1,62 @@
+---
+title: "Conclusion robustness register"
+subtitle: "OphthaStat Phase 7. Every major finding of Phases 2 to 6B and C1, whatever its label."
+format:
+  gfm:
+    output-file: CONCLUSION_ROBUSTNESS_REGISTER.md
+execute:
+  echo: false
+  warning: false
+---
+
+```{r}
+library(knitr)
+options(knitr.kable.NA = "")
+read <- function(name) read.csv(file.path("..", "results", "phase7", paste0(name, ".csv")), check.names = FALSE)
+f <- function(x, d = 3) ifelse(is.na(x), "", formatC(as.numeric(x), format = "f", digits = d))
+yes <- function(x) toupper(as.character(x)) == "TRUE"
+labels <- read("conclusions"); evidence <- read("conclusion_evidence")
+words <- yaml::read_yaml("register_text.yaml")
+stopifnot(setequal(names(words), labels$conclusion))
+names_of <- c(main = "Main analysis", rnfl = "RNFL extensions", risk = "Risk extensions", trials = "Simulated trials", enrichment = "Enrichment", gap = "Screening gap", cited = "Earlier tables")
+check_name <- function(x) ifelse(x %in% names(names_of), names_of[x], x)
+```
+
+Labels follow the rules in the [specification](PHASE_7_SPECIFICATION.md), section 8, which were committed before the analyses. Code applies them; nobody chose a label by hand. All `r nrow(evidence)` rows are in `results/phase7/conclusion_evidence.csv`.
+
+- **Robust:** the reading is the same in every counted scenario. It covers those scenarios only and is not proof.
+- **Sensitive:** direction or practical size depends on the scenario.
+- **Reversed:** the conclusion changes direction under a relevant scenario. One such scenario is enough, so read which one.
+- **Unresolved:** a needed check can't be done, or the data can't tell.
+
+**The confirmatory results do not change.** H1 is supported; H2 and H3 are not shown. A label here describes how far a reading depends on assumptions. It is not a new test.
+
+## Overview
+
+```{r}
+#| output: asis
+d <- data.frame(ID = paste0("[", labels$conclusion, "](#", tolower(labels$conclusion), ")"), Phase = labels$phase, Conclusion = labels$text, Label = paste0("**", labels$classification, "**"), Reason = labels$reason)
+cat(kable(d, format = "pipe", row.names = FALSE), sep = "\n")
+```
+
+```{r}
+#| output: asis
+for (k in seq_len(nrow(labels))) {
+  l <- labels[k, ]; w <- words[[l$conclusion]]; e <- evidence[evidence$conclusion == l$conclusion, ]
+  cat("\n\n## ", l$conclusion, "\n\n**", l$text, "**\n\n", sep = "")
+  cat("- **Label:** ", l$classification, " (", l$reason, ")\n", sep = "")
+  cat("- **Evidence when first reported:** ", w$evidence, "\n- **Kind of evidence:** ", w$kind, "\n", sep = "")
+  cat("- **Assumptions:** ", l$assumptions, "\n", sep = "")
+  cat("- **What the checks show:** ", w$reading, "\n- **Limits:** ", w$limits, "\n\n", sep = "")
+  rows <- do.call(rbind, lapply(unique(e$check), function(c) {
+    x <- e[e$check == c, ]; u <- x[yes(x$counts) & !is.na(x$estimate), ]
+    lo <- if (nrow(u)) u[which.min(u$estimate), ] else NULL; hi <- if (nrow(u)) u[which.max(u$estimate), ] else NULL
+    one <- function(r) if (is.null(r)) "" else paste0(f(r$estimate), if (!is.na(r$low)) paste0(" (", f(r$low), " to ", f(r$high), ")") else "", ", ", r$scenario)
+    data.frame(Check = check_name(c), `Counted / shown` = paste0(sum(yes(x$counts)), " / ", nrow(x)), `Holds in` = if (l$kind == "statement") paste0(sum(yes(x$holds) & yes(x$counts)), " of ", sum(yes(x$counts))) else "", Lowest = one(lo), Highest = one(hi), check.names = FALSE)
+  }))
+  if (l$kind != "statement") rows[["Holds in"]] <- NULL
+  cat(kable(rows, format = "pipe", row.names = FALSE), sep = "\n")
+  note <- unique(e$note[!yes(e$counts) & e$note != ""])
+  if (length(note)) cat("\n\nShown but not counted: ", paste(note, collapse = "; "), ".", sep = "")
+}
+```

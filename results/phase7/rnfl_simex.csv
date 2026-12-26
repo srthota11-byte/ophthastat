@@ -1,0 +1,10 @@
+error_sd_um,estimand,naive,corrected,low,high,resamples,label
+1.7,beta_star,0.17812,0.17883,0.0628959,0.294028,150,"Real development data, not confirmatory"
+1.7,b3,0.0670218,0.0645304,-0.0269808,0.177299,150,"Real development data, not confirmatory"
+1.7,later,0.139937,0.139917,0.0298292,0.253492,150,"Real development data, not confirmatory"
+2.5,beta_star,0.17812,0.19047,0.0753984,0.291278,150,"Real development data, not confirmatory"
+2.5,b3,0.0670218,0.0725962,-0.0299748,0.14301,150,"Real development data, not confirmatory"
+2.5,later,0.139937,0.146973,0.0196031,0.250155,150,"Real development data, not confirmatory"
+5,beta_star,0.17812,0.205423,0.0479403,0.333538,150,"Real development data, not confirmatory"
+5,b3,0.0670218,0.0696936,-0.0571902,0.16329,150,"Real development data, not confirmatory"
+5,later,0.139937,0.156783,0.0149736,0.293604,150,"Real development data, not confirmatory"

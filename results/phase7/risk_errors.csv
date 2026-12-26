@@ -1,0 +1,11 @@
+analysis,share_of_error,patients,eyes,estimate,low,high,label
+all patients,1,456,769,0.0381929,0.00354426,0.0736976,"Real development data, not confirmatory"
+without the 1% of patients with the largest errors,0.257629,451,762,0.0483378,0.00617764,0.089799,"Real development data, not confirmatory"
+without the 5% of patients with the largest errors,0.525567,433,734,0.0450592,-0.00772348,0.0984761,"Real development data, not confirmatory"
+without the 10% of patients with the largest errors,0.66538,410,693,0.0478573,-0.0145191,0.108965,"Real development data, not confirmatory"
+slopes winsorised at the 1st and 99th percentile,,456,769,0.0467524,0.00782384,0.0844782,"Real development data, not confirmatory"
+later follow-up 2 to 3 years,,61,94,0.0505473,-0.0113611,0.124831,"Real development data, not confirmatory"
+later follow-up 3 to 5 years,,170,280,0.0135062,-0.0339252,0.0599111,"Real development data, not confirmatory"
+later follow-up 5 to inf years,,233,395,0.0788987,-0.000531206,0.152837,"Real development data, not confirmatory"
+baseline MTD above -4 dB,,227,296,0.0835862,0.007693,0.157352,"Real development data, not confirmatory"
+baseline MTD -4 dB or worse,,319,473,0.019623,-0.0177388,0.0586332,"Real development data, not confirmatory"

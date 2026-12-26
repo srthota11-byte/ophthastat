@@ -1,0 +1,33 @@
+world,measure,observed,simulated,low,high,share_as_extreme,eyes,replicates,label
+"normal slopes, constant noise",sd,0.545448,0.593152,0.564802,0.61989,1,1102,400,Invented outcomes
+"normal slopes, constant noise",skewness,-0.711063,0.00558847,-0.181552,0.200544,0,1102,400,Invented outcomes
+"normal slopes, constant noise",quantile_skewness,-0.22265,0.00189897,-0.0649605,0.0638027,0,1102,400,Invented outcomes
+"normal slopes, constant noise",share_fast,0.0635209,0.0705399,0.053539,0.0853221,0.815,1102,400,Invented outcomes
+"normal slopes, level noise",sd,0.545448,0.5201,0.493709,0.554215,0.065,1102,400,Invented outcomes
+"normal slopes, level noise",skewness,-0.711063,-0.302146,-0.692635,0.0465474,0.02,1102,400,Invented outcomes
+"normal slopes, level noise",quantile_skewness,-0.22265,-0.0762041,-0.144765,-0.00412197,0,1102,400,Invented outcomes
+"normal slopes, level noise",share_fast,0.0635209,0.050245,0.0371824,0.0644283,0.0325,1102,400,Invented outcomes
+"normal slopes, heavy tails noise",sd,0.545448,0.452177,0.43013,0.475725,0,1102,400,Invented outcomes
+"normal slopes, heavy tails noise",skewness,-0.711063,-0.00644287,-0.371849,0.352558,0.0025,1102,400,Invented outcomes
+"normal slopes, heavy tails noise",quantile_skewness,-0.22265,0.00336552,-0.0614128,0.0674554,0,1102,400,Invented outcomes
+"normal slopes, heavy tails noise",share_fast,0.0635209,0.0296121,0.0199637,0.0399274,0,1102,400,Invented outcomes
+"normal slopes, same day noise",sd,0.545448,0.544498,0.515636,0.570003,0.4725,1102,400,Invented outcomes
+"normal slopes, same day noise",skewness,-0.711063,0.00572504,-0.200649,0.249207,0,1102,400,Invented outcomes
+"normal slopes, same day noise",quantile_skewness,-0.22265,0.00112068,-0.0652192,0.059367,0,1102,400,Invented outcomes
+"normal slopes, same day noise",share_fast,0.0635209,0.0586003,0.0444419,0.0744328,0.25,1102,400,Invented outcomes
+"normal slopes, serial noise",sd,0.545448,0.588854,0.562894,0.615502,0.9975,1102,400,Invented outcomes
+"normal slopes, serial noise",skewness,-0.711063,0.00728326,-0.212882,0.200568,0,1102,400,Invented outcomes
+"normal slopes, serial noise",quantile_skewness,-0.22265,0.00277578,-0.0535514,0.0704075,0,1102,400,Invented outcomes
+"normal slopes, serial noise",share_fast,0.0635209,0.0689111,0.053539,0.084392,0.7725,1102,400,Invented outcomes
+"normal slopes, level and same day noise",sd,0.545448,0.497854,0.465476,0.529848,0.005,1102,400,Invented outcomes
+"normal slopes, level and same day noise",skewness,-0.711063,-0.336306,-0.805046,0.116188,0.05,1102,400,Invented outcomes
+"normal slopes, level and same day noise",quantile_skewness,-0.22265,-0.0885874,-0.164016,-0.0128729,0,1102,400,Invented outcomes
+"normal slopes, level and same day noise",share_fast,0.0635209,0.0467922,0.0344828,0.0607985,0.005,1102,400,Invented outcomes
+"normal slopes, residuals of M3 resampled by level",sd,0.545448,0.615488,0.579918,0.654656,1,1102,400,Invented outcomes
+"normal slopes, residuals of M3 resampled by level",skewness,-0.711063,-0.112884,-0.503002,0.347576,0.0075,1102,400,Invented outcomes
+"normal slopes, residuals of M3 resampled by level",quantile_skewness,-0.22265,-0.0310164,-0.105991,0.0359401,0,1102,400,Invented outcomes
+"normal slopes, residuals of M3 resampled by level",share_fast,0.0635209,0.0766878,0.0607985,0.0943966,0.945,1102,400,Invented outcomes
+"skewed slopes as in M4, constant noise",sd,0.545448,0.580584,0.546079,0.616094,0.975,1102,400,Invented outcomes
+"skewed slopes as in M4, constant noise",skewness,-0.711063,-0.514568,-0.872894,-0.23848,0.1225,1102,400,Invented outcomes
+"skewed slopes as in M4, constant noise",quantile_skewness,-0.22265,-0.131602,-0.205328,-0.0682849,0.005,1102,400,Invented outcomes
+"skewed slopes as in M4, constant noise",share_fast,0.0635209,0.0795191,0.061706,0.0989338,0.9625,1102,400,Invented outcomes

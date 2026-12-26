@@ -1,0 +1,13 @@
+measure,weights,estimate,low,high,resamples,label
+MAE gain over M0 (dB),unweighted,0.0955348,0.04821,0.149368,1000,"Real development data, not confirmatory"
+MAE gain over M0 (dB),weighted,0.090331,0.0452616,0.137392,1000,"Real development data, not confirmatory"
+MAE gain over M0 (dB),weighted minus unweighted,-0.00520383,-0.0166224,0.00359006,1000,"Real development data, not confirmatory"
+MAE gain over M1 (dB),unweighted,0.706445,0.581975,0.830937,1000,"Real development data, not confirmatory"
+MAE gain over M1 (dB),weighted,0.735677,0.606867,0.863934,1000,"Real development data, not confirmatory"
+MAE gain over M1 (dB),weighted minus unweighted,0.0292319,0.00454565,0.058275,1000,"Real development data, not confirmatory"
+CRPS gain of M4 over M3 (dB),unweighted,0.00270934,-0.0103643,0.0173831,1000,"Real development data, not confirmatory"
+CRPS gain of M4 over M3 (dB),weighted,0.00142616,-0.0104226,0.0151565,1000,"Real development data, not confirmatory"
+CRPS gain of M4 over M3 (dB),weighted minus unweighted,-0.00128318,-0.00400232,0.000926141,1000,"Real development data, not confirmatory"
+Mean slope within eyes (dB/year),unweighted,-0.181037,-0.209494,-0.149073,1000,"Real development data, not confirmatory"
+Mean slope within eyes (dB/year),weighted,-0.178962,-0.207858,-0.147743,1000,"Real development data, not confirmatory"
+Mean slope within eyes (dB/year),weighted minus unweighted,0.00207491,-0.00165065,0.00578352,1000,"Real development data, not confirmatory"

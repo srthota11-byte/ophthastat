@@ -1,0 +1,7 @@
+noise,intercept_db,slope_db_per_year,slope_se,patient_intercept_sd,patient_slope_sd,patient_correlation,eye_intercept_sd,eye_slope_sd,eye_correlation,residual_sd,log_likelihood,converged,noise_sd_at_24,noise_sd_at_18,noise_sd_at_12,noise_sd_at_6,noise_sd_at_2,level_slopes,same_day_share,serial_share,serial_years,label
+constant,-6.93735,-0.139808,0.0164842,4.01969,0.432707,0.00746947,3.62658,0.183144,0.117044,1.819,-31681.1,True,,,,,,,,,,"Real development data, not confirmatory"
+level,-6.88664,-0.130836,0.0123148,3.95736,0.31064,0.173169,3.42843,0.0952912,0.739578,1.8507,-30462.2,True,2.27372,3.64395,2.59689,1.8507,0.895296,-0.2658 0.6775 -1.0892,,,,"Real development data, not confirmatory"
+heavy_tails,-6.84452,-0.14394,0.0112913,3.9452,0.298335,0.196474,3.67907,0.112712,0.310491,1.2482,,True,,,,,,,,,,"Real development data, not confirmatory"
+same_day,-6.91836,-0.158106,0.0150723,3.92679,0.299964,0.182362,3.69873,0.266881,-0.0223162,1.84666,-31151.4,True,,,,,,,0.502696,,,"Real development data, not confirmatory"
+serial,-6.94119,-0.141077,0.0161175,4.01861,0.410821,0.0159526,3.50292,0.1382,0.267225,2.01718,-31663.4,True,,,,,,,,0.251877,5,"Real development data, not confirmatory"
+level_and_same_day,-6.86336,-0.142134,0.0114234,3.81627,0.22162,0.424837,3.54485,0.178241,0.225634,1.85215,-29892.8,True,2.34426,3.68223,2.61152,1.85215,0.922859,-0.2159 0.6872 -1.0449,0.522416,,,"Real development data, not confirmatory"

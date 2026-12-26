@@ -1,0 +1,10 @@
+slope_sd,case,noise_growth,median_reliability,largest_r2,label
+0.47,cohort_like,0,0.554105,0.441372,Invented outcomes
+0.47,cohort_like,0.05,0.558227,0.388085,Invented outcomes
+0.47,cohort_like,0.1,0.601679,0.240173,Invented outcomes
+0.3,less_spread,0,0.33612,0.243517,Invented outcomes
+0.3,less_spread,0.05,0.339857,0.205336,Invented outcomes
+0.3,less_spread,0.1,0.38097,0.11409,Invented outcomes
+0.7,more_spread,0,0.733795,0.636707,Invented outcomes
+0.7,more_spread,0.05,0.737045,0.584512,Invented outcomes
+0.7,more_spread,0.1,0.770151,0.412162,Invented outcomes

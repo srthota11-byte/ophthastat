@@ -1,0 +1,262 @@
+---
+title: "How far do the conclusions depend on their assumptions?"
+subtitle: "OphthaStat Phase 7. Development data, invented outcomes and hypothetical trials. Not a confirmatory analysis."
+format:
+  gfm:
+    output-file: PHASE_7_RESULTS.md
+  html:
+    output-file: PHASE_7_RESULTS.html
+    embed-resources: true
+    toc: true
+execute:
+  echo: false
+  warning: false
+---
+
+```{r}
+library(knitr)
+options(knitr.kable.NA = "")
+read <- function(name) read.csv(file.path("..", "results", "phase7", paste0(name, ".csv")), check.names = FALSE)
+f <- function(x, d = 3) ifelse(is.na(x), "", formatC(as.numeric(x), format = "f", digits = d))
+n <- function(x) ifelse(is.na(x), "", trimws(format(round(as.numeric(x)), big.mark = ",", scientific = FALSE)))
+pct <- function(x, d = 1) ifelse(is.na(x), "", paste0(f(100 * as.numeric(x), d), "%"))
+ci <- function(d, k = 3) ifelse(is.na(d$estimate), "", ifelse(is.na(d$low), f(d$estimate, k), paste0(f(d$estimate, k), " (", f(d$low, k), " to ", f(d$high, k), ")")))
+g <- function(x) vapply(x, function(v) if (is.na(v)) "" else formatC(as.numeric(v), format = "fg", digits = 5, big.mark = ","), "", USE.NAMES = FALSE)
+clean <- function(x) gsub("_", " ", x)
+yes <- function(x) toupper(as.character(x)) == "TRUE"
+kinds <- c(real = "Real development data, not confirmatory.", made = "Invented outcomes with a known answer.", trials = "Simulated: hypothetical treatment effect.")
+show <- function(d, kind = "real", ...) asis_output(paste0("\n\n", paste(kable(d, row.names = FALSE, format = "pipe", ...), collapse = "\n"), "\n\n*", kinds[[kind]], "*\n\n"))
+wide <- function(d, row, column, value) { t <- reshape(d[c(row, column, value)], idvar = row, timevar = column, direction = "wide"); names(t) <- sub(paste0("^", value, "\\."), "", names(t)); t }
+labels <- read("conclusions"); evidence <- read("conclusion_evidence")
+count <- function(k) sum(labels$classification == k)
+estimands <- c(beta_star = "Equal true baseline (primary)", b3 = "Equal age and pressure only", later = "Later exams, equal observed baseline")
+methods <- c(mixed = "Mixed model", two_stage = "Two-stage slopes", leaving_adjusted = "Adjusted for leaving time", inverse_probability = "Inverse probability weights")
+runs <- lapply(list.files("../results/phase7", "^manifest.*json$", full.names = TRUE), jsonlite::read_json)
+```
+
+The [specification](PHASE_7_SPECIFICATION.md) with all scenarios and labelling rules was committed before these analyses. The confirmatory results are unchanged: H1 supported, H2 and H3 not shown. No protected patient was used here.
+
+> Intervals describe sampling error within one scenario. They do not cover the choice of scenario. "Robust" means robust to the scenarios listed, nothing more.
+
+## 1. Every earlier conclusion
+
+Of `r nrow(labels)` conclusions, `r count("robust")` are robust, `r count("sensitive")` sensitive, `r count("reversed")` reversed and `r count("unresolved")` unresolved. The [register](CONCLUSION_ROBUSTNESS_REGISTER.md) explains each.
+
+![](../results/phase7/figures/10_conclusions.png)
+
+```{r}
+show(data.frame(ID = labels$conclusion, Phase = labels$phase, Conclusion = labels$text, Label = labels$classification, Reason = labels$reason, `Lowest` = f(labels$lowest), `Highest` = f(labels$highest), `Not counted` = labels$not_counted, check.names = FALSE), align = "lllllrrr")
+```
+
+Units differ by row and are given in the evidence table, `results/phase7/conclusion_evidence.csv` (`r n(nrow(evidence))` rows).
+
+## 2. Validation of the methods
+
+```{r}
+v <- read("validation")
+show(data.frame(Check = v$check, Method = v$method, Truth = f(v$truth), Mean = f(v$mean_estimate), Bias = paste0(f(v$bias), " ± ", f(1.96 * v$bias_mcse)), Coverage = pct(v$coverage, 0), Planned = v$aim, Result = v$verdict, `No convergence` = v$not_converged, check.names = FALSE), "made", align = "llrrrrllr")
+a <- read("agreement")
+```
+
+`r max(v$replicates)` data sets per check. ± is 1.96 Monte Carlo errors. The Python engine repeats `r nrow(a)` accepted estimates from R; the largest difference is `r formatC(max(abs(a$difference)), format = "e", digits = 1)`.
+
+## 3. R1 to R6: slope and forecasts
+
+![](../results/phase7/figures/01_longitudinal.png)
+
+```{r}
+d <- read("r5_cohorts"); one <- read("r6_one_eye"); one$name <- "One random eye (R6)"; one$status <- "sap"
+d <- rbind(d[c("name", "status", "measure", "estimate", "low", "high", "patients", "eyes")], one[c("name", "status", "measure", "estimate", "low", "high", "patients", "eyes")])
+d$shown <- ci(d)
+t <- wide(d, c("name", "status"), "measure", "shown")
+show(t, align = "ll")
+```
+
+Patients / eyes / exams behind each cell:
+
+```{r}
+d <- read("r5_cohorts")
+d$shown <- paste0(n(d$patients), " / ", n(d$eyes), ifelse(is.na(d$exams), "", paste0(" / ", n(d$exams))))
+show(wide(d, "name", "measure", "shown"))
+```
+
+### R1. Values never recorded
+
+![](../results/phase7/figures/02_missing_values.png)
+
+```{r}
+d <- read("r1_slopes")
+show(data.frame(`Completed to year` = d$horizon_years, Assumption = d$kind, `dB or dB/year` = d$value, Status = d$status, `Mean slope` = ci(d), `Share of exams imputed` = pct(d$share_imputed, 0), `Share of variance from missing exams` = pct(d$share_from_missing, 0), check.names = FALSE), align = "rlrlrrr")
+d <- read("r1_tipping")
+show(data.frame(`Completed to year` = d$horizon_years, Assumption = d$kind, Event = d$measure, `At` = f(d$value, 2), Extrapolated = ifelse(yes(d$extrapolated), "yes, beyond the range tried", ""), check.names = FALSE), align = "rllrl")
+d <- read("r1_forecasts")
+show(data.frame(Part = d$part, Quantity = ifelse(is.na(d$measure) | d$measure == "", d$quantity, d$measure), `Centred on` = d$centre, `Shift or count` = g(d$value), Patients = n(d$patients), Result = ci(d), Note = d$note, check.names = FALSE), align = "lllrrrl")
+d <- read("r1_risk"); d$low <- NA; d$high <- NA
+show(data.frame(Quantity = ifelse(is.na(d$measure) | d$measure == "", d$quantity, d$measure), `Shift or count` = g(d$value), Strength = g(d$strength), Result = ci(d), Note = d$note, check.names = FALSE), align = "lrrrl")
+```
+
+### R2. Early and late
+
+```{r}
+d <- rbind(read("r2_patterns")[c("analysis", "group", "measure", "estimate", "low", "high", "patients", "eyes")], read("r2_within")[c("analysis", "group", "measure", "estimate", "low", "high", "patients", "eyes")])
+show(data.frame(Analysis = d$analysis, Group = d$group, Measure = d$measure, Result = ci(d), Patients = n(d$patients), Eyes = n(d$eyes), check.names = FALSE), align = "lllrrr")
+```
+
+Groups by follow-up hold different people. Their difference is not acceleration within a patient.
+
+### R3. Visit timing and return
+
+![](../results/phase7/figures/03_weights.png)
+
+```{r}
+d <- read("r3_visit_model")
+show(data.frame(Predictors = d$predictors, Term = clean(d$term), `Hazard ratio of the next exam` = paste0(f(d$hazard_ratio), " (", f(d$hazard_ratio_low), " to ", f(d$hazard_ratio_high), ")"), Waits = n(d$waits), Patients = n(d$patients), check.names = FALSE), align = "llrrr")
+d <- read("r3_weights")
+show(data.frame(Weights = d$weights, Predictors = d$predictors, `Cut at` = d$truncation, Rows = n(d$rows), `Effective rows` = n(d$effective_rows), Smallest = f(d$smallest, 2), Largest = f(d$largest, 2), `Largest uncut` = f(d$raw_largest, 2), `Smallest chance` = f(d$smallest_probability, 2), check.names = FALSE), align = "lllrrrrrr")
+d <- read("r3_slopes")
+show(data.frame(Estimator = d$analysis, Predictors = d$predictors, Weights = d$weights, `Cut at` = d$truncation, `Mean slope` = ci(d), check.names = FALSE), align = "llllr")
+d <- read("r3_returners")
+show(data.frame(Measure = d$measure, Weights = d$weights, Result = ci(d, 4), check.names = FALSE), align = "llr")
+```
+
+### R4. Noise
+
+![](../results/phase7/figures/04_noise.png)
+
+```{r}
+d <- read("r4_noise"); d$shown <- ci(d)
+show(wide(d, c("noise", "status"), "measure", "shown"))
+d <- read("r4_parameters")
+show(data.frame(Noise = clean(d$noise), `Slope SD, patients` = f(d$patient_slope_sd), `Slope SD, eyes` = f(d$eye_slope_sd), `Residual SD` = f(d$residual_sd, 2), `Noise SD at -2 dB` = f(d$noise_sd_at_2, 2), `at -12 dB` = f(d$noise_sd_at_12, 2), `at -24 dB` = f(d$noise_sd_at_24, 2), `Same-day share` = f(d$same_day_share, 2), `Persistent share` = f(d$serial_share, 2), `Years` = d$serial_years, `Log likelihood` = f(d$log_likelihood, 1), check.names = FALSE), align = "lrrrrrrrrrr")
+d <- read("r4_slope_shapes"); d <- d[d$measure %in% c("skewness", "quantile_skewness", "share_fast"), ]
+show(data.frame(World = d$world, Measure = clean(d$measure), Observed = f(d$observed), Simulated = paste0(f(d$simulated), " (", f(d$low), " to ", f(d$high), ")"), `Data sets as extreme` = pct(d$share_as_extreme, 0), check.names = FALSE), "made", align = "llrrr")
+```
+
+"Observed" comes from real development eyes with at least five exams over three years.
+
+## 4. RNFL association in GRAPE
+
+An association in one cohort of 128 patients. Not causal and not replicated. All three estimands belong together.
+
+![](../results/phase7/figures/05_rnfl.png)
+
+```{r}
+d <- read("rnfl_intervals")
+show(data.frame(Estimand = estimands[d$estimand], Interval = d$interval, `Nominal level` = pct(d$nominal), `dB/year per 10 µm` = ci(d), check.names = FALSE), align = "llrr")
+d <- read("rnfl_coverage"); d$shown <- paste0(pct(d$coverage), " ± ", pct(1.96 * d$mcse)); d$level <- pct(d$nominal); d$name <- estimands[d$estimand]
+show(wide(d, "name", "level", "shown"), "made")
+d <- read("rnfl_checks")
+show(data.frame(Check = d$check, Status = d$status, Case = clean(d$case), Estimand = estimands[d$estimand], Result = ci(d), check.names = FALSE), align = "llllr")
+d <- read("rnfl_simex")
+show(data.frame(`RNFL error SD, µm (assumed)` = d$error_sd_um, Estimand = estimands[d$estimand], Uncorrected = f(d$naive), Corrected = paste0(f(d$corrected), " (", f(d$low), " to ", f(d$high), ")"), check.names = FALSE), align = "rlrr")
+d <- read("rnfl_simex_validation")
+show(data.frame(`Error SD, µm` = d$error_sd_um, Estimand = estimands[d$estimand], Truth = f(d$truth), `Bias uncorrected` = f(d$naive_bias), `Bias corrected` = paste0(f(d$corrected_bias), " ± ", f(1.96 * d$corrected_bias_mcse)), check.names = FALSE), "made", align = "rlrrr")
+d <- read("rnfl_link")
+show(data.frame(`Assumed link, 1/year` = f(d$gamma_per_year, 2), `Primary estimate` = ci(d), check.names = FALSE), align = "rr")
+```
+
+The estimated link is `r f(d$estimated_gamma[1])` (`r f(d$gamma_low[1])` to `r f(d$gamma_high[1])`) per year. The primary estimate would be zero at a link of `r f(d$gamma_at_zero[1])`; `r pct(d$share_of_resamples_past_zero[1])` of patient resamples have an estimate at or below zero.
+
+```{r}
+d <- read("rnfl_scenarios")
+show(data.frame(Scenario = clean(d$scenario), Estimand = estimands[d$estimand], Truth = f(d$truth), Bias = paste0(f(d$bias), " ± ", f(1.96 * d$bias_mcse)), `Spread between data sets` = f(d$empirical_sd), `Coverage, model-based` = pct(d$coverage_model), `Wrong sign` = pct(d$share_wrong_sign), `No convergence` = d$not_converged, check.names = FALSE), "made", align = "llrrrrrr")
+```
+
+## 5. Risk prediction
+
+![](../results/phase7/figures/06_risk.png)
+
+```{r}
+d <- read("risk_coefficients")
+show(data.frame(Term = d$term, Interval = d$interval, Coefficient = ci(d), SE = f(d$se, 4), check.names = FALSE), align = "llrr")
+d <- read("risk_errors")
+d$analysis <- sub("5 to inf years", "over 5 years", d$analysis, fixed = TRUE)
+show(data.frame(Analysis = d$analysis, `Share of squared error` = pct(d$share_of_error, 0), Patients = n(d$patients), Eyes = n(d$eyes), `R²` = ci(d), check.names = FALSE), align = "lrrrr")
+d <- read("risk_intervals_synthetic"); r2 <- startsWith(d$term, "R2")
+e <- d[!r2, ]; e$shown <- pct(e$coverage)
+show(wide(e, c("scenario", "term"), "interval", "shown"), "made")
+e <- d[r2, ]
+show(data.frame(Scenario = clean(e$scenario), Measure = e$term, Mean = f(e$mean), Spread = f(e$empirical_sd), check.names = FALSE), "made", align = "llrr")
+d <- read("risk_ceiling")
+show(data.frame(`Spread of true slopes` = clean(d$case), SD = d$slope_sd, `Growth of noise per dB` = d$noise_growth, `Median reliability` = f(d$median_reliability, 2), `Largest possible R²` = f(d$largest_r2, 2), check.names = FALSE), "made", align = "lrrrr")
+```
+
+## 6. Trials in which patients leave
+
+![](../results/phase7/figures/07_trial_dropout.png)
+
+```{r}
+d <- read("trial_dropout"); plain <- d[d$method %in% names(methods), ]
+t <- plain[plain$effect == 0, ]; t$shown <- pct(t$rejected_share); t$name <- methods[t$method]
+again <- t[t$purpose == "recheck", ]
+show(wide(t[t$purpose == "type_i", ], "pattern", "name", "shown"), "trials")
+```
+
+False positive rate of a drug that does nothing. Repeats with 40,000 new data sets where the first value left the band of 4.5% to 5.5%:
+
+```{r}
+if (nrow(again)) show(data.frame(Pattern = clean(again$pattern), Method = again$name, `False positives` = paste0(pct(again$rejected_share, 2), " ± ", pct(1.96 * again$mcse, 2)), `False effect, dB/year` = f(again$estimate, 4), check.names = FALSE), "trials", align = "llrr")
+t <- plain[plain$effect > 0, ]
+show(data.frame(Pattern = clean(t$pattern), Method = methods[t$method], `Left, control / treated` = paste0(pct(t$left_control / (400 * t$replicates), 0), " / ", pct(t$left_treated / (400 * t$replicates), 0)), `Bias of a 30% slowing` = paste0(f(t$bias_percent, 1), "%"), Coverage = pct(t$coverage), Power = pct(t$rejected_share), `Effective share of exams` = ifelse(t$method == "inverse_probability", pct(t$weight_efficiency, 0), ""), Failed = n(t$failed), check.names = FALSE), "trials", align = "llrrrrrr")
+t <- d[startsWith(d$method, "delta") & d$purpose != "recheck", ]
+t$shown <- paste0(f(t$bias, 3), "; ", pct(t$rejected_share)); t$extra <- f(t$delta_treated, 2)
+show(wide(t[t$effect == 0 & t$method == "delta, treated only", ], "pattern", "extra", "shown"), "trials")
+```
+
+The last table shows the bias in dB/year and the false positive rate if treated patients are assumed to decline faster by the stated amount after leaving. A trial can't show which column is right.
+
+```{r}
+d <- read("trial_endpoints")
+show(data.frame(Dropout = clean(d$missing), Endpoint = d$endpoint, `True effect` = f(d$truth), Method = methods[d$method], Bias = f(d$bias, 4), Coverage = pct(d$coverage), Rejected = paste0(pct(d$rejected_share, 2), " ± ", pct(1.96 * d$mcse, 2)), check.names = FALSE), "trials", align = "llrlrrr")
+```
+
+## 7. Enrichment and the accuracy nobody observed
+
+![](../results/phase7/figures/08_enrichment.png)
+
+```{r}
+d <- read("enrichment_calibration")
+t <- d[d$slopes == "exponential" & !startsWith(d$accuracy, "hypothetical"), ]
+show(data.frame(Accuracy = clean(t$accuracy), `Observed R²` = f(t$observed_r2), `Assumed reliability` = t$reliability, `True R²` = pct(t$latent_r2), Enrolled = pct(t$fraction, 0), `Per arm` = n(t$per_arm), Screened = n(t$patients_screened), `Patients, ratio` = f(t$randomised_ratio, 2), `Exams, ratio` = f(t$exams_ratio, 2), check.names = FALSE), "trials", align = "lrrrrrrrr")
+d <- read("enrichment_auroc")
+show(data.frame(`True slopes` = d$slopes, AUROC = f(d$auroc), `Implied true R²` = pct(d$latent_r2), `Observed R² it would give` = pct(d$observed_r2_implied), check.names = FALSE), "made", align = "lrrr")
+d <- read("enrichment_checks"); d$aim <- ifelse(d$effect > 0, "80% power", "5% false positives")
+show(data.frame(Accuracy = d$accuracy, Reliability = d$reliability, `Per arm` = d$per_arm, Method = methods[d$method], Aim = d$aim, Found = paste0(pct(d$rejected_share), " ± ", pct(1.96 * d$mcse)), check.names = FALSE), "trials", align = "lrrllr")
+```
+
+## 8. From screening to the trial baseline
+
+![](../results/phase7/figures/09_screening_gap.png)
+
+```{r}
+d <- read("gap"); t <- d[d$analysis == "separate_baseline" & yes(d$null), ]
+t$shown <- paste0(f(t$control_rate_bias_percent, 1), "%"); t$months <- paste(t$months, "months")
+show(wide(t, c("strategy", "serial_share", "serial_years", "noise_sd"), "months", "shown"), "trials")
+e <- d[d$analysis == "separate_baseline", ]
+```
+
+Bias of the controls' rate; negative means too slow. Largest bias of the treatment effect in any setting: `r f(max(abs(e$effect_bias)), 4)` dB/year. False positive rates range from `r pct(min(t$rejected_share))` to `r pct(max(t$rejected_share))` with a Monte Carlo error of about `r pct(max(t$rejected_mcse), 2)`. No interval is recommended.
+
+```{r}
+s <- d[yes(d$null), ]; s$shown <- paste0(f(s$control_rate_bias_percent, 1), "%")
+show(wide(s[s$months == 1, ], c("strategy", "serial_share", "serial_years", "noise_sd"), "analysis", "shown"), "trials")
+```
+
+## 9. Added after the results
+
+Three rows of the tables above were surprising, so this table was added after they were seen. It is post hoc and decides no label.
+
+```{r}
+d <- read("posthoc")
+show(data.frame(Question = d$question, Analysis = d$analysis, Measure = d$measure, Result = ci(d), Patients = n(d$patients), Eyes = n(d$eyes), check.names = FALSE), align = "lllrrr")
+```
+
+"Without the 5% who gain most" removes people by their outcome, so it biases R² downwards. It shows only how much rests on a few people.
+
+## 10. Run details
+
+```{r}
+show(data.frame(Stages = vapply(runs, function(m) paste(names(m$seconds), collapse = ", "), ""), `Code version` = vapply(runs, function(m) substr(m$git_commit, 1, 7), ""), Minutes = vapply(runs, function(m) f(sum(unlist(m$seconds)) / 60, 1), ""), `Memory per process, MB` = vapply(runs, function(m) n(m$peak_memory_mb_per_process), ""), check.names = FALSE), align = "llrr")
+```
+
+Seed `r runs[[1]]$seed`, `r runs[[1]]$workers` processes. The number of processes does not change a result.

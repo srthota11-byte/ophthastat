@@ -1,0 +1,923 @@
+conclusion,check,scenario,status,estimate,low,high,holds,counts,note
+P2-slope,main,Main cohort,sap,-0.139808,-0.172117,-0.1075,,True,
+P5-h3,main,Main cohort,sap,0.0381929,0.00354426,0.0736976,,True,
+P2-gain-m0,main,Main cohort,sap,0.0955348,0.0465535,0.144337,,True,
+P2-gain-m1,main,Main cohort,sap,0.706445,0.573493,0.842035,,True,
+P3-h2,main,Main cohort,sap,0.00270934,-0.0096065,0.0176873,,True,
+P2-slope,R5,Baseline MTD -4 dB or worse,sap,-0.149921,-0.197213,-0.10263,,True,
+P5-h3,R5,Baseline MTD -4 dB or worse,sap,0.00877571,-0.0270135,0.0458696,,True,
+P5-damaged,R5,Baseline MTD -4 dB or worse,sap,0.00877571,-0.0270135,0.0458696,,True,
+P2-gain-m0,R5,Baseline MTD -4 dB or worse,sap,0.131408,0.0567655,0.211858,,True,
+P2-gain-m1,R5,Baseline MTD -4 dB or worse,sap,0.893144,0.714127,1.07449,,True,
+P3-h2,R5,Baseline MTD -4 dB or worse,sap,0.00289759,-0.0168241,0.027602,,True,
+P2-slope,R5,Baseline MTD -6 dB or worse,extension,-0.161613,-0.22838,-0.0948463,,True,
+P5-h3,R5,Baseline MTD -6 dB or worse,extension,-0.00559813,-0.0544822,0.0367347,,True,
+P5-damaged,R5,Baseline MTD -6 dB or worse,extension,-0.00559813,-0.0544822,0.0367347,,True,
+P2-gain-m0,R5,Baseline MTD -6 dB or worse,extension,0.183225,0.0797091,0.301121,,True,
+P2-gain-m1,R5,Baseline MTD -6 dB or worse,extension,0.905487,0.675082,1.1455,,True,
+P3-h2,R5,Baseline MTD -6 dB or worse,extension,0.00719266,-0.021367,0.0432215,,True,
+P2-slope,R5,Baseline MTD -1 dB or worse,extension,-0.137064,-0.167,-0.107129,,True,
+P5-h3,R5,Baseline MTD -1 dB or worse,extension,0.0403223,0.00782118,0.0751276,,True,
+P2-gain-m0,R5,Baseline MTD -1 dB or worse,extension,0.0927427,0.0460569,0.140269,,True,
+P2-gain-m1,R5,Baseline MTD -1 dB or worse,extension,0.706548,0.584836,0.838266,,True,
+P2-slope,R5,Exams above +5 dB kept,sap,-0.133984,-0.16677,-0.101198,,True,
+P5-h3,R5,Exams above +5 dB kept,sap,0.0384546,0.00428904,0.0742033,,True,
+P2-gain-m0,R5,Exams above +5 dB kept,sap,0.092496,0.0460296,0.139148,,True,
+P2-gain-m1,R5,Exams above +5 dB kept,sap,0.699785,0.566757,0.837438,,True,
+P2-gain-m0,R5,Four history exams,sap,0.0993733,0.0275989,0.169802,,True,
+P2-gain-m1,R5,Four history exams,sap,0.541732,0.442634,0.642803,,True,
+P3-h2,R5,Four history exams,sap,0.0137107,0.00427724,0.0239355,,True,
+P2-gain-m0,R5,Five history exams,sap,0.217607,0.119781,0.318576,,True,
+P2-gain-m1,R5,Five history exams,sap,0.328922,0.233205,0.431999,,True,
+P3-h2,R5,Five history exams,sap,-0.0115144,-0.0336432,0.008713,,True,
+P2-slope,R5,First exam dropped (learning),sap,-0.21228,-0.249994,-0.174567,,True,
+P5-h3,R5,First exam dropped (learning),sap,0.0390719,-0.00703674,0.0857596,,True,
+P2-gain-m0,R5,First exam dropped (learning),sap,0.0683383,0.00979031,0.12677,,True,
+P2-gain-m1,R5,First exam dropped (learning),sap,0.948123,0.773301,1.12958,,True,
+P2-slope,R5,First two exams dropped,extension,-0.252521,-0.293857,-0.211185,,True,
+P5-h3,R5,First two exams dropped,extension,0.145116,0.0642185,0.220744,,True,
+P2-gain-m0,R5,First two exams dropped,extension,0.12943,0.0554862,0.202147,,True,
+P2-gain-m1,R5,First two exams dropped,extension,0.894112,0.674578,1.12622,,True,
+P2-slope,R5,All suspected repeated people removed,sap,-0.136071,-0.168818,-0.103324,,True,
+P5-h3,R5,All suspected repeated people removed,sap,0.0426345,0.00639094,0.0798288,,True,
+P2-gain-m0,R5,All suspected repeated people removed,sap,0.0975353,0.0480413,0.147537,,True,
+P2-gain-m1,R5,All suspected repeated people removed,sap,0.707929,0.578056,0.844451,,True,
+P3-h2,R5,All suspected repeated people removed,sap,0.0013713,-0.0109912,0.0157672,,True,
+P2-slope,R5,Baseline from three exams,extension,-0.149499,-0.182074,-0.116925,,True,
+P5-h3,R5,Baseline from three exams,extension,0.0393427,-0.00588584,0.0830562,,True,
+P2-gain-m0,R5,Baseline from three exams,extension,0.0887312,0.0371978,0.139033,,True,
+P2-gain-m1,R5,Baseline from three exams,extension,0.710815,0.584384,0.846607,,True,
+P2-slope,R5,Five or more exams,extension,-0.199346,-0.233264,-0.165428,,True,
+P5-h3,R5,Five or more exams,extension,0.0381929,0.00354426,0.0736976,,True,
+P2-gain-m0,R5,Five or more exams,extension,0.0792458,0.0301594,0.129555,,True,
+P2-gain-m1,R5,Five or more exams,extension,0.690156,0.556558,0.826943,,True,
+P3-h2,R5,Five or more exams,extension,-0.00113494,-0.0131174,0.0109483,,True,
+P2-slope,R5,Three or more years of follow-up,extension,-0.171665,-0.202994,-0.140336,,True,
+P5-h3,R5,Three or more years of follow-up,extension,0.0381929,0.00354426,0.0736976,,True,
+P2-gain-m0,R5,Three or more years of follow-up,extension,0.0873612,0.0376903,0.136836,,True,
+P2-gain-m1,R5,Three or more years of follow-up,extension,0.698271,0.563328,0.834171,,True,
+P3-h2,R5,Three or more years of follow-up,extension,0.00326373,-0.00989209,0.0183645,,True,
+P2-slope,R5,Exams below -30 dB removed,extension,-0.141345,-0.173303,-0.109387,,True,
+P5-h3,R5,Exams below -30 dB removed,extension,0.037981,0.00332852,0.0735163,,True,
+P2-gain-m0,R5,Exams below -30 dB removed,extension,0.0910198,0.04312,0.141236,,True,
+P2-gain-m1,R5,Exams below -30 dB removed,extension,0.706147,0.581232,0.840805,,True,
+P2-slope,R5,Follow-up cut at five years,extension,-0.079935,-0.125469,-0.0344011,,True,
+P5-h3,R5,Follow-up cut at five years,extension,0.0270766,-0.0509109,0.103872,,True,
+P2-gain-m0,R5,Follow-up cut at five years,extension,0.0389937,-0.000912702,0.0799709,,True,
+P2-gain-m1,R5,Follow-up cut at five years,extension,0.840179,0.695056,0.986208,,True,
+P2-slope,R6,"One random eye, mean of 20 draws",sap,-0.157476,-0.19058,-0.124372,,True,
+P2-gain-m0,R6,"One random eye, mean of 20 draws",sap,0.0798588,0.0269879,0.133587,,True,
+P2-gain-m1,R6,"One random eye, mean of 20 draws",sap,0.701773,0.546982,0.860322,,True,
+P3-h2,R6,"One random eye, mean of 20 draws",sap,0.00304051,-0.0105523,0.0192903,,True,
+P5-h3,R6,"One random eye, mean of 20 draws",sap,0.034836,-0.00795036,0.0785402,,True,
+P2-slope,R1,"Unrecorded values, shift 0, to year 5",sap,-0.141034,-0.175868,-0.106199,,True,
+P2-slope,R1,"Unrecorded values, shift -0.25, to year 5",sap,-0.165048,-0.199668,-0.130427,,True,
+P2-slope,R1,"Unrecorded values, shift -0.5, to year 5",sap,-0.188984,-0.223502,-0.154467,,True,
+P2-slope,R1,"Unrecorded values, shift -0.75, to year 5",sap,-0.212899,-0.247428,-0.17837,,True,
+P2-slope,R1,"Unrecorded values, shift -1, to year 5",sap,-0.236847,-0.271504,-0.202191,,True,
+P2-slope,R1,"Unrecorded values, shift 2, to year 5",extension,0.0579567,0.018574,0.0973394,,False,"beyond the plan, to find the tipping point"
+P2-slope,R1,"Unrecorded values, shift 1, to year 5",extension,-0.0433323,-0.0799448,-0.00671983,,False,"beyond the plan, to find the tipping point"
+P2-slope,R1,"Unrecorded values, shift 0.5, to year 5",extension,-0.0925814,-0.128141,-0.0570215,,False,"beyond the plan, to find the tipping point"
+P2-slope,R1,"Unrecorded values, shift -2, to year 5",extension,-0.333961,-0.370178,-0.297744,,False,"beyond the plan, to find the tipping point"
+P2-slope,R1,"Unrecorded values, shift -4, to year 5",extension,-0.538286,-0.580848,-0.495724,,False,"beyond the plan, to find the tipping point"
+P2-slope,R1,"Unrecorded values, drift -0.1, to year 5",extension,-0.158467,-0.193133,-0.123801,,True,
+P2-slope,R1,"Unrecorded values, drift -0.25, to year 5",extension,-0.184532,-0.219088,-0.149977,,True,
+P2-slope,R1,"Unrecorded values, drift -0.5, to year 5",extension,-0.228008,-0.262773,-0.193243,,True,
+P2-slope,R1,"Unrecorded values, shift 0, to year 8",sap,-0.139181,-0.170296,-0.108066,,True,
+P2-slope,R1,"Unrecorded values, shift -0.25, to year 8",sap,-0.168069,-0.19914,-0.136998,,True,
+P2-slope,R1,"Unrecorded values, shift -0.5, to year 8",sap,-0.196949,-0.228008,-0.165891,,True,
+P2-slope,R1,"Unrecorded values, shift -0.75, to year 8",sap,-0.225821,-0.256898,-0.194744,,True,
+P2-slope,R1,"Unrecorded values, shift -1, to year 8",sap,-0.254685,-0.285812,-0.223559,,True,
+P2-slope,R1,"Unrecorded values, shift 2, to year 8",extension,0.0921525,0.0596225,0.124682,,False,"beyond the plan, to find the tipping point"
+P2-slope,R1,"Unrecorded values, shift 1, to year 8",extension,-0.023558,-0.0551504,0.00803436,,False,"beyond the plan, to find the tipping point"
+P2-slope,R1,"Unrecorded values, shift 0.5, to year 8",extension,-0.081383,-0.112677,-0.0500892,,False,"beyond the plan, to find the tipping point"
+P2-slope,R1,"Unrecorded values, shift -2, to year 8",extension,-0.370064,-0.401693,-0.338434,,False,"beyond the plan, to find the tipping point"
+P2-slope,R1,"Unrecorded values, shift -4, to year 8",extension,-0.600516,-0.634495,-0.566537,,False,"beyond the plan, to find the tipping point"
+P2-slope,R1,"Unrecorded values, drift -0.1, to year 8",extension,-0.178924,-0.209974,-0.147874,,True,
+P2-slope,R1,"Unrecorded values, drift -0.25, to year 8",extension,-0.238531,-0.269659,-0.207402,,True,
+P2-slope,R1,"Unrecorded values, drift -0.5, to year 8",extension,-0.337987,-0.369705,-0.306269,,True,
+P2-gain-m0,R1,"Eyes without a target follow M3, shifted 0 dB",sap,0.0997286,0.0730409,0.129124,,True,
+P2-gain-m1,R1,"Eyes without a target follow M3, shifted 0 dB",sap,0.888144,0.787073,0.991918,,True,
+P2-gain-m0,R1,"Eyes without a target follow M3, shifted -0.25 dB",sap,0.111656,0.0845352,0.141465,,True,
+P2-gain-m1,R1,"Eyes without a target follow M3, shifted -0.25 dB",sap,0.896584,0.794977,1.00123,,True,
+P2-gain-m0,R1,"Eyes without a target follow M3, shifted -0.5 dB",sap,0.123031,0.0956299,0.153187,,True,
+P2-gain-m1,R1,"Eyes without a target follow M3, shifted -0.5 dB",sap,0.902197,0.800027,1.00723,,True,
+P2-gain-m0,R1,"Eyes without a target follow M3, shifted -0.75 dB",sap,0.133752,0.106116,0.1645,,True,
+P2-gain-m1,R1,"Eyes without a target follow M3, shifted -0.75 dB",sap,0.905011,0.80204,1.01075,,True,
+P2-gain-m0,R1,"Eyes without a target follow M3, shifted -1 dB",sap,0.143734,0.115917,0.17505,,True,
+P2-gain-m1,R1,"Eyes without a target follow M3, shifted -1 dB",sap,0.905114,0.801084,1.01084,,True,
+P2-gain-m0,R1,"Eyes without a target follow M3, shifted 2 dB",extension,3.491e-05,-0.0286197,0.0297014,,False,"beyond the plan, to find the tipping point"
+P2-gain-m1,R1,"Eyes without a target follow M3, shifted 2 dB",extension,0.734175,0.639241,0.835113,,False,"beyond the plan, to find the tipping point"
+P2-gain-m0,R1,"Eyes without a target follow M3, shifted 1 dB",extension,0.0490155,0.022017,0.0774646,,False,"beyond the plan, to find the tipping point"
+P2-gain-m1,R1,"Eyes without a target follow M3, shifted 1 dB",extension,0.827632,0.729599,0.929358,,False,"beyond the plan, to find the tipping point"
+P2-gain-m0,R1,"Eyes without a target follow M3, shifted 0.5 dB",extension,0.074702,0.0483439,0.1036,,False,"beyond the plan, to find the tipping point"
+P2-gain-m1,R1,"Eyes without a target follow M3, shifted 0.5 dB",extension,0.86297,0.763564,0.966486,,False,"beyond the plan, to find the tipping point"
+P2-gain-m0,R1,"Eyes without a target follow M3, shifted -2 dB",extension,0.175333,0.145168,0.208521,,False,"beyond the plan, to find the tipping point"
+P2-gain-m1,R1,"Eyes without a target follow M3, shifted -2 dB",extension,0.881893,0.776522,0.992641,,False,"beyond the plan, to find the tipping point"
+P2-gain-m0,R1,"Eyes without a target follow M3, shifted -4 dB",extension,0.202095,0.1679,0.239522,,False,"beyond the plan, to find the tipping point"
+P2-gain-m1,R1,"Eyes without a target follow M3, shifted -4 dB",extension,0.775424,0.662868,0.892255,,False,"beyond the plan, to find the tipping point"
+P2-gain-m0,R1,"Eyes without a target follow M0, shifted 0 dB",sap,-0.00135988,-0.0296149,0.0277287,,True,
+P2-gain-m1,R1,"Eyes without a target follow M0, shifted 0 dB",sap,0.977542,0.871267,1.08752,,True,
+P2-gain-m0,R1,"Eyes without a target follow M0, shifted -0.25 dB",sap,0.0110015,-0.0170232,0.0397117,,True,
+P2-gain-m1,R1,"Eyes without a target follow M0, shifted -0.25 dB",sap,0.988498,0.881976,1.09812,,True,
+P2-gain-m0,R1,"Eyes without a target follow M0, shifted -0.5 dB",sap,0.0236668,-0.0043328,0.0524546,,True,
+P2-gain-m1,R1,"Eyes without a target follow M0, shifted -0.5 dB",sap,0.996517,0.889916,1.10727,,True,
+P2-gain-m0,R1,"Eyes without a target follow M0, shifted -0.75 dB",sap,0.0364978,0.00863449,0.0650941,,True,
+P2-gain-m1,R1,"Eyes without a target follow M0, shifted -0.75 dB",sap,1.00157,0.895055,1.11262,,True,
+P2-gain-m0,R1,"Eyes without a target follow M0, shifted -1 dB",sap,0.0493532,0.0213399,0.0784178,,True,
+P2-gain-m1,R1,"Eyes without a target follow M0, shifted -1 dB",sap,1.00368,0.896127,1.11523,,True,
+P2-gain-m0,R1,"Eyes without a target follow M0, shifted 2 dB",extension,-0.076964,-0.109378,-0.0440622,,False,"beyond the plan, to find the tipping point"
+P2-gain-m1,R1,"Eyes without a target follow M0, shifted 2 dB",extension,0.805149,0.702855,0.912114,,False,"beyond the plan, to find the tipping point"
+P2-gain-m0,R1,"Eyes without a target follow M0, shifted 1 dB",extension,-0.045365,-0.0754439,-0.0145982,,False,"beyond the plan, to find the tipping point"
+P2-gain-m1,R1,"Eyes without a target follow M0, shifted 1 dB",extension,0.906957,0.803395,1.01646,,False,"beyond the plan, to find the tipping point"
+P2-gain-m0,R1,"Eyes without a target follow M0, shifted 0.5 dB",extension,-0.0246624,-0.0535338,0.00524217,,False,"beyond the plan, to find the tipping point"
+P2-gain-m1,R1,"Eyes without a target follow M0, shifted 0.5 dB",extension,0.947235,0.842155,1.05619,,False,"beyond the plan, to find the tipping point"
+P2-gain-m0,R1,"Eyes without a target follow M0, shifted -2 dB",extension,0.0983338,0.0699188,0.129053,,False,"beyond the plan, to find the tipping point"
+P2-gain-m1,R1,"Eyes without a target follow M0, shifted -2 dB",extension,0.985162,0.876758,1.09868,,False,"beyond the plan, to find the tipping point"
+P2-gain-m0,R1,"Eyes without a target follow M0, shifted -4 dB",extension,0.166616,0.135007,0.200096,,False,"beyond the plan, to find the tipping point"
+P2-gain-m1,R1,"Eyes without a target follow M0, shifted -4 dB",extension,0.868271,0.756612,0.985086,,False,"beyond the plan, to find the tipping point"
+P3-h2,R1,Unrecorded targets shifted,sap,,,,,True,needs M4 refitted; only a tipping point was computed
+P3-h2,R4,Other noise models,sap,,,,,True,needs M4 refitted with a validated noise model
+P5-h3,R1,"Eyes without a later slope: strength 0, shift -0.5",extension,-0.0326448,,,,True,
+P5-h3,R1,"Eyes without a later slope: strength 0.5, shift -0.5",extension,0.00142126,,,,True,
+P5-h3,R1,"Eyes without a later slope: strength 1, shift -0.5",extension,0.0344362,,,,True,
+P5-h3,R1,"Eyes without a later slope: strength 1.5, shift -0.5",extension,0.064897,,,,True,
+P5-h3,R1,"Eyes without a later slope: strength 2, shift -0.5",extension,0.0917048,,,,True,
+P5-h3,R1,"Eyes without a later slope: strength 0, shift -0.25",extension,-0.0427598,,,,True,
+P5-h3,R1,"Eyes without a later slope: strength 0.5, shift -0.25",extension,0.00396138,,,,True,
+P5-h3,R1,"Eyes without a later slope: strength 1, shift -0.25",extension,0.0485938,,,,True,
+P5-h3,R1,"Eyes without a later slope: strength 1.5, shift -0.25",extension,0.0884905,,,,True,
+P5-h3,R1,"Eyes without a later slope: strength 2, shift -0.25",extension,0.121976,,,,True,
+P5-h3,R1,"Eyes without a later slope: strength 0, shift -0.1",extension,-0.0463702,,,,True,
+P5-h3,R1,"Eyes without a later slope: strength 0.5, shift -0.1",extension,0.00576314,,,,True,
+P5-h3,R1,"Eyes without a later slope: strength 1, shift -0.1",extension,0.0552097,,,,True,
+P5-h3,R1,"Eyes without a later slope: strength 1.5, shift -0.1",extension,0.0987796,,,,True,
+P5-h3,R1,"Eyes without a later slope: strength 2, shift -0.1",extension,0.134593,,,,True,
+P5-h3,R1,"Eyes without a later slope: strength 0, shift 0",extension,-0.0464901,,,,True,
+P5-h3,R1,"Eyes without a later slope: strength 0.5, shift 0",extension,0.00680856,,,,True,
+P5-h3,R1,"Eyes without a later slope: strength 1, shift 0",extension,0.0572333,,,,True,
+P5-h3,R1,"Eyes without a later slope: strength 1.5, shift 0",extension,0.101487,,,,True,
+P5-h3,R1,"Eyes without a later slope: strength 2, shift 0",extension,0.137668,,,,True,
+P5-h3,R1,"Eyes without a later slope: strength 0, shift 0.1",extension,-0.0445487,,,,True,
+P5-h3,R1,"Eyes without a later slope: strength 0.5, shift 0.1",extension,0.00755519,,,,True,
+P5-h3,R1,"Eyes without a later slope: strength 1, shift 0.1",extension,0.0568438,,,,True,
+P5-h3,R1,"Eyes without a later slope: strength 1.5, shift 0.1",extension,0.100166,,,,True,
+P5-h3,R1,"Eyes without a later slope: strength 2, shift 0.1",extension,0.135692,,,,True,
+P2-slope,R2,whole follow-up: 1: under 3.12 years,sap,0.0339431,-0.0545598,0.122446,,True,
+P2-slope,R2,whole follow-up: 2: 3.12 to 5.43 years,sap,-0.149271,-0.204712,-0.0938301,,True,
+P2-slope,R2,whole follow-up: 3: 5.43 years or more,sap,-0.173066,-0.216678,-0.129454,,True,
+P2-slope,R2,whole follow-up: average over groups (3 groups),sap,-0.0955642,-0.133623,-0.0575053,,True,
+P2-slope,R2,whole follow-up: last minus first group (3 groups),sap,-0.207009,-0.3056,-0.108418,,False,"a difference between groups, not a mean slope"
+P2-slope,R2,first 3 years only: 1: under 3.12 years,sap,0.0654328,-0.0512914,0.182157,,True,
+P2-slope,R2,first 3 years only: 2: 3.12 to 5.43 years,sap,-0.135765,-0.26848,-0.00305008,,True,
+P2-slope,R2,first 3 years only: 3: 5.43 years or more,sap,-0.015939,-0.176431,0.144553,,True,
+P2-slope,R2,first 3 years only: average over groups (3 groups),sap,-0.0152648,-0.0932418,0.0627121,,True,
+P2-slope,R2,first 3 years only: last minus first group (3 groups),sap,-0.0813718,-0.279548,0.116805,,False,"a difference between groups, not a mean slope"
+P2-slope,R2,whole follow-up: early leaver,sap,0.0898206,-0.00386578,0.183507,,True,
+P2-slope,R2,whole follow-up: late leaver,sap,-0.169694,-0.203821,-0.135566,,True,
+P2-slope,R2,whole follow-up: average over groups (2 groups),sap,-0.0877177,-0.125488,-0.0499472,,True,
+P2-slope,R2,whole follow-up: last minus first group (2 groups),sap,-0.259514,-0.35909,-0.159938,,False,"a difference between groups, not a mean slope"
+P2-slope,R2,first 3 years only: early leaver,sap,0.107491,-0.0120672,0.22705,,True,
+P2-slope,R2,first 3 years only: late leaver,sap,-0.110933,-0.211932,-0.00993314,,True,
+P2-slope,R2,first 3 years only: average over groups (2 groups),sap,-0.0137113,-0.0915461,0.0641235,,True,
+P2-slope,R2,first 3 years only: last minus first group (2 groups),sap,-0.218424,-0.373826,-0.0630227,,False,"a difference between groups, not a mean slope"
+P2-slope,R2,first 3 years only: everyone,sap,-0.0198601,-0.0978029,0.0580828,,True,
+P2-slope,R2,"same eyes, 5 years or more: first half",sap,-0.135697,-0.212461,-0.0589333,,True,
+P2-slope,R2,"same eyes, 5 years or more: second half",sap,-0.303254,-0.385237,-0.22127,,True,
+P2-gain-m0,R2,Total follow-up 0 to 3.12 years,sap,0.060933,-0.0190062,0.144369,,True,
+P2-gain-m1,R2,Total follow-up 0 to 3.12 years,sap,1.21397,0.656903,1.81499,,True,
+P3-h2,R2,Total follow-up 0 to 3.12 years,sap,-0.00474005,-0.0235443,0.0109702,,True,
+P2-reliability,R2,Total follow-up 0 to 3.12 years,sap,0.135375,0.0901133,0.195909,True,True,
+P2-gain-m0,R2,Total follow-up 3.12 to 5.43 years,sap,0.0446154,-0.00350079,0.0930158,,True,
+P2-gain-m1,R2,Total follow-up 3.12 to 5.43 years,sap,0.797356,0.587397,1.01191,,True,
+P3-h2,R2,Total follow-up 3.12 to 5.43 years,sap,-0.00441203,-0.0241182,0.0235951,,True,
+P2-gain-m0,R2,Total follow-up 5.43 years or more,sap,0.150406,0.0634048,0.245022,,True,
+P2-gain-m1,R2,Total follow-up 5.43 years or more,sap,0.523731,0.374307,0.688523,,True,
+P3-h2,R2,Total follow-up 5.43 years or more,sap,0.0104489,-0.0061523,0.028529,,True,
+P2-slope,R3,"population line, weighted, plan predictors, weights cut at 1% to 99%",sap,-0.0197766,-0.0739757,0.0344225,,False,did not recover the known slope on invented data
+P2-slope,R3,"within eyes, weighted, plan predictors, weights cut at 1% to 99%",sap,-0.174155,-0.202725,-0.145584,,False,did not recover the known slope on invented data
+P2-slope,R3,"population line, weighted, plan predictors, weights cut at 5% to 95%",sap,-0.0253925,-0.0813143,0.0305293,,False,did not recover the known slope on invented data
+P2-slope,R3,"within eyes, weighted, plan predictors, weights cut at 5% to 95%",sap,-0.174901,-0.203604,-0.146198,,False,did not recover the known slope on invented data
+P2-slope,R3,"population line, weighted, plan predictors, weights cut at 0% to 100%",sap,-0.0186828,-0.0724575,0.0350918,,False,did not recover the known slope on invented data
+P2-slope,R3,"within eyes, weighted, plan predictors, weights cut at 0% to 100%",sap,-0.174089,-0.20265,-0.145528,,False,did not recover the known slope on invented data
+P2-slope,R3,"population line, weighted, wider predictors, weights cut at 1% to 99%",extension,-0.0120007,-0.0656725,0.0416711,,False,did not recover the known slope on invented data
+P2-slope,R3,"within eyes, weighted, wider predictors, weights cut at 1% to 99%",extension,-0.17067,-0.198974,-0.142367,,False,did not recover the known slope on invented data
+P2-slope,R3,"population line, weighted, wider predictors, weights cut at 5% to 95%",extension,-0.0194341,-0.0742706,0.0354024,,False,did not recover the known slope on invented data
+P2-slope,R3,"within eyes, weighted, wider predictors, weights cut at 5% to 95%",extension,-0.172562,-0.201027,-0.144097,,False,did not recover the known slope on invented data
+P2-slope,R3,"population line, weighted, wider predictors, weights cut at 0% to 100%",extension,-0.00857781,-0.0618398,0.0446842,,False,did not recover the known slope on invented data
+P2-slope,R3,"within eyes, weighted, wider predictors, weights cut at 0% to 100%",extension,-0.170156,-0.198444,-0.141868,,False,did not recover the known slope on invented data
+P2-timing,R3,"plan predictors, log hazard ratio per 5 dB of fall",sap,-0.0220587,-0.0780808,0.0339664,,True,
+P2-timing,R3,"wider predictors, log hazard ratio per 5 dB of fall",extension,0.0775272,0.0141081,0.140946,,True,
+P2-gain-m0,R3,Weighted for having a target or enough exams,sap,0.090331,0.0452616,0.137392,,True,
+P2-gain-m1,R3,Weighted for having a target or enough exams,sap,0.735677,0.606867,0.863934,,True,
+P3-h2,R3,Weighted for having a target or enough exams,sap,0.00142616,-0.0104226,0.0151565,,True,
+P2-slope,R3,Weighted for having a target or enough exams,sap,-0.178962,-0.207858,-0.147743,,True,
+P2-slope,R4,constant noise,sap,-0.139808,-0.172117,-0.1075,,True,
+P2-gain-m0,R4,constant noise,sap,0.0955348,0.0465535,0.144337,,True,
+P2-gain-m1,R4,constant noise,sap,0.706445,0.573493,0.842035,,True,
+P2-reliability,R4,constant noise,sap,0.126533,,,True,True,
+P2-slope,R4,level noise,sap,-0.130836,-0.154973,-0.1067,,True,
+P3-size,R4,M3 with level noise,sap,-0.130836,-0.154973,-0.1067,True,True,
+P2-gain-m0,R4,level noise,sap,0.0662315,0.0323388,0.100775,,True,
+P2-gain-m1,R4,level noise,sap,0.677141,0.534292,0.821752,,True,
+P2-reliability,R4,level noise,sap,0.0719595,,,True,True,
+P2-slope,R4,heavy tails noise,sap,-0.14394,-0.16607,-0.121809,,True,
+P3-size,R4,M3 with heavy tails noise,sap,-0.14394,-0.16607,-0.121809,True,True,
+P2-gain-m0,R4,heavy tails noise,sap,0.109522,0.0635186,0.157671,,True,
+P2-gain-m1,R4,heavy tails noise,sap,0.720431,0.577769,0.864856,,True,
+P2-reliability,R4,heavy tails noise,sap,0.078372,,,True,True,
+P2-slope,R4,same day noise,extension,-0.158106,-0.187647,-0.128565,,True,
+P3-size,R4,M3 with same day noise,extension,-0.158106,-0.187647,-0.128565,True,True,
+P2-gain-m0,R4,same day noise,extension,0.0847448,0.0399144,0.130649,,True,
+P2-gain-m1,R4,same day noise,extension,0.695655,0.559558,0.835528,,True,
+P2-reliability,R4,same day noise,extension,0.0930762,,,True,True,
+P2-slope,R4,serial noise,extension,-0.141077,-0.172666,-0.109487,,True,
+P3-size,R4,M3 with serial noise,extension,-0.141077,-0.172666,-0.109487,True,True,
+P2-gain-m0,R4,serial noise,extension,0.0968313,0.0480394,0.145097,,True,
+P2-gain-m1,R4,serial noise,extension,0.707741,0.574149,0.843668,,True,
+P2-reliability,R4,serial noise,extension,0.106352,,,True,True,
+P2-slope,R4,level and same day noise,extension,-0.142134,-0.164524,-0.119745,,False,
+P3-size,R4,M3 with level and same day noise,extension,-0.142134,-0.164524,-0.119745,True,True,
+P2-gain-m0,R4,level and same day noise,extension,0.0599816,0.0283992,0.0917933,,False,
+P2-gain-m1,R4,level and same day noise,extension,0.670891,0.526794,0.817058,,False,
+P2-reliability,R4,level and same day noise,extension,0.0549154,,,True,True,
+P3-size,cited,M4 (Phase 3),sap,-0.169289,,,False,True,
+P3-size,cited,M5 (Phase 3),sap,-0.193594,,,False,False,M5 is not a validated model
+P3-skew,R4,"normal slopes, constant noise",sap,0.00558847,-0.181552,0.200544,True,True,observed -0.71
+P3-skew,R4,"normal slopes, level noise",sap,-0.302146,-0.692635,0.0465474,True,True,observed -0.71
+P3-skew,R4,"normal slopes, heavy tails noise",sap,-0.00644287,-0.371849,0.352558,True,True,observed -0.71
+P3-skew,R4,"normal slopes, same day noise",extension,0.00572504,-0.200649,0.249207,True,True,observed -0.71
+P3-skew,R4,"normal slopes, serial noise",extension,0.00728326,-0.212882,0.200568,True,True,observed -0.71
+P3-skew,R4,"normal slopes, level and same day noise",extension,-0.336306,-0.805046,0.116188,False,True,observed -0.71
+P3-skew,R4,"normal slopes, residuals of M3 resampled by level",extension,-0.112884,-0.503002,0.347576,True,True,observed -0.71
+P4-beta-star,main,Interval as reported,sap,0.17812,0.0633793,0.306927,,True,
+P4-beta-star,rnfl,Interval widened to 95% coverage in synthetic data,extension,0.17812,0.0484954,0.327297,,True,
+P4-b3,main,Interval as reported,sap,0.0670218,-0.020922,0.160599,,True,
+P4-b3,rnfl,Interval widened to 95% coverage in synthetic data,extension,0.0670218,-0.0456466,0.183911,,True,
+P4-later,main,Interval as reported,sap,0.139937,0.0276679,0.251728,,True,
+P4-later,rnfl,Interval widened to 95% coverage in synthetic data,extension,0.139937,0.0223337,0.258185,,True,
+P4-beta-star,R4,level,sap,0.143489,0.0446047,0.231096,,True,
+P4-b3,R4,level,sap,0.0668405,-0.0178679,0.142708,,True,
+P4-later,R4,level,sap,0.183945,0.0572606,0.299819,,True,
+P4-beta-star,R4,heavy_tails,sap,0.112917,0.0137493,0.209454,,True,
+P4-b3,R4,heavy_tails,sap,0.0647426,-0.0210461,0.151243,,True,
+P4-later,R4,heavy_tails,sap,0.157123,0.0401824,0.307075,,True,
+P4-beta-star,R4,serial,extension,0.170897,0.0666011,0.291069,,True,
+P4-b3,R4,serial,extension,0.0659374,-0.0173962,0.158151,,True,
+P4-later,R4,serial,extension,0.13994,0.0415773,0.2601,,True,
+P4-beta-star,R6,one random eye,sap,0.135991,-0.0307228,0.302704,,True,
+P4-b3,R6,one random eye,sap,0.0472108,-0.0744066,0.168828,,True,
+P4-later,R6,one random eye,sap,0.128552,-0.0312196,0.288324,,True,
+P4-beta-star,R1,shift 0 dB,sap,0.167206,0.0285744,0.305838,,True,
+P4-b3,R1,shift 0 dB,sap,0.0656118,-0.0271896,0.158413,,True,
+P4-later,R1,shift 0 dB,sap,0.147159,0.0294254,0.264893,,True,
+P4-beta-star,R1,shift -0.25 dB,sap,0.166992,0.0283385,0.305645,,True,
+P4-b3,R1,shift -0.25 dB,sap,0.0658875,-0.0269166,0.158692,,True,
+P4-later,R1,shift -0.25 dB,sap,0.147315,0.0297313,0.2649,,True,
+P4-beta-star,R1,shift -0.5 dB,sap,0.1667,0.0280225,0.305377,,True,
+P4-b3,R1,shift -0.5 dB,sap,0.0661803,-0.0266604,0.159021,,True,
+P4-later,R1,shift -0.5 dB,sap,0.147496,0.0300101,0.264982,,True,
+P4-beta-star,R1,shift -0.75 dB,sap,0.16633,0.0276281,0.305033,,True,
+P4-b3,R1,shift -0.75 dB,sap,0.0664913,-0.0264201,0.159403,,True,
+P4-later,R1,shift -0.75 dB,sap,0.147729,0.03029,0.265168,,True,
+P4-beta-star,R1,shift -1 dB,sap,0.165884,0.0271551,0.304613,,True,
+P4-b3,R1,shift -1 dB,sap,0.0668215,-0.0261952,0.159838,,True,
+P4-later,R1,shift -1 dB,sap,0.147993,0.0305448,0.265441,,True,
+P4-beta-star,R1,shift per 10 um thinner -0.25 dB,extension,0.218445,0.0801371,0.356752,,True,
+P4-b3,R1,shift per 10 um thinner -0.25 dB,extension,0.118999,0.026012,0.211987,,True,
+P4-later,R1,shift per 10 um thinner -0.25 dB,extension,0.211786,0.0938857,0.329686,,True,
+P4-beta-star,R1,shift per 10 um thinner -0.5 dB,extension,0.269453,0.131447,0.407459,,True,
+P4-b3,R1,shift per 10 um thinner -0.5 dB,extension,0.172404,0.0791462,0.265662,,True,
+P4-later,R1,shift per 10 um thinner -0.5 dB,extension,0.276476,0.158286,0.394666,,True,
+P4-beta-star,R1,shift per 10 um thinner -0.75 dB,extension,0.320261,0.182528,0.457994,,True,
+P4-b3,R1,shift per 10 um thinner -0.75 dB,extension,0.225827,0.132205,0.319449,,True,
+P4-later,R1,shift per 10 um thinner -0.75 dB,extension,0.341151,0.222542,0.45976,,True,
+P4-beta-star,R1,shift per 10 um thinner -1 dB,extension,0.370891,0.2334,0.508381,,True,
+P4-b3,R1,shift per 10 um thinner -1 dB,extension,0.279262,0.185189,0.373335,,True,
+P4-later,R1,shift per 10 um thinner -1 dB,extension,0.405819,0.286567,0.52507,,True,
+P4-beta-star,rnfl,Corrected for an assumed RNFL error of 1.7 um,extension,0.17883,0.0628959,0.294028,,True,
+P4-b3,rnfl,Corrected for an assumed RNFL error of 1.7 um,extension,0.0645304,-0.0269808,0.177299,,True,
+P4-later,rnfl,Corrected for an assumed RNFL error of 1.7 um,extension,0.139917,0.0298292,0.253492,,True,
+P4-beta-star,rnfl,Corrected for an assumed RNFL error of 2.5 um,extension,0.19047,0.0753984,0.291278,,True,
+P4-b3,rnfl,Corrected for an assumed RNFL error of 2.5 um,extension,0.0725962,-0.0299748,0.14301,,True,
+P4-later,rnfl,Corrected for an assumed RNFL error of 2.5 um,extension,0.146973,0.0196031,0.250155,,True,
+P4-beta-star,rnfl,Corrected for an assumed RNFL error of 5 um,extension,0.205423,0.0479403,0.333538,,True,
+P4-b3,rnfl,Corrected for an assumed RNFL error of 5 um,extension,0.0696936,-0.0571902,0.16329,,True,
+P4-later,rnfl,Corrected for an assumed RNFL error of 5 um,extension,0.156783,0.0149736,0.293604,,True,
+P4-beta-star,rnfl,Link of level and change set to -0.1 per year,extension,0.257207,0.167632,0.343231,,True,
+P4-beta-star,rnfl,Link of level and change set to -0.09 per year,extension,0.238188,0.149955,0.323509,,True,
+P4-beta-star,rnfl,Link of level and change set to -0.08 per year,extension,0.21917,0.131878,0.304151,,True,
+P4-beta-star,rnfl,Link of level and change set to -0.07 per year,extension,0.200151,0.113758,0.285511,,True,
+P4-beta-star,rnfl,Link of level and change set to -0.06 per year,extension,0.181133,0.0956967,0.266891,,True,
+P4-beta-star,rnfl,Link of level and change set to -0.05 per year,extension,0.162114,0.0769052,0.248664,,True,
+P4-beta-star,rnfl,Link of level and change set to -0.04 per year,extension,0.143096,0.0584329,0.231212,,True,
+P4-beta-star,rnfl,Link of level and change set to -0.03 per year,extension,0.124077,0.0387985,0.213755,,True,
+P4-beta-star,rnfl,Link of level and change set to -0.02 per year,extension,0.105059,0.0188604,0.195892,,True,
+P4-beta-star,rnfl,Link of level and change set to -0.01 per year,extension,0.0860403,-0.000957341,0.178249,,False,outside the 95% interval of the link
+P4-beta-star,rnfl,Link of level and change set to -0 per year,extension,0.0670218,-0.020922,0.160599,,False,outside the 95% interval of the link
+P4-beta-star,rnfl,Link of level and change set to 0.01 per year,extension,0.0480034,-0.0415854,0.142827,,False,outside the 95% interval of the link
+P4-beta-star,rnfl,Link of level and change set to 0.02 per year,extension,0.0289849,-0.0625608,0.125144,,False,outside the 95% interval of the link
+P4-beta-star,rnfl,Link of level and change set to 0.03 per year,extension,0.0099664,-0.0833824,0.108198,,False,outside the 95% interval of the link
+P4-beta-star,rnfl,Link of level and change set to 0.04 per year,extension,-0.00905207,-0.103714,0.091666,,False,outside the 95% interval of the link
+P4-beta-star,rnfl,Link of level and change set to 0.05 per year,extension,-0.0280705,-0.12449,0.0748217,,False,outside the 95% interval of the link
+P4-beta-star,rnfl,Link of level and change set to 0.06 per year,extension,-0.047089,-0.145725,0.0593103,,False,outside the 95% interval of the link
+P4-beta-star,rnfl,Link of level and change set to 0.07 per year,extension,-0.0661075,-0.167418,0.0432446,,False,outside the 95% interval of the link
+P4-beta-star,rnfl,Link of level and change set to 0.08 per year,extension,-0.085126,-0.189162,0.0279082,,False,outside the 95% interval of the link
+P4-beta-star,rnfl,Link of level and change set to 0.09 per year,extension,-0.104144,-0.211085,0.0121082,,False,outside the 95% interval of the link
+P4-beta-star,rnfl,Link of level and change set to 0.1 per year,extension,-0.123163,-0.232852,-0.00371124,,False,outside the 95% interval of the link
+P5-h3,risk,without the 1% of patients with the largest errors,extension,0.0483378,0.00617764,0.089799,,False,patients removed by their outcome
+P5-h3,risk,without the 5% of patients with the largest errors,extension,0.0450592,-0.00772348,0.0984761,,False,patients removed by their outcome
+P5-h3,risk,without the 10% of patients with the largest errors,extension,0.0478573,-0.0145191,0.108965,,False,patients removed by their outcome
+P5-h3,risk,slopes winsorised at the 1st and 99th percentile,extension,0.0467524,0.00782384,0.0844782,,True,
+P5-h3,risk,later follow-up 2 to 3 years,extension,0.0505473,-0.0113611,0.124831,,True,
+P5-h3,risk,later follow-up 3 to 5 years,extension,0.0135062,-0.0339252,0.0599111,,True,
+P5-h3,risk,later follow-up 5 to inf years,extension,0.0788987,-0.000531206,0.152837,,True,
+P5-damaged,risk,baseline MTD -4 dB or worse,extension,0.019623,-0.0177388,0.0586332,,True,
+P5-intervals,risk,noise_grows,extension,0.766,,,True,True,coverage of the 95% interval for baseline MTD
+P5-intervals,risk,noise_grows_fast,extension,0.486,,,True,True,coverage of the 95% interval for baseline MTD
+P5-intervals,risk,rare_fast_noise_grows,extension,0.788,,,True,True,coverage of the 95% interval for baseline MTD
+P6B-two-stage,trials,observed_10_30,sap,0.184275,0.180476,0.188074,False,True,false positive rate
+P6B-two-stage,trials,latent_10_30,sap,0.05385,0.051638,0.056062,True,True,false positive rate
+P6B-mixed-error,trials,latent_10_30,sap,0.10775,0.104711,0.110789,True,True,false positive rate
+P6B-two-stage,trials,latent_opposed,sap,0.07145,0.0689258,0.0739742,False,True,false positive rate
+P6B-mixed-error,trials,latent_opposed,sap,0.4482,0.443326,0.453074,True,True,false positive rate
+P6B-two-stage,trials,latent_strong,sap,0.0534,0.0511967,0.0556033,True,True,false positive rate
+P6B-mixed-error,trials,latent_strong,sap,0.167675,0.164014,0.171336,True,True,false positive rate
+P6B-two-stage,trials,none,sap,0.0495,0.0452487,0.0537513,True,True,false positive rate
+P6B-two-stage,trials,random_20,sap,0.0519,0.0475523,0.0562477,True,True,false positive rate
+P6B-two-stage,trials,random_10_30,sap,0.048,0.0438103,0.0521897,True,True,false positive rate
+P6B-two-stage,trials,observed_20,sap,0.0526,0.0482247,0.0569753,True,True,false positive rate
+P6B-two-stage,trials,latent_20,sap,0.0479,0.0437144,0.0520856,True,True,false positive rate
+P6B-bias,trials,latent_20,sap,-29.0182,,,True,True,bias in percent
+P6B-bias,trials,latent_10_30,sap,-4.1052,,,True,True,bias in percent
+P6B-bias,trials,latent_opposed,sap,47.7942,,,False,True,bias in percent
+P6B-bias,trials,latent_strong,sap,-6.25851,,,True,True,bias in percent
+P6B-endpoint,trials,"latent_20, two-stage, silent endpoint",sap,0.0587,0.0540929,0.0633071,True,False,false positive rate of the endpoint's own test
+P6B-endpoint,trials,"latent_20, mixed, silent endpoint",sap,0.1821,0.174536,0.189664,True,True,false positive rate of the endpoint's own test
+P6A-size,cited,"Monte Carlo (simulation effort only), low end",sap,445,,,True,True,patients per arm
+P6A-size,cited,"Monte Carlo (simulation effort only), high end",sap,460,,,True,True,patients per arm
+P6A-size,cited,"Model (analysis, noise and population structure; range), low end",sap,450,,,True,True,patients per arm
+P6A-size,cited,"Model (analysis, noise and population structure; range), high end",sap,2285,,,False,True,patients per arm
+P6A-size,cited,"Inputs: trial population (closed form, central 95%), low end",sap,458.975,,,True,True,patients per arm
+P6A-size,cited,"Inputs: trial population (closed form, central 95%), high end",sap,1552.05,,,False,True,patients per arm
+P6A-size,cited,"Inputs: accuracy of the score (closed form, central 95%), low end",sap,447,,,True,True,patients per arm
+P6A-size,cited,"Inputs: accuracy of the score (closed form, central 95%), high end",sap,447,,,True,True,patients per arm
+P6A-size,cited,"Inputs: treatment effect (closed form, central 95%), low end",sap,252,,,False,True,patients per arm
+P6A-size,cited,"Inputs: treatment effect (closed form, central 95%), high end",sap,985.025,,,False,True,patients per arm
+P6A-size,cited,"Inputs: all together (closed form, central 95%), low end",sap,327,,,False,True,patients per arm
+P6A-size,cited,"Inputs: all together (closed form, central 95%), high end",sap,2600.35,,,False,True,patients per arm
+P6A-clustered,cited,"literature, random_10, linear",sap,0.925094,,,True,True,"largest ratio of patients, clustered over even exams"
+P6A-clustered,cited,"persistent, random_10, linear",sap,0.898734,,,True,True,"largest ratio of patients, clustered over even exams"
+P6A-clustered,cited,"literature, latent_20, linear",sap,0.851852,,,True,True,"largest ratio of patients, clustered over even exams"
+P6A-clustered,cited,"severity_noise, random_10, linear",sap,0.804734,,,True,True,"largest ratio of patients, clustered over even exams"
+P6A-clustered,cited,"literature, random_10, accelerating",sap,0.818182,,,True,True,"largest ratio of patients, clustered over even exams"
+P6A-clustered,cited,"literature, random_10, decelerating",sap,0.77439,,,True,True,"largest ratio of patients, clustered over even exams"
+P6A-clustered,cited,"literature, random_10, episodic",sap,0.792135,,,True,True,"largest ratio of patients, clustered over even exams"
+P6B-constant,enrichment,"main, constant benefit, reliability 0.25, best 25%, exponential slopes",extension,1.21741,,,True,True,ratio of patients
+P6B-constant,enrichment,"main, constant benefit, reliability 0.35, best 25%, exponential slopes",extension,1.19446,,,True,True,ratio of patients
+P6B-constant,enrichment,"main, constant benefit, reliability 0.454, best 25%, exponential slopes",extension,1.1755,,,True,True,ratio of patients
+P6B-constant,enrichment,"main, constant benefit, reliability 0.6, best 25%, exponential slopes",extension,1.15692,,,True,True,ratio of patients
+P6B-constant,enrichment,"main, constant benefit, reliability 0.8, best 25%, exponential slopes",extension,1.13928,,,True,True,ratio of patients
+P6B-constant,enrichment,"main, constant benefit, reliability 1, best 25%, exponential slopes",extension,1.12674,,,True,True,ratio of patients
+P6B-fewer,enrichment,"none, reliability 0.25, best 25%, exponential slopes",extension,0.999136,,,False,True,ratio of patients
+P6B-exams,enrichment,"none, reliability 0.25, best 25%, exponential slopes",extension,2.32696,,,True,True,ratio of exams
+P6B-fewer,enrichment,"none, reliability 0.35, best 25%, exponential slopes",extension,0.999136,,,False,True,ratio of patients
+P6B-exams,enrichment,"none, reliability 0.35, best 25%, exponential slopes",extension,2.32696,,,True,True,ratio of exams
+P6B-fewer,enrichment,"none, reliability 0.454, best 25%, exponential slopes",sap,0.999136,,,False,True,ratio of patients
+P6B-exams,enrichment,"none, reliability 0.454, best 25%, exponential slopes",sap,2.32696,,,True,True,ratio of exams
+P6B-fewer,enrichment,"none, reliability 0.6, best 25%, exponential slopes",extension,0.999136,,,False,True,ratio of patients
+P6B-exams,enrichment,"none, reliability 0.6, best 25%, exponential slopes",extension,2.32696,,,True,True,ratio of exams
+P6B-fewer,enrichment,"none, reliability 0.8, best 25%, exponential slopes",extension,0.999136,,,False,True,ratio of patients
+P6B-exams,enrichment,"none, reliability 0.8, best 25%, exponential slopes",extension,2.32696,,,True,True,ratio of exams
+P6B-fewer,enrichment,"none, reliability 1, best 25%, exponential slopes",extension,0.999136,,,False,True,ratio of patients
+P6B-exams,enrichment,"none, reliability 1, best 25%, exponential slopes",extension,2.32696,,,True,True,ratio of exams
+P6B-fewer,enrichment,"damaged, reliability 0.25, best 25%, exponential slopes",extension,0.670709,,,True,True,ratio of patients
+P6B-exams,enrichment,"damaged, reliability 0.25, best 25%, exponential slopes",extension,1.55998,,,True,True,ratio of exams
+P6B-fewer,enrichment,"damaged, reliability 0.35, best 25%, exponential slopes",extension,0.711588,,,True,True,ratio of patients
+P6B-exams,enrichment,"damaged, reliability 0.35, best 25%, exponential slopes",extension,1.65912,,,True,True,ratio of exams
+P6B-fewer,enrichment,"damaged, reliability 0.454, best 25%, exponential slopes",sap,0.740052,,,True,True,ratio of patients
+P6B-exams,enrichment,"damaged, reliability 0.454, best 25%, exponential slopes",sap,1.72171,,,True,True,ratio of exams
+P6B-fewer,enrichment,"damaged, reliability 0.6, best 25%, exponential slopes",extension,0.768236,,,True,True,ratio of patients
+P6B-exams,enrichment,"damaged, reliability 0.6, best 25%, exponential slopes",extension,1.7895,,,True,True,ratio of exams
+P6B-fewer,enrichment,"damaged, reliability 0.8, best 25%, exponential slopes",extension,0.79476,,,True,True,ratio of patients
+P6B-exams,enrichment,"damaged, reliability 0.8, best 25%, exponential slopes",extension,1.85209,,,True,True,ratio of exams
+P6B-fewer,enrichment,"damaged, reliability 1, best 25%, exponential slopes",extension,0.813295,,,True,True,ratio of patients
+P6B-exams,enrichment,"damaged, reliability 1, best 25%, exponential slopes",extension,1.89385,,,True,True,ratio of exams
+P6B-fewer,enrichment,"lower, reliability 0.25, best 25%, exponential slopes",extension,0.758304,,,True,True,ratio of patients
+P6B-exams,enrichment,"lower, reliability 0.25, best 25%, exponential slopes",extension,1.76347,,,True,True,ratio of exams
+P6B-fewer,enrichment,"lower, reliability 0.35, best 25%, exponential slopes",extension,0.79079,,,True,True,ratio of patients
+P6B-exams,enrichment,"lower, reliability 0.35, best 25%, exponential slopes",extension,1.84167,,,True,True,ratio of exams
+P6B-fewer,enrichment,"lower, reliability 0.454, best 25%, exponential slopes",sap,0.81247,,,True,True,ratio of patients
+P6B-exams,enrichment,"lower, reliability 0.454, best 25%, exponential slopes",sap,1.88864,,,True,True,ratio of exams
+P6B-fewer,enrichment,"lower, reliability 0.6, best 25%, exponential slopes",extension,0.834046,,,True,True,ratio of patients
+P6B-exams,enrichment,"lower, reliability 0.6, best 25%, exponential slopes",extension,1.94081,,,True,True,ratio of exams
+P6B-fewer,enrichment,"lower, reliability 0.8, best 25%, exponential slopes",extension,0.852849,,,True,True,ratio of patients
+P6B-exams,enrichment,"lower, reliability 0.8, best 25%, exponential slopes",extension,1.98257,,,True,True,ratio of exams
+P6B-fewer,enrichment,"lower, reliability 1, best 25%, exponential slopes",extension,0.866615,,,True,True,ratio of patients
+P6B-exams,enrichment,"lower, reliability 1, best 25%, exponential slopes",extension,2.01913,,,True,True,ratio of exams
+P6B-fewer,enrichment,"main, reliability 0.25, best 25%, exponential slopes",extension,0.458022,,,True,True,ratio of patients
+P6B-exams,enrichment,"main, reliability 0.25, best 25%, exponential slopes",extension,1.0696,,,True,True,ratio of exams
+P6B-fewer,enrichment,"main, reliability 0.35, best 25%, exponential slopes",extension,0.511635,,,True,True,ratio of patients
+P6B-exams,enrichment,"main, reliability 0.35, best 25%, exponential slopes",extension,1.18957,,,True,True,ratio of exams
+P6B-fewer,enrichment,"main, reliability 0.454, best 25%, exponential slopes",sap,0.55216,,,True,True,ratio of patients
+P6B-exams,enrichment,"main, reliability 0.454, best 25%, exponential slopes",sap,1.2835,,,True,True,ratio of exams
+P6B-fewer,enrichment,"main, reliability 0.6, best 25%, exponential slopes",extension,0.593385,,,True,True,ratio of patients
+P6B-exams,enrichment,"main, reliability 0.6, best 25%, exponential slopes",extension,1.38264,,,True,True,ratio of exams
+P6B-fewer,enrichment,"main, reliability 0.8, best 25%, exponential slopes",extension,0.634046,,,True,True,ratio of patients
+P6B-exams,enrichment,"main, reliability 0.8, best 25%, exponential slopes",extension,1.47646,,,True,True,ratio of exams
+P6B-fewer,enrichment,"main, reliability 1, best 25%, exponential slopes",extension,0.663314,,,True,True,ratio of patients
+P6B-exams,enrichment,"main, reliability 1, best 25%, exponential slopes",extension,1.54436,,,True,True,ratio of exams
+P6B-fewer,enrichment,"protected_context, reliability 0.25, best 25%, exponential slopes",extension,0.431418,,,True,True,ratio of patients
+P6B-exams,enrichment,"protected_context, reliability 0.25, best 25%, exponential slopes",extension,1.00691,,,True,True,ratio of exams
+P6B-fewer,enrichment,"protected_context, reliability 0.35, best 25%, exponential slopes",extension,0.485652,,,True,True,ratio of patients
+P6B-exams,enrichment,"protected_context, reliability 0.35, best 25%, exponential slopes",extension,1.13219,,,True,True,ratio of exams
+P6B-fewer,enrichment,"protected_context, reliability 0.454, best 25%, exponential slopes",sap,0.526892,,,True,True,ratio of patients
+P6B-exams,enrichment,"protected_context, reliability 0.454, best 25%, exponential slopes",sap,1.22601,,,True,True,ratio of exams
+P6B-fewer,enrichment,"protected_context, reliability 0.6, best 25%, exponential slopes",extension,0.569759,,,True,True,ratio of patients
+P6B-exams,enrichment,"protected_context, reliability 0.6, best 25%, exponential slopes",extension,1.32515,,,True,True,ratio of exams
+P6B-fewer,enrichment,"protected_context, reliability 0.8, best 25%, exponential slopes",extension,0.61171,,,True,True,ratio of patients
+P6B-exams,enrichment,"protected_context, reliability 0.8, best 25%, exponential slopes",extension,1.42429,,,True,True,ratio of exams
+P6B-fewer,enrichment,"protected_context, reliability 1, best 25%, exponential slopes",extension,0.642162,,,True,True,ratio of patients
+P6B-exams,enrichment,"protected_context, reliability 1, best 25%, exponential slopes",extension,1.4974,,,True,True,ratio of exams
+P6B-fewer,enrichment,"upper, reliability 0.25, best 25%, exponential slopes",extension,0.346671,,,True,True,ratio of patients
+P6B-exams,enrichment,"upper, reliability 0.25, best 25%, exponential slopes",extension,0.808628,,,False,True,ratio of exams
+P6B-fewer,enrichment,"upper, reliability 0.35, best 25%, exponential slopes",extension,0.402691,,,True,True,ratio of patients
+P6B-exams,enrichment,"upper, reliability 0.35, best 25%, exponential slopes",extension,0.939114,,,False,True,ratio of exams
+P6B-fewer,enrichment,"upper, reliability 0.454, best 25%, exponential slopes",sap,0.446139,,,True,True,ratio of patients
+P6B-exams,enrichment,"upper, reliability 0.454, best 25%, exponential slopes",sap,1.03825,,,True,True,ratio of exams
+P6B-fewer,enrichment,"upper, reliability 0.6, best 25%, exponential slopes",extension,0.490371,,,True,True,ratio of patients
+P6B-exams,enrichment,"upper, reliability 0.6, best 25%, exponential slopes",extension,1.1426,,,True,True,ratio of exams
+P6B-fewer,enrichment,"upper, reliability 0.8, best 25%, exponential slopes",extension,0.535753,,,True,True,ratio of patients
+P6B-exams,enrichment,"upper, reliability 0.8, best 25%, exponential slopes",extension,1.24695,,,True,True,ratio of exams
+P6B-fewer,enrichment,"upper, reliability 1, best 25%, exponential slopes",extension,0.570212,,,True,True,ratio of patients
+P6B-exams,enrichment,"upper, reliability 1, best 25%, exponential slopes",extension,1.33036,,,True,True,ratio of exams
+P6B-constant,enrichment,"main, constant benefit, reliability 0.25, best 50%, exponential slopes",extension,1.12097,,,True,True,ratio of patients
+P6B-constant,enrichment,"main, constant benefit, reliability 0.35, best 50%, exponential slopes",extension,1.11008,,,True,True,ratio of patients
+P6B-constant,enrichment,"main, constant benefit, reliability 0.454, best 50%, exponential slopes",extension,1.10127,,,True,True,ratio of patients
+P6B-constant,enrichment,"main, constant benefit, reliability 0.6, best 50%, exponential slopes",extension,1.09199,,,True,True,ratio of patients
+P6B-constant,enrichment,"main, constant benefit, reliability 0.8, best 50%, exponential slopes",extension,1.08211,,,True,True,ratio of patients
+P6B-constant,enrichment,"main, constant benefit, reliability 1, best 50%, exponential slopes",extension,1.07455,,,True,True,ratio of patients
+P6B-fewer,enrichment,"none, reliability 0.25, best 50%, exponential slopes",extension,1.00405,,,False,True,ratio of patients
+P6B-exams,enrichment,"none, reliability 0.25, best 50%, exponential slopes",extension,1.57571,,,True,True,ratio of exams
+P6B-fewer,enrichment,"none, reliability 0.35, best 50%, exponential slopes",extension,1.00405,,,False,True,ratio of patients
+P6B-exams,enrichment,"none, reliability 0.35, best 50%, exponential slopes",extension,1.57571,,,True,True,ratio of exams
+P6B-fewer,enrichment,"none, reliability 0.454, best 50%, exponential slopes",sap,1.00405,,,False,True,ratio of patients
+P6B-exams,enrichment,"none, reliability 0.454, best 50%, exponential slopes",sap,1.57571,,,True,True,ratio of exams
+P6B-fewer,enrichment,"none, reliability 0.6, best 50%, exponential slopes",extension,1.00405,,,False,True,ratio of patients
+P6B-exams,enrichment,"none, reliability 0.6, best 50%, exponential slopes",extension,1.57571,,,True,True,ratio of exams
+P6B-fewer,enrichment,"none, reliability 0.8, best 50%, exponential slopes",extension,1.00405,,,False,True,ratio of patients
+P6B-exams,enrichment,"none, reliability 0.8, best 50%, exponential slopes",extension,1.57571,,,True,True,ratio of exams
+P6B-fewer,enrichment,"none, reliability 1, best 50%, exponential slopes",extension,1.00405,,,False,True,ratio of patients
+P6B-exams,enrichment,"none, reliability 1, best 50%, exponential slopes",extension,1.57571,,,True,True,ratio of exams
+P6B-fewer,enrichment,"damaged, reliability 0.25, best 50%, exponential slopes",extension,0.765257,,,True,True,ratio of patients
+P6B-exams,enrichment,"damaged, reliability 0.25, best 50%, exponential slopes",extension,1.19934,,,True,True,ratio of exams
+P6B-fewer,enrichment,"damaged, reliability 0.35, best 50%, exponential slopes",extension,0.79781,,,True,True,ratio of patients
+P6B-exams,enrichment,"damaged, reliability 0.35, best 50%, exponential slopes",extension,1.25215,,,True,True,ratio of exams
+P6B-fewer,enrichment,"damaged, reliability 0.454, best 50%, exponential slopes",sap,0.819623,,,True,True,ratio of patients
+P6B-exams,enrichment,"damaged, reliability 0.454, best 50%, exponential slopes",sap,1.28732,,,True,True,ratio of exams
+P6B-fewer,enrichment,"damaged, reliability 0.6, best 50%, exponential slopes",extension,0.841321,,,True,True,ratio of patients
+P6B-exams,enrichment,"damaged, reliability 0.6, best 50%, exponential slopes",extension,1.31888,,,True,True,ratio of exams
+P6B-fewer,enrichment,"damaged, reliability 0.8, best 50%, exponential slopes",extension,0.860372,,,True,True,ratio of patients
+P6B-exams,enrichment,"damaged, reliability 0.8, best 50%, exponential slopes",extension,1.35055,,,True,True,ratio of exams
+P6B-fewer,enrichment,"damaged, reliability 1, best 50%, exponential slopes",extension,0.87448,,,True,True,ratio of patients
+P6B-exams,enrichment,"damaged, reliability 1, best 50%, exponential slopes",extension,1.37169,,,True,True,ratio of exams
+P6B-fewer,enrichment,"lower, reliability 0.25, best 50%, exponential slopes",extension,0.834496,,,True,True,ratio of patients
+P6B-exams,enrichment,"lower, reliability 0.25, best 50%, exponential slopes",extension,1.30836,,,True,True,ratio of exams
+P6B-fewer,enrichment,"lower, reliability 0.35, best 50%, exponential slopes",extension,0.857388,,,True,True,ratio of patients
+P6B-exams,enrichment,"lower, reliability 0.35, best 50%, exponential slopes",extension,1.34353,,,True,True,ratio of exams
+P6B-fewer,enrichment,"lower, reliability 0.454, best 50%, exponential slopes",sap,0.87382,,,True,True,ratio of patients
+P6B-exams,enrichment,"lower, reliability 0.454, best 50%, exponential slopes",sap,1.37169,,,True,True,ratio of exams
+P6B-fewer,enrichment,"lower, reliability 0.6, best 50%, exponential slopes",extension,0.888726,,,True,True,ratio of patients
+P6B-exams,enrichment,"lower, reliability 0.6, best 50%, exponential slopes",extension,1.39284,,,True,True,ratio of exams
+P6B-fewer,enrichment,"lower, reliability 0.8, best 50%, exponential slopes",extension,0.903453,,,True,True,ratio of patients
+P6B-exams,enrichment,"lower, reliability 0.8, best 50%, exponential slopes",extension,1.41738,,,True,True,ratio of exams
+P6B-fewer,enrichment,"lower, reliability 1, best 50%, exponential slopes",extension,0.91333,,,True,True,ratio of patients
+P6B-exams,enrichment,"lower, reliability 1, best 50%, exponential slopes",extension,1.43152,,,True,True,ratio of exams
+P6B-fewer,enrichment,"main, reliability 0.25, best 50%, exponential slopes",extension,0.591079,,,True,True,ratio of patients
+P6B-exams,enrichment,"main, reliability 0.25, best 50%, exponential slopes",extension,0.928488,,,False,True,ratio of exams
+P6B-fewer,enrichment,"main, reliability 0.35, best 50%, exponential slopes",extension,0.637207,,,True,True,ratio of patients
+P6B-exams,enrichment,"main, reliability 0.35, best 50%, exponential slopes",extension,0.998831,,,False,True,ratio of exams
+P6B-fewer,enrichment,"main, reliability 0.454, best 50%, exponential slopes",sap,0.67114,,,True,True,ratio of patients
+P6B-exams,enrichment,"main, reliability 0.454, best 50%, exponential slopes",sap,1.05164,,,True,True,ratio of exams
+P6B-fewer,enrichment,"main, reliability 0.6, best 50%, exponential slopes",extension,0.705167,,,True,True,ratio of patients
+P6B-exams,enrichment,"main, reliability 0.6, best 50%, exponential slopes",extension,1.10785,,,True,True,ratio of exams
+P6B-fewer,enrichment,"main, reliability 0.8, best 50%, exponential slopes",extension,0.736923,,,True,True,ratio of patients
+P6B-exams,enrichment,"main, reliability 0.8, best 50%, exponential slopes",extension,1.15716,,,True,True,ratio of exams
+P6B-fewer,enrichment,"main, reliability 1, best 50%, exponential slopes",extension,0.759419,,,True,True,ratio of patients
+P6B-exams,enrichment,"main, reliability 1, best 50%, exponential slopes",extension,1.19233,,,True,True,ratio of exams
+P6B-fewer,enrichment,"protected_context, reliability 0.25, best 50%, exponential slopes",extension,0.566793,,,True,True,ratio of patients
+P6B-exams,enrichment,"protected_context, reliability 0.25, best 50%, exponential slopes",extension,0.88981,,,False,True,ratio of exams
+P6B-fewer,enrichment,"protected_context, reliability 0.35, best 50%, exponential slopes",extension,0.615672,,,True,True,ratio of patients
+P6B-exams,enrichment,"protected_context, reliability 0.35, best 50%, exponential slopes",extension,0.967166,,,False,True,ratio of exams
+P6B-fewer,enrichment,"protected_context, reliability 0.454, best 50%, exponential slopes",sap,0.649794,,,True,True,ratio of patients
+P6B-exams,enrichment,"protected_context, reliability 0.454, best 50%, exponential slopes",sap,1.01998,,,True,True,ratio of exams
+P6B-fewer,enrichment,"protected_context, reliability 0.6, best 50%, exponential slopes",extension,0.685063,,,True,True,ratio of patients
+P6B-exams,enrichment,"protected_context, reliability 0.6, best 50%, exponential slopes",extension,1.07629,,,True,True,ratio of exams
+P6B-fewer,enrichment,"protected_context, reliability 0.8, best 50%, exponential slopes",extension,0.719134,,,True,True,ratio of patients
+P6B-exams,enrichment,"protected_context, reliability 0.8, best 50%, exponential slopes",extension,1.129,,,True,True,ratio of exams
+P6B-fewer,enrichment,"protected_context, reliability 1, best 50%, exponential slopes",extension,0.743085,,,True,True,ratio of patients
+P6B-exams,enrichment,"protected_context, reliability 1, best 50%, exponential slopes",extension,1.16768,,,True,True,ratio of exams
+P6B-fewer,enrichment,"upper, reliability 0.25, best 50%, exponential slopes",extension,0.489056,,,True,True,ratio of patients
+P6B-exams,enrichment,"upper, reliability 0.25, best 50%, exponential slopes",extension,0.766762,,,False,True,ratio of exams
+P6B-fewer,enrichment,"upper, reliability 0.35, best 50%, exponential slopes",extension,0.541311,,,True,True,ratio of patients
+P6B-exams,enrichment,"upper, reliability 0.35, best 50%, exponential slopes",extension,0.851132,,,False,True,ratio of exams
+P6B-fewer,enrichment,"upper, reliability 0.454, best 50%, exponential slopes",sap,0.580113,,,True,True,ratio of patients
+P6B-exams,enrichment,"upper, reliability 0.454, best 50%, exponential slopes",sap,0.910955,,,False,True,ratio of exams
+P6B-fewer,enrichment,"upper, reliability 0.6, best 50%, exponential slopes",extension,0.619762,,,True,True,ratio of patients
+P6B-exams,enrichment,"upper, reliability 0.6, best 50%, exponential slopes",extension,0.974285,,,False,True,ratio of exams
+P6B-fewer,enrichment,"upper, reliability 0.8, best 50%, exponential slopes",extension,0.657276,,,True,True,ratio of patients
+P6B-exams,enrichment,"upper, reliability 0.8, best 50%, exponential slopes",extension,1.0305,,,True,True,ratio of exams
+P6B-fewer,enrichment,"upper, reliability 1, best 50%, exponential slopes",extension,0.685515,,,True,True,ratio of patients
+P6B-exams,enrichment,"upper, reliability 1, best 50%, exponential slopes",extension,1.07629,,,True,True,ratio of exams
+P6B-constant,enrichment,"main, constant benefit, reliability 0.25, best 25%, gamma_narrow slopes",extension,1.0844,,,True,True,ratio of patients
+P6B-constant,enrichment,"main, constant benefit, reliability 0.35, best 25%, gamma_narrow slopes",extension,1.07731,,,True,True,ratio of patients
+P6B-constant,enrichment,"main, constant benefit, reliability 0.454, best 25%, gamma_narrow slopes",extension,1.07045,,,True,True,ratio of patients
+P6B-constant,enrichment,"main, constant benefit, reliability 0.6, best 25%, gamma_narrow slopes",extension,1.06402,,,True,True,ratio of patients
+P6B-constant,enrichment,"main, constant benefit, reliability 0.8, best 25%, gamma_narrow slopes",extension,1.05716,,,True,True,ratio of patients
+P6B-constant,enrichment,"main, constant benefit, reliability 1, best 25%, gamma_narrow slopes",extension,1.05256,,,True,True,ratio of patients
+P6B-fewer,enrichment,"none, reliability 0.25, best 25%, gamma_narrow slopes",extension,0.998227,,,False,True,ratio of patients
+P6B-exams,enrichment,"none, reliability 0.25, best 25%, gamma_narrow slopes",extension,2.32703,,,True,True,ratio of exams
+P6B-fewer,enrichment,"none, reliability 0.35, best 25%, gamma_narrow slopes",extension,0.998227,,,False,True,ratio of patients
+P6B-exams,enrichment,"none, reliability 0.35, best 25%, gamma_narrow slopes",extension,2.32703,,,True,True,ratio of exams
+P6B-fewer,enrichment,"none, reliability 0.454, best 25%, gamma_narrow slopes",sap,0.998227,,,False,True,ratio of patients
+P6B-exams,enrichment,"none, reliability 0.454, best 25%, gamma_narrow slopes",sap,2.32703,,,True,True,ratio of exams
+P6B-fewer,enrichment,"none, reliability 0.6, best 25%, gamma_narrow slopes",extension,0.998227,,,False,True,ratio of patients
+P6B-exams,enrichment,"none, reliability 0.6, best 25%, gamma_narrow slopes",extension,2.32703,,,True,True,ratio of exams
+P6B-fewer,enrichment,"none, reliability 0.8, best 25%, gamma_narrow slopes",extension,0.998227,,,False,True,ratio of patients
+P6B-exams,enrichment,"none, reliability 0.8, best 25%, gamma_narrow slopes",extension,2.32703,,,True,True,ratio of exams
+P6B-fewer,enrichment,"none, reliability 1, best 25%, gamma_narrow slopes",extension,0.998227,,,False,True,ratio of patients
+P6B-exams,enrichment,"none, reliability 1, best 25%, gamma_narrow slopes",extension,2.32703,,,True,True,ratio of exams
+P6B-fewer,enrichment,"damaged, reliability 0.25, best 25%, gamma_narrow slopes",extension,0.726131,,,True,True,ratio of patients
+P6B-exams,enrichment,"damaged, reliability 0.25, best 25%, gamma_narrow slopes",extension,1.69188,,,True,True,ratio of exams
+P6B-fewer,enrichment,"damaged, reliability 0.35, best 25%, gamma_narrow slopes",extension,0.762088,,,True,True,ratio of patients
+P6B-exams,enrichment,"damaged, reliability 0.35, best 25%, gamma_narrow slopes",extension,1.77734,,,True,True,ratio of exams
+P6B-fewer,enrichment,"damaged, reliability 0.454, best 25%, gamma_narrow slopes",sap,0.786079,,,True,True,ratio of patients
+P6B-exams,enrichment,"damaged, reliability 0.454, best 25%, gamma_narrow slopes",sap,1.83232,,,True,True,ratio of exams
+P6B-fewer,enrichment,"damaged, reliability 0.6, best 25%, gamma_narrow slopes",extension,0.810323,,,True,True,ratio of patients
+P6B-exams,enrichment,"damaged, reliability 0.6, best 25%, gamma_narrow slopes",extension,1.8873,,,True,True,ratio of exams
+P6B-fewer,enrichment,"damaged, reliability 0.8, best 25%, gamma_narrow slopes",extension,0.83336,,,True,True,ratio of patients
+P6B-exams,enrichment,"damaged, reliability 0.8, best 25%, gamma_narrow slopes",extension,1.94228,,,True,True,ratio of exams
+P6B-fewer,enrichment,"damaged, reliability 1, best 25%, gamma_narrow slopes",extension,0.848678,,,True,True,ratio of patients
+P6B-exams,enrichment,"damaged, reliability 1, best 25%, gamma_narrow slopes",extension,1.97885,,,True,True,ratio of exams
+P6B-fewer,enrichment,"lower, reliability 0.25, best 25%, gamma_narrow slopes",extension,0.802536,,,True,True,ratio of patients
+P6B-exams,enrichment,"lower, reliability 0.25, best 25%, gamma_narrow slopes",extension,1.86901,,,True,True,ratio of exams
+P6B-fewer,enrichment,"lower, reliability 0.35, best 25%, gamma_narrow slopes",extension,0.829489,,,True,True,ratio of patients
+P6B-exams,enrichment,"lower, reliability 0.35, best 25%, gamma_narrow slopes",extension,1.93009,,,True,True,ratio of exams
+P6B-fewer,enrichment,"lower, reliability 0.454, best 25%, gamma_narrow slopes",sap,0.847868,,,True,True,ratio of patients
+P6B-exams,enrichment,"lower, reliability 0.454, best 25%, gamma_narrow slopes",sap,1.97276,,,True,True,ratio of exams
+P6B-fewer,enrichment,"lower, reliability 0.6, best 25%, gamma_narrow slopes",extension,0.865958,,,True,True,ratio of patients
+P6B-exams,enrichment,"lower, reliability 0.6, best 25%, gamma_narrow slopes",extension,2.01555,,,True,True,ratio of exams
+P6B-fewer,enrichment,"lower, reliability 0.8, best 25%, gamma_narrow slopes",extension,0.881199,,,True,True,ratio of patients
+P6B-exams,enrichment,"lower, reliability 0.8, best 25%, gamma_narrow slopes",extension,2.05225,,,True,True,ratio of exams
+P6B-fewer,enrichment,"lower, reliability 1, best 25%, gamma_narrow slopes",extension,0.893058,,,True,True,ratio of patients
+P6B-exams,enrichment,"lower, reliability 1, best 25%, gamma_narrow slopes",extension,2.08272,,,True,True,ratio of exams
+P6B-fewer,enrichment,"main, reliability 0.25, best 25%, gamma_narrow slopes",extension,0.529234,,,True,True,ratio of patients
+P6B-exams,enrichment,"main, reliability 0.25, best 25%, gamma_narrow slopes",extension,1.23374,,,True,True,ratio of exams
+P6B-fewer,enrichment,"main, reliability 0.35, best 25%, gamma_narrow slopes",extension,0.580658,,,True,True,ratio of patients
+P6B-exams,enrichment,"main, reliability 0.35, best 25%, gamma_narrow slopes",extension,1.35589,,,True,True,ratio of exams
+P6B-fewer,enrichment,"main, reliability 0.454, best 25%, gamma_narrow slopes",sap,0.618687,,,True,True,ratio of patients
+P6B-exams,enrichment,"main, reliability 0.454, best 25%, gamma_narrow slopes",sap,1.44147,,,True,True,ratio of exams
+P6B-fewer,enrichment,"main, reliability 0.6, best 25%, gamma_narrow slopes",extension,0.657281,,,True,True,ratio of patients
+P6B-exams,enrichment,"main, reliability 0.6, best 25%, gamma_narrow slopes",extension,1.53303,,,True,True,ratio of exams
+P6B-fewer,enrichment,"main, reliability 0.8, best 25%, gamma_narrow slopes",extension,0.693255,,,True,True,ratio of patients
+P6B-exams,enrichment,"main, reliability 0.8, best 25%, gamma_narrow slopes",extension,1.61861,,,True,True,ratio of exams
+P6B-fewer,enrichment,"main, reliability 1, best 25%, gamma_narrow slopes",extension,0.719,,,True,True,ratio of patients
+P6B-exams,enrichment,"main, reliability 1, best 25%, gamma_narrow slopes",extension,1.67347,,,True,True,ratio of exams
+P6B-fewer,enrichment,"protected_context, reliability 0.25, best 25%, gamma_narrow slopes",extension,0.503525,,,True,True,ratio of patients
+P6B-exams,enrichment,"protected_context, reliability 0.25, best 25%, gamma_narrow slopes",extension,1.17266,,,True,True,ratio of exams
+P6B-fewer,enrichment,"protected_context, reliability 0.35, best 25%, gamma_narrow slopes",extension,0.556012,,,True,True,ratio of patients
+P6B-exams,enrichment,"protected_context, reliability 0.35, best 25%, gamma_narrow slopes",extension,1.29481,,,True,True,ratio of exams
+P6B-fewer,enrichment,"protected_context, reliability 0.454, best 25%, gamma_narrow slopes",sap,0.595014,,,True,True,ratio of patients
+P6B-exams,enrichment,"protected_context, reliability 0.454, best 25%, gamma_narrow slopes",sap,1.38649,,,True,True,ratio of exams
+P6B-fewer,enrichment,"protected_context, reliability 0.6, best 25%, gamma_narrow slopes",extension,0.634876,,,True,True,ratio of patients
+P6B-exams,enrichment,"protected_context, reliability 0.6, best 25%, gamma_narrow slopes",extension,1.47804,,,True,True,ratio of exams
+P6B-fewer,enrichment,"protected_context, reliability 0.8, best 25%, gamma_narrow slopes",extension,0.672999,,,True,True,ratio of patients
+P6B-exams,enrichment,"protected_context, reliability 0.8, best 25%, gamma_narrow slopes",extension,1.56972,,,True,True,ratio of exams
+P6B-fewer,enrichment,"protected_context, reliability 1, best 25%, gamma_narrow slopes",extension,0.700296,,,True,True,ratio of patients
+P6B-exams,enrichment,"protected_context, reliability 1, best 25%, gamma_narrow slopes",extension,1.6308,,,True,True,ratio of exams
+P6B-fewer,enrichment,"upper, reliability 0.25, best 25%, gamma_narrow slopes",extension,0.418986,,,True,True,ratio of patients
+P6B-exams,enrichment,"upper, reliability 0.25, best 25%, gamma_narrow slopes",extension,0.977236,,,False,True,ratio of exams
+P6B-fewer,enrichment,"upper, reliability 0.35, best 25%, gamma_narrow slopes",extension,0.475265,,,True,True,ratio of patients
+P6B-exams,enrichment,"upper, reliability 0.35, best 25%, gamma_narrow slopes",extension,1.11158,,,True,True,ratio of exams
+P6B-fewer,enrichment,"upper, reliability 0.454, best 25%, gamma_narrow slopes",sap,0.517128,,,True,True,ratio of patients
+P6B-exams,enrichment,"upper, reliability 0.454, best 25%, gamma_narrow slopes",sap,1.20326,,,True,True,ratio of exams
+P6B-fewer,enrichment,"upper, reliability 0.6, best 25%, gamma_narrow slopes",extension,0.560518,,,True,True,ratio of patients
+P6B-exams,enrichment,"upper, reliability 0.6, best 25%, gamma_narrow slopes",extension,1.307,,,True,True,ratio of exams
+P6B-fewer,enrichment,"upper, reliability 0.8, best 25%, gamma_narrow slopes",extension,0.603485,,,True,True,ratio of patients
+P6B-exams,enrichment,"upper, reliability 0.8, best 25%, gamma_narrow slopes",extension,1.40478,,,True,True,ratio of exams
+P6B-fewer,enrichment,"upper, reliability 1, best 25%, gamma_narrow slopes",extension,0.6352,,,True,True,ratio of patients
+P6B-exams,enrichment,"upper, reliability 1, best 25%, gamma_narrow slopes",extension,1.47804,,,True,True,ratio of exams
+P6B-constant,enrichment,"main, constant benefit, reliability 0.25, best 50%, gamma_narrow slopes",extension,1.04673,,,True,True,ratio of patients
+P6B-constant,enrichment,"main, constant benefit, reliability 0.35, best 50%, gamma_narrow slopes",extension,1.04353,,,True,True,ratio of patients
+P6B-constant,enrichment,"main, constant benefit, reliability 0.454, best 50%, gamma_narrow slopes",extension,1.04091,,,True,True,ratio of patients
+P6B-constant,enrichment,"main, constant benefit, reliability 0.6, best 50%, gamma_narrow slopes",extension,1.03745,,,True,True,ratio of patients
+P6B-constant,enrichment,"main, constant benefit, reliability 0.8, best 50%, gamma_narrow slopes",extension,1.03366,,,True,True,ratio of patients
+P6B-constant,enrichment,"main, constant benefit, reliability 1, best 50%, gamma_narrow slopes",extension,1.03077,,,True,True,ratio of patients
+P6B-fewer,enrichment,"none, reliability 0.25, best 50%, gamma_narrow slopes",extension,1.00261,,,False,True,ratio of patients
+P6B-exams,enrichment,"none, reliability 0.25, best 50%, gamma_narrow slopes",extension,1.57283,,,True,True,ratio of exams
+P6B-fewer,enrichment,"none, reliability 0.35, best 50%, gamma_narrow slopes",extension,1.00261,,,False,True,ratio of patients
+P6B-exams,enrichment,"none, reliability 0.35, best 50%, gamma_narrow slopes",extension,1.57283,,,True,True,ratio of exams
+P6B-fewer,enrichment,"none, reliability 0.454, best 50%, gamma_narrow slopes",sap,1.00261,,,False,True,ratio of patients
+P6B-exams,enrichment,"none, reliability 0.454, best 50%, gamma_narrow slopes",sap,1.57283,,,True,True,ratio of exams
+P6B-fewer,enrichment,"none, reliability 0.6, best 50%, gamma_narrow slopes",extension,1.00261,,,False,True,ratio of patients
+P6B-exams,enrichment,"none, reliability 0.6, best 50%, gamma_narrow slopes",extension,1.57283,,,True,True,ratio of exams
+P6B-fewer,enrichment,"none, reliability 0.8, best 50%, gamma_narrow slopes",extension,1.00261,,,False,True,ratio of patients
+P6B-exams,enrichment,"none, reliability 0.8, best 50%, gamma_narrow slopes",extension,1.57283,,,True,True,ratio of exams
+P6B-fewer,enrichment,"none, reliability 1, best 50%, gamma_narrow slopes",extension,1.00261,,,False,True,ratio of patients
+P6B-exams,enrichment,"none, reliability 1, best 50%, gamma_narrow slopes",extension,1.57283,,,True,True,ratio of exams
+P6B-fewer,enrichment,"damaged, reliability 0.25, best 50%, gamma_narrow slopes",extension,0.808199,,,True,True,ratio of patients
+P6B-exams,enrichment,"damaged, reliability 0.25, best 50%, gamma_narrow slopes",extension,1.26819,,,True,True,ratio of exams
+P6B-fewer,enrichment,"damaged, reliability 0.35, best 50%, gamma_narrow slopes",extension,0.835388,,,True,True,ratio of patients
+P6B-exams,enrichment,"damaged, reliability 0.35, best 50%, gamma_narrow slopes",extension,1.31347,,,True,True,ratio of exams
+P6B-fewer,enrichment,"damaged, reliability 0.454, best 50%, gamma_narrow slopes",sap,0.853859,,,True,True,ratio of patients
+P6B-exams,enrichment,"damaged, reliability 0.454, best 50%, gamma_narrow slopes",sap,1.34233,,,True,True,ratio of exams
+P6B-fewer,enrichment,"damaged, reliability 0.6, best 50%, gamma_narrow slopes",extension,0.871663,,,True,True,ratio of patients
+P6B-exams,enrichment,"damaged, reliability 0.6, best 50%, gamma_narrow slopes",extension,1.36696,,,True,True,ratio of exams
+P6B-fewer,enrichment,"damaged, reliability 0.8, best 50%, gamma_narrow slopes",extension,0.887916,,,True,True,ratio of patients
+P6B-exams,enrichment,"damaged, reliability 0.8, best 50%, gamma_narrow slopes",extension,1.39582,,,True,True,ratio of exams
+P6B-fewer,enrichment,"damaged, reliability 1, best 50%, gamma_narrow slopes",extension,0.898963,,,True,True,ratio of patients
+P6B-exams,enrichment,"damaged, reliability 1, best 50%, gamma_narrow slopes",extension,1.41224,,,True,True,ratio of exams
+P6B-fewer,enrichment,"lower, reliability 0.25, best 50%, gamma_narrow slopes",extension,0.865998,,,True,True,ratio of patients
+P6B-exams,enrichment,"lower, reliability 0.25, best 50%, gamma_narrow slopes",extension,1.35875,,,True,True,ratio of exams
+P6B-fewer,enrichment,"lower, reliability 0.35, best 50%, gamma_narrow slopes",extension,0.885163,,,True,True,ratio of patients
+P6B-exams,enrichment,"lower, reliability 0.35, best 50%, gamma_narrow slopes",extension,1.39172,,,True,True,ratio of exams
+P6B-fewer,enrichment,"lower, reliability 0.454, best 50%, gamma_narrow slopes",sap,0.898423,,,True,True,ratio of patients
+P6B-exams,enrichment,"lower, reliability 0.454, best 50%, gamma_narrow slopes",sap,1.41224,,,True,True,ratio of exams
+P6B-fewer,enrichment,"lower, reliability 0.6, best 50%, gamma_narrow slopes",extension,0.911056,,,True,True,ratio of patients
+P6B-exams,enrichment,"lower, reliability 0.6, best 50%, gamma_narrow slopes",extension,1.42878,,,True,True,ratio of exams
+P6B-fewer,enrichment,"lower, reliability 0.8, best 50%, gamma_narrow slopes",extension,0.922701,,,True,True,ratio of patients
+P6B-exams,enrichment,"lower, reliability 0.8, best 50%, gamma_narrow slopes",extension,1.44931,,,True,True,ratio of exams
+P6B-fewer,enrichment,"lower, reliability 1, best 50%, gamma_narrow slopes",extension,0.931081,,,True,True,ratio of patients
+P6B-exams,enrichment,"lower, reliability 1, best 50%, gamma_narrow slopes",extension,1.46162,,,True,True,ratio of exams
+P6B-fewer,enrichment,"main, reliability 0.25, best 50%, gamma_narrow slopes",extension,0.653779,,,True,True,ratio of patients
+P6B-exams,enrichment,"main, reliability 0.25, best 50%, gamma_narrow slopes",extension,1.02525,,,True,True,ratio of exams
+P6B-fewer,enrichment,"main, reliability 0.35, best 50%, gamma_narrow slopes",extension,0.695269,,,True,True,ratio of patients
+P6B-exams,enrichment,"main, reliability 0.35, best 50%, gamma_narrow slopes",extension,1.09118,,,True,True,ratio of exams
+P6B-fewer,enrichment,"main, reliability 0.454, best 50%, gamma_narrow slopes",sap,0.7257,,,True,True,ratio of patients
+P6B-exams,enrichment,"main, reliability 0.454, best 50%, gamma_narrow slopes",sap,1.14056,,,True,True,ratio of exams
+P6B-fewer,enrichment,"main, reliability 0.6, best 50%, gamma_narrow slopes",extension,0.755733,,,True,True,ratio of patients
+P6B-exams,enrichment,"main, reliability 0.6, best 50%, gamma_narrow slopes",extension,1.18584,,,True,True,ratio of exams
+P6B-fewer,enrichment,"main, reliability 0.8, best 50%, gamma_narrow slopes",extension,0.783489,,,True,True,ratio of patients
+P6B-exams,enrichment,"main, reliability 0.8, best 50%, gamma_narrow slopes",extension,1.23112,,,True,True,ratio of exams
+P6B-fewer,enrichment,"main, reliability 1, best 50%, gamma_narrow slopes",extension,0.803024,,,True,True,ratio of patients
+P6B-exams,enrichment,"main, reliability 1, best 50%, gamma_narrow slopes",extension,1.25998,,,True,True,ratio of exams
+P6B-fewer,enrichment,"protected_context, reliability 0.25, best 50%, gamma_narrow slopes",extension,0.631031,,,True,True,ratio of patients
+P6B-exams,enrichment,"protected_context, reliability 0.25, best 50%, gamma_narrow slopes",extension,0.992288,,,False,True,ratio of exams
+P6B-fewer,enrichment,"protected_context, reliability 0.35, best 50%, gamma_narrow slopes",extension,0.675614,,,True,True,ratio of patients
+P6B-exams,enrichment,"protected_context, reliability 0.35, best 50%, gamma_narrow slopes",extension,1.06232,,,True,True,ratio of exams
+P6B-fewer,enrichment,"protected_context, reliability 0.454, best 50%, gamma_narrow slopes",sap,0.70658,,,True,True,ratio of patients
+P6B-exams,enrichment,"protected_context, reliability 0.454, best 50%, gamma_narrow slopes",sap,1.11171,,,True,True,ratio of exams
+P6B-fewer,enrichment,"protected_context, reliability 0.6, best 50%, gamma_narrow slopes",extension,0.73858,,,True,True,ratio of patients
+P6B-exams,enrichment,"protected_context, reliability 0.6, best 50%, gamma_narrow slopes",extension,1.16109,,,True,True,ratio of exams
+P6B-fewer,enrichment,"protected_context, reliability 0.8, best 50%, gamma_narrow slopes",extension,0.768171,,,True,True,ratio of patients
+P6B-exams,enrichment,"protected_context, reliability 0.8, best 50%, gamma_narrow slopes",extension,1.20637,,,True,True,ratio of exams
+P6B-fewer,enrichment,"protected_context, reliability 1, best 50%, gamma_narrow slopes",extension,0.788452,,,True,True,ratio of patients
+P6B-exams,enrichment,"protected_context, reliability 1, best 50%, gamma_narrow slopes",extension,1.23933,,,True,True,ratio of exams
+P6B-fewer,enrichment,"upper, reliability 0.25, best 50%, gamma_narrow slopes",extension,0.556853,,,True,True,ratio of patients
+P6B-exams,enrichment,"upper, reliability 0.25, best 50%, gamma_narrow slopes",extension,0.876975,,,False,True,ratio of exams
+P6B-fewer,enrichment,"upper, reliability 0.35, best 50%, gamma_narrow slopes",extension,0.60676,,,True,True,ratio of patients
+P6B-exams,enrichment,"upper, reliability 0.35, best 50%, gamma_narrow slopes",extension,0.955218,,,False,True,ratio of exams
+P6B-fewer,enrichment,"upper, reliability 0.454, best 50%, gamma_narrow slopes",sap,0.643456,,,True,True,ratio of patients
+P6B-exams,enrichment,"upper, reliability 0.454, best 50%, gamma_narrow slopes",sap,1.01294,,,True,True,ratio of exams
+P6B-fewer,enrichment,"upper, reliability 0.6, best 50%, gamma_narrow slopes",extension,0.679255,,,True,True,ratio of patients
+P6B-exams,enrichment,"upper, reliability 0.6, best 50%, gamma_narrow slopes",extension,1.06643,,,True,True,ratio of exams
+P6B-fewer,enrichment,"upper, reliability 0.8, best 50%, gamma_narrow slopes",extension,0.713812,,,True,True,ratio of patients
+P6B-exams,enrichment,"upper, reliability 0.8, best 50%, gamma_narrow slopes",extension,1.11992,,,True,True,ratio of exams
+P6B-fewer,enrichment,"upper, reliability 1, best 50%, gamma_narrow slopes",extension,0.73888,,,True,True,ratio of patients
+P6B-exams,enrichment,"upper, reliability 1, best 50%, gamma_narrow slopes",extension,1.16109,,,True,True,ratio of exams
+P6B-constant,enrichment,"main, constant benefit, reliability 0.25, best 25%, gamma_wide slopes",extension,1.37381,,,True,True,ratio of patients
+P6B-constant,enrichment,"main, constant benefit, reliability 0.35, best 25%, gamma_wide slopes",extension,1.33131,,,True,True,ratio of patients
+P6B-constant,enrichment,"main, constant benefit, reliability 0.454, best 25%, gamma_wide slopes",extension,1.29856,,,True,True,ratio of patients
+P6B-constant,enrichment,"main, constant benefit, reliability 0.6, best 25%, gamma_wide slopes",extension,1.26432,,,True,True,ratio of patients
+P6B-constant,enrichment,"main, constant benefit, reliability 0.8, best 25%, gamma_wide slopes",extension,1.23367,,,True,True,ratio of patients
+P6B-constant,enrichment,"main, constant benefit, reliability 1, best 25%, gamma_wide slopes",extension,1.21109,,,True,True,ratio of patients
+P6B-fewer,enrichment,"none, reliability 0.25, best 25%, gamma_wide slopes",extension,1.00054,,,False,True,ratio of patients
+P6B-exams,enrichment,"none, reliability 0.25, best 25%, gamma_wide slopes",extension,2.327,,,True,True,ratio of exams
+P6B-fewer,enrichment,"none, reliability 0.35, best 25%, gamma_wide slopes",extension,1.00054,,,False,True,ratio of patients
+P6B-exams,enrichment,"none, reliability 0.35, best 25%, gamma_wide slopes",extension,2.327,,,True,True,ratio of exams
+P6B-fewer,enrichment,"none, reliability 0.454, best 25%, gamma_wide slopes",sap,1.00054,,,False,True,ratio of patients
+P6B-exams,enrichment,"none, reliability 0.454, best 25%, gamma_wide slopes",sap,2.327,,,True,True,ratio of exams
+P6B-fewer,enrichment,"none, reliability 0.6, best 25%, gamma_wide slopes",extension,1.00054,,,False,True,ratio of patients
+P6B-exams,enrichment,"none, reliability 0.6, best 25%, gamma_wide slopes",extension,2.327,,,True,True,ratio of exams
+P6B-fewer,enrichment,"none, reliability 0.8, best 25%, gamma_wide slopes",extension,1.00054,,,False,True,ratio of patients
+P6B-exams,enrichment,"none, reliability 0.8, best 25%, gamma_wide slopes",extension,2.327,,,True,True,ratio of exams
+P6B-fewer,enrichment,"none, reliability 1, best 25%, gamma_wide slopes",extension,1.00054,,,False,True,ratio of patients
+P6B-exams,enrichment,"none, reliability 1, best 25%, gamma_wide slopes",extension,2.327,,,True,True,ratio of exams
+P6B-fewer,enrichment,"damaged, reliability 0.25, best 25%, gamma_wide slopes",extension,0.639098,,,True,True,ratio of patients
+P6B-exams,enrichment,"damaged, reliability 0.25, best 25%, gamma_wide slopes",extension,1.48854,,,True,True,ratio of exams
+P6B-fewer,enrichment,"damaged, reliability 0.35, best 25%, gamma_wide slopes",extension,0.682201,,,True,True,ratio of patients
+P6B-exams,enrichment,"damaged, reliability 0.35, best 25%, gamma_wide slopes",extension,1.58716,,,True,True,ratio of exams
+P6B-fewer,enrichment,"damaged, reliability 0.454, best 25%, gamma_wide slopes",sap,0.713181,,,True,True,ratio of patients
+P6B-exams,enrichment,"damaged, reliability 0.454, best 25%, gamma_wide slopes",sap,1.65894,,,True,True,ratio of exams
+P6B-fewer,enrichment,"damaged, reliability 0.6, best 25%, gamma_wide slopes",extension,0.742406,,,True,True,ratio of patients
+P6B-exams,enrichment,"damaged, reliability 0.6, best 25%, gamma_wide slopes",extension,1.73071,,,True,True,ratio of exams
+P6B-fewer,enrichment,"damaged, reliability 0.8, best 25%, gamma_wide slopes",extension,0.77134,,,True,True,ratio of patients
+P6B-exams,enrichment,"damaged, reliability 0.8, best 25%, gamma_wide slopes",extension,1.79792,,,True,True,ratio of exams
+P6B-fewer,enrichment,"damaged, reliability 1, best 25%, gamma_wide slopes",extension,0.792221,,,True,True,ratio of patients
+P6B-exams,enrichment,"damaged, reliability 1, best 25%, gamma_wide slopes",extension,1.84275,,,True,True,ratio of exams
+P6B-fewer,enrichment,"lower, reliability 0.25, best 25%, gamma_wide slopes",extension,0.732537,,,True,True,ratio of patients
+P6B-exams,enrichment,"lower, reliability 0.25, best 25%, gamma_wide slopes",extension,1.70377,,,True,True,ratio of exams
+P6B-fewer,enrichment,"lower, reliability 0.35, best 25%, gamma_wide slopes",extension,0.766392,,,True,True,ratio of patients
+P6B-exams,enrichment,"lower, reliability 0.35, best 25%, gamma_wide slopes",extension,1.78449,,,True,True,ratio of exams
+P6B-fewer,enrichment,"lower, reliability 0.454, best 25%, gamma_wide slopes",sap,0.791429,,,True,True,ratio of patients
+P6B-exams,enrichment,"lower, reliability 0.454, best 25%, gamma_wide slopes",sap,1.84275,,,True,True,ratio of exams
+P6B-fewer,enrichment,"lower, reliability 0.6, best 25%, gamma_wide slopes",extension,0.813934,,,True,True,ratio of patients
+P6B-exams,enrichment,"lower, reliability 0.6, best 25%, gamma_wide slopes",extension,1.89654,,,True,True,ratio of exams
+P6B-fewer,enrichment,"lower, reliability 0.8, best 25%, gamma_wide slopes",extension,0.836081,,,True,True,ratio of patients
+P6B-exams,enrichment,"lower, reliability 0.8, best 25%, gamma_wide slopes",extension,1.94585,,,True,True,ratio of exams
+P6B-fewer,enrichment,"lower, reliability 1, best 25%, gamma_wide slopes",extension,0.850122,,,True,True,ratio of patients
+P6B-exams,enrichment,"lower, reliability 1, best 25%, gamma_wide slopes",extension,1.97726,,,True,True,ratio of exams
+P6B-fewer,enrichment,"main, reliability 0.25, best 25%, gamma_wide slopes",extension,0.422037,,,True,True,ratio of patients
+P6B-exams,enrichment,"main, reliability 0.25, best 25%, gamma_wide slopes",extension,0.981919,,,False,True,ratio of exams
+P6B-fewer,enrichment,"main, reliability 0.35, best 25%, gamma_wide slopes",extension,0.475594,,,True,True,ratio of patients
+P6B-exams,enrichment,"main, reliability 0.35, best 25%, gamma_wide slopes",extension,1.10748,,,True,True,ratio of exams
+P6B-fewer,enrichment,"main, reliability 0.454, best 25%, gamma_wide slopes",sap,0.516078,,,True,True,ratio of patients
+P6B-exams,enrichment,"main, reliability 0.454, best 25%, gamma_wide slopes",sap,1.20163,,,True,True,ratio of exams
+P6B-fewer,enrichment,"main, reliability 0.6, best 25%, gamma_wide slopes",extension,0.558622,,,True,True,ratio of patients
+P6B-exams,enrichment,"main, reliability 0.6, best 25%, gamma_wide slopes",extension,1.30025,,,True,True,ratio of exams
+P6B-fewer,enrichment,"main, reliability 0.8, best 25%, gamma_wide slopes",extension,0.600504,,,True,True,ratio of patients
+P6B-exams,enrichment,"main, reliability 0.8, best 25%, gamma_wide slopes",extension,1.39887,,,True,True,ratio of exams
+P6B-fewer,enrichment,"main, reliability 1, best 25%, gamma_wide slopes",extension,0.630879,,,True,True,ratio of patients
+P6B-exams,enrichment,"main, reliability 1, best 25%, gamma_wide slopes",extension,1.47064,,,True,True,ratio of exams
+P6B-fewer,enrichment,"protected_context, reliability 0.25, best 25%, gamma_wide slopes",extension,0.395018,,,True,True,ratio of patients
+P6B-exams,enrichment,"protected_context, reliability 0.25, best 25%, gamma_wide slopes",extension,0.919185,,,False,True,ratio of exams
+P6B-fewer,enrichment,"protected_context, reliability 0.35, best 25%, gamma_wide slopes",extension,0.449281,,,True,True,ratio of patients
+P6B-exams,enrichment,"protected_context, reliability 0.35, best 25%, gamma_wide slopes",extension,1.04913,,,True,True,ratio of exams
+P6B-fewer,enrichment,"protected_context, reliability 0.454, best 25%, gamma_wide slopes",sap,0.490248,,,True,True,ratio of patients
+P6B-exams,enrichment,"protected_context, reliability 0.454, best 25%, gamma_wide slopes",sap,1.14327,,,True,True,ratio of exams
+P6B-fewer,enrichment,"protected_context, reliability 0.6, best 25%, gamma_wide slopes",extension,0.533942,,,True,True,ratio of patients
+P6B-exams,enrichment,"protected_context, reliability 0.6, best 25%, gamma_wide slopes",extension,1.24199,,,True,True,ratio of exams
+P6B-fewer,enrichment,"protected_context, reliability 0.8, best 25%, gamma_wide slopes",extension,0.57695,,,True,True,ratio of patients
+P6B-exams,enrichment,"protected_context, reliability 0.8, best 25%, gamma_wide slopes",extension,1.34508,,,True,True,ratio of exams
+P6B-fewer,enrichment,"protected_context, reliability 1, best 25%, gamma_wide slopes",extension,0.608833,,,True,True,ratio of patients
+P6B-exams,enrichment,"protected_context, reliability 1, best 25%, gamma_wide slopes",extension,1.41686,,,True,True,ratio of exams
+P6B-fewer,enrichment,"upper, reliability 0.25, best 25%, gamma_wide slopes",extension,0.312715,,,True,True,ratio of patients
+P6B-exams,enrichment,"upper, reliability 0.25, best 25%, gamma_wide slopes",extension,0.730801,,,False,True,ratio of exams
+P6B-fewer,enrichment,"upper, reliability 0.35, best 25%, gamma_wide slopes",extension,0.366951,,,True,True,ratio of patients
+P6B-exams,enrichment,"upper, reliability 0.35, best 25%, gamma_wide slopes",extension,0.85636,,,False,True,ratio of exams
+P6B-fewer,enrichment,"upper, reliability 0.454, best 25%, gamma_wide slopes",sap,0.409715,,,True,True,ratio of patients
+P6B-exams,enrichment,"upper, reliability 0.454, best 25%, gamma_wide slopes",sap,0.954981,,,False,True,ratio of exams
+P6B-fewer,enrichment,"upper, reliability 0.6, best 25%, gamma_wide slopes",extension,0.454124,,,True,True,ratio of patients
+P6B-exams,enrichment,"upper, reliability 0.6, best 25%, gamma_wide slopes",extension,1.05817,,,True,True,ratio of exams
+P6B-fewer,enrichment,"upper, reliability 0.8, best 25%, gamma_wide slopes",extension,0.499586,,,True,True,ratio of patients
+P6B-exams,enrichment,"upper, reliability 0.8, best 25%, gamma_wide slopes",extension,1.16574,,,True,True,ratio of exams
+P6B-fewer,enrichment,"upper, reliability 1, best 25%, gamma_wide slopes",extension,0.534431,,,True,True,ratio of patients
+P6B-exams,enrichment,"upper, reliability 1, best 25%, gamma_wide slopes",extension,1.24646,,,True,True,ratio of exams
+P6B-constant,enrichment,"main, constant benefit, reliability 0.25, best 50%, gamma_wide slopes",extension,1.20466,,,True,True,ratio of patients
+P6B-constant,enrichment,"main, constant benefit, reliability 0.35, best 50%, gamma_wide slopes",extension,1.18558,,,True,True,ratio of patients
+P6B-constant,enrichment,"main, constant benefit, reliability 0.454, best 50%, gamma_wide slopes",extension,1.16915,,,True,True,ratio of patients
+P6B-constant,enrichment,"main, constant benefit, reliability 0.6, best 50%, gamma_wide slopes",extension,1.15275,,,True,True,ratio of patients
+P6B-constant,enrichment,"main, constant benefit, reliability 0.8, best 50%, gamma_wide slopes",extension,1.13639,,,True,True,ratio of patients
+P6B-constant,enrichment,"main, constant benefit, reliability 1, best 50%, gamma_wide slopes",extension,1.12364,,,True,True,ratio of patients
+P6B-fewer,enrichment,"none, reliability 0.25, best 50%, gamma_wide slopes",extension,1.00543,,,False,True,ratio of patients
+P6B-exams,enrichment,"none, reliability 0.25, best 50%, gamma_wide slopes",extension,1.57776,,,True,True,ratio of exams
+P6B-fewer,enrichment,"none, reliability 0.35, best 50%, gamma_wide slopes",extension,1.00543,,,False,True,ratio of patients
+P6B-exams,enrichment,"none, reliability 0.35, best 50%, gamma_wide slopes",extension,1.57776,,,True,True,ratio of exams
+P6B-fewer,enrichment,"none, reliability 0.454, best 50%, gamma_wide slopes",sap,1.00543,,,False,True,ratio of patients
+P6B-exams,enrichment,"none, reliability 0.454, best 50%, gamma_wide slopes",sap,1.57776,,,True,True,ratio of exams
+P6B-fewer,enrichment,"none, reliability 0.6, best 50%, gamma_wide slopes",extension,1.00543,,,False,True,ratio of patients
+P6B-exams,enrichment,"none, reliability 0.6, best 50%, gamma_wide slopes",extension,1.57776,,,True,True,ratio of exams
+P6B-fewer,enrichment,"none, reliability 0.8, best 50%, gamma_wide slopes",extension,1.00543,,,False,True,ratio of patients
+P6B-exams,enrichment,"none, reliability 0.8, best 50%, gamma_wide slopes",extension,1.57776,,,True,True,ratio of exams
+P6B-fewer,enrichment,"none, reliability 1, best 50%, gamma_wide slopes",extension,1.00543,,,False,True,ratio of patients
+P6B-exams,enrichment,"none, reliability 1, best 50%, gamma_wide slopes",extension,1.57776,,,True,True,ratio of exams
+P6B-fewer,enrichment,"damaged, reliability 0.25, best 50%, gamma_wide slopes",extension,0.739706,,,True,True,ratio of patients
+P6B-exams,enrichment,"damaged, reliability 0.25, best 50%, gamma_wide slopes",extension,1.16062,,,True,True,ratio of exams
+P6B-fewer,enrichment,"damaged, reliability 0.35, best 50%, gamma_wide slopes",extension,0.774236,,,True,True,ratio of patients
+P6B-exams,enrichment,"damaged, reliability 0.35, best 50%, gamma_wide slopes",extension,1.21505,,,True,True,ratio of exams
+P6B-fewer,enrichment,"damaged, reliability 0.454, best 50%, gamma_wide slopes",sap,0.798888,,,True,True,ratio of patients
+P6B-exams,enrichment,"damaged, reliability 0.454, best 50%, gamma_wide slopes",sap,1.25431,,,True,True,ratio of exams
+P6B-fewer,enrichment,"damaged, reliability 0.6, best 50%, gamma_wide slopes",extension,0.822617,,,True,True,ratio of patients
+P6B-exams,enrichment,"damaged, reliability 0.6, best 50%, gamma_wide slopes",extension,1.29066,,,True,True,ratio of exams
+P6B-fewer,enrichment,"damaged, reliability 0.8, best 50%, gamma_wide slopes",extension,0.843568,,,True,True,ratio of patients
+P6B-exams,enrichment,"damaged, reliability 0.8, best 50%, gamma_wide slopes",extension,1.3239,,,True,True,ratio of exams
+P6B-fewer,enrichment,"damaged, reliability 1, best 50%, gamma_wide slopes",extension,0.858841,,,True,True,ratio of patients
+P6B-exams,enrichment,"damaged, reliability 1, best 50%, gamma_wide slopes",extension,1.3481,,,True,True,ratio of exams
+P6B-fewer,enrichment,"lower, reliability 0.25, best 50%, gamma_wide slopes",extension,0.814059,,,True,True,ratio of patients
+P6B-exams,enrichment,"lower, reliability 0.25, best 50%, gamma_wide slopes",extension,1.27851,,,True,True,ratio of exams
+P6B-fewer,enrichment,"lower, reliability 0.35, best 50%, gamma_wide slopes",extension,0.839938,,,True,True,ratio of patients
+P6B-exams,enrichment,"lower, reliability 0.35, best 50%, gamma_wide slopes",extension,1.31787,,,True,True,ratio of exams
+P6B-fewer,enrichment,"lower, reliability 0.454, best 50%, gamma_wide slopes",sap,0.858103,,,True,True,ratio of patients
+P6B-exams,enrichment,"lower, reliability 0.454, best 50%, gamma_wide slopes",sap,1.3481,,,True,True,ratio of exams
+P6B-fewer,enrichment,"lower, reliability 0.6, best 50%, gamma_wide slopes",extension,0.874551,,,True,True,ratio of patients
+P6B-exams,enrichment,"lower, reliability 0.6, best 50%, gamma_wide slopes",extension,1.3722,,,True,True,ratio of exams
+P6B-fewer,enrichment,"lower, reliability 0.8, best 50%, gamma_wide slopes",extension,0.890721,,,True,True,ratio of patients
+P6B-exams,enrichment,"lower, reliability 0.8, best 50%, gamma_wide slopes",extension,1.3964,,,True,True,ratio of exams
+P6B-fewer,enrichment,"lower, reliability 1, best 50%, gamma_wide slopes",extension,0.901846,,,True,True,ratio of patients
+P6B-exams,enrichment,"lower, reliability 1, best 50%, gamma_wide slopes",extension,1.41457,,,True,True,ratio of exams
+P6B-fewer,enrichment,"main, reliability 0.25, best 50%, gamma_wide slopes",extension,0.557489,,,True,True,ratio of patients
+P6B-exams,enrichment,"main, reliability 0.25, best 50%, gamma_wide slopes",extension,0.876541,,,False,True,ratio of exams
+P6B-fewer,enrichment,"main, reliability 0.35, best 50%, gamma_wide slopes",extension,0.605316,,,True,True,ratio of patients
+P6B-exams,enrichment,"main, reliability 0.35, best 50%, gamma_wide slopes",extension,0.949046,,,False,True,ratio of exams
+P6B-fewer,enrichment,"main, reliability 0.454, best 50%, gamma_wide slopes",sap,0.639564,,,True,True,ratio of patients
+P6B-exams,enrichment,"main, reliability 0.454, best 50%, gamma_wide slopes",sap,1.00347,,,True,True,ratio of exams
+P6B-fewer,enrichment,"main, reliability 0.6, best 50%, gamma_wide slopes",extension,0.675636,,,True,True,ratio of patients
+P6B-exams,enrichment,"main, reliability 0.6, best 50%, gamma_wide slopes",extension,1.06091,,,True,True,ratio of exams
+P6B-fewer,enrichment,"main, reliability 0.8, best 50%, gamma_wide slopes",extension,0.709419,,,True,True,ratio of patients
+P6B-exams,enrichment,"main, reliability 0.8, best 50%, gamma_wide slopes",extension,1.11232,,,True,True,ratio of exams
+P6B-fewer,enrichment,"main, reliability 1, best 50%, gamma_wide slopes",extension,0.733116,,,True,True,ratio of patients
+P6B-exams,enrichment,"main, reliability 1, best 50%, gamma_wide slopes",extension,1.15158,,,True,True,ratio of exams
+P6B-fewer,enrichment,"protected_context, reliability 0.25, best 50%, gamma_wide slopes",extension,0.532857,,,True,True,ratio of patients
+P6B-exams,enrichment,"protected_context, reliability 0.25, best 50%, gamma_wide slopes",extension,0.837275,,,False,True,ratio of exams
+P6B-fewer,enrichment,"protected_context, reliability 0.35, best 50%, gamma_wide slopes",extension,0.582881,,,True,True,ratio of patients
+P6B-exams,enrichment,"protected_context, reliability 0.35, best 50%, gamma_wide slopes",extension,0.915807,,,False,True,ratio of exams
+P6B-fewer,enrichment,"protected_context, reliability 0.454, best 50%, gamma_wide slopes",sap,0.61784,,,True,True,ratio of patients
+P6B-exams,enrichment,"protected_context, reliability 0.454, best 50%, gamma_wide slopes",sap,0.970231,,,False,True,ratio of exams
+P6B-fewer,enrichment,"protected_context, reliability 0.6, best 50%, gamma_wide slopes",extension,0.654847,,,True,True,ratio of patients
+P6B-exams,enrichment,"protected_context, reliability 0.6, best 50%, gamma_wide slopes",extension,1.02767,,,True,True,ratio of exams
+P6B-fewer,enrichment,"protected_context, reliability 0.8, best 50%, gamma_wide slopes",extension,0.690778,,,True,True,ratio of patients
+P6B-exams,enrichment,"protected_context, reliability 0.8, best 50%, gamma_wide slopes",extension,1.08511,,,True,True,ratio of exams
+P6B-fewer,enrichment,"protected_context, reliability 1, best 50%, gamma_wide slopes",extension,0.716148,,,True,True,ratio of patients
+P6B-exams,enrichment,"protected_context, reliability 1, best 50%, gamma_wide slopes",extension,1.12437,,,True,True,ratio of exams
+P6B-fewer,enrichment,"upper, reliability 0.25, best 50%, gamma_wide slopes",extension,0.455927,,,True,True,ratio of patients
+P6B-exams,enrichment,"upper, reliability 0.25, best 50%, gamma_wide slopes",extension,0.716373,,,False,True,ratio of exams
+P6B-fewer,enrichment,"upper, reliability 0.35, best 50%, gamma_wide slopes",extension,0.507595,,,True,True,ratio of patients
+P6B-exams,enrichment,"upper, reliability 0.35, best 50%, gamma_wide slopes",extension,0.797918,,,False,True,ratio of exams
+P6B-fewer,enrichment,"upper, reliability 0.454, best 50%, gamma_wide slopes",sap,0.54626,,,True,True,ratio of patients
+P6B-exams,enrichment,"upper, reliability 0.454, best 50%, gamma_wide slopes",sap,0.858369,,,False,True,ratio of exams
+P6B-fewer,enrichment,"upper, reliability 0.6, best 50%, gamma_wide slopes",extension,0.587198,,,True,True,ratio of patients
+P6B-exams,enrichment,"upper, reliability 0.6, best 50%, gamma_wide slopes",extension,0.921925,,,False,True,ratio of exams
+P6B-fewer,enrichment,"upper, reliability 0.8, best 50%, gamma_wide slopes",extension,0.62573,,,True,True,ratio of patients
+P6B-exams,enrichment,"upper, reliability 0.8, best 50%, gamma_wide slopes",extension,0.982376,,,False,True,ratio of exams
+P6B-fewer,enrichment,"upper, reliability 1, best 50%, gamma_wide slopes",extension,0.655184,,,True,True,ratio of patients
+P6B-exams,enrichment,"upper, reliability 1, best 50%, gamma_wide slopes",extension,1.02767,,,True,True,ratio of exams
+P6B-gap,gap,"severity, 1 months, 25% persistent over 0.5 years",extension,-7.3925,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"runin_12, 1 months, 25% persistent over 0.5 years",extension,-16.5321,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"severity, 3 months, 25% persistent over 0.5 years",extension,-5.16954,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"runin_12, 3 months, 25% persistent over 0.5 years",extension,-11.8396,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"severity, 6 months, 25% persistent over 0.5 years",extension,-3.5212,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"runin_12, 6 months, 25% persistent over 0.5 years",extension,-7.35382,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"severity, 12 months, 25% persistent over 0.5 years",extension,-1.32634,,,False,True,bias of the controls' rate in percent
+P6B-gap,gap,"runin_12, 12 months, 25% persistent over 0.5 years",extension,-2.69427,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"severity, 1 months, 25% persistent over 2 years",extension,-5.87431,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"runin_12, 1 months, 25% persistent over 2 years",extension,-6.40672,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"severity, 3 months, 25% persistent over 2 years",extension,-5.42952,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"runin_12, 3 months, 25% persistent over 2 years",extension,-5.85568,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"severity, 6 months, 25% persistent over 2 years",extension,-4.95193,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"runin_12, 6 months, 25% persistent over 2 years",extension,-5.19481,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"severity, 12 months, 25% persistent over 2 years",extension,-3.9812,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"runin_12, 12 months, 25% persistent over 2 years",extension,-4.0109,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"severity, 1 months, 25% persistent over 5 years",extension,-3.01474,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"runin_12, 1 months, 25% persistent over 5 years",extension,-1.82251,,,False,True,bias of the controls' rate in percent
+P6B-gap,gap,"severity, 3 months, 25% persistent over 5 years",extension,-3.36045,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"runin_12, 3 months, 25% persistent over 5 years",extension,-1.69217,,,False,True,bias of the controls' rate in percent
+P6B-gap,gap,"severity, 6 months, 25% persistent over 5 years",extension,-2.92854,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"runin_12, 6 months, 25% persistent over 5 years",extension,-1.48349,,,False,True,bias of the controls' rate in percent
+P6B-gap,gap,"severity, 12 months, 25% persistent over 5 years",extension,-2.68711,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"runin_12, 12 months, 25% persistent over 5 years",extension,-1.56287,,,False,True,bias of the controls' rate in percent
+P6B-gap,gap,"severity, 1 months, 50% persistent over 0.5 years",extension,-14.5883,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"runin_12, 1 months, 50% persistent over 0.5 years",extension,-32.792,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"severity, 3 months, 50% persistent over 0.5 years",extension,-10.5099,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"runin_12, 3 months, 50% persistent over 0.5 years",extension,-23.4247,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"severity, 6 months, 50% persistent over 0.5 years",extension,-6.68003,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"runin_12, 6 months, 50% persistent over 0.5 years",extension,-14.3219,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"severity, 12 months, 50% persistent over 0.5 years",extension,-2.75621,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"runin_12, 12 months, 50% persistent over 0.5 years",extension,-5.48647,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"severity, 1 months, 50% persistent over 2 years",extension,-11.4438,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"runin_12, 1 months, 50% persistent over 2 years",extension,-12.6695,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"severity, 3 months, 50% persistent over 2 years",extension,-10.504,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"runin_12, 3 months, 50% persistent over 2 years",extension,-11.768,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"severity, 6 months, 50% persistent over 2 years",extension,-9.66325,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"runin_12, 6 months, 50% persistent over 2 years",extension,-10.4811,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"severity, 12 months, 50% persistent over 2 years",extension,-7.58344,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"runin_12, 12 months, 50% persistent over 2 years",extension,-8.31383,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"severity, 1 months, 50% persistent over 5 years",extension,-6.71283,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"runin_12, 1 months, 50% persistent over 5 years",extension,-3.5261,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"severity, 3 months, 50% persistent over 5 years",extension,-5.75708,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"runin_12, 3 months, 50% persistent over 5 years",extension,-3.4934,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"severity, 6 months, 50% persistent over 5 years",extension,-6.01376,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"runin_12, 6 months, 50% persistent over 5 years",extension,-3.20268,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"severity, 12 months, 50% persistent over 5 years",extension,-5.53588,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"runin_12, 12 months, 50% persistent over 5 years",extension,-3.01559,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"severity, 1 months, 75% persistent over 0.5 years",extension,-21.7506,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"runin_12, 1 months, 75% persistent over 0.5 years",extension,-48.2746,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"severity, 3 months, 75% persistent over 0.5 years",extension,-15.6921,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"runin_12, 3 months, 75% persistent over 0.5 years",extension,-34.8224,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"severity, 6 months, 75% persistent over 0.5 years",extension,-9.5295,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"runin_12, 6 months, 75% persistent over 0.5 years",extension,-21.2139,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"severity, 12 months, 75% persistent over 0.5 years",extension,-3.77785,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"runin_12, 12 months, 75% persistent over 0.5 years",extension,-7.82261,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"severity, 1 months, 75% persistent over 2 years",extension,-17.1268,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"runin_12, 1 months, 75% persistent over 2 years",extension,-20.0278,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"severity, 3 months, 75% persistent over 2 years",extension,-15.7155,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"runin_12, 3 months, 75% persistent over 2 years",extension,-18.5823,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"severity, 6 months, 75% persistent over 2 years",extension,-13.9379,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"runin_12, 6 months, 75% persistent over 2 years",extension,-16.2198,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"severity, 12 months, 75% persistent over 2 years",extension,-11.1655,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"runin_12, 12 months, 75% persistent over 2 years",extension,-12.6694,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"severity, 1 months, 75% persistent over 5 years",extension,-9.31481,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"runin_12, 1 months, 75% persistent over 5 years",extension,-5.57543,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"severity, 3 months, 75% persistent over 5 years",extension,-8.99928,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"runin_12, 3 months, 75% persistent over 5 years",extension,-5.39196,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"severity, 6 months, 75% persistent over 5 years",extension,-8.38288,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"runin_12, 6 months, 75% persistent over 5 years",extension,-5.06848,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"severity, 12 months, 75% persistent over 5 years",extension,-7.91773,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"runin_12, 12 months, 75% persistent over 5 years",extension,-4.76384,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"severity, 1 months, 50% persistent over 2 years, noise SD 1.97",extension,-47.5083,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"runin_12, 1 months, 50% persistent over 2 years, noise SD 1.97",extension,-34.8435,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"severity, 3 months, 50% persistent over 2 years, noise SD 1.97",extension,-44.1912,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"runin_12, 3 months, 50% persistent over 2 years, noise SD 1.97",extension,-31.6295,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"severity, 6 months, 50% persistent over 2 years, noise SD 1.97",extension,-38.8941,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"runin_12, 6 months, 50% persistent over 2 years, noise SD 1.97",extension,-28.1177,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"severity, 12 months, 50% persistent over 2 years, noise SD 1.97",extension,-30.5123,,,True,True,bias of the controls' rate in percent
+P6B-gap,gap,"runin_12, 12 months, 50% persistent over 2 years, noise SD 1.97",extension,-22.1274,,,True,True,bias of the controls' rate in percent

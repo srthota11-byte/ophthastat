@@ -1,0 +1,6 @@
+measure,estimate,low,high,patients,eyes,lowest,highest,between_draw_sd,draws,label
+Mean slope (dB/year),-0.157476,-0.19058,-0.124372,1423,1423,-0.171449,-0.145926,0.0066147,20,"Real development data, not confirmatory"
+MAE gain over M0 (dB),0.0798588,0.0269879,0.133587,752,752,0.0509063,0.106657,0.0155501,20,"Real development data, not confirmatory"
+MAE gain over M1 (dB),0.701773,0.546982,0.860322,752,752,0.627901,0.792368,0.0475175,20,"Real development data, not confirmatory"
+CRPS gain of M4 over M3 (dB),0.00304051,-0.0105523,0.0192903,752,752,-0.00141192,0.00866687,0.00256767,20,"Real development data, not confirmatory"
+R2 of H3,0.034836,-0.00795036,0.0785402,456,456,0.0234861,0.0494754,0.00650074,20,"Real development data, not confirmatory"

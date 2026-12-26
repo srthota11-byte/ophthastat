@@ -1,0 +1,53 @@
+check,method,replicates,truth,mean_estimate,bias,bias_mcse,empirical_sd,mean_se,coverage,aim,verdict,not_converged,label
+"R4, constant noise",right noise model,200,-0.14,-0.143568,-0.00356832,0.0021292,0.0301115,0.03083,0.97,should hold,recovered,0,Invented outcomes
+"R4, constant noise",SD of true slopes,200,0.466154,0.466597,0.000442729,0.00179098,0.0253283,,,should hold,described,0,Invented outcomes
+"R4, level noise",right noise model,200,-0.14,-0.142135,-0.0021347,0.00216808,0.0306612,0.0309248,0.95,should hold,recovered,0,Invented outcomes
+"R4, level noise",constant noise,200,-0.14,-0.142654,-0.00265407,0.00217495,0.0307584,0.0313718,0.955,assumption broken on purpose,recovered,0,Invented outcomes
+"R4, level noise",SD of true slopes,200,0.466154,0.463053,-0.00310154,0.00188178,0.0266124,,,should hold,described,0,Invented outcomes
+"R4, level noise","SD of true slopes, constant noise",200,0.466154,0.46164,-0.0045149,0.00193641,0.027385,,,assumption broken on purpose,described,0,Invented outcomes
+"R4, level noise",log noise SD at -30 dB against -6 dB,200,0.5,0.489283,-0.0107171,0.0292157,0.413173,,,should hold,described,0,Invented outcomes
+"R4, level noise",log noise SD at -18 dB against -6 dB,200,0.4,0.400363,0.000363058,0.00423293,0.0598626,,,should hold,described,0,Invented outcomes
+"R4, level noise",log noise SD at 0 dB against -6 dB,200,-0.3,-0.286359,0.0136413,0.00367811,0.0520164,,,should hold,described,0,Invented outcomes
+"R4, heavy tails noise",right noise model,200,-0.14,-0.137899,0.00210125,0.00239067,0.0338092,0.0280574,0.905,should hold,recovered,0,Invented outcomes
+"R4, heavy tails noise",constant noise,200,-0.14,-0.138245,0.00175502,0.0024305,0.0343724,0.0308189,0.94,assumption broken on purpose,recovered,0,Invented outcomes
+"R4, heavy tails noise",SD of true slopes,200,0.466154,0.440026,-0.0261282,0.00181418,0.0256564,,,should hold,described,0,Invented outcomes
+"R4, heavy tails noise","SD of true slopes, constant noise",200,0.466154,0.46566,-0.000494362,0.0019142,0.0270709,,,assumption broken on purpose,described,0,Invented outcomes
+"R4, same day noise",right noise model,200,-0.14,-0.140803,-0.000803378,0.00219691,0.0310691,0.0321502,0.97,should hold,recovered,0,Invented outcomes
+"R4, same day noise",constant noise,200,-0.14,-0.140749,-0.000749202,0.00220058,0.031121,0.0323884,0.965,assumption broken on purpose,recovered,0,Invented outcomes
+"R4, same day noise",SD of true slopes,200,0.466154,0.467443,0.00128861,0.0018572,0.0262648,,,should hold,described,0,Invented outcomes
+"R4, same day noise","SD of true slopes, constant noise",200,0.466154,0.495176,0.0290215,0.00191768,0.02712,,,assumption broken on purpose,described,0,Invented outcomes
+"R4, same day noise",same day share,200,0.4,0.400303,0.000302599,0.00184688,0.0261188,,,should hold,described,0,Invented outcomes
+"R4, serial noise",right noise model,200,-0.14,-0.140669,-0.000669401,0.00220219,0.0311437,0.0307892,0.95,should hold,recovered,0,Invented outcomes
+"R4, serial noise",constant noise,200,-0.14,-0.140779,-0.000779495,0.00222315,0.0314401,0.0309115,0.925,assumption broken on purpose,recovered,0,Invented outcomes
+"R4, serial noise",SD of true slopes,200,0.466154,0.46182,-0.00433483,0.00187589,0.0265291,,,should hold,described,0,Invented outcomes
+"R4, serial noise","SD of true slopes, constant noise",200,0.466154,0.504429,0.0382744,0.00180589,0.0255391,,,assumption broken on purpose,described,0,Invented outcomes
+"R4, serial noise",serial share,200,0.5,0.512612,0.0126122,0.00436908,0.0617881,,,should hold,described,0,Invented outcomes
+"R4, serial noise",serial years,200,2,2.4825,0.4825,0.0937345,1.32561,,,should hold,described,0,Invented outcomes
+"R1, unrecorded values shifted by 0 dB",imputed with a shift of 0 dB,200,-0.137142,-0.139001,-0.00185878,0.00107388,0.0329935,0.0315995,0.95,should hold,recovered,0,Invented outcomes
+"R1, unrecorded values shifted by 0 dB",imputed with a shift of -0.5 dB,200,-0.137142,-0.186731,-0.0495882,0.00110146,0.0331585,0.0317727,0.645,assumption broken on purpose,not recovered,0,Invented outcomes
+"R1, unrecorded values shifted by 0 dB",recorded values only (M3),200,-0.137142,-0.139235,-0.00209302,0.000979438,0.0324897,0.0308015,0.945,should hold,recovered,0,Invented outcomes
+"R1, unrecorded values shifted by -0.5 dB",imputed with a shift of 0 dB,200,-0.184895,-0.139001,0.045894,0.00108145,0.0329935,0.0315995,0.68,assumption broken on purpose,not recovered,0,Invented outcomes
+"R1, unrecorded values shifted by -0.5 dB",imputed with a shift of -0.5 dB,200,-0.184895,-0.186731,-0.00183548,0.00108072,0.0331585,0.0317727,0.95,should hold,recovered,0,Invented outcomes
+"R1, unrecorded values shifted by -0.5 dB",recorded values only (M3),200,-0.184895,-0.139235,0.0456597,0.00100079,0.0324897,0.0308015,0.685,assumption broken on purpose,not recovered,0,Invented outcomes
+"R3, visits follow the last recorded values, moderate link",M3,200,-0.14,-0.146729,-0.00672877,0.00222884,0.0315206,0.0321453,0.965,should hold,recovered,0,Invented outcomes
+"R3, visits follow the last recorded values, moderate link","population line, unweighted",200,-0.14,-0.276943,-0.136943,0.00609772,0.0862348,0.0867571,0.7,assumption broken on purpose,not recovered,0,Invented outcomes
+"R3, visits follow the last recorded values, moderate link","within eyes, unweighted",200,-0.14,-0.192482,-0.0524822,0.00366514,0.0518329,0.0491646,0.815,assumption broken on purpose,not recovered,0,Invented outcomes
+"R3, visits follow the last recorded values, moderate link","population line, weighted",200,-0.14,0.0302329,0.170233,0.00605592,0.0856436,0.0801996,0.46,should hold,not recovered,0,Invented outcomes
+"R3, visits follow the last recorded values, moderate link","within eyes, weighted",200,-0.14,-0.10931,0.0306901,0.00351004,0.0496394,0.0478543,0.89,should hold,not recovered,0,Invented outcomes
+"R3, visits follow the last recorded values, moderate link",hazard ratio per 5 dB of last change,200,,0.623688,,,0.025745,,,should hold,described,0,Invented outcomes
+"R3, visits follow the last recorded values, strong link",M3,200,-0.14,-0.172821,-0.0328207,0.00258351,0.0365364,0.0329785,0.77,should hold,not recovered,0,Invented outcomes
+"R3, visits follow the last recorded values, strong link","population line, unweighted",200,-0.14,-0.408738,-0.268738,0.00820821,0.116082,0.103557,0.21,assumption broken on purpose,not recovered,0,Invented outcomes
+"R3, visits follow the last recorded values, strong link","within eyes, unweighted",200,-0.14,-0.253998,-0.113998,0.00406461,0.0574822,0.0527784,0.42,assumption broken on purpose,not recovered,0,Invented outcomes
+"R3, visits follow the last recorded values, strong link","population line, weighted",200,-0.14,0.0155986,0.155599,0.00596172,0.0843115,0.0913019,0.59,should hold,not recovered,0,Invented outcomes
+"R3, visits follow the last recorded values, strong link","within eyes, weighted",200,-0.14,-0.140469,-0.00046913,0.00361602,0.0511382,0.0507816,0.925,should hold,recovered,0,Invented outcomes
+"R3, visits follow the last recorded values, strong link",hazard ratio per 5 dB of last change,200,,0.287339,,,0.0155456,,,should hold,described,0,Invented outcomes
+"R3, visits follow the unseen true slope",M3,200,-0.14,-0.237311,-0.0973108,0.00245211,0.0346781,0.032245,0.165,assumption broken on purpose,not recovered,0,Invented outcomes
+"R3, visits follow the unseen true slope","population line, unweighted",200,-0.14,-0.411739,-0.271739,0.00800385,0.113192,0.100137,0.195,assumption broken on purpose,not recovered,0,Invented outcomes
+"R3, visits follow the unseen true slope","within eyes, unweighted",200,-0.14,-0.394177,-0.254177,0.00512823,0.0725241,0.0606675,0.015,assumption broken on purpose,not recovered,0,Invented outcomes
+"R3, visits follow the unseen true slope","population line, weighted",200,-0.14,-0.248515,-0.108515,0.00681494,0.0963778,0.0907697,0.755,assumption broken on purpose,not recovered,0,Invented outcomes
+"R3, visits follow the unseen true slope","within eyes, weighted",200,-0.14,-0.350845,-0.210845,0.00452159,0.063945,0.0561181,0.045,assumption broken on purpose,not recovered,0,Invented outcomes
+"R3, visits follow the unseen true slope",hazard ratio per 5 dB of last change,200,,0.950109,,,0.0410717,,,assumption broken on purpose,described,0,Invented outcomes
+"R3, return depends on a recorded value",unweighted,200,0.1,0.135896,0.0358956,0.0015571,0.0220207,0.0229602,0.66,assumption broken on purpose,not recovered,0,Invented outcomes
+"R3, return depends on a recorded value",weighted,200,0.1,0.102312,0.00231168,0.00168835,0.0238769,0.0248727,0.955,should hold,recovered,0,Invented outcomes
+"R3, return depends on an unrecorded value",unweighted,200,0.1,0.135548,0.0355479,0.00170187,0.0240681,0.0228875,0.635,assumption broken on purpose,not recovered,0,Invented outcomes
+"R3, return depends on an unrecorded value",weighted,200,0.1,0.135537,0.0355372,0.00170006,0.0240424,0.0228955,0.63,assumption broken on purpose,not recovered,0,Invented outcomes

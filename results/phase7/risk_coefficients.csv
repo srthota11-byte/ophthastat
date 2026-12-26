@@ -1,0 +1,13 @@
+term,interval,estimate,se,low,high,label
+intercept,model,-0.229974,0.0255656,-0.280082,-0.179867,"Real development data, not confirmatory"
+intercept,patient sandwich,-0.229974,0.0244804,-0.277955,-0.181994,"Real development data, not confirmatory"
+intercept,patient bootstrap,-0.229974,0.0252545,-0.277426,-0.179825,"Real development data, not confirmatory"
+age,model,-0.0944586,0.0207931,-0.135212,-0.0537048,"Real development data, not confirmatory"
+age,patient sandwich,-0.0944586,0.021558,-0.136712,-0.0522057,"Real development data, not confirmatory"
+age,patient bootstrap,-0.0944586,0.0216267,-0.137844,-0.0522207,"Real development data, not confirmatory"
+mtd,model,-0.0175708,0.0334792,-0.0831888,0.0480472,"Real development data, not confirmatory"
+mtd,patient sandwich,-0.0175708,0.0421735,-0.100229,0.0650877,"Real development data, not confirmatory"
+mtd,patient bootstrap,-0.0175708,0.0428158,-0.104711,0.0693401,"Real development data, not confirmatory"
+psd,model,-0.064504,0.0330162,-0.129215,0.000206609,"Real development data, not confirmatory"
+psd,patient sandwich,-0.064504,0.036426,-0.135898,0.00688972,"Real development data, not confirmatory"
+psd,patient bootstrap,-0.064504,0.0368884,-0.139876,0.0101303,"Real development data, not confirmatory"

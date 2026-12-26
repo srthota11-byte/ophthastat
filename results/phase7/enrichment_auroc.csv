@@ -1,0 +1,9 @@
+slopes,auroc,which,share_fast,latent_r2,observed_r2_implied,largest_auroc,label
+gaussian,0.5633,low,0.09934,0.0317923,0.0144122,0.825419,Invented outcomes
+gaussian,0.6496,estimate,0.09934,0.186221,0.0844313,0.825419,Invented outcomes
+gaussian,0.7324,high,0.09934,0.469372,0.21282,0.825419,Invented outcomes
+gaussian,0.601736,implied by observed R2 0.038,0.09934,0.0842234,0.03819,0.825419,Invented outcomes
+skewed,0.5633,low,0.104685,0.019213,0.00870702,0.86449,Invented outcomes
+skewed,0.6496,estimate,0.104685,0.113638,0.0515095,0.86449,Invented outcomes
+skewed,0.7324,high,0.104685,0.286711,0.129967,0.86449,Invented outcomes
+skewed,0.629754,implied by observed R2 0.038,0.104685,0.0842429,0.03819,0.86449,Invented outcomes

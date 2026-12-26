@@ -1,6 +1,6 @@
 # Phase 7 specification: how far do the conclusions depend on their assumptions?
 
-**Version 1.1, 26 December 2026.** Version 1.0 was committed (`6c0f3bc`) before any new sensitivity analysis was run on real data; the change log lists what was added later. Settings are in [`config/sensitivity_scenarios.yaml`](../config/sensitivity_scenarios.yaml). The [statistical analysis plan](STATISTICAL_ANALYSIS_PLAN.md) (SAP 1.0, sections 12 and 14, with amendment 1) takes precedence over everything here. The study is prespecified inside the project. It is not externally preregistered, and most earlier results were known when this was written.
+**Version 1.2, 26 December 2026.** Version 1.0 was committed (`6c0f3bc`) before any new sensitivity analysis was run on real data; the change log lists what was added later. Settings are in [`config/sensitivity_scenarios.yaml`](../config/sensitivity_scenarios.yaml). The [statistical analysis plan](STATISTICAL_ANALYSIS_PLAN.md) (SAP 1.0, sections 12 and 14, with amendment 1) takes precedence over everything here. The study is prespecified inside the project. It is not externally preregistered, and most earlier results were known when this was written.
 
 ## 1. Rules
 
@@ -227,3 +227,4 @@ Seeds come from one number (20271201) and the name of each job, so the number of
 |---|---|---|
 | 1.0 | 26 December 2026 | First version, before any new analysis of real data |
 | 1.1 | 26 December 2026 | After R1 to R6 were seen: a **post hoc** table explains three rows (visit timing after a fall; mean slope and H3 when first exams are dropped). It changes no label. Two table labels said "per dB" where the unit is 5 dB. No scenario, rule or threshold changed |
+| 1.2 | 26 December 2026 | After all results: figure 1 also shows the row without a shift, in which the gain over M0 vanishes; layout and wording of a label reason. No number, scenario, rule or threshold changed |

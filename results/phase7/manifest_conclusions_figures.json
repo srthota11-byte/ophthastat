@@ -1,0 +1,27 @@
+{
+ "status": "complete",
+ "outcomes": "development data",
+ "protected_data_opened": false,
+ "protected_tests_repeated": false,
+ "git_commit": "fe3e5dadb72641636c0e5efead2c40e6c232585e",
+ "uncommitted_code": false,
+ "settings_version": "1.0",
+ "settings_sha256": "03dc7247f9bc5071a657d8f9018f30453463350882bce54aef8ed10077938bd0",
+ "sap_version": "1.0",
+ "seed": 20271201,
+ "seconds": {
+  "conclusions": 0,
+  "figures": 3
+ },
+ "workers": 4,
+ "processors": 4,
+ "peak_memory_mb_per_process": 395,
+ "software": {
+  "Python": "3.13.18",
+  "system": "Linux",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "scipy": "1.18.1",
+  "matplotlib": "3.11.2"
+ }
+}

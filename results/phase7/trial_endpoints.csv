@@ -1,0 +1,17 @@
+missing,endpoint,method,truth,replicates,failed,singular,unused_patients,estimate,empirical_sd,estimate_mcse,bias,bias_percent,mean_se,coverage,rejected_share,mcse,wrong_direction_share,low,high,label
+base,MD,two_stage,0.377,10000,0,0,199995,0.37616,0.0485986,0.000485986,-0.000840366,-0.222909,0.0482912,0.9477,1,0,0,1,1,Simulated: hypothetical treatment effect
+base,MD,mixed,0.377,10000,0,1,0,0.376453,0.0406733,0.000406733,-0.000547274,-0.145165,0.0406913,0.9482,1,0,0,1,1,Simulated: hypothetical treatment effect
+base,MD,leaving_adjusted,0.377,10000,0,0,199995,0.375754,0.0655328,0.000655328,-0.00124578,-0.330446,0.06446,0.9424,0.9996,0.00019996,0,0.999208,0.999992,Simulated: hypothetical treatment effect
+base,MD,inverse_probability,0.377,10000,0,0,0,0.37606,0.0613632,0.000613632,-0.000939849,-0.249297,0.0605564,0.9473,1,0,0,1,1,Simulated: hypothetical treatment effect
+base,RNFL,two_stage,0,10000,0,0,199995,0.000806253,0.0961817,0.000961817,0.000806253,,0.0953756,0.9489,0.0511,0.00220202,0.025,0.0467841,0.0554159,Simulated: hypothetical treatment effect
+base,RNFL,mixed,0,10000,0,0,0,0.00117707,0.0872518,0.000872518,0.00117707,,0.086906,0.9469,0.0531,0.00224233,0.025,0.0487051,0.0574949,Simulated: hypothetical treatment effect
+base,RNFL,leaving_adjusted,0,10000,0,0,199995,0.000384357,0.119416,0.00119416,0.000384357,,0.116912,0.9467,0.0533,0.00224631,0.0264,0.0488973,0.0577027,Simulated: hypothetical treatment effect
+base,RNFL,inverse_probability,0,10000,0,0,0,0.0019968,0.24161,0.0024161,0.0019968,,0.239007,0.9464,0.0536,0.00225227,0.0255,0.0491856,0.0580144,Simulated: hypothetical treatment effect
+latent_20,MD,two_stage,0.377,10000,0,0,269523,0.360757,0.0516819,0.000516819,-0.0162428,-4.30844,0.0511392,0.9345,1,0,0,1,1,Simulated: hypothetical treatment effect
+latent_20,MD,mixed,0.377,10000,0,77,0,0.319783,0.0397052,0.000397052,-0.0572169,-15.1769,0.0392043,0.6899,1,0,0,1,1,Simulated: hypothetical treatment effect
+latent_20,MD,leaving_adjusted,0.377,10000,0,0,269523,0.391822,0.073569,0.00073569,0.0148224,3.93166,0.0721802,0.9412,0.9993,0.000264483,0,0.998782,0.999818,Simulated: hypothetical treatment effect
+latent_20,MD,inverse_probability,0.377,10000,0,0,0,0.30327,0.0668393,0.000668393,-0.0737297,-19.5569,0.0669243,0.8081,0.9928,0.000845468,0,0.991143,0.994457,Simulated: hypothetical treatment effect
+latent_20,RNFL,two_stage,0,10000,0,0,269523,-0.0292967,0.0982801,0.000982801,-0.0292967,,0.0987951,0.9413,0.0587,0.00235062,0.0473,0.0540929,0.0633071,Simulated: hypothetical treatment effect
+latent_20,RNFL,mixed,0,10000,0,0,0,-0.0890593,0.0850537,0.000850537,-0.0890593,,0.0850773,0.8179,0.1821,0.00385927,0.1811,0.174536,0.189664,Simulated: hypothetical treatment effect
+latent_20,RNFL,leaving_adjusted,0,10000,0,0,269523,0.0261244,0.128655,0.00128655,0.0261244,,0.128687,0.9465,0.0535,0.00225028,0.0151,0.0490895,0.0579105,Simulated: hypothetical treatment effect
+latent_20,RNFL,inverse_probability,0,10000,0,0,0,-0.127474,0.284129,0.00284129,-0.127474,,0.282111,0.9235,0.0765,0.00265796,0.0675,0.0712905,0.0817095,Simulated: hypothetical treatment effect

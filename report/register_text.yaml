@@ -1,0 +1,121 @@
+# Hand-written parts of docs/CONCLUSION_ROBUSTNESS_REGISTER.md. Labels and numbers in tables come from results/phase7.
+P2-slope:
+  evidence: "M3 slope −0.140 dB/year (−0.172 to −0.107), 1,423 patients ([Phase 2](PHASE_2_REPORT.md))."
+  kind: "Real development data; planned checks R1 to R6."
+  reading: "The average decline survives every shift in the plan's range, every noise model, every cohort rule and one eye per patient. It does **not** hold in people whose eyes were followed under three years: +0.090 dB/year (−0.004 to 0.184) for early leavers against −0.170 for the rest. Averaged over both groups, decline is −0.088 (−0.125 to −0.050), a third less than reported. Dropping first exams makes it steeper (−0.212 and −0.253), partly because of learning and partly because other eyes then qualify."
+  limits: "Short slopes carry little information, and early leavers are different people. Neither the direction in one subgroup nor the difference between groups shows biology. The size of the average depends on follow-up, so −0.140 should be quoted with this cohort's follow-up."
+P2-timing:
+  evidence: "A field 5 dB worse than the one before went with a wait about 14% shorter, given last level, previous wait, exam number and age (Phase 2)."
+  kind: "Real development data; the plan's own visit model."
+  reading: "In the plan's smaller model (last level and last change), change adds nothing: hazard ratio per 5 dB of fall 0.978 (0.925 to 1.035). The last level carries the link instead: worse eyes return sooner. With the wider predictors the reported direction returns. A post hoc rewriting shows why: among eyes that started from the same previous level, a 5 dB fall goes with a hazard 1.07 times as high (1.01 to 1.13)."
+  limits: "The label is reversed by the fixed rule, but the estimate is near zero and its meaning differs between the models. The safe statement: visit timing is related to recorded values, weakly. Waits after the last exam are unknown."
+P2-gain-m0:
+  evidence: "Development 0.096 dB (0.048 to 0.147); protected 0.161 dB (0.073 to 0.260), H1 supported."
+  kind: "Real development data for the checks. The protected result is confirmatory and is not recomputed."
+  reading: "M3 stays ahead in all cohort rules, noise models and weights, though the gain is below 0.10 dB in most. It vanishes under one planned assumption: if the exams nobody recorded were centred on the eye's own past mean instead of M3's forecast, the gain over all eyes is −0.001 dB (−0.030 to 0.028). It is 0.100 if they were centred on M3."
+  limits: "The adverse case assumes that M0 is exactly right for every eye without a later exam. No data can confirm or exclude it. H1 is a statement about eyes with a target, and stands for them. Its extension to people who did not return is what fails."
+P2-gain-m1:
+  evidence: "Development 0.706 dB (0.582 to 0.838); protected 0.875 dB (0.694 to 1.065)."
+  kind: "Real development data for the checks; confirmatory result unchanged."
+  reading: "The gain stays far above 0.10 dB everywhere. It shrinks as eyes have more history, to 0.33 dB with five earlier exams."
+  limits: "A line through three exams is a weak competitor. This says little on how good M3 is."
+P2-reliability:
+  evidence: "About 18% of the variance of slopes over two to three years is true variation (Phase 2)."
+  kind: "Real development data."
+  reading: "For a typical eye the share is even lower: 13% with M3's own noise model and 5.5% to 11% with the others, because part of what M3 called slope spread may be noise."
+  limits: "All values rest on a model of true slopes. No true slope is observed."
+P3-skew:
+  evidence: "M4 slope skewness −1.14; the cause was left open in Phase 3."
+  kind: "Observed slopes against invented eyes with normal true slopes."
+  reading: "Observed skewness is −0.71. Constant, heavy-tailed, same-day or persistent noise gives about 0. Noise that depends on level gives −0.30 on average (−0.69 to 0.05), and with same-day noise the observed value falls inside the range (−0.81 to 0.12). So noise can explain about half of the skew, and possibly all of it by this measure. The quantile-based measure (−0.22) stays outside every noise model."
+  limits: "Skewed true slopes are more likely than none, but the size of the tail is not identified. A floor, nonlinear courses or treatment could do the same. This is not confirmed biology."
+P3-size:
+  evidence: "M3 −0.140, M4 −0.169, M5 −0.194 dB/year (M5 is not validated)."
+  kind: "Real development data and Phase 3 estimates."
+  reading: "Noise models move M3's slope between −0.131 and −0.158, within 20%. M4 is 21% steeper, just past the limit set."
+  limits: "The 20% limit is ours. Follow-up pattern and learning (P2-slope) matter more than the noise model."
+P3-h2:
+  evidence: "Development CRPS gain 0.003 dB (−0.009 to 0.017); protected 0.008 dB (−0.024 to 0.047), not shown."
+  kind: "Stored development forecasts; confirmatory result unchanged."
+  reading: "In every version that can be judged the gain is far below 0.05 dB and the interval excludes it. Two needed checks can't be done: shifted unrecorded targets and other noise both need M4 refitted. Eyes without a target would need a gain of 0.103 dB to lift the average to 0.05."
+  limits: "On what can be judged, a useful gain looks unlikely. That is not proof of equivalence."
+P4-beta-star:
+  evidence: "0.178 dB/year per 10 µm (0.063 to 0.307), 128 patients; called unstable in Phase 4A."
+  kind: "Real development data (GRAPE), one cohort; synthetic checks."
+  reading: "Same direction in all 27 counted scenarios, from 0.105 to 0.371. The interval stays above zero when widened to 95% coverage in invented data (0.048 to 0.327), after correction for an assumed scan error (0.179 to 0.205), and with other noise models (0.113 with heavy tails, 0.143 with noise by level). With one random eye per patient it includes zero: 0.136 (−0.031 to 0.303), from 0.029 to 0.241 between draws. The estimate would be zero if true level and true change had a link of +0.035 per year; the estimated link is −0.058 (−0.109 to −0.019)."
+  limits: "One small cohort and one scan per eye. Repeat error is assumed, never measured here. The size rests on a link that few exams per eye estimate poorly. The planned extension let only thin eyes be worse than recorded, which strengthens the association; if they were better instead, arithmetic puts the tipping point near 0.8 dB per 10 µm. Not causal, not replicated."
+P4-b3:
+  evidence: "0.067 (−0.021 to 0.161)."
+  kind: "Real development data (GRAPE), one cohort; synthetic checks."
+  reading: "In 16 of 18 scenarios nothing useful is shown (0.047 to 0.226, most near 0.067). It becomes a useful association only if unrecorded values are assumed to be 0.75 to 1 dB lower for each 10 µm of thinner RNFL. That assumption puts the association in by hand."
+  limits: "The label is reversed by the fixed rule, through an extension that favours one direction. In invented data without any association at equal baseline, this estimate is still −0.11 or +0.11, depending on the link of level and change. It answers a different question from the primary estimate."
+P4-later:
+  evidence: "0.140 (0.028 to 0.252)."
+  kind: "Real development data (GRAPE), one cohort; synthetic checks."
+  reading: "Same direction in all 18 scenarios, 0.129 to 0.406. The widened interval stays above zero (0.022 to 0.258). With one random eye it includes zero (0.129, −0.031 to 0.288)."
+  limits: "In invented data this estimate is usually 0.01 to 0.03 too high, because the observed baseline carries noise, and the correction for scan error does not remove that. Same cohort and limits as the primary estimate."
+P5-h3:
+  evidence: "Development R² 0.038 (0.004 to 0.075); protected 0.045 (0.002 to 0.107), Holm p 0.081, not shown."
+  kind: "Real development data for the checks; confirmatory result unchanged."
+  reading: "In observed eyes R² stays between −0.006 and 0.079 with one exception. If each eye's first two exams are dropped, R² is 0.145 (0.064 to 0.221) in 223 patients. That single extension decides the label. Post hoc, the same patients reach 0.084 (−0.018 to 0.164) with the planned baseline, and 0.022 without the 5% who contribute most. Elsewhere the data neither show nor exclude a useful prediction. Assumptions about eyes without later slopes move R² anywhere from −0.05 to 0.14."
+  limits: "One favourable result among 43 scenarios, in a small group, found after the protected test. It is a hypothesis for new data (a baseline taken after the learning phase), not support for H3. Results for eyes without later slopes are assumptions, not estimates."
+P5-damaged:
+  evidence: "R² 0.009 in eyes at −4 dB or worse (−0.027 to 0.046)."
+  kind: "Real development data, subgroup."
+  reading: "Estimates stay between −0.006 and 0.020. With the model trained on everybody, the upper limit reaches 0.059, so a useful prediction is not excluded there."
+  limits: "Subgroups are small (about 320 patients or fewer)."
+P5-intervals:
+  evidence: "Coverage of the model-based interval fell to 77% in Phase 5's simulation."
+  kind: "Synthetic."
+  reading: "Confirmed: 77% to 79% for baseline MTD with moderate growth of noise, 49% with strong growth. Patient-clustered intervals reach 93% to 96%. In the real cohort they widen MTD from ±0.066 to ±0.083 and change no reading."
+  limits: "Depends on how fast noise grows. Predictions are not affected."
+P6A-size:
+  evidence: "450 per arm (simulation), 455 in Phase 6B."
+  kind: "Hypothetical trials."
+  reading: "Plausible inputs move the size by far more than 25% in several directions."
+  limits: "The number is a property of its assumptions, not an enrolment requirement."
+P6A-clustered:
+  evidence: "14% to 32% fewer patients in Phase 6B; 35 of 36 comparisons beneficial, none harmful."
+  kind: "Hypothetical trials; nothing new was run."
+  reading: "Holds for persistent noise, curved courses, delayed effects and informative dropout as studied."
+  limits: "Cited from Phase 6B. Practical limits of clustered exams, such as fatigue, are not modelled."
+P6B-fewer:
+  evidence: "33% to 45% fewer randomised with the weak score (true R² 0.084)."
+  kind: "Hypothetical trials, design equations; four cells checked by simulation."
+  reading: "Holds for every accuracy above zero that Phase 5's interval allows, by 9% to 69%. It fails only without signal, which the protected test did not exclude."
+  limits: "Proportional benefit is assumed (see P6B-constant). True accuracy can't be derived from observed accuracy without assuming the reliability of slopes."
+P6B-exams:
+  evidence: "Exams 1.05 (best 50%) and 1.28 (best 25%) times those without enrichment."
+  kind: "Hypothetical trials, design equations."
+  reading: "Holds in most scenarios. It fails if later slopes were much noisier than assumed (reliability 0.25 to 0.35) or accuracy sits at the top of Phase 5's interval. Break-even needs a true R² of 9% to 18% at the best 50% and 15% to 28% at the best 25%, depending on the spread of slopes. The AUROC alone would put the weak score near that point (11% to 19%); R² puts it at 8%."
+  limits: "Phase 5's two accuracy measures don't agree on one true accuracy. Neither identifies it."
+P6B-constant:
+  evidence: "18% more patients when the benefit is the same for everyone."
+  kind: "Hypothetical trials, design equations."
+  reading: "Holds in every scenario: 3% to 37% more patients."
+  limits: "How a real drug's benefit relates to a patient's rate is unknown."
+P6B-mixed-error:
+  evidence: "10.9% to 13.5% false positives in four settings of Phase 6B."
+  kind: "Hypothetical trials."
+  reading: "10.8% with 10% and 30% leaving, 16.8% if leaving depends more strongly on the true rate, 44.8% if fast progressors leave the treated arm and slow ones the control arm."
+  limits: "The direction depends on who leaves. The last pattern is extreme on purpose."
+P6B-two-stage:
+  evidence: "Two-stage slopes stayed valid in Phase 6B's dropout settings."
+  kind: "Hypothetical trials."
+  reading: "**This advantage does not generalise.** If patients leave after an observed loss, and more leave the treated arm, two-stage slopes give 18.4% false positives and slopes adjusted for leaving time 24.0%. The mixed model stays at 5.2% there. If fast progressors leave the treated arm and slow ones the control arm, two-stage slopes give 7.1%."
+  limits: "Phase 6B had not studied that pattern. No method here is safe in all nine."
+P6B-bias:
+  evidence: "The effect was understated by 28% to 35% when both arms leave by true rate."
+  kind: "Hypothetical trials."
+  reading: "Holds when arms leave alike (−29%), and weakly with 10% and 30% (−4% and −6%). It turns into an overstatement of 48% if fast progressors leave only the treated arm."
+  limits: "Without knowing who leaves, the sign of the bias is unknown."
+P6B-endpoint:
+  evidence: "One of 84 settings failed under Hochberg; the endpoint's own test was biased."
+  kind: "Hypothetical trials."
+  reading: "The mixed model rejects for the silent endpoint in 18.2% of trials, almost always in the wrong direction. Two-stage slopes give 5.9% and adjusted slopes 5.4%, at the price of power. The correction was never the problem."
+  limits: "One dropout pattern. Two-stage slopes fail elsewhere (P6B-two-stage)."
+P6B-gap:
+  evidence: "Controls 12% too slow with half of the noise persistent and a baseline one month after screening."
+  kind: "Hypothetical trials."
+  reading: "The bias remains in most of 80 settings and shrinks with waiting. Twelve months remove about 80% of it if noise lasts half a year, but only about a third if it lasts two years, and little if it lasts five."
+  limits: "Nobody has measured how long such noise lasts in these patients. No waiting time is recommended. The treatment effect itself stays unbiased."

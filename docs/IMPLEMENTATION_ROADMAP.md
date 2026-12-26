@@ -16,7 +16,7 @@ Updated 26 December 2026. **A phase starts only after the project owner authoris
 | 8 | 5 | Risk stratification | Conditionally accepted: [report](PHASE_5_REPORT.md). Moved ahead of 4B by the owner |
 | 9 | C0, C1 | Protected evaluation of H1, H2 and H3: build, rehearse, one run | **Accepted** at documentation-review level, 25 December 2026; run at `c427c13`: [closure](PHASE_C1_CLOSURE.md) |
 | 10 | 6B | Enrichment and advanced simulations | **Conditionally accepted** at documentation-review level, 26 December 2026; completion commit `d5b3c0d`: [closure](PHASE_6B_CLOSURE.md) |
-| 11 | 7 | Robustness and sensitivity analysis | **Authorised 26 December 2026, under way.** Moved ahead of 4B by the owner |
+| 11 | 7 | Robustness and sensitivity analysis | **Finished 26 December 2026, awaits the owner's review**: [report](PHASE_7_REPORT.md). Moved ahead of 4B by the owner |
 | 12 | 4B | Joint model on **synthetic** data | Not authorised |
 | 13 | 9 | Full report and reproducibility audit | Not authorised |
 | 14 | 8, 10 | Dashboard and public release | Optional |
@@ -56,18 +56,22 @@ Recorded at the owner's request. Phase 3 has studied F1 to F4 in part. **The oth
 |---|---|---|---|
 | F1 | Bayesian regularisation of unstable covariance structures | 28.6% and 89.5% of the RNFL refits were singular. Phase 3: priors remove the singular fits and hardly change the estimates | Done, 3 |
 | F2 | Skewed random slopes | Normal slopes understate the fastest decline. Phase 3: skew is clear, and the forecast gain is not | Done, 3; H2 waits for the protected run |
-| F3 | Heteroscedastic and heavy-tailed errors | Noise grows with damage, and residuals have heavy tails. Phase 3: M5 evens out coverage but is not validated. A better noise curve is open | 3, open |
-| F4 | Visit effects shared by the two eyes | Same-day residuals correlate at 0.36. Phase 3: a shared term of 0.93 dB explains part of it, in a model that fails other checks | 3, open |
-| F5 | Informative visit timing | Exams come sooner after worsening | 3, 7 |
-| F6 | RNFL measurement error | One RNFL value per eye, treated as exact | 3 or 7 |
-| F7 | Bootstrap intervals that cover too rarely | 92% to 93% in place of 95% for the primary RNFL estimate | 3 or 7 |
+| F3 | Heteroscedastic and heavy-tailed errors | Noise grows with damage, and residuals have heavy tails. Phase 3: M5 evens out coverage but is not validated. Phase 7: a noise curve by level fits far better, hardly moves the average slope, and explains part of the skew | Done, 7; a joint model stays open |
+| F4 | Visit effects shared by the two eyes | Same-day residuals correlate at 0.36. Phase 3: a shared term of 0.93 dB explains part of it, in a model that fails other checks. Phase 7: same-day noise is about half of the residual variance; conclusions hold | Done, 7 |
+| F5 | Informative visit timing | Worse eyes return sooner, weakly. Phase 7: weighting changes little, but it failed its synthetic check; if visits follow unseen rates no method works | Done, 7 |
+| F6 | RNFL measurement error | One RNFL value per eye, treated as exact. Phase 7: correction for assumed error sizes | Done, 7; needs repeated scans |
+| F7 | Bootstrap intervals that cover too rarely | 92% to 93% in place of 95% for the primary RNFL estimate. Phase 7: calibrated intervals | Done, 7 |
 | F8 | Synthetic joint structural-functional modelling | No open data with repeated OCT and fields | 4B |
 | F9 | Patient enrichment | Depends on how well fast progressors can be recognised. Phase 5: poorly (R² 0.04, AUROC 0.65), and hardly at all in eyes with more damage. Phase 6B: a smaller trial, but no fewer examinations, and only if the effect is proportional | Done, 6B |
-| F10 | Informative dropout, and dropout that differs between arms | The mixed model is biased by the first; the second was not simulated. Phase 6B: confirmed for both, and slightly worse under enrichment. The mixed model then finds effects of an inactive drug in 11% to 14% of trials | 6B; a sensitivity method is open, 7 |
+| F10 | Informative dropout, and dropout that differs between arms | The mixed model is biased by the first; the second was not simulated. Phase 6B: confirmed for both, and slightly worse under enrichment. The mixed model then finds effects of an inactive drug in 11% to 14% of trials | Done, 7: no estimator is safe under all patterns; the answer is an assumed loss after leaving and its tipping point |
 | F11 | Multiplicity when only one of two endpoints responds | Phase 6B: Hochberg, Holm and closed testing hold in 83 of 84 settings; informative dropout breaks the endpoint's own test in one | Done, 6B |
 | F12 | Nonlinear progression with clustered schedules | Phase 6B: clustering kept its advantage in 35 of 36 comparisons, none harmful; more bias with delayed effects and informative dropout | Done, 6B |
 | F14 | Predictors that H3 lacks | Eye pressure, corneal thickness, OCT and treatment are not in the UWHVF | Needs other data |
-| F15 | Coefficient intervals when noise grows with damage | Too narrow for MTD and PSD in simulation; predictions are unaffected | 7 |
+| F15 | Coefficient intervals when noise grows with damage | Too narrow for MTD and PSD in simulation; predictions are unaffected. Phase 7: patient-clustered intervals cover 93% to 96% | Done, 7 |
+| F16 | Learning in the first exams | Phase 7: the slope is steeper and later prediction looks better without the first two exams | New data |
+| F17 | How long measurement noise persists | It decides what a wait between screening and baseline achieves. One exam a year can't show it | New data with dense exams |
+| F18 | H2 with other noise models or missing targets | Needs M4 refitted (11.5 hours) and a validated noise model | Open |
+| F19 | R4 to R6 on protected patients | Planned as descriptive in the SAP; opens patient-level protected data again | Separate authorisation |
 | F13 | Protected confirmatory testing | One run, only after all three specifications are frozen | Protected run |
 
 ## Initial research report
@@ -105,14 +109,14 @@ Recorded at the owner's request. Phase 3 has studied F1 to F4 in part. **The oth
 
 ## Phase 7: robustness
 
-- **Work:** R1 to R6; direction across datasets; review of claims.
-- **Simulator questions left open by Phase 6A.** Phase 6B answered 1 and 2 for its settings and studied 3 to 5. Still open: a method for 3 and 4 that states its assumption:
-  1. combined endpoint procedures when only one endpoint responds;
-  2. clustered exams with persistent noise and curved progression;
-  3. informative dropout and other estimators;
-  4. dropout that differs between arms;
-  5. sample-size intervals cover simulation error only, not uncertainty in the clinical assumptions.
-- **Limitations:** conclusions that changed.
+- **Finished, awaits review.** See the [report](PHASE_7_REPORT.md), the [register](CONCLUSION_ROBUSTNESS_REGISTER.md) and the [specification](PHASE_7_SPECIFICATION.md).
+- **Simulator questions left open by Phase 6A:**
+  1. *One endpoint responds:* answered in Phase 6B; the one failing setting comes from a biased endpoint estimate, not from the correction.
+  2. *Clustered exams:* answered in Phase 6B.
+  3. *Informative dropout, other estimators:* four compared. Each fails somewhere.
+  4. *Unequal dropout:* the mixed model fails if leaving follows unseen rates, two-stage slopes if it follows observed loss.
+  5. *Uncertainty in clinical assumptions:* the trial size changes by more than 25% within plausible inputs, so it stays "sensitive".
+- **Left out:** R4 to R6 on protected patients and a refit of M4 (specification, sections 9 and 10); learning during a run-in, which was not requested and stays open.
 
 ## Phase 9: full report and audit
 

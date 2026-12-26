@@ -8,6 +8,8 @@ A computational study of visual field progression and clinical trial methodology
 
 **Status: the one protected evaluation of the three frozen hypotheses ran on 25 December 2026 (UTC). [Confirmatory result](results/confirmatory/REPORT.md):** H1 is supported (M3 forecasts the next exam better than the mean of the eye's earlier exams, M0, and than a line per eye, M1; the gain over M0 is 0.16 dB, 95% interval 0.07 to 0.26, so its practical size is uncertain). H2 (skewed slopes forecast better) and H3 (baseline age, MTD and PSD predict later slopes) are not shown. Power was limited, so this is not evidence of no effect. Phases 3 and 5 came after the [initial integrated research report](docs/INITIAL_RESEARCH_REPORT.md) ([PDF](docs/INITIAL_RESEARCH_REPORT.pdf), [two-page brief](docs/RESEARCH_BRIEF.md)), which stays as it was accepted. Nothing here is peer reviewed. Forecasting results below are internal cross-validation on development patients. Before the run, protected measurements were processed for structural verification, but protected predictive performance and confirmatory results were not examined ([audit](docs/PROTECTED_DATA_AUDIT.md)). Documents from before the run that call protected outcomes "unopened" or "sealed" mean the same.
 
+**Robustness.** Phase 7 tested 24 conclusions of the study against other assumptions: 7 are robust, 10 sensitive, 5 reversed in at least one scenario and 2 unresolved. The average decline of −0.14 dB/year depends on who is followed: it is absent in people seen for under three years. The gain over M0 would vanish if visits that nobody recorded had simply matched the eye's past mean. No analysis of a trial keeps its error rate under every pattern of dropout, two-stage slopes included. The confirmatory results are unchanged. See the [register](docs/CONCLUSION_ROBUSTNESS_REGISTER.md) and the [Phase 7 report](docs/PHASE_7_REPORT.md).
+
 **Baseline RNFL.** In 128 people with open-angle glaucoma, eyes with thinner RNFL at the first visit later lost visual field sensitivity faster, when eyes of equal baseline sensitivity are compared: 0.18 dB/year for each 10 µm (95% interval 0.06 to 0.31). Without that adjustment the interval includes zero. The result is suggestive only: it depends on the model, is imprecise, is unstable under the plan's rule, and is not causal. RNFL was measured once, so nothing here concerns repeated OCT. See the [Phase 4A report](docs/PHASE_4A_REPORT.md).
 
 **Trial simulator.** All treatment effects are hypothetical. To detect a 30% slowing over 24 months with 80% power takes about 450 patients per arm if the noise of one exam is 0.94 dB, and about 1,515 if it is 1.97 dB. The simulator matches closed forms and one published design. It does not show that any treatment works. See the [Phase 6A report](docs/PHASE_6A_REPORT.md).
@@ -53,6 +55,8 @@ uv run ophthastat phase6a      # trial simulator, about 40 minutes; needs no dat
 quarto render report/phase6a.qmd --output-dir ../docs
 uv run ophthastat phase6b      # trial enrichment, about 90 minutes; needs no data
 quarto render report/phase6b.qmd --output-dir ../docs
+uv run ophthastat phase7       # robustness, about 2.5 hours; needs the local development data
+quarto render report/phase7.qmd --output-dir ../docs    # also robustness_register.qmd
 uv run ophthastat phase4a      # baseline RNFL in GRAPE, about 3 hours; mostly synthetic checks
 quarto render report/phase4a.qmd --output-dir ../docs
 uv run ophthastat phase3       # Bayesian models, about 11.5 hours; needs CmdStan 2.39.0 and a C++ compiler
@@ -85,6 +89,9 @@ Full runs write to `results/` and need committed code. **Shortened runs** (`--sc
 | [Phase 3 specification](docs/PHASE_3_SPECIFICATION.md) | Choices fixed before fitting |
 | [Phase 4A report](docs/PHASE_4A_REPORT.md) and [results](docs/PHASE_4A_RESULTS.md) | Baseline RNFL and later field change: estimates, checks, limits |
 | [Phase 4A specification](docs/PHASE_4A_SPECIFICATION.md) | Choices fixed before fitting, and what changed since |
+| **[Conclusion robustness register](docs/CONCLUSION_ROBUSTNESS_REGISTER.md)** | Each main conclusion: robust, sensitive, reversed or unresolved, and why |
+| [Phase 7 report](docs/PHASE_7_REPORT.md) and [results](docs/PHASE_7_RESULTS.md) | Robustness: missing data, visit timing, noise, cohorts, dropout, enrichment |
+| [Phase 7 specification](docs/PHASE_7_SPECIFICATION.md) and [scenarios](config/sensitivity_scenarios.yaml) | Rules fixed before the run |
 | [Phase 6B report](docs/PHASE_6B_REPORT.md) and [results](docs/PHASE_6B_RESULTS.md) | Enrichment: patients, screening and examinations; dropout, two endpoints, clustered exams |
 | [Phase 6B specification](docs/PHASE_6B_SPECIFICATION.md) and [scenarios](config/enrichment_scenarios.yaml) | Rules fixed before the run, and what was corrected after it |
 | [Phase 6A report](docs/PHASE_6A_REPORT.md) and [results](docs/PHASE_6A_RESULTS.md) | Trial simulator: validation, power, sample sizes, limits |

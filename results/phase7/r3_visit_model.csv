@@ -1,0 +1,8 @@
+term,hazard_ratio,log_hazard_ratio,se,hazard_ratio_low,hazard_ratio_high,waits,patients,predictors,label
+last_mtd,0.915587,-0.08819,0.0144017,0.890104,0.941799,8179,1483,plan,"Real development data, not confirmatory"
+last_change,1.0223,0.0220587,0.028585,0.966604,1.08121,8179,1483,plan,"Real development data, not confirmatory"
+last_mtd,0.935492,-0.0666828,0.0132965,0.911427,0.960192,8179,1483,wider,"Real development data, not confirmatory"
+last_change,0.925402,-0.0775272,0.0323573,0.868536,0.985991,8179,1483,wider,"Real development data, not confirmatory"
+log_previous_wait,0.729792,-0.314995,0.0336444,0.683221,0.779538,8179,1483,wider,"Real development data, not confirmatory"
+exam_number,1.01727,0.0171268,0.00581982,1.00574,1.02894,8179,1483,wider,"Real development data, not confirmatory"
+age_decades,1.01178,0.0117105,0.0159431,0.980652,1.04389,8179,1483,wider,"Real development data, not confirmatory"

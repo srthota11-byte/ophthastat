@@ -6,6 +6,8 @@ Updated in Phase 6A, 23 December 2026: five papers used by the trial simulator w
 
 Updated in Phase 6B, 25 December 2026: four papers on multiplicity and informative dropout were added. Their records were checked in Crossref; they are not part of the second check below.
 
+Updated in Phase 7, 26 December 2026: four papers on OCT repeatability, visit timing and missing data were added from PubMed, and two statistical papers from web records. They are not part of the second check below.
+
 **Second check, 24 December 2026.** All 70 DOIs in this list were looked up in Crossref. All were found and none is marked as retracted. Crossref could not give a retraction status for the two dataset DOIs (figshare and Dryad). For the 30 papers cited in the [initial report](INITIAL_RESEARCH_REPORT.md), 28 were also found in PubMed, with no retraction or expression of concern; Diggle 1994 and Bates 2015 are not listed there. One has a published correction: UKGTS (Garway-Heath 2015), *Lancet* 2015;386:136, [10.1016/S0140-6736(15)61242-9](https://doi.org/10.1016/S0140-6736%2815%2961242-9). **Its text could not be opened, so its content is unknown.** The [table of checks](../report/reference_checks.csv) covers the cited papers.
 
 **Depth of reading:** **Full** = methods and results read in the paper's own text. **Summary** = full text read through an automatic summary. **Abstract** = abstract only. **Record** = title and bibliographic record only. Papers marked Abstract or Record are flagged "(not read in full)" in the review.
@@ -59,6 +61,8 @@ Updated in Phase 6B, 25 December 2026: four papers on multiplicity and informati
 | Medeiros FA, Zangwill LM, Girkin CA, et al. Combining structural and functional measurements to improve estimates of rates of glaucomatous progression. *Am J Ophthalmol*. 2012;153(6):1197-205.e1. [10.1016/j.ajo.2011.11.015](https://doi.org/10.1016/j.ajo.2011.11.015) | Full |
 | Russell RA, Malik R, Chauhan BC, et al. Improved estimates of visual field progression using bayesian linear regression to integrate structural information in patients with ocular hypertension. *Invest Ophthalmol Vis Sci*. 2012;53(6):2760-9. [10.1167/iovs.11-7976](https://doi.org/10.1167/iovs.11-7976) | Abstract |
 | Meira-Freitas D, Lisboa R, Tatham A, et al. Predicting progression in glaucoma suspects with longitudinal estimates of retinal ganglion cell counts. *Invest Ophthalmol Vis Sci*. 2013;54(6):4174-83. [10.1167/iovs.12-11301](https://doi.org/10.1167/iovs.12-11301) | Abstract |
+| Mwanza JC, Chang RT, Budenz DL, et al. Reproducibility of peripapillary retinal nerve fiber layer thickness and optic nerve head parameters measured with cirrus HD-OCT in glaucomatous eyes. *Invest Ophthalmol Vis Sci*. 2010;51(11):5724-30. [10.1167/iovs.10-5222](https://doi.org/10.1167/iovs.10-5222) | Abstract |
+| Tan BB, Natividad M, Chua KC, Yip LW. Comparison of retinal nerve fiber layer measurement between 2 spectral domain OCT instruments. *J Glaucoma*. 2012;21(4):266-73. [10.1097/IJG.0b013e3182071cdd](https://doi.org/10.1097/IJG.0b013e3182071cdd) | Abstract |
 
 ## Endpoints, schedules and enrichment
 
@@ -102,6 +106,10 @@ Updated in Phase 6B, 25 December 2026: four papers on multiplicity and informati
 | Simes RJ. An improved Bonferroni procedure for multiple tests of significance. *Biometrika*. 1986;73(3):751-754. [10.1093/biomet/73.3.751](https://doi.org/10.1093/biomet/73.3.751) C | Record |
 | Sarkar SK, Chang CK. The Simes method for multiple hypothesis testing with positively dependent test statistics. *J Am Stat Assoc*. 1997;92(440):1601-1608. [10.1080/01621459.1997.10473682](https://doi.org/10.1080/01621459.1997.10473682) C | Record |
 | Wu MC, Bailey KR. Estimation and comparison of changes in the presence of informative right censoring: conditional linear model. *Biometrics*. 1989;45(3):939-955. [10.2307/2531694](https://doi.org/10.2307/2531694). Correction: 1990;46:889, [10.2307/2532126](https://doi.org/10.2307/2532126), not opened | Abstract |
+| Pullenayegum EM, Lim LS. Longitudinal data subject to irregular observation: A review of methods with a focus on visit processes, assumptions, and study design. *Stat Methods Med Res*. 2016;25(6):2992-3014. [10.1177/0962280214536537](https://doi.org/10.1177/0962280214536537) | Abstract |
+| Ratitch B, O'Kelly M, Tosiello R. Missing data in clinical trials: from clinical assumptions to statistical analysis using pattern mixture models. *Pharm Stat*. 2013;12(6):337-47. [10.1002/pst.1549](https://doi.org/10.1002/pst.1549) | Abstract |
+| Lin H, Scharfstein DO, Rosenheck RA. Analysis of longitudinal data with irregular, outcome-dependent follow-up. *J R Stat Soc B*. 2004;66(3):791-813. [Record](https://ideas.repec.org/a/bla/jorssb/v66y2004i3p791-813.html); DOI not confirmed | Record |
+| Cook JR, Stefanski LA. Simulation-extrapolation estimation in parametric measurement error models. *J Am Stat Assoc*. 1994. [Record](https://portal.mardi4nfdi.de/wiki/Publication:144129); DOI not confirmed | Record |
 
 ## Datasets
 

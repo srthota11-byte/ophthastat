@@ -1,0 +1,7 @@
+estimand,interval,nominal,estimate,low,high,reached,label
+beta_star,as reported,0.95,0.17812,0.0633793,0.306927,True,"Real development data, not confirmatory"
+beta_star,widened to 95% coverage in synthetic data,0.975,0.17812,0.0484954,0.327297,True,"Real development data, not confirmatory"
+b3,as reported,0.95,0.0670218,-0.020922,0.160599,True,"Real development data, not confirmatory"
+b3,widened to 95% coverage in synthetic data,0.985,0.0670218,-0.0456466,0.183911,True,"Real development data, not confirmatory"
+later,as reported,0.95,0.139937,0.0276679,0.251728,True,"Real development data, not confirmatory"
+later,widened to 95% coverage in synthetic data,0.96,0.139937,0.0223337,0.258185,True,"Real development data, not confirmatory"

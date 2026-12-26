@@ -1,0 +1,271 @@
+slopes,accuracy,observed_r2,reliability,latent_r2,fraction,per_arm,patients_randomised,patients_screened,total_exams_completed,enrolled_rate,randomised_ratio,exams_ratio,plain_per_arm,plain_exams,label
+exponential,"main, constant benefit",0.03819,0.25,0.15276,0.25,596,1192,4768,29264,-0.605056,1.21741,2.83045,490,10339,Simulated: hypothetical treatment effect
+exponential,"main, constant benefit",0.03819,0.35,0.109114,0.25,585,1170,4680,28724,-0.56774,1.19446,2.77822,490,10339,Simulated: hypothetical treatment effect
+exponential,"main, constant benefit",0.03819,0.454,0.0841189,0.25,576,1152,4608,28282,-0.542742,1.1755,2.73547,490,10339,Simulated: hypothetical treatment effect
+exponential,"main, constant benefit",0.03819,0.6,0.06365,0.25,567,1134,4536,27840,-0.519975,1.15692,2.69272,490,10339,Simulated: hypothetical treatment effect
+exponential,"main, constant benefit",0.03819,0.8,0.0477375,0.25,558,1116,4464,27398,-0.499729,1.13928,2.64997,490,10339,Simulated: hypothetical treatment effect
+exponential,"main, constant benefit",0.03819,1,0.03819,0.25,552,1104,4416,27103,-0.486279,1.12674,2.62143,490,10339,Simulated: hypothetical treatment effect
+exponential,none,0,0.25,0,0.25,446,892,3568,21899,-0.377002,0.999136,2.32696,446,9411,Simulated: hypothetical treatment effect
+exponential,none,0,0.35,0,0.25,446,892,3568,21899,-0.377002,0.999136,2.32696,446,9411,Simulated: hypothetical treatment effect
+exponential,none,0,0.454,0,0.25,446,892,3568,21899,-0.377002,0.999136,2.32696,446,9411,Simulated: hypothetical treatment effect
+exponential,none,0,0.6,0,0.25,446,892,3568,21899,-0.377002,0.999136,2.32696,446,9411,Simulated: hypothetical treatment effect
+exponential,none,0,0.8,0,0.25,446,892,3568,21899,-0.377002,0.999136,2.32696,446,9411,Simulated: hypothetical treatment effect
+exponential,none,0,1,0,0.25,446,892,3568,21899,-0.377002,0.999136,2.32696,446,9411,Simulated: hypothetical treatment effect
+exponential,damaged,0.009,0.25,0.036,0.25,299,598,2392,14681,-0.482995,0.670709,1.55998,446,9411,Simulated: hypothetical treatment effect
+exponential,damaged,0.009,0.35,0.0257143,0.25,318,636,2544,15614,-0.465953,0.711588,1.65912,446,9411,Simulated: hypothetical treatment effect
+exponential,damaged,0.009,0.454,0.0198238,0.25,330,660,2640,16203,-0.454756,0.740052,1.72171,446,9411,Simulated: hypothetical treatment effect
+exponential,damaged,0.009,0.6,0.015,0.25,343,686,2744,16841,-0.44407,0.768236,1.7895,446,9411,Simulated: hypothetical treatment effect
+exponential,damaged,0.009,0.8,0.01125,0.25,355,710,2840,17430,-0.434724,0.79476,1.85209,446,9411,Simulated: hypothetical treatment effect
+exponential,damaged,0.009,1,0.009,0.25,363,726,2904,17823,-0.428644,0.813295,1.89385,446,9411,Simulated: hypothetical treatment effect
+exponential,lower,0.00413,0.25,0.01652,0.25,338,676,2704,16596,-0.4478,0.758304,1.76347,446,9411,Simulated: hypothetical treatment effect
+exponential,lower,0.00413,0.35,0.0118,0.25,353,706,2824,17332,-0.436023,0.79079,1.84167,446,9411,Simulated: hypothetical treatment effect
+exponential,lower,0.00413,0.454,0.00909692,0.25,362,724,2896,17774,-0.428895,0.81247,1.88864,446,9411,Simulated: hypothetical treatment effect
+exponential,lower,0.00413,0.6,0.00688333,0.25,372,744,2976,18265,-0.421865,0.834046,1.94081,446,9411,Simulated: hypothetical treatment effect
+exponential,lower,0.00413,0.8,0.0051625,0.25,380,760,3040,18658,-0.415963,0.852849,1.98257,446,9411,Simulated: hypothetical treatment effect
+exponential,lower,0.00413,1,0.00413,0.25,387,774,3096,19002,-0.411797,0.866615,2.01913,446,9411,Simulated: hypothetical treatment effect
+exponential,main,0.03819,0.25,0.15276,0.25,205,410,1640,10066,-0.605056,0.458022,1.0696,446,9411,Simulated: hypothetical treatment effect
+exponential,main,0.03819,0.35,0.109114,0.25,228,456,1824,11195,-0.56774,0.511635,1.18957,446,9411,Simulated: hypothetical treatment effect
+exponential,main,0.03819,0.454,0.0841189,0.25,246,492,1968,12079,-0.542742,0.55216,1.2835,446,9411,Simulated: hypothetical treatment effect
+exponential,main,0.03819,0.6,0.06365,0.25,265,530,2120,13012,-0.519975,0.593385,1.38264,446,9411,Simulated: hypothetical treatment effect
+exponential,main,0.03819,0.8,0.0477375,0.25,283,566,2264,13895,-0.499729,0.634046,1.47646,446,9411,Simulated: hypothetical treatment effect
+exponential,main,0.03819,1,0.03819,0.25,296,592,2368,14534,-0.486279,0.663314,1.54436,446,9411,Simulated: hypothetical treatment effect
+exponential,protected_context,0.045,0.25,0.18,0.25,193,386,1544,9476,-0.625677,0.431418,1.00691,446,9411,Simulated: hypothetical treatment effect
+exponential,protected_context,0.045,0.35,0.128571,0.25,217,434,1736,10655,-0.585016,0.485652,1.13219,446,9411,Simulated: hypothetical treatment effect
+exponential,protected_context,0.045,0.454,0.0991189,0.25,235,470,1880,11538,-0.558203,0.526892,1.22601,446,9411,Simulated: hypothetical treatment effect
+exponential,protected_context,0.045,0.6,0.075,0.25,254,508,2032,12471,-0.532753,0.569759,1.32515,446,9411,Simulated: hypothetical treatment effect
+exponential,protected_context,0.045,0.8,0.05625,0.25,273,546,2184,13404,-0.510747,0.61171,1.42429,446,9411,Simulated: hypothetical treatment effect
+exponential,protected_context,0.045,1,0.045,0.25,287,574,2296,14092,-0.495946,0.642162,1.4974,446,9411,Simulated: hypothetical treatment effect
+exponential,upper,0.07478,0.25,0.29912,0.25,155,310,1240,7610,-0.703176,0.346671,0.808628,446,9411,Simulated: hypothetical treatment effect
+exponential,upper,0.07478,0.35,0.213657,0.25,180,360,1440,8838,-0.649298,0.402691,0.939114,446,9411,Simulated: hypothetical treatment effect
+exponential,upper,0.07478,0.454,0.164714,0.25,199,398,1592,9771,-0.614181,0.446139,1.03825,446,9411,Simulated: hypothetical treatment effect
+exponential,upper,0.07478,0.6,0.124633,0.25,219,438,1752,10753,-0.581739,0.490371,1.1426,446,9411,Simulated: hypothetical treatment effect
+exponential,upper,0.07478,0.8,0.093475,0.25,239,478,1912,11735,-0.552613,0.535753,1.24695,446,9411,Simulated: hypothetical treatment effect
+exponential,upper,0.07478,1,0.07478,0.25,255,510,2040,12520,-0.532489,0.570212,1.33036,446,9411,Simulated: hypothetical treatment effect
+exponential,hypothetical,,,0.25,0.25,168,336,1344,8249,-0.673186,0.376625,0.876527,446,9411,Simulated: hypothetical treatment effect
+exponential,hypothetical,,,0.5,0.25,117,234,936,5745,-0.806466,0.260919,0.610456,446,9411,Simulated: hypothetical treatment effect
+exponential,break-even: total exams,,,0.182687,0.25,,,,,,,,,,Simulated: hypothetical treatment effect
+exponential,"main, constant benefit",0.03819,0.25,0.15276,0.5,549,1098,2196,18172,-0.514133,1.12097,1.75762,490,10339,Simulated: hypothetical treatment effect
+exponential,"main, constant benefit",0.03819,0.35,0.109114,0.5,544,1088,2176,18006,-0.49309,1.11008,1.74156,490,10339,Simulated: hypothetical treatment effect
+exponential,"main, constant benefit",0.03819,0.454,0.0841189,0.5,539,1078,2156,17841,-0.478823,1.10127,1.7256,490,10339,Simulated: hypothetical treatment effect
+exponential,"main, constant benefit",0.03819,0.6,0.06365,0.5,535,1070,2140,17708,-0.465445,1.09199,1.71274,490,10339,Simulated: hypothetical treatment effect
+exponential,"main, constant benefit",0.03819,0.8,0.0477375,0.5,530,1060,2120,17543,-0.453555,1.08211,1.69678,490,10339,Simulated: hypothetical treatment effect
+exponential,"main, constant benefit",0.03819,1,0.03819,0.5,526,1052,2104,17411,-0.445467,1.07455,1.68401,490,10339,Simulated: hypothetical treatment effect
+exponential,none,0,0.25,0,0.5,448,896,1792,14829,-0.376014,1.00405,1.57571,446,9411,Simulated: hypothetical treatment effect
+exponential,none,0,0.35,0,0.5,448,896,1792,14829,-0.376014,1.00405,1.57571,446,9411,Simulated: hypothetical treatment effect
+exponential,none,0,0.454,0,0.5,448,896,1792,14829,-0.376014,1.00405,1.57571,446,9411,Simulated: hypothetical treatment effect
+exponential,none,0,0.6,0,0.5,448,896,1792,14829,-0.376014,1.00405,1.57571,446,9411,Simulated: hypothetical treatment effect
+exponential,none,0,0.8,0,0.5,448,896,1792,14829,-0.376014,1.00405,1.57571,446,9411,Simulated: hypothetical treatment effect
+exponential,none,0,1,0,0.5,448,896,1792,14829,-0.376014,1.00405,1.57571,446,9411,Simulated: hypothetical treatment effect
+exponential,damaged,0.009,0.25,0.036,0.5,341,682,1364,11287,-0.443463,0.765257,1.19934,446,9411,Simulated: hypothetical treatment effect
+exponential,damaged,0.009,0.35,0.0257143,0.5,356,712,1424,11784,-0.432635,0.79781,1.25215,446,9411,Simulated: hypothetical treatment effect
+exponential,damaged,0.009,0.454,0.0198238,0.5,366,732,1464,12115,-0.425709,0.819623,1.28732,446,9411,Simulated: hypothetical treatment effect
+exponential,damaged,0.009,0.6,0.015,0.5,375,750,1500,12412,-0.418988,0.841321,1.31888,446,9411,Simulated: hypothetical treatment effect
+exponential,damaged,0.009,0.8,0.01125,0.5,384,768,1536,12710,-0.413337,0.860372,1.35055,446,9411,Simulated: hypothetical treatment effect
+exponential,damaged,0.009,1,0.009,0.5,390,780,1560,12909,-0.40924,0.87448,1.37169,446,9411,Simulated: hypothetical treatment effect
+exponential,lower,0.00413,0.25,0.01652,0.5,372,744,1488,12313,-0.42109,0.834496,1.30836,446,9411,Simulated: hypothetical treatment effect
+exponential,lower,0.00413,0.35,0.0118,0.5,382,764,1528,12644,-0.414244,0.857388,1.34353,446,9411,Simulated: hypothetical treatment effect
+exponential,lower,0.00413,0.454,0.00909692,0.5,390,780,1560,12909,-0.409438,0.87382,1.37169,446,9411,Simulated: hypothetical treatment effect
+exponential,lower,0.00413,0.6,0.00688333,0.5,396,792,1584,13108,-0.405191,0.888726,1.39284,446,9411,Simulated: hypothetical treatment effect
+exponential,lower,0.00413,0.8,0.0051625,0.5,403,806,1612,13339,-0.401188,0.903453,1.41738,446,9411,Simulated: hypothetical treatment effect
+exponential,lower,0.00413,1,0.00413,0.5,407,814,1628,13472,-0.398479,0.91333,1.43152,446,9411,Simulated: hypothetical treatment effect
+exponential,main,0.03819,0.25,0.15276,0.5,264,528,1056,8738,-0.514133,0.591079,0.928488,446,9411,Simulated: hypothetical treatment effect
+exponential,main,0.03819,0.35,0.109114,0.5,284,568,1136,9400,-0.49309,0.637207,0.998831,446,9411,Simulated: hypothetical treatment effect
+exponential,main,0.03819,0.454,0.0841189,0.5,299,598,1196,9897,-0.478823,0.67114,1.05164,446,9411,Simulated: hypothetical treatment effect
+exponential,main,0.03819,0.6,0.06365,0.5,315,630,1260,10426,-0.465445,0.705167,1.10785,446,9411,Simulated: hypothetical treatment effect
+exponential,main,0.03819,0.8,0.0477375,0.5,329,658,1316,10890,-0.453555,0.736923,1.15716,446,9411,Simulated: hypothetical treatment effect
+exponential,main,0.03819,1,0.03819,0.5,339,678,1356,11221,-0.445467,0.759419,1.19233,446,9411,Simulated: hypothetical treatment effect
+exponential,protected_context,0.045,0.25,0.18,0.5,253,506,1012,8374,-0.52594,0.566793,0.88981,446,9411,Simulated: hypothetical treatment effect
+exponential,protected_context,0.045,0.35,0.128571,0.5,275,550,1100,9102,-0.502711,0.615672,0.967166,446,9411,Simulated: hypothetical treatment effect
+exponential,protected_context,0.045,0.454,0.0991189,0.5,290,580,1160,9599,-0.487628,0.649794,1.01998,446,9411,Simulated: hypothetical treatment effect
+exponential,protected_context,0.045,0.6,0.075,0.5,306,612,1224,10129,-0.473279,0.685063,1.07629,446,9411,Simulated: hypothetical treatment effect
+exponential,protected_context,0.045,0.8,0.05625,0.5,321,642,1284,10625,-0.460128,0.719134,1.129,446,9411,Simulated: hypothetical treatment effect
+exponential,protected_context,0.045,1,0.045,0.5,332,664,1328,10989,-0.451317,0.743085,1.16768,446,9411,Simulated: hypothetical treatment effect
+exponential,upper,0.07478,0.25,0.29912,0.5,218,436,872,7216,-0.568087,0.489056,0.766762,446,9411,Simulated: hypothetical treatment effect
+exponential,upper,0.07478,0.35,0.213657,0.5,242,484,968,8010,-0.538989,0.541311,0.851132,446,9411,Simulated: hypothetical treatment effect
+exponential,upper,0.07478,0.454,0.164714,0.5,259,518,1036,8573,-0.519359,0.580113,0.910955,446,9411,Simulated: hypothetical treatment effect
+exponential,upper,0.07478,0.6,0.124633,0.5,277,554,1108,9169,-0.500861,0.619762,0.974285,446,9411,Simulated: hypothetical treatment effect
+exponential,upper,0.07478,0.8,0.093475,0.5,293,586,1172,9698,-0.484507,0.657276,1.0305,446,9411,Simulated: hypothetical treatment effect
+exponential,upper,0.07478,1,0.07478,0.5,306,612,1224,10129,-0.473111,0.685515,1.07629,446,9411,Simulated: hypothetical treatment effect
+exponential,hypothetical,,,0.25,0.5,231,462,924,7646,-0.551814,0.517635,0.812454,446,9411,Simulated: hypothetical treatment effect
+exponential,hypothetical,,,0.5,0.5,180,360,720,5958,-0.622896,0.403824,0.633089,446,9411,Simulated: hypothetical treatment effect
+exponential,break-even: total exams,,,0.109368,0.5,,,,,,,,,,Simulated: hypothetical treatment effect
+gamma_narrow,"main, constant benefit",0.03819,0.25,0.15276,0.25,437,874,3496,21457,-0.535508,1.0844,2.52346,403,8503,Simulated: hypothetical treatment effect
+gamma_narrow,"main, constant benefit",0.03819,0.35,0.109114,0.25,435,870,3480,21358,-0.509791,1.07731,2.51182,403,8503,Simulated: hypothetical treatment effect
+gamma_narrow,"main, constant benefit",0.03819,0.454,0.0841189,0.25,432,864,3456,21211,-0.492543,1.07045,2.49453,403,8503,Simulated: hypothetical treatment effect
+gamma_narrow,"main, constant benefit",0.03819,0.6,0.06365,0.25,429,858,3432,21064,-0.476655,1.06402,2.47724,403,8503,Simulated: hypothetical treatment effect
+gamma_narrow,"main, constant benefit",0.03819,0.8,0.0477375,0.25,426,852,3408,20917,-0.462875,1.05716,2.45996,403,8503,Simulated: hypothetical treatment effect
+gamma_narrow,"main, constant benefit",0.03819,1,0.03819,0.25,425,850,3400,20868,-0.45369,1.05256,2.45419,403,8503,Simulated: hypothetical treatment effect
+gamma_narrow,none,0,0.25,0,0.25,381,762,3048,18707,-0.377094,0.998227,2.32703,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,none,0,0.35,0,0.25,381,762,3048,18707,-0.377094,0.998227,2.32703,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,none,0,0.454,0,0.25,381,762,3048,18707,-0.377094,0.998227,2.32703,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,none,0,0.6,0,0.25,381,762,3048,18707,-0.377094,0.998227,2.32703,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,none,0,0.8,0,0.25,381,762,3048,18707,-0.377094,0.998227,2.32703,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,none,0,1,0,0.25,381,762,3048,18707,-0.377094,0.998227,2.32703,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,damaged,0.009,0.25,0.036,0.25,277,554,2216,13601,-0.451216,0.726131,1.69188,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,damaged,0.009,0.35,0.0257143,0.25,291,582,2328,14288,-0.439235,0.762088,1.77734,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,damaged,0.009,0.454,0.0198238,0.25,300,600,2400,14730,-0.43172,0.786079,1.83232,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,damaged,0.009,0.6,0.015,0.25,309,618,2472,15172,-0.424324,0.810323,1.8873,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,damaged,0.009,0.8,0.01125,0.25,318,636,2544,15614,-0.417647,0.83336,1.94228,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,damaged,0.009,1,0.009,0.25,324,648,2592,15908,-0.413387,0.848678,1.97885,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,lower,0.00413,0.25,0.01652,0.25,306,612,2448,15025,-0.426604,0.802536,1.86901,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,lower,0.00413,0.35,0.0118,0.25,316,632,2528,15516,-0.41876,0.829489,1.93009,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,lower,0.00413,0.454,0.00909692,0.25,323,646,2584,15859,-0.413611,0.847868,1.97276,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,lower,0.00413,0.6,0.00688333,0.25,330,660,2640,16203,-0.408679,0.865958,2.01555,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,lower,0.00413,0.8,0.0051625,0.25,336,672,2688,16498,-0.40462,0.881199,2.05225,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,lower,0.00413,1,0.00413,0.25,341,682,2728,16743,-0.40158,0.893058,2.08272,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,main,0.03819,0.25,0.15276,0.25,202,404,1616,9918,-0.535508,0.529234,1.23374,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,main,0.03819,0.35,0.109114,0.25,222,444,1776,10900,-0.509791,0.580658,1.35589,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,main,0.03819,0.454,0.0841189,0.25,236,472,1888,11588,-0.492543,0.618687,1.44147,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,main,0.03819,0.6,0.06365,0.25,251,502,2008,12324,-0.476655,0.657281,1.53303,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,main,0.03819,0.8,0.0477375,0.25,265,530,2120,13012,-0.462875,0.693255,1.61861,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,main,0.03819,1,0.03819,0.25,274,548,2192,13453,-0.45369,0.719,1.67347,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,protected_context,0.045,0.25,0.18,0.25,192,384,1536,9427,-0.549675,0.503525,1.17266,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,protected_context,0.045,0.35,0.128571,0.25,212,424,1696,10409,-0.521695,0.556012,1.29481,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,protected_context,0.045,0.454,0.0991189,0.25,227,454,1816,11146,-0.503099,0.595014,1.38649,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,protected_context,0.045,0.6,0.075,0.25,242,484,1936,11882,-0.485693,0.634876,1.47804,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,protected_context,0.045,0.8,0.05625,0.25,257,514,2056,12619,-0.4705,0.672999,1.56972,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,protected_context,0.045,1,0.045,0.25,267,534,2136,13110,-0.460313,0.700296,1.6308,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,upper,0.07478,0.25,0.29912,0.25,160,320,1280,7856,-0.603198,0.418986,0.977236,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,upper,0.07478,0.35,0.213657,0.25,182,364,1456,8936,-0.566128,0.475265,1.11158,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,upper,0.07478,0.454,0.164714,0.25,197,394,1576,9673,-0.542044,0.517128,1.20326,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,upper,0.07478,0.6,0.124633,0.25,214,428,1712,10507,-0.519473,0.560518,1.307,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,upper,0.07478,0.8,0.093475,0.25,230,460,1840,11293,-0.49921,0.603485,1.40478,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,upper,0.07478,1,0.07478,0.25,242,484,1936,11882,-0.485546,0.6352,1.47804,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,hypothetical,,,0.25,0.25,171,342,1368,8396,-0.582706,0.448939,1.04441,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,hypothetical,,,0.5,0.25,126,252,1008,6187,-0.67525,0.33025,0.769623,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,break-even: total exams,,,0.283007,0.25,,,,,,,,,,Simulated: hypothetical treatment effect
+gamma_narrow,"main, constant benefit",0.03819,0.25,0.15276,0.5,422,844,1688,13968,-0.474813,1.04673,1.64271,403,8503,Simulated: hypothetical treatment effect
+gamma_narrow,"main, constant benefit",0.03819,0.35,0.109114,0.5,421,842,1684,13935,-0.459812,1.04353,1.63883,403,8503,Simulated: hypothetical treatment effect
+gamma_narrow,"main, constant benefit",0.03819,0.454,0.0841189,0.5,420,840,1680,13902,-0.449583,1.04091,1.63495,403,8503,Simulated: hypothetical treatment effect
+gamma_narrow,"main, constant benefit",0.03819,0.6,0.06365,0.5,418,836,1672,13836,-0.439944,1.03745,1.62719,403,8503,Simulated: hypothetical treatment effect
+gamma_narrow,"main, constant benefit",0.03819,0.8,0.0477375,0.5,417,834,1668,13803,-0.431425,1.03366,1.62331,403,8503,Simulated: hypothetical treatment effect
+gamma_narrow,"main, constant benefit",0.03819,1,0.03819,0.5,416,832,1664,13770,-0.425654,1.03077,1.61943,403,8503,Simulated: hypothetical treatment effect
+gamma_narrow,none,0,0.25,0,0.5,382,764,1528,12644,-0.376268,1.00261,1.57283,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,none,0,0.35,0,0.5,382,764,1528,12644,-0.376268,1.00261,1.57283,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,none,0,0.454,0,0.5,382,764,1528,12644,-0.376268,1.00261,1.57283,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,none,0,0.6,0,0.5,382,764,1528,12644,-0.376268,1.00261,1.57283,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,none,0,0.8,0,0.5,382,764,1528,12644,-0.376268,1.00261,1.57283,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,none,0,1,0,0.5,382,764,1528,12644,-0.376268,1.00261,1.57283,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,damaged,0.009,0.25,0.036,0.5,308,616,1232,10195,-0.424162,0.808199,1.26819,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,damaged,0.009,0.35,0.0257143,0.5,319,638,1276,10559,-0.416599,0.835388,1.31347,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,damaged,0.009,0.454,0.0198238,0.5,326,652,1304,10791,-0.411601,0.853859,1.34233,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,damaged,0.009,0.6,0.015,0.5,332,664,1328,10989,-0.406916,0.871663,1.36696,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,damaged,0.009,0.8,0.01125,0.5,339,678,1356,11221,-0.402746,0.887916,1.39582,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,damaged,0.009,1,0.009,0.5,343,686,1372,11353,-0.399974,0.898963,1.41224,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,lower,0.00413,0.25,0.01652,0.5,330,660,1320,10923,-0.408379,0.865998,1.35875,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,lower,0.00413,0.35,0.0118,0.5,338,676,1352,11188,-0.403468,0.885163,1.39172,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,lower,0.00413,0.454,0.00909692,0.5,343,686,1372,11353,-0.400109,0.898423,1.41224,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,lower,0.00413,0.6,0.00688333,0.5,347,694,1388,11486,-0.397009,0.911056,1.42878,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,lower,0.00413,0.8,0.0051625,0.5,352,704,1408,11651,-0.394224,0.922701,1.44931,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,lower,0.00413,1,0.00413,0.5,355,710,1420,11750,-0.39222,0.931081,1.46162,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,main,0.03819,0.25,0.15276,0.5,249,498,996,8242,-0.474813,0.653779,1.02525,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,main,0.03819,0.35,0.109114,0.5,265,530,1060,8772,-0.459812,0.695269,1.09118,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,main,0.03819,0.454,0.0841189,0.5,277,554,1108,9169,-0.449583,0.7257,1.14056,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,main,0.03819,0.6,0.06365,0.5,288,576,1152,9533,-0.439944,0.755733,1.18584,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,main,0.03819,0.8,0.0477375,0.5,299,598,1196,9897,-0.431425,0.783489,1.23112,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,main,0.03819,1,0.03819,0.5,306,612,1224,10129,-0.425654,0.803024,1.25998,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,protected_context,0.045,0.25,0.18,0.5,241,482,964,7977,-0.483481,0.631031,0.992288,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,protected_context,0.045,0.35,0.128571,0.5,258,516,1032,8540,-0.466824,0.675614,1.06232,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,protected_context,0.045,0.454,0.0991189,0.5,270,540,1080,8937,-0.455912,0.70658,1.11171,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,protected_context,0.045,0.6,0.075,0.5,282,564,1128,9334,-0.445358,0.73858,1.16109,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,protected_context,0.045,0.8,0.05625,0.5,293,586,1172,9698,-0.436086,0.768171,1.20637,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,protected_context,0.045,1,0.045,0.5,301,602,1204,9963,-0.429926,0.788452,1.23933,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,upper,0.07478,0.25,0.29912,0.5,213,426,852,7050,-0.514581,0.556853,0.876975,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,upper,0.07478,0.35,0.213657,0.5,232,464,928,7679,-0.493168,0.60676,0.955218,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,upper,0.07478,0.454,0.164714,0.5,246,492,984,8143,-0.478722,0.643456,1.01294,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,upper,0.07478,0.6,0.124633,0.5,259,518,1036,8573,-0.465496,0.679255,1.06643,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,upper,0.07478,0.8,0.093475,0.5,272,544,1088,9003,-0.453494,0.713812,1.11992,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,upper,0.07478,1,0.07478,0.5,282,564,1128,9334,-0.445261,0.73888,1.16109,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,hypothetical,,,0.25,0.5,223,446,892,7381,-0.502656,0.584102,0.918149,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,hypothetical,,,0.5,0.5,181,362,724,5991,-0.555297,0.47368,0.745242,381,8039,Simulated: hypothetical treatment effect
+gamma_narrow,break-even: total exams,,,0.174679,0.5,,,,,,,,,,Simulated: hypothetical treatment effect
+gamma_wide,"main, constant benefit",0.03819,0.25,0.15276,0.25,807,1614,6456,39624,-0.66616,1.37381,3.19368,588,12407,Simulated: hypothetical treatment effect
+gamma_wide,"main, constant benefit",0.03819,0.35,0.109114,0.25,783,1566,6264,38445,-0.618742,1.33131,3.09865,588,12407,Simulated: hypothetical treatment effect
+gamma_wide,"main, constant benefit",0.03819,0.454,0.0841189,0.25,763,1526,6104,37463,-0.587422,1.29856,3.01951,588,12407,Simulated: hypothetical treatment effect
+gamma_wide,"main, constant benefit",0.03819,0.6,0.06365,0.25,743,1486,5944,36481,-0.557962,1.26432,2.94036,588,12407,Simulated: hypothetical treatment effect
+gamma_wide,"main, constant benefit",0.03819,0.8,0.0477375,0.25,725,1450,5800,35598,-0.532353,1.23367,2.86919,588,12407,Simulated: hypothetical treatment effect
+gamma_wide,"main, constant benefit",0.03819,1,0.03819,0.25,712,1424,5696,34959,-0.515179,1.21109,2.81768,588,12407,Simulated: hypothetical treatment effect
+gamma_wide,none,0,0.25,0,0.25,519,1038,4152,25483,-0.376931,1.00054,2.327,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,none,0,0.35,0,0.25,519,1038,4152,25483,-0.376931,1.00054,2.327,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,none,0,0.454,0,0.25,519,1038,4152,25483,-0.376931,1.00054,2.327,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,none,0,0.6,0,0.25,519,1038,4152,25483,-0.376931,1.00054,2.327,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,none,0,0.8,0,0.25,519,1038,4152,25483,-0.376931,1.00054,2.327,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,none,0,1,0,0.25,519,1038,4152,25483,-0.376931,1.00054,2.327,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,damaged,0.009,0.25,0.036,0.25,332,664,2656,16301,-0.510853,0.639098,1.48854,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,damaged,0.009,0.35,0.0257143,0.25,354,708,2832,17381,-0.489454,0.682201,1.58716,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,damaged,0.009,0.454,0.0198238,0.25,370,740,2960,18167,-0.474817,0.713181,1.65894,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,damaged,0.009,0.6,0.015,0.25,386,772,3088,18953,-0.46195,0.742406,1.73071,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,damaged,0.009,0.8,0.01125,0.25,401,802,3208,19689,-0.449753,0.77134,1.79792,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,damaged,0.009,1,0.009,0.25,411,822,3288,20180,-0.441816,0.792221,1.84275,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,lower,0.00413,0.25,0.01652,0.25,380,760,3040,18658,-0.466438,0.732537,1.70377,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,lower,0.00413,0.35,0.0118,0.25,398,796,3184,19542,-0.45161,0.766392,1.78449,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,lower,0.00413,0.454,0.00909692,0.25,411,822,3288,20180,-0.442081,0.791429,1.84275,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,lower,0.00413,0.6,0.00688333,0.25,423,846,3384,20769,-0.433413,0.813934,1.89654,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,lower,0.00413,0.8,0.0051625,0.25,434,868,3472,21309,-0.425569,0.836081,1.94585,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,lower,0.00413,1,0.00413,0.25,441,882,3528,21653,-0.420654,0.850122,1.97726,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,main,0.03819,0.25,0.15276,0.25,219,438,1752,10753,-0.66616,0.422037,0.981919,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,main,0.03819,0.35,0.109114,0.25,247,494,1976,12128,-0.618742,0.475594,1.10748,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,main,0.03819,0.454,0.0841189,0.25,268,536,2144,13159,-0.587422,0.516078,1.20163,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,main,0.03819,0.6,0.06365,0.25,290,580,2320,14239,-0.557962,0.558622,1.30025,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,main,0.03819,0.8,0.0477375,0.25,312,624,2496,15319,-0.532353,0.600504,1.39887,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,main,0.03819,1,0.03819,0.25,328,656,2624,16105,-0.515179,0.630879,1.47064,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,protected_context,0.045,0.25,0.18,0.25,205,410,1640,10066,-0.692672,0.395018,0.919185,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,protected_context,0.045,0.35,0.128571,0.25,234,468,1872,11489,-0.64092,0.449281,1.04913,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,protected_context,0.045,0.454,0.0991189,0.25,255,510,2040,12520,-0.606973,0.490248,1.14327,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,protected_context,0.045,0.6,0.075,0.25,277,554,2216,13601,-0.574546,0.533942,1.24199,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,protected_context,0.045,0.8,0.05625,0.25,300,600,2400,14730,-0.546417,0.57695,1.34508,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,protected_context,0.045,1,0.045,0.25,316,632,2528,15516,-0.527452,0.608833,1.41686,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,upper,0.07478,0.25,0.29912,0.25,163,326,1304,8003,-0.789817,0.312715,0.730801,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,upper,0.07478,0.35,0.213657,0.25,191,382,1528,9378,-0.722558,0.366951,0.85636,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,upper,0.07478,0.454,0.164714,0.25,213,426,1704,10458,-0.677951,0.409715,0.954981,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,upper,0.07478,0.6,0.124633,0.25,236,472,1888,11588,-0.636599,0.454124,1.05817,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,upper,0.07478,0.8,0.093475,0.25,260,520,2080,12766,-0.59991,0.499586,1.16574,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,upper,0.07478,1,0.07478,0.25,278,556,2224,13650,-0.574276,0.534431,1.24646,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,hypothetical,,,0.25,0.25,178,356,1424,8740,-0.752517,0.341572,0.798101,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,hypothetical,,,0.5,0.25,120,240,960,5892,-0.919177,0.230464,0.538033,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,break-even: total exams,,,0.14538,0.25,,,,,,,,,,Simulated: hypothetical treatment effect
+gamma_wide,"main, constant benefit",0.03819,0.25,0.15276,0.5,708,1416,2832,23435,-0.546883,1.20466,1.88885,588,12407,Simulated: hypothetical treatment effect
+gamma_wide,"main, constant benefit",0.03819,0.35,0.109114,0.5,697,1394,2788,23071,-0.521137,1.18558,1.85951,588,12407,Simulated: hypothetical treatment effect
+gamma_wide,"main, constant benefit",0.03819,0.454,0.0841189,0.5,687,1374,2748,22740,-0.503895,1.16915,1.83284,588,12407,Simulated: hypothetical treatment effect
+gamma_wide,"main, constant benefit",0.03819,0.6,0.06365,0.5,678,1356,2712,22442,-0.487235,1.15275,1.80882,588,12407,Simulated: hypothetical treatment effect
+gamma_wide,"main, constant benefit",0.03819,0.8,0.0477375,0.5,668,1336,2672,22111,-0.472536,1.13639,1.78214,588,12407,Simulated: hypothetical treatment effect
+gamma_wide,"main, constant benefit",0.03819,1,0.03819,0.5,661,1322,2644,21879,-0.462561,1.12364,1.76344,588,12407,Simulated: hypothetical treatment effect
+gamma_wide,none,0,0.25,0,0.5,522,1044,2088,17278,-0.375866,1.00543,1.57776,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,none,0,0.35,0,0.5,522,1044,2088,17278,-0.375866,1.00543,1.57776,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,none,0,0.454,0,0.5,522,1044,2088,17278,-0.375866,1.00543,1.57776,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,none,0,0.6,0,0.5,522,1044,2088,17278,-0.375866,1.00543,1.57776,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,none,0,0.8,0,0.5,522,1044,2088,17278,-0.375866,1.00543,1.57776,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,none,0,1,0,0.5,522,1044,2088,17278,-0.375866,1.00543,1.57776,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,damaged,0.009,0.25,0.036,0.5,384,768,1536,12710,-0.45989,0.739706,1.16062,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,damaged,0.009,0.35,0.0257143,0.5,402,804,1608,13306,-0.44666,0.774236,1.21505,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,damaged,0.009,0.454,0.0198238,0.5,415,830,1660,13736,-0.437792,0.798888,1.25431,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,damaged,0.009,0.6,0.015,0.5,427,854,1708,14134,-0.429459,0.822617,1.29066,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,damaged,0.009,0.8,0.01125,0.5,438,876,1752,14498,-0.422416,0.843568,1.3239,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,damaged,0.009,1,0.009,0.5,446,892,1784,14763,-0.417313,0.858841,1.3481,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,lower,0.00413,0.25,0.01652,0.5,423,846,1692,14001,-0.43244,0.814059,1.27851,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,lower,0.00413,0.35,0.0118,0.5,436,872,1744,14432,-0.423603,0.839938,1.31787,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,lower,0.00413,0.454,0.00909692,0.5,446,892,1784,14763,-0.417558,0.858103,1.3481,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,lower,0.00413,0.6,0.00688333,0.5,454,908,1816,15027,-0.412254,0.874551,1.3722,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,lower,0.00413,0.8,0.0051625,0.5,462,924,1848,15292,-0.40737,0.890721,1.3964,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,lower,0.00413,1,0.00413,0.5,468,936,1872,15491,-0.404035,0.901846,1.41457,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,main,0.03819,0.25,0.15276,0.5,290,580,1160,9599,-0.546883,0.557489,0.876541,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,main,0.03819,0.35,0.109114,0.5,314,628,1256,10393,-0.521137,0.605316,0.949046,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,main,0.03819,0.454,0.0841189,0.5,332,664,1328,10989,-0.503895,0.639564,1.00347,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,main,0.03819,0.6,0.06365,0.5,351,702,1404,11618,-0.487235,0.675636,1.06091,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,main,0.03819,0.8,0.0477375,0.5,368,736,1472,12181,-0.472536,0.709419,1.11232,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,main,0.03819,1,0.03819,0.5,381,762,1524,12611,-0.462561,0.733116,1.15158,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,protected_context,0.045,0.25,0.18,0.5,277,554,1108,9169,-0.561303,0.532857,0.837275,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,protected_context,0.045,0.35,0.128571,0.5,303,606,1212,10029,-0.532945,0.582881,0.915807,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,protected_context,0.045,0.454,0.0991189,0.5,321,642,1284,10625,-0.514613,0.61784,0.970231,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,protected_context,0.045,0.6,0.075,0.5,340,680,1360,11254,-0.49678,0.654847,1.02767,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,protected_context,0.045,0.8,0.05625,0.5,359,718,1436,11883,-0.480651,0.690778,1.08511,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,protected_context,0.045,1,0.045,0.5,372,744,1488,12313,-0.469695,0.716148,1.12437,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,upper,0.07478,0.25,0.29912,0.5,237,474,948,7845,-0.611292,0.455927,0.716373,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,upper,0.07478,0.35,0.213657,0.5,264,528,1056,8738,-0.576979,0.507595,0.797918,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,upper,0.07478,0.454,0.164714,0.5,284,568,1136,9400,-0.553386,0.54626,0.858369,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,upper,0.07478,0.6,0.124633,0.5,305,610,1220,10096,-0.530486,0.587198,0.921925,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,upper,0.07478,0.8,0.093475,0.5,325,650,1300,10758,-0.510702,0.62573,0.982376,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,upper,0.07478,1,0.07478,0.5,340,680,1360,11254,-0.496625,0.655184,1.02767,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,hypothetical,,,0.25,0.5,251,502,1004,8308,-0.592421,0.483595,0.758652,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,hypothetical,,,0.5,0.5,194,388,776,6421,-0.675584,0.373101,0.586339,519,10951,Simulated: hypothetical treatment effect
+gamma_wide,break-even: total exams,,,0.0860823,0.5,,,,,,,,,,Simulated: hypothetical treatment effect

@@ -296,9 +296,27 @@ The owner's conditions:
 
 ## Phase 7
 
-1. R1 to R6 are complete, or an omission is justified.
-2. Each main conclusion is marked robust, sensitive or reversed.
-3. No conclusion is dropped because it changed.
+**Finished 26 December 2026; awaits the owner's review.** Tables are in `results/phase7/`.
+
+The first three were planned; all come from the owner's authorisation.
+
+| # | Criterion | Result | Evidence |
+|---|---|---|---|
+| 7.1 | R1 to R6 are complete, or an omission is justified | **Met**: complete except H2 in R1 and R4, which would need M4 refitted | [Report](PHASE_7_REPORT.md), sections 4 to 10 |
+| 7.2 | Every major conclusion is classified | **Met**, 24 of 24, by rules fixed beforehand | `conclusions.csv`; [register](CONCLUSION_ROBUSTNESS_REGISTER.md) |
+| 7.3 | No conclusion is omitted because it changes | **Met**; the register shows every label, reversed ones included | Register; `test_sensitivity_methods.py` checks the list |
+| 7.4 | New methods are validated on synthetic data before use | **Met with a note**: weighting for visit timing failed and is shown but not counted | `validation.csv`, `rnfl_simex_validation.csv` |
+| 7.5 | Assumptions about values missing not at random are explicit | **Met** | `r1_*.csv`; delta rows of `trial_dropout.csv` |
+| 7.6 | Informative visit timing is evaluated | **Met** | `r3_*.csv` |
+| 7.7 | RNFL measurement error and covariance uncertainty are addressed | **Met**; the error size is assumed, because no repeated scan exists | `rnfl_*.csv` |
+| 7.8 | Uncertainty in enrichment accuracy is evaluated | **Met** | `enrichment_*.csv` |
+| 7.9 | Persistent noise between screening and baseline is evaluated | **Met** | `gap.csv` |
+| 7.10 | Failed or unstable methods stay visible | **Met** | Report, section 17 |
+| 7.11 | Confirmatory results are unchanged | **Met** | Checksums; `test_results_unchanged.py` |
+| 7.12 | No additional protected evaluation takes place | **Met** | One granted entry in the access log; the gate refuses |
+| 7.13 | Checksums of earlier production results are unchanged | **Met** | Report, section 22 |
+| 7.14 | Results reproduce from documented commands | **Met on Linux**. Windows and macOS untested | Report, section 24 |
+| 7.15 | Patient-level outputs stay outside Git | **Met** | `artifacts/` is ignored by Git; `test_phase7_run.py` |
 
 ## Phase 8 (optional)
 

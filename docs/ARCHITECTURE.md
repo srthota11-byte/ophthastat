@@ -38,6 +38,11 @@ python/ophthastat/    config, acquire, schema, readers, linkage, split, access,
                       Phase 3: mixture, phase3, phase3_tables, phase3_figures;
                       Phase 5: risk_inputs, risk_synthetic, risk_benchmarks,
                       risk_scoring, phase5, phase5_tables, phase5_figures;
+                      Phase 7: sensitivity_data (cohort versions), noise_model (M3 with
+                      other noise), sensitivity_checks (R1 to R6), sensitivity_validation,
+                      rnfl_sensitivity, risk_sensitivity, trial_missing,
+                      enrichment_sensitivity, conclusions (labels), phase7_posthoc,
+                      phase7, phase7_figures;
                       Protected run: protected_gate (the only reader of protected tables),
                       single_run (one run at a time), confirm_models, confirmatory,
                       gain_diagnostics (descriptive), confirm_report, confirm_cli;
