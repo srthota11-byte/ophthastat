@@ -32,7 +32,7 @@ Private repository [srthota11-byte/ophthastat](https://github.com/srthota11-byte
 | `6c0f3bc` | Specification 1.0, settings, code and tests, **before any new analysis of real data** |
 | `f251ac4` | Post hoc table, two unit labels |
 | `fe3e5da` | One row added to figure 1, figure layout, label wording |
-| Next commit | Results, register, report (completion) |
+| `59ee489` | Results, register, report (completion) |
 
 **CI: no hosted job has run for any Phase 7 commit.** GitHub does not start jobs for this account because of billing. Nothing was bought or changed. Tests passed on Linux in the working environment. Windows and macOS are not tested for this code.
 
