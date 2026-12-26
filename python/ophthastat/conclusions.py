@@ -477,7 +477,8 @@ def classify(kind: str, threshold, rows: pd.DataFrame) -> tuple[str, str]:
     if kind == "statement":
         yes = d.holds.astype(bool)
         if yes.all():
-            return "robust", f"holds in all {len(d)} scenarios"
+            only = len(d) == 1
+            return "robust", "holds in the only scenario" if only else f"holds in all {len(d)} scenarios"
         if not yes.any():
             return "reversed", f"fails in all {len(d)} scenarios"
         return "sensitive", f"holds in {yes.sum()} of {len(d)} scenarios"

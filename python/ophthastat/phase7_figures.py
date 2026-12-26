@@ -79,7 +79,7 @@ def _wanted(t) -> list[tuple[str, dict]]:
     r5 = t("r5_cohorts")
     rows = [pick(r5[r5.variant == "main"], "Main analysis")]
     r1, f = t("r1_slopes").assign(measure=slope), t("r1_forecasts")
-    for v in (-0.25, -0.5, -0.75, -1.0):
+    for v in (0.0, -0.25, -0.5, -0.75, -1.0):
         a = r1[(r1.kind == "shift") & np.isclose(r1.value, v) & (r1.horizon_years == 5)]
         b = f[(f.kind == "shift") & np.isclose(f.value, v) & (f.centre == "M0")]
         rows.append(pick(pd.concat([a, b]), f"R1  Unrecorded values {v:g} dB"))
@@ -127,7 +127,8 @@ def longitudinal(project, settings, t):
         project,
         "01_longitudinal",
         "Slope and forecast gains under the plan's checks R1 to R6",
-        note + "Blank: the check does not apply.",
+        note + "Blank: the check does not apply.\nR1, middle and right: unrecorded targets are centred on "
+        "the mean of earlier exams, the case least favourable to M3.",
     )
 
 
@@ -277,7 +278,7 @@ def noise(project, settings, t):
     axes[2].axvline(s.observed.iloc[0], color=INK, linewidth=1.6)
     axes[2].annotate(
         "observed",
-        (s.observed.iloc[0], -0.55),
+        (s.observed.iloc[0], 2.5),
         fontsize=7.5,
         color=INK,
         ha="left",
@@ -314,6 +315,7 @@ def rnfl(project, settings, t):
     _style(
         ax, "Corrected for an assumed RNFL error", "SD of the RNFL error, µm (assumed)", "dB/year per 10 µm"
     )
+    ax.set_ylim(top=0.46)  # room for the legend
     _legend(ax)
     ax, d = axes[0, 1], t("rnfl_link")
     ax.fill_between(d.gamma_per_year, d.low, d.high, color=BLUE, alpha=0.15, linewidth=0)
@@ -653,7 +655,7 @@ def register(project, settings, t):
     _style(ax, "")
     ax.set_xticks(range(4), [k.capitalize() for k in order], fontsize=9, color=INK)
     ax.xaxis.tick_top()
-    ax.set_xlim(-0.4, 9.5)
+    ax.set_xlim(-0.4, 7.2)
     _names(
         ax, [f"{x if len(x) < 98 else x[:95] + '...'}  ({p})" for x, p in zip(d.text, d.phase, strict=True)]
     )
