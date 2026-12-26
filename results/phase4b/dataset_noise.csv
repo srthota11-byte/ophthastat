@@ -1,0 +1,9 @@
+file,field_error_mean_db,field_error_sd_db,field_error_sd_within_eyes_db,field_error_sd_better_half_db,field_error_sd_worse_half_db,scan_error_mean_um,scan_error_sd_um,correlation_of_errors,field_error_correlation_next_visit,label
+reliable,-0.907359,0.46733,0.351575,0.331213,0.514885,0.0409073,1.91438,-0.0199477,0.431316,"SYNTHETIC, not clinical evidence"
+reliable_gve,-0.931801,0.754541,0.695113,0.710705,0.769605,-0.00837256,1.98421,0.0271181,0.171969,"SYNTHETIC, not clinical evidence"
+unreliable,-0.262416,0.741913,0.489685,0.384891,0.83188,-0.00569766,1.99782,-0.0100877,0.597104,"SYNTHETIC, not clinical evidence"
+unreliable_gve,-0.224441,0.984781,0.775419,0.712872,1.05769,-0.00909272,1.93924,-0.0126513,0.398027,"SYNTHETIC, not clinical evidence"
+stable_reliable,-0.865266,0.498697,0.355877,0.317192,0.558768,-0.006893,1.92083,-0.0618126,0.491103,"SYNTHETIC, not clinical evidence"
+stable_reliable_gve,-0.876555,0.764847,0.702675,0.708862,0.771605,0.00257202,2.01508,-0.00642618,0.145169,"SYNTHETIC, not clinical evidence"
+stable_unreliable,-0.163687,0.843401,0.517305,0.381853,0.957801,0.0187243,2.03414,-0.0241571,0.619661,"SYNTHETIC, not clinical evidence"
+stable_unreliable_gve,-0.158333,0.998283,0.755402,0.721962,1.05151,-0.038786,1.94252,-0.0729771,0.414871,"SYNTHETIC, not clinical evidence"

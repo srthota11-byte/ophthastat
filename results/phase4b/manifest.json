@@ -1,0 +1,31 @@
+{
+ "status": "complete",
+ "data": "SYNTHETIC, not clinical evidence",
+ "real_patient_data_read": false,
+ "protected_data_opened": false,
+ "git_commit": "6ba1d4efd64aca0ec85071c5e0c0ed38dba5f002",
+ "uncommitted_code": false,
+ "settings_version": "1.0",
+ "settings_sha256": "73ba76792ca1c303079e28f8a5a64c15dfd2b23fa70e93dbcce2dc53e7c52ba9",
+ "sap_version": "1.0",
+ "lei_sfd_commit": "65e41aad77ec352ef93ac317146ae7768889aa47",
+ "seed": 20271227,
+ "seconds": {
+  "sources": 1,
+  "reference": 10,
+  "simulation": 2062,
+  "lei": 225,
+  "figures": 3
+ },
+ "workers": 4,
+ "processors": 4,
+ "peak_memory_mb_per_process": 1968,
+ "software": {
+  "Python": "3.13.18",
+  "system": "Linux",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "scipy": "1.18.1",
+  "matplotlib": "3.11.2"
+ }
+}

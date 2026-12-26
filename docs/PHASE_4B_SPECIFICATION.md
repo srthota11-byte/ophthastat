@@ -127,3 +127,4 @@ Benchmark: 0.05 s for one joint fit to LEI-SFD, 0.2 to 0.5 s for a whole invente
 | Version | Change |
 |---|---|
 | 1.0 | First version |
+| 1.0, note after the run | Reporting only: in "scans on other days" no visit has both measurements, so the correlation of their noise is fixed at zero and is left out of the recovery table. No rule, model or result changed |

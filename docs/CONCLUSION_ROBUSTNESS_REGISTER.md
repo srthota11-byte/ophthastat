@@ -1,6 +1,10 @@
 # Conclusion robustness register
 
 
+**Phase 4B, added later:** the synthetic joint model changes no label
+below. It uses no patient data, so its findings are in the [Phase 4B
+report](PHASE_4B_REPORT.md) and not among these conclusions.
+
 Labels follow the rules in the
 [specification](PHASE_7_SPECIFICATION.md), section 8, which were
 committed before the analyses. Code applies them; nobody chose a label

@@ -16,6 +16,8 @@ A computational study of visual field progression and clinical trial methodology
 
 **Enrichment.** In simulated trials, choosing likely fast progressors with a score as weak as the one found in Phase 5 cuts randomised patients by 33% to 45% if the drug slows everyone's own decline by the same share. It saves no examinations: the total is 5% to 28% higher, because more people are screened. If the score has no signal, which the protected test does not rule out, nothing is saved. If the drug gives everyone the same benefit, enrichment makes the trial larger. See the [Phase 6B report](docs/PHASE_6B_REPORT.md).
 
+**Joint model, synthetic data only.** On the synthetic LEI-SFD, adding repeated RNFL scans to a pooled field model does not measurably improve forecasts (change −0.004 dB, −0.010 to 0.002). In invented cohorts the gain is 0.004 dB if the two rates correlate at 0.4 and 0.019 dB at 0.7, and there is no false gain without a link. Noise that lasts between visits can create a false link. This is a check of the method, not evidence about OCT in patients. See the [Phase 4B report](docs/PHASE_4B_REPORT.md).
+
 **Forecasting.** A nested mixed model forecast later fields with a mean absolute error of 1.61 dB, against 1.70 dB for the average of an eye's earlier exams. The gain is small, and several of the model's assumptions do not hold. See the [Phase 2 report](docs/PHASE_2_REPORT.md).
 
 > For research only. Not for clinical decisions, and not validated for regulatory use.
@@ -57,6 +59,8 @@ uv run ophthastat phase6b      # trial enrichment, about 90 minutes; needs no da
 quarto render report/phase6b.qmd --output-dir ../docs
 uv run ophthastat phase7       # robustness, about 2.5 hours; needs the local development data
 quarto render report/phase7.qmd --output-dir ../docs    # also robustness_register.qmd
+uv run ophthastat phase4b      # synthetic joint model, about 40 minutes; needs LEI-SFD only
+quarto render report/phase4b.qmd --output-dir ../docs
 uv run ophthastat phase4a      # baseline RNFL in GRAPE, about 3 hours; mostly synthetic checks
 quarto render report/phase4a.qmd --output-dir ../docs
 uv run ophthastat phase3       # Bayesian models, about 11.5 hours; needs CmdStan 2.39.0 and a C++ compiler
@@ -92,6 +96,8 @@ Full runs write to `results/` and need committed code. **Shortened runs** (`--sc
 | **[Conclusion robustness register](docs/CONCLUSION_ROBUSTNESS_REGISTER.md)** | Each main conclusion: robust, sensitive, reversed or unresolved, and why |
 | [Phase 7 report](docs/PHASE_7_REPORT.md) and [results](docs/PHASE_7_RESULTS.md) | Robustness: missing data, visit timing, noise, cohorts, dropout, enrichment |
 | [Phase 7 specification](docs/PHASE_7_SPECIFICATION.md) and [scenarios](config/sensitivity_scenarios.yaml) | Rules fixed before the run |
+| [Phase 4B report](docs/PHASE_4B_REPORT.md) and [results](docs/PHASE_4B_RESULTS.md) | Synthetic joint model of fields and scans: recovery, controls, limits |
+| [Phase 4B specification](docs/PHASE_4B_SPECIFICATION.md) and [settings](config/joint_models.yaml) | Rules fixed before the run |
 | [Phase 6B report](docs/PHASE_6B_REPORT.md) and [results](docs/PHASE_6B_RESULTS.md) | Enrichment: patients, screening and examinations; dropout, two endpoints, clustered exams |
 | [Phase 6B specification](docs/PHASE_6B_SPECIFICATION.md) and [scenarios](config/enrichment_scenarios.yaml) | Rules fixed before the run, and what was corrected after it |
 | [Phase 6A report](docs/PHASE_6A_REPORT.md) and [results](docs/PHASE_6A_RESULTS.md) | Trial simulator: validation, power, sample sizes, limits |

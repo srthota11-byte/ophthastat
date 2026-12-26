@@ -144,9 +144,26 @@ M5, M6 and GRAPE: **M5 completed but not validated; M6 failed its feasibility te
 
 ## Phase 4B
 
-1. The joint model is compared with a pooled field-only model.
-2. With no built-in structure-function link, the joint model shows no false gain beyond Monte Carlo error.
-3. Every output is labelled synthetic and "not clinical evidence".
+**Finished 26 December 2026, awaits the owner's review.** Synthetic data only, not clinical evidence. Tables are in `results/phase4b/`. The first three criteria were planned; the others come from the owner's authorisation.
+
+| # | Criterion | Result | Evidence |
+|---|---|---|---|
+| 4B.1 | The joint model is compared with a pooled field-only model | **Met** | `gains.csv`, `lei_gains.csv` |
+| 4B.2 | With no built-in link, the joint model shows no false gain beyond Monte Carlo error | **Met**: slightly worse in all four controls without shared information | `zero_link_controls.csv` |
+| 4B.3 | Every output is labelled synthetic and "not clinical evidence" | **Met** | `test_phase4b.py`; figures |
+| 4B.4 | Provenance of the synthetic data is verified | **Met**, 14 files | `source_files.csv` |
+| 4B.5 | All three comparisons are reported (A, B, C) | **Met** | [Report](PHASE_4B_REPORT.md), section 9 |
+| 4B.6 | Parameter recovery is documented | **Met**: 338 of 372 checks pass, 34 are flagged and shown | `recovery.csv` |
+| 4B.7 | The zero-link scenario is validated | **Met**, also with LEI-SFD's scans dealt out again | `lei_broken_link.csv` |
+| 4B.8 | Sensitivity to correlated error is evaluated | **Met** | Report, section 11 |
+| 4B.9 | Models are compared on identical eligible observations | **Met** | `test_phase4b.py` |
+| 4B.10 | Failed fits and scenarios stay visible | **Met** | `fits.csv`; report, section 13 |
+| 4B.11 | No claim of clinical validation | **Met** | Report, sections 1 and 19 |
+| 4B.12 | No additional protected access | **Met** | Access log unchanged |
+| 4B.13 | Earlier results are unchanged | **Met**, 319 checksums | `test_results_unchanged.py` |
+| 4B.14 | Computing limits are documented | **Met** | Report, section 14 |
+| 4B.15 | No individual-level production records in Git | **Met**: tables and figures hold averages of groups | `results/phase4b/` |
+| 4B.16 | Results reproduce from documented commands | **Met on Linux**. Windows and macOS untested | Report, section 18 |
 
 ## Phase 5
 

@@ -17,7 +17,7 @@ Updated 26 December 2026. **A phase starts only after the project owner authoris
 | 9 | C0, C1 | Protected evaluation of H1, H2 and H3: build, rehearse, one run | **Accepted** at documentation-review level, 25 December 2026; run at `c427c13`: [closure](PHASE_C1_CLOSURE.md) |
 | 10 | 6B | Enrichment and advanced simulations | **Conditionally accepted** at documentation-review level, 26 December 2026; completion commit `d5b3c0d`: [closure](PHASE_6B_CLOSURE.md) |
 | 11 | 7 | Robustness and sensitivity analysis | **Conditionally accepted** at documentation-review level, 26 December 2026; completion commit `59ee489`: [closure](PHASE_7_CLOSURE.md). Moved ahead of 4B by the owner |
-| 12 | 4B | Joint model on **synthetic** data | **Authorised 26 December 2026**, in progress |
+| 12 | 4B | Joint model on **synthetic** data | **Finished 26 December 2026**, awaits review: [report](PHASE_4B_REPORT.md) |
 | 13 | 9 | Full report and reproducibility audit | Not authorised |
 | 14 | 8, 10 | Dashboard and public release | Optional |
 
@@ -61,7 +61,7 @@ Recorded at the owner's request. Phase 3 has studied F1 to F4 in part. **The oth
 | F5 | Informative visit timing | Worse eyes return sooner, weakly. Phase 7: weighting changes little, but it failed its synthetic check; if visits follow unseen rates no method works | Done, 7 |
 | F6 | RNFL measurement error | One RNFL value per eye, treated as exact. Phase 7: correction for assumed error sizes | Done, 7; needs repeated scans |
 | F7 | Bootstrap intervals that cover too rarely | 92% to 93% in place of 95% for the primary RNFL estimate. Phase 7: calibrated intervals | Done, 7 |
-| F8 | Synthetic joint structural-functional modelling | No open data with repeated OCT and fields | 4B |
+| F8 | Synthetic joint structural-functional modelling | No open data with repeated OCT and fields. Phase 4B: scans add nothing measurable on LEI-SFD and at most 0.02 to 0.03 dB with a strong link | Done, 4B; real patients need new data |
 | F9 | Patient enrichment | Depends on how well fast progressors can be recognised. Phase 5: poorly (R² 0.04, AUROC 0.65), and hardly at all in eyes with more damage. Phase 6B: a smaller trial, but no fewer examinations, and only if the effect is proportional | Done, 6B |
 | F10 | Informative dropout, and dropout that differs between arms | The mixed model is biased by the first; the second was not simulated. Phase 6B: confirmed for both, and slightly worse under enrichment. The mixed model then finds effects of an inactive drug in 11% to 14% of trials | Done, 7: no estimator is safe under all patterns; the answer is an assumed loss after leaving and its tipping point |
 | F11 | Multiplicity when only one of two endpoints responds | Phase 6B: Hochberg, Holm and closed testing hold in 83 of 84 settings; informative dropout breaks the endpoint's own test in one | Done, 6B |
@@ -89,6 +89,7 @@ Recorded at the owner's request. Phase 3 has studied F1 to F4 in part. **The oth
 - **Work:** joint model on LEI-SFD against a pooled field-only model; repeat with correlated noise.
 - **Tests:** recovery with zero and non-zero structure-function correlation.
 - **Limitations:** a method check, not clinical evidence.
+- **Finished, awaits review.** See the [report](PHASE_4B_REPORT.md) and the [specification](PHASE_4B_SPECIFICATION.md). The joint model passes its zero-link controls and recovers a known link, but hardly improves forecasts over pooled fields. Noise that lasts between visits misleads it. This was the last modelling phase.
 
 ## Phase 5: risk stratification
 
@@ -109,7 +110,7 @@ Recorded at the owner's request. Phase 3 has studied F1 to F4 in part. **The oth
 
 ## Phase 7: robustness
 
-- **Finished, awaits review.** See the [report](PHASE_7_REPORT.md), the [register](CONCLUSION_ROBUSTNESS_REGISTER.md) and the [specification](PHASE_7_SPECIFICATION.md).
+- **Conditionally accepted** by the owner on 26 December 2026 ([closure](PHASE_7_CLOSURE.md)). See the [report](PHASE_7_REPORT.md), the [register](CONCLUSION_ROBUSTNESS_REGISTER.md) and the [specification](PHASE_7_SPECIFICATION.md).
 - **Simulator questions left open by Phase 6A:**
   1. *One endpoint responds:* answered in Phase 6B; the one failing setting comes from a biased endpoint estimate, not from the correction.
   2. *Clustered exams:* answered in Phase 6B.

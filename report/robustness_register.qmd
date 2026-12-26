@@ -22,6 +22,8 @@ names_of <- c(main = "Main analysis", rnfl = "RNFL extensions", risk = "Risk ext
 check_name <- function(x) ifelse(x %in% names(names_of), names_of[x], x)
 ```
 
+**Phase 4B, added later:** the synthetic joint model changes no label below. It uses no patient data, so its findings are in the [Phase 4B report](PHASE_4B_REPORT.md) and not among these conclusions.
+
 Labels follow the rules in the [specification](PHASE_7_SPECIFICATION.md), section 8, which were committed before the analyses. Code applies them; nobody chose a label by hand. All `r nrow(evidence)` rows are in `results/phase7/conclusion_evidence.csv`.
 
 - **Robust:** the reading is the same in every counted scenario. It covers those scenarios only and is not proof.

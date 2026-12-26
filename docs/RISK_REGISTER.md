@@ -1,6 +1,6 @@
 # Risk register
 
-Updated 25 December 2026, with Phase 6B. L = likelihood and I = impact (H high, M medium, L low). Review at the start of each phase.
+Updated 26 December 2026, with Phase 4B. L = likelihood and I = impact (H high, M medium, L low). Review at the start of each phase.
 
 | ID | Risk | L | I | Response | Trigger |
 |---|---|---|---|---|---|
@@ -54,13 +54,16 @@ Updated 25 December 2026, with Phase 6B. L = likelihood and I = impact (H high, 
 | S34 | More treated fast progressors leave, and the mixed model finds an effect that is not there | M | **H**: 11% to 14% false claims | Flagged in every table; dropout compared between arms. Two-stage slopes help here but not in S38 | Unequal dropout between arms |
 | S35 | The gain from enrichment comes from assuming a proportional effect | **H** | H | Constant and unfavourable effects shown beside it; there enrichment does not reduce enrolment | A gain quoted without the form of the effect |
 | S36 | A resource is counted too low, and the conclusion flips | **Happened**: one screening field was counted for a score that needs two | H | Corrected and recorded in specification 1.2; both counts shown; test added | A ratio near 1 |
-| S37 | Code for Phases 5 to 7 fails on Windows or macOS | L | M | Hosted checks do not start (billing); Linux tests pass; no claim made for the others | First run on either system |
-| P7 | GitHub checks do not start (billing or spending limit) | **Happened** through Phase 7 | M | Same tests run locally; rerun when the limit allows | Windows or macOS claimed as tested |
+| S37 | Code for Phases 4B to 7 fails on Windows or macOS | L | M | Hosted checks do not start (billing); Linux tests pass; no claim made for the others | First run on either system |
+| P7 | GitHub checks do not start (billing or spending limit) | **Happened** through Phase 4B | M | Same tests run locally; rerun when the limit allows | Windows or macOS claimed as tested |
 | S33 | The t-test rejects too often because gains are very skewed | L: development gains skew the safe way. With their skew reversed, the simulated family-wise error reached 7.4% | H | Owner kept the test. Descriptive [diagnostics](GAIN_DIAGNOSTICS_SPECIFICATION.md) with fixed texts stand beside the result; the sign-flip check shares the problem | Label "Like the unfavourable shape" |
 | S38 | Two-stage slopes are chosen as "robust to dropout" | M | **H**: 18% false positives if more treated patients leave after an observed loss; 24% when adjusted for leaving time | State who is assumed to leave; report the assumed loss at which a conclusion changes; several estimators side by side | One estimator named as the answer to dropout |
 | S39 | A robustness label is read as proof | M | H | Labels cover listed scenarios only; the register states each limit; "robust" never rests on tests that fail to reject | "Validated" or "proven" beside a label |
 | S40 | One favourable sensitivity result is promoted (R² of 0.145 without the first two exams) | M | H | Marked as a lead for new data; the same patients without the 5% who gain most reach 0.02 | H3 described as supported |
 | S41 | The average slope is quoted without follow-up or first-exam effects | M | M | Quote it with both: −0.09 averaged over follow-up patterns, −0.21 without first exams | −0.14 quoted alone |
+| S42 | The synthetic joint model is quoted as evidence for or against OCT in patients | M | H | "Synthetic, not clinical evidence" on every output; LEI-SFD's built-in link stated | Any clinical wording about Phase 4B |
+| S43 | Gain from pooling patients is credited to scans | M | H | Compare C with B, never only with A | C against A quoted alone |
+| S44 | Lasting shared noise is read as linked progression (false link in 52% of simulated cohorts) | M | H | Model shared noise; state that lasting noise stays undetected | A link in real data reported without repeated tests close in time |
 | P8 | The model files of the protected run are lost | M: they are outside Git | L | They can be refitted with the same seeds; the gate compares checksums | `preflight` reports a missing or different model file |
 | P9 | Two protected runs start at the same moment | L: found and fixed on 25 December | H | One lock from the checks to the release, shared by all working copies; folder reserved on shared storage for other machines | More than one `granted` entry |
 | P10 | The temporary machine dies during the protected run | L | H | Log copied out every half second by `scripts/protected_run.sh`; no rerun without a new approval | Copied log without `released` |

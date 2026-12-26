@@ -1,0 +1,202 @@
+---
+title: "Do repeated RNFL scans improve forecasts of the visual field?"
+subtitle: "OphthaStat Phase 4B. SYNTHETIC data only, not clinical evidence."
+format:
+  gfm:
+    output-file: PHASE_4B_RESULTS.md
+  html:
+    output-file: PHASE_4B_RESULTS.html
+    embed-resources: true
+    toc: true
+execute:
+  echo: false
+  warning: false
+---
+
+```{r}
+library(knitr)
+options(knitr.kable.NA = "")
+read <- function(name) read.csv(file.path("..", "results", "phase4b", paste0(name, ".csv")), check.names = FALSE, na.strings = "NA")
+f <- function(x, d = 3) ifelse(is.na(x), "", formatC(as.numeric(x), format = "f", digits = d))
+pct <- function(x, d = 1) ifelse(is.na(x), "", paste0(f(100 * as.numeric(x), d), "%"))
+ci <- function(d, k = 4) paste0(f(d$gain, k), " (", f(d$low, k), " to ", f(d$high, k), ")")
+show <- function(d, ...) asis_output(paste0("\n\n", paste(kable(d, row.names = FALSE, format = "pipe", ...), collapse = "\n"), "\n\n*Synthetic, not clinical evidence.*\n\n"))
+settings <- yaml::read_yaml("../config/joint_models.yaml")
+cases <- vapply(settings$simulation$scenarios, function(x) x$name, "")
+files <- c(unlist(settings$lei$variants), stable_reliable = "Stable, few field errors", stable_reliable_gve = "Stable, few errors, one shifted visit", stable_unreliable = "Stable, more field errors", stable_unreliable_gve = "Stable, more errors, one shifted visit")
+quantities <- c(field_rate_mean = "Mean field rate, dB/year", field_rate_sd = "SD of field rates", field_level_sd = "SD of field levels, dB", field_noise_sd = "Field noise, dB", scan_rate_mean = "Mean RNFL rate, um/year", scan_rate_sd = "SD of RNFL rates", scan_level_sd = "SD of RNFL levels, um", scan_noise_sd = "Scan noise, um", rate_link = "Correlation of rates", level_link = "Correlation of levels", noise_link = "Correlation of noise")
+measures <- c(absolute = "MAE, dB", crps = "CRPS, dB", absolute_state = "Error against the noise-free field, dB")
+gains <- read("gains"); recovery <- read("recovery")
+# With scans on other days the correlation of noise is fixed at zero, so there is nothing to recover.
+recovery <- recovery[!(recovery$scenario == "none_other_days" & recovery$quantity == "noise_link"), ]; forecasts <- read("forecasts"); best <- read("best_possible"); controls <- read("zero_link_controls"); lei <- read("lei_forecasts"); leigain <- read("lei_gains"); fits <- read("fits")
+main <- function(d) d[d$comparison == "C against B" & d$visit == "all three", ]
+runs <- lapply(list.files("../results/phase4b", "^manifest.*json$", full.names = TRUE), jsonlite::read_json)
+```
+
+> **Synthetic data only.** Nothing here describes real patients, real OCT or a treatment. LEI-SFD was built from eyes with a structure-function relationship and has independent field and OCT noise, which favours the joint model.
+
+The [specification](PHASE_4B_SPECIFICATION.md) was committed before the production run. **A**: a line for each eye. **B**: pooled model, fields only. **C**: pooled joint model, fields and scans. The question is C against B. A positive gain favours the first model named.
+
+## 1. The synthetic data
+
+![](../results/phase4b/figures/01_trajectories.png)
+
+```{r}
+d <- read("dataset")
+show(data.frame(Quantity = d$quantity, Value = f(d$value, 2), Unit = d$unit), align = "lrl")
+d <- read("dataset_noise")
+show(data.frame(File = files[d$file], `Field error, mean dB` = f(d$field_error_mean_db, 2), `SD, dB` = f(d$field_error_sd_db, 2), `SD within eyes` = f(d$field_error_sd_within_eyes_db, 2), `SD, better half` = f(d$field_error_sd_better_half_db, 2), `SD, worse half` = f(d$field_error_sd_worse_half_db, 2), `Scan error SD, um` = f(d$scan_error_sd_um, 2), `Correlation of field and scan errors` = f(d$correlation_of_errors, 2), check.names = FALSE), align = "lrrrrrrr")
+s <- read("source_files"); r <- read("reference")
+```
+
+All `r nrow(s)` source files match their recorded SHA-256. `nlme` in R, a separate implementation, gives the same `r nrow(r)` estimates; the largest difference is `r formatC(max(abs(r$difference)), format = "e", digits = 1)`.
+
+## 2. Parameter recovery
+
+![](../results/phase4b/figures/02_rates.png)
+
+Correlation of the two rates in model C, `r max(recovery$replicates)` cohorts per scenario:
+
+```{r}
+d <- recovery[recovery$quantity == "rate_link" & recovery$model == "C", ]
+show(data.frame(Scenario = cases[d$scenario], Known = f(d$known, 2), `Mean estimate` = f(d$mean_estimate), `SD of estimates` = f(d$sd_of_estimates), `Coverage of 95% intervals` = pct(d$coverage95), `Median width` = f(d$median_width, 2), `Interval excludes 0` = pct(d$excludes_zero), `Intervals failed` = d$intervals_failed, Verdict = d$verdict, check.names = FALSE), align = "lrrrrrrrl")
+```
+
+Every flagged quantity, models B and C:
+
+```{r}
+d <- recovery[recovery$verdict == "flagged" & recovery$model %in% c("B", "C"), ]
+show(data.frame(Scenario = cases[d$scenario], Model = d$model, Quantity = quantities[d$quantity], Known = f(d$known), Bias = paste0(f(d$bias), " ± ", f(1.96 * d$bias_mcse)), Coverage = pct(d$coverage95), check.names = FALSE), align = "lllrrr")
+k <- recovery[recovery$verdict != "no single true value" & recovery$model %in% c("B", "C"), ]
+```
+
+`r sum(k$verdict == "met")` of `r nrow(k)` checks are met. ± is 1.96 Monte Carlo errors.
+
+Fits of model C:
+
+```{r}
+d <- fits[fits$model == "C", ]
+show(data.frame(Scenario = cases[d$scenario], Cohorts = d$replicates, `Not converged` = d$not_converged, `Singular covariance` = pct(d$singular / d$replicates), `Median steps` = d$median_iterations, `Seconds per cohort` = f(d$seconds_per_replicate, 2), check.names = FALSE), align = "lrrrrr")
+```
+
+LEI-SFD, all synthetic people of a file, model C:
+
+```{r}
+d <- read("lei_recovery")
+d <- d[d$model == "C" & d$quantity %in% c("field_rate_mean", "field_rate_sd", "rate_link", "noise_link"), ]
+show(data.frame(File = files[d$variant], Quantity = quantities[d$quantity], Known = f(d$known), Estimate = paste0(f(d$estimate), " (", f(d$low), " to ", f(d$high), ")"), check.names = FALSE), align = "llrr")
+```
+
+In the stable files nobody changes, so the two rates have no correlation to estimate.
+
+## 3. Zero-link controls
+
+```{r}
+d <- controls[!grepl("ignored", controls$check), ]
+rate <- grepl("false alarms", d$check)
+value <- ifelse(rate, pct(d$value), paste0(f(d$value, 4), " (", f(d$low, 4), " to ", f(d$high, 4), ")"))
+show(data.frame(Scenario = cases[d$scenario], Check = sub("absolute", "MAE", sub("crps", "CRPS", d$check)), Value = value, Limit = ifelse(rate, pct(d$limit), f(d$limit, 4)), Result = d$verdict, check.names = FALSE), align = "llrrl")
+```
+
+False alarms for a link between the rates, with and without a term for shared noise:
+
+```{r}
+d <- controls[grepl("false alarms", controls$check), ]
+a <- d[!grepl("ignored", d$check), ]; b <- d[grepl("ignored", d$check), ]
+show(data.frame(Scenario = cases[a$scenario], `Model C` = pct(a$value), `C without the term` = pct(b$value[match(a$scenario, b$scenario)]), check.names = FALSE), align = "lrr")
+```
+
+LEI-SFD with the scans dealt out again among people, `r max(read("lei_broken_link")$replicates)` deals:
+
+```{r}
+d <- read("lei_broken_link"); d <- d[d$visit == "all three", ]
+show(data.frame(Measure = measures[d$measure], Target = d$target, `Mean gain of C over B` = ci(d), `Middle 95% of deals` = ifelse(is.na(d$deals_low), "", paste0(f(d$deals_low), " to ", f(d$deals_high))), Result = d$verdict, check.names = FALSE), align = "llrrl")
+```
+
+## 4. Forecasts of the three models
+
+![](../results/phase4b/figures/04_performance.png)
+
+LEI-SFD, held-out people, mean of three landmarks, 1.5 years ahead:
+
+```{r}
+d <- lei[lei$change == "none" & lei$visit == "all three" & lei$target == "1.5 years ahead" & lei$model %in% c("A", "B", "C"), ]
+show(data.frame(File = files[d$variant], Model = d$model, `MAE, dB` = f(d$mae), `RMSE, dB` = f(d$rmse), `CRPS, dB` = f(d$crps), `Bias, dB` = f(d$bias), `Coverage 50%` = pct(d$coverage50), `80%` = pct(d$coverage80), `95%` = pct(d$coverage95), `Width 95%, dB` = f(d$width95, 2), `Rate error (RMSE)` = f(d$rate_rmse), `Fastest tenth found` = pct(d$worst_found, 0), check.names = FALSE), align = "llrrrrrrrrrr")
+```
+
+Gain of C over B on LEI-SFD; intervals resample `r max(leigain$people)` synthetic people:
+
+```{r}
+d <- main(leigain); d <- d[d$change == "none", ]
+t <- data.frame(File = files[d$variant], Target = d$target, Measure = d$measure, v = ci(d, 3))
+w <- reshape(t, idvar = c("File", "Target"), timevar = "Measure", direction = "wide")
+names(w) <- c("File", "Target", "MAE, dB", "CRPS, dB", "Against the noise-free field, dB")
+show(w, align = "llrrr")
+```
+
+Invented cohorts, link 0.4, by number of visits in the history, 1.5 years ahead:
+
+```{r}
+d <- forecasts[forecasts$scenario == "moderate" & forecasts$target == "1.5 years ahead" & forecasts$model %in% c("A", "B", "C"), ]
+show(data.frame(Visits = d$visit, Model = d$model, `MAE, dB` = f(d$mae), `RMSE, dB` = f(d$rmse), `CRPS, dB` = f(d$crps), `Coverage 95%` = pct(d$coverage95), `Width 95%, dB` = f(d$width95, 2), `Rate error (RMSE)` = f(d$rate_rmse), `Rate bias, fastest tenth` = f(d$worst_rate_bias), `Fastest tenth found` = pct(d$worst_found, 0), check.names = FALSE), align = "llrrrrrrrr")
+```
+
+## 5. Strength of the link
+
+![](../results/phase4b/figures/03_link.png)
+
+```{r}
+d <- main(gains); d <- d[d$measure == "absolute", ]
+b <- aggregate(gain ~ scenario + target, best, mean)
+d$best <- b$gain[match(paste(d$scenario, d$target), paste(b$scenario, b$target))]
+near <- d[d$target == "1.5 years ahead", ]; far <- d[d$target == "last visit", ]
+state <- main(gains); state <- state[state$measure == "absolute_state" & state$target == "last visit", ]
+rate <- main(gains); rate <- rate[rate$measure == "rate_squared" & rate$target == "last visit", ]
+show(data.frame(Scenario = cases[near$scenario], `1.5 years ahead, dB` = ci(near), `Best possible` = f(near$best, 4), `Last visit, dB` = ci(far), `Best possible ` = f(far$best, 4), `Noise-free field, last visit` = paste0(f(state$percent, 1), "%"), `Squared error of the rate` = paste0(f(rate$percent, 1), "%"), check.names = FALSE), align = "lrrrrrr")
+```
+
+Gain of C over B in MAE, with 95% Monte Carlo intervals. "Best possible" follows from theory if every parameter were known; it is blank where theory gives no simple answer. The last two columns are relative reductions.
+
+## 6. Measurement error
+
+![](../results/phase4b/figures/05_noise.png)
+
+LEI-SFD with extra noise added to the file with few field errors. The added noise is our assumption:
+
+```{r}
+d <- main(leigain); d <- d[!d$change %in% c("none", "broken_link") & d$measure == "absolute", ]
+show(data.frame(`Added noise` = gsub("_", " and ", d$change), Size = d$size, Target = d$target, `Gain of C over B in MAE, dB` = ci(d, 3), check.names = FALSE), align = "lllr")
+```
+
+## 7. Coverage and calibration
+
+![](../results/phase4b/figures/06_calibration.png)
+
+```{r}
+d <- forecasts[forecasts$visit == "all three" & forecasts$target == "1.5 years ahead" & forecasts$model %in% c("A", "B", "C"), ]
+w <- reshape(d[c("scenario", "model", "coverage95", "width95")], idvar = "scenario", timevar = "model", direction = "wide")
+show(data.frame(Scenario = cases[w$scenario], `A: coverage` = pct(w$coverage95.A), `B` = pct(w$coverage95.B), `C` = pct(w$coverage95.C), `A: width, dB` = f(w$width95.A, 2), `B ` = f(w$width95.B, 2), `C ` = f(w$width95.C, 2), check.names = FALSE), align = "lrrrrrr")
+```
+
+95% forecast intervals, 1.5 years ahead, mean of three landmarks.
+
+## 8. Fewer fields, fewer scans
+
+![](../results/phase4b/figures/07_schedules.png)
+
+```{r}
+d <- read("schedules"); names(d)[names(d) == "gain_over_b_with_7_fields"] <- "gain"; d$low <- d$gain - 1.96 * d$gain_mcse; d$high <- d$gain + 1.96 * d$gain_mcse; d$where <- paste("Invented:", tolower(cases[d$scenario]))
+l <- read("lei_schedules"); names(l)[names(l) == "gain_over_b_with_7_fields"] <- "gain"; l$where <- "LEI-SFD"
+k <- c("where", "model", "fields", "scans", "mae", "gain", "low", "high"); d <- rbind(d[k], l[k]); d <- d[d$model != "A", ]
+show(data.frame(Data = d$where, Model = d$model, Fields = d$fields, Scans = d$scans, `MAE, dB` = f(d$mae), `Saved against 7 fields without scans, dB` = ci(d, 3), check.names = FALSE), align = "llrrrr")
+```
+
+Secondary and exploratory. It says nothing about costs or the size of a trial.
+
+## 9. The run
+
+```{r}
+m <- runs[[1]]
+```
+
+`r length(runs)` run at commit `r substr(m$git_commit, 1, 7)`, seed `r m$seed`, `r m$workers` processes, `r round(sum(unlist(m$seconds)) / 60)` minutes, at most `r round(m$peak_memory_mb_per_process)` MB per process. Real patient data read: `r tolower(m$real_patient_data_read)`. Command: `uv run ophthastat phase4b`.

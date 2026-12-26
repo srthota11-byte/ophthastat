@@ -43,6 +43,9 @@ python/ophthastat/    config, acquire, schema, readers, linkage, split, access,
                       rnfl_sensitivity, risk_sensitivity, trial_missing,
                       enrichment_sensitivity, conclusions (labels), phase7_posthoc,
                       phase7, phase7_figures;
+                      Phase 4B (synthetic only): joint_model (models A, B, C), joint_data
+                      (LEI-SFD, invented cohorts, known answers kept apart),
+                      joint_studies, phase4b, phase4b_figures;
                       Protected run: protected_gate (the only reader of protected tables),
                       single_run (one run at a time), confirm_models, confirmatory,
                       gain_diagnostics (descriptive), confirm_report, confirm_cli;
@@ -54,6 +57,7 @@ r/phase6a.R           lme4 reference fits that check the Python mixed model
 r/phase4a.R           synthetic validation, then GRAPE models, bootstrap and imputation
 r/phase3.R            every Stan run: simulation checks, fits, folds, prior sensitivity
 r/phase5.R            H3 and MTD-only mixed regressions, for every fold and shuffle
+r/phase4b.R           nlme reference for the joint model
 r/confirm.R           models and predictions of the protected run
 r/confirm_reference.R separate recomputation of its results, for rehearsals
 scripts/              planning arithmetic
