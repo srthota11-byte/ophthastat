@@ -296,7 +296,7 @@ The owner's conditions:
 
 ## Phase 7
 
-**Finished 26 December 2026; awaits the owner's review.** Tables are in `results/phase7/`.
+**Conditionally accepted by the owner on 26 December 2026** (documentation review). Completed at commit `59ee489`: [closure](PHASE_7_CLOSURE.md). Tables are in `results/phase7/`.
 
 The first three were planned; all come from the owner's authorisation.
 

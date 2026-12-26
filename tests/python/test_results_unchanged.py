@@ -6,18 +6,19 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).parents[2]
-LIST = ROOT / "governance" / "results_after_phase6b.sha256"
+LISTS = {"results_after_phase6b.sha256": 264, "results_after_phase7.sha256": 319}
 
 
-def test_every_accepted_result_is_unchanged():
+@pytest.mark.parametrize("name", LISTS)
+def test_every_accepted_result_is_unchanged(name):
     changed = []
-    lines = LIST.read_text(encoding="utf-8").split("\n")
+    lines = (ROOT / "governance" / name).read_text(encoding="utf-8").split("\n")
     entries = [line.split("  ", 1) for line in lines if line]
-    assert len(entries) == 264
+    assert len(entries) == LISTS[name]
     if not (ROOT / "results").is_dir():
         pytest.skip("no results folder")
-    for expected, name in entries:
-        path = ROOT / name
+    for expected, file in entries:
+        path = ROOT / file
         if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
-            changed.append(name)
+            changed.append(file)
     assert not changed

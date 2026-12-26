@@ -16,8 +16,8 @@ Updated 26 December 2026. **A phase starts only after the project owner authoris
 | 8 | 5 | Risk stratification | Conditionally accepted: [report](PHASE_5_REPORT.md). Moved ahead of 4B by the owner |
 | 9 | C0, C1 | Protected evaluation of H1, H2 and H3: build, rehearse, one run | **Accepted** at documentation-review level, 25 December 2026; run at `c427c13`: [closure](PHASE_C1_CLOSURE.md) |
 | 10 | 6B | Enrichment and advanced simulations | **Conditionally accepted** at documentation-review level, 26 December 2026; completion commit `d5b3c0d`: [closure](PHASE_6B_CLOSURE.md) |
-| 11 | 7 | Robustness and sensitivity analysis | **Finished 26 December 2026, awaits the owner's review**: [report](PHASE_7_REPORT.md). Moved ahead of 4B by the owner |
-| 12 | 4B | Joint model on **synthetic** data | Not authorised |
+| 11 | 7 | Robustness and sensitivity analysis | **Conditionally accepted** at documentation-review level, 26 December 2026; completion commit `59ee489`: [closure](PHASE_7_CLOSURE.md). Moved ahead of 4B by the owner |
+| 12 | 4B | Joint model on **synthetic** data | **Authorised 26 December 2026**, in progress |
 | 13 | 9 | Full report and reproducibility audit | Not authorised |
 | 14 | 8, 10 | Dashboard and public release | Optional |
 
