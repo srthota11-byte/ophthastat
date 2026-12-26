@@ -1,6 +1,6 @@
 # Implementation roadmap
 
-Updated 25 December 2026. **A phase starts only after the project owner authorises it.** Pass and fail conditions are in [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md).
+Updated 26 December 2026. **A phase starts only after the project owner authorises it.** Pass and fail conditions are in [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md).
 
 ## Order of work
 
@@ -15,9 +15,9 @@ Updated 25 December 2026. **A phase starts only after the project owner authoris
 | 7 | 3 | Bayesian hierarchical models | Conditionally accepted at documentation-review level, 24 December 2026; completion commit `bdddcec`, CI passed |
 | 8 | 5 | Risk stratification | Conditionally accepted: [report](PHASE_5_REPORT.md). Moved ahead of 4B by the owner |
 | 9 | C0, C1 | Protected evaluation of H1, H2 and H3: build, rehearse, one run | **Accepted** at documentation-review level, 25 December 2026; run at `c427c13`: [closure](PHASE_C1_CLOSURE.md) |
-| 10 | 6B | Enrichment and advanced simulations | **Finished 25 December 2026, awaits the owner's review:** [report](PHASE_6B_REPORT.md) |
-| 11 | 4B | Joint model on **synthetic** data | Not authorised |
-| 12 | 7 | Robustness | Not authorised |
+| 10 | 6B | Enrichment and advanced simulations | **Conditionally accepted** at documentation-review level, 26 December 2026; completion commit `d5b3c0d`: [closure](PHASE_6B_CLOSURE.md) |
+| 11 | 7 | Robustness and sensitivity analysis | **Authorised 26 December 2026, under way.** Moved ahead of 4B by the owner |
+| 12 | 4B | Joint model on **synthetic** data | Not authorised |
 | 13 | 9 | Full report and reproducibility audit | Not authorised |
 | 14 | 8, 10 | Dashboard and public release | Optional |
 
@@ -99,7 +99,7 @@ Recorded at the owner's request. Phase 3 has studied F1 to F4 in part. **The oth
 
 ## Phase 6B: enrichment
 
-- **Finished, awaits review.** See the [report](PHASE_6B_REPORT.md) and the [specification](PHASE_6B_SPECIFICATION.md).
+- **Conditionally accepted ([closure](PHASE_6B_CLOSURE.md)).** See the [report](PHASE_6B_REPORT.md) and the [specification](PHASE_6B_SPECIFICATION.md).
 - **Result:** with Phase 5's accuracy and a proportional effect, 33% to 45% fewer patients are randomised and 5% to 28% more examinations are made. Without signal, nothing is gained.
 - **Open for Phase 7:** a sensitivity analysis for dropout that depends on unseen values; the gap needed between screening and baseline when noise persists; learning during a run-in.
 

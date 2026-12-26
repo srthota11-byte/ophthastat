@@ -263,7 +263,7 @@ The owner's conditions:
 
 ## Phase 6B
 
-**Finished 25 December 2026; awaits the owner's review.** Tables are in `results/phase6b/`.
+**Conditionally accepted by the owner at documentation-review level, 26 December 2026** ([closure](PHASE_6B_CLOSURE.md)). Tables are in `results/phase6b/`.
 
 Planned criteria:
 
