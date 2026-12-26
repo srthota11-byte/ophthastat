@@ -1,0 +1,210 @@
+# Phase 7: robustness and sensitivity analysis. docs/PHASE_7_SPECIFICATION.md gives the reasons.
+# Committed before any analysis below was run. Development data, synthetic data and released aggregates only.
+# "sap": planned in SAP 1.0, section 14. "extension": exploratory, added after earlier results were known.
+version: "1.0"
+sap_version: "1.0"
+
+run:
+  seed: 20271201
+  bootstrap: 4000                 # patient resamples for intervals
+  weight_bootstrap: 1000          # patient resamples in which the weights are fitted again
+  thresholds: {h1_mae_db: 0.10, h2_crps_db: 0.05, h3_r2: 0.05, rnfl_db_per_year: 0.10}   # pragmatic, not clinical
+
+expected:                         # the run stops if the stored development inputs differ
+  rate: {patients: 1423, eyes: 2486, exams: 12992}
+  forecast: {patients: 752, eyes: 1301}
+  risk: {patients: 456, eyes: 769}
+  grape: {patients: 128, eyes: 237, exams: 1021}
+
+r1:                               # values that were never recorded are assumed to be shifted
+  shifts_db: [0.0, -0.25, -0.5, -0.75, -1.0]             # sap
+  wider_shifts_db: [2.0, 1.0, 0.5, -2.0, -4.0]           # extension, to look for a tipping point
+  drift_db_per_year: [-0.10, -0.25, -0.50]               # extension: the shift grows with time since the last exam
+  horizons_years: [5.0, 8.0]      # every eye is completed to this follow-up with one exam a year
+  imputations: 20
+  forecast_gap_years: 1.36        # median wait to a target in the cohort
+  h1_search_db: [-20.0, 20.0]     # range searched for the shift at which M3's gain vanishes
+  h3_slope_shifts: [-0.5, -0.25, -0.1, 0.0, 0.1]         # dB/year, eyes without a later slope
+  h3_strength: [0.0, 0.5, 1.0, 1.5, 2.0]                 # prediction strength among them, relative to the fit
+  grape_horizon_years: 5.0
+  grape_shift_by_rnfl_db: [0.0, -0.25, -0.5, -0.75, -1.0]   # shift per 10 um thinner RNFL (thin eyes worse)
+
+r2:
+  early_leaver_years: 3.0
+  window_years: 3.0               # same calendar of follow-up for everyone
+  groups_years: [3.12, 5.43]      # terciles of follow-up in the rate cohort
+  long_followup_years: 5.0        # eyes in which an early and a late slope are compared
+  exams_per_half: 3
+
+r3:
+  intensity_predictors: [last_mtd, last_change]                         # sap, section 12
+  wider_predictors: [last_mtd, last_change, log_previous_wait, exam_number, age_decades]   # extension
+  return_predictors: [last_mtd, last_change, mean_mtd, age_decades, landmark_t, history_fields]
+  entry_predictors: [baseline_mtd, baseline_change, age_decades]        # reaching the rate cohort at all
+  truncation: [0.01, 0.99]        # fixed here, before any weight was seen
+  other_truncations: [[0.05, 0.95], [0.0, 1.0]]
+
+r4:
+  noises: [constant, level, heavy_tails]                  # sap
+  extra_noises: [same_day, serial, level_and_same_day]    # extension
+  t_df: 5
+  level_knots_db: [0.0, -6.0, -18.0, -30.0]               # log SD is linear between knots; zero at -6 dB
+  serial_years: [0.5, 1.0, 2.0, 5.0]                      # searched on this grid
+  em_steps: 12
+  m4_slopes: {slope_db_per_year: -0.169, patient_slope_sd: 0.418, tail_sd: 0.376, eye_slope_sd: 0.178, residual_sd: 1.829}   # Phase 3
+  skewness:
+    replicates: 400
+    minimum_years: 3.0
+    minimum_exams: 5
+    fast_db_per_year: -1.0
+
+r5:                               # one rule changed at a time
+  main: {status: sap, name: "Main cohort"}
+  cutoff_4: {status: sap, name: "Baseline MTD -4 dB or worse", baseline: {maximum_mean_mtd_db: -4.0}}
+  cutoff_6: {status: extension, name: "Baseline MTD -6 dB or worse", baseline: {maximum_mean_mtd_db: -6.0}}
+  cutoff_1: {status: extension, name: "Baseline MTD -1 dB or worse", baseline: {maximum_mean_mtd_db: -1.0}}
+  high_exams_kept: {status: sap, name: "Exams above +5 dB kept", exams: {maximum_mtd_db: 100.0}}
+  history_4: {status: sap, name: "Four history exams", forecast: {minimum_history_fields: 4}, only: forecast}
+  history_5: {status: sap, name: "Five history exams", forecast: {minimum_history_fields: 5}, only: forecast}
+  first_dropped: {status: sap, name: "First exam dropped (learning)", drop_first: 1}
+  first_two_dropped: {status: extension, name: "First two exams dropped", drop_first: 2}
+  linked_removed: {status: sap, name: "All suspected repeated people removed", linked: true}
+  baseline_3: {status: extension, name: "Baseline from three exams", baseline: {fields: 3}}
+  fields_5: {status: extension, name: "Five or more exams", rate: {minimum_fields: 5}, only: rate}
+  years_3: {status: extension, name: "Three or more years of follow-up", rate: {minimum_years: 3.0}, only: rate}
+  low_removed: {status: extension, name: "Exams below -30 dB removed", minimum_mtd_db: -30.0}
+  first_5_years: {status: extension, name: "Follow-up cut at five years", maximum_years: 5.0}
+
+r6:
+  draws: 20                       # the eye is drawn from the seed and the patient number, never from a result
+
+rnfl:                             # E1 in GRAPE
+  error_sd_um: [1.7, 2.5, 5.0]    # 1.7: Mwanza 2010, same device; 2.5 and 5.0: our wider assumptions
+  simex: {steps: [0.5, 1.0, 1.5, 2.0], copies: 50, resamples: 150, copies_in_resample: 5}
+  gamma_grid: [-0.10, 0.10, 0.01]                   # link between true level and true change, per year
+  calibration: {datasets: 240, resamples: 200, scenario: grape_like}
+  noise_resamples: 200
+  simex_validation: {error_sd_um: [2.5, 5.0], datasets: 200}
+  replicates: 800
+  base: {beta_star: 0.18, b1: 1.9, correlation: -0.31, intercept_sd: 4.55, slope_sd: 0.86, patient_share: 0.65, residual_sd: 1.46, mean_slope: -0.14, rnfl_sd: 1.6, rnfl_patient_share: 0.7}
+  scenarios:
+    grape_like: {}
+    no_association: {beta_star: 0.0}
+    no_association_positive_link: {beta_star: 0.0, correlation: 0.31}
+    heavy_tails: {noise: heavy_tails}
+    noise_grows: {noise: level}
+    serial_noise: {serial_share: 0.5, serial_years: 2.0}
+    rnfl_error_2.5: {rnfl_error_um: 2.5}
+    rnfl_error_5: {rnfl_error_um: 5.0}
+    null_error_5: {beta_star: 0.0, rnfl_error_um: 5.0}
+    half_followup: {followup: 0.5}
+    double_followup: {followup: 2.0}
+    fast_leave: {leave_share: 0.3, leave_log_odds: 2.0}
+    null_fast_leave: {beta_star: 0.0, leave_share: 0.3, leave_log_odds: 2.0}
+    rnfl_floor: {floor: true}
+
+risk:                             # H3, development patients and synthetic ones
+  replicates: 1000
+  resamples: 300                 # patient bootstrap, in the first 300 data sets of each scenario
+  bootstrap_datasets: 300
+  scenarios:
+    weak: {signal: 0.05}
+    noise_grows: {signal: 0.05, noise_growth: 0.05}
+    noise_grows_fast: {signal: 0.05, noise_growth: 0.10}
+    rare_fast: {signal: 0.05, skewed: true}
+    rare_fast_noise_grows: {signal: 0.05, skewed: true, noise_growth: 0.05}
+    informative_visits: {signal: 0.05, timing: 3.0}
+  top_shares: [0.01, 0.05, 0.10]
+  winsorise: [0.01, 0.99]
+  followup_years: [2.0, 3.0, 5.0]
+  slope_shapes: {cohort_like: {slope_sd: 0.47}, less_spread: {slope_sd: 0.30}, more_spread: {slope_sd: 0.70}}
+
+validation:                       # synthetic; the design is a subset of real visit times, outcomes are invented
+  patients: 400
+  replicates: 200
+  coverage_band: [0.90, 0.98]     # 200 data sets: the Monte Carlo error of 95% coverage is 1.5 points
+  bias_limit: 0.10                # of the true mean slope, or three Monte Carlo errors if that is larger
+  truth: {intercept_db: -6.9, slope_db_per_year: -0.14, patient_intercept_sd: 4.0, patient_slope_sd: 0.43, patient_correlation: 0.0, eye_intercept_sd: 3.6, eye_slope_sd: 0.18, eye_correlation: 0.1, residual_sd: 1.8}
+  informative_visits:             # log gap per dB: about 3 and 17 times the link that Phase 2 found
+    moderate: {last_change: 0.10, last_mtd: 0.04}
+    strong: {last_change: 0.50, last_mtd: 0.10}
+  hidden_visits: 1.5              # log gap per dB/year of the true slope, which no recorded value shows exactly
+  visit_gap_years: {median: 1.0, log_sd: 0.4, limits: [0.1, 3.0]}
+  imputations: 5
+  hidden_shift_db: -0.5           # true shift of unrecorded values in the check of R1
+  horizon_years: 5.0
+  selection: {patients: 1400, log_odds: 0.8, gain: 0.10, slope: 0.10, sd: 0.6}   # weights for having a target
+
+trials:                           # simulated, hypothetical effect; literature population of Phase 6A, no enrichment
+  per_arm: 400
+  replicates: 10000
+  recheck_replicates: 40000
+  type_i_band: [0.045, 0.055]
+  weight_limit: [0.01, 0.99]
+  patterns:                       # share leaving, and log odds per mean decline (latent) or per dB lost (observed)
+    none: {control: {share: 0.0}, treated: {share: 0.0}}
+    random_20: {control: {share: 0.20}, treated: {share: 0.20}}
+    random_10_30: {control: {share: 0.10}, treated: {share: 0.30}}
+    observed_20: {mechanism: observed, control: {share: 0.20, log_odds: 0.5}, treated: {share: 0.20, log_odds: 0.5}}
+    observed_10_30: {mechanism: observed, control: {share: 0.10, log_odds: 0.5}, treated: {share: 0.30, log_odds: 0.5}}
+    latent_20: {mechanism: latent, control: {share: 0.20, log_odds: 1.0}, treated: {share: 0.20, log_odds: 1.0}}
+    latent_10_30: {mechanism: latent, control: {share: 0.10, log_odds: 1.0}, treated: {share: 0.30, log_odds: 1.0}}
+    latent_opposed: {mechanism: latent, control: {share: 0.20, log_odds: -1.0}, treated: {share: 0.20, log_odds: 1.0}}
+    latent_strong: {mechanism: latent, control: {share: 0.10, log_odds: 2.0}, treated: {share: 0.30, log_odds: 2.0}}
+  effects: [0.0, 0.30]
+  delta_db_per_year: [0.0, -0.05, -0.10, -0.20, -0.30, -0.40, -0.60]     # extra decline after leaving
+  endpoint: {truth: md_only_large, correlation: literature, patterns: [base, latent_20]}
+
+enrichment:                       # which latent accuracy fits Phase 5's observed accuracy?
+  observed_r2: {none: 0.0, damaged: 0.009, lower: 0.00413, main: 0.03819, protected_context: 0.045, upper: 0.07478}
+  reliability: [0.25, 0.35, 0.454, 0.60, 0.80, 1.0]       # 0.454 was used in Phase 6B; 1.0 is no correction
+  fractions: [0.25, 0.50]
+  auroc: {estimate: 0.6496, low: 0.5633, high: 0.7324}
+  slopes:
+    exponential: {}
+    gamma_narrow: {slopes: {shape: gamma, mean: -0.377, sd: 0.268}}
+    gamma_wide: {slopes: {shape: gamma, mean: -0.377, sd: 0.471}}
+  outcome_shapes: [gaussian, skewed]      # shape of true slopes when the AUROC is matched
+  people: 400000
+  checks: {replicates: 2000, designs: [[main, 0.454, 0.25], [main, 0.25, 0.25], [damaged, 0.454, 0.25], [none, 1.0, 0.25]]}
+
+gap:                              # time from the last screening exam to a separately measured trial baseline
+  months: [1, 3, 6, 12]
+  serial_share: [0.25, 0.50, 0.75]
+  serial_years: [0.5, 2.0, 5.0]
+  noise_sd: [1.97]                # the family's own noise is used in the main grid; this one at the centre
+  strategies: [severity, runin_12]
+  fraction: 0.25
+  per_arm: 400
+  replicates: 4000
+
+# Conclusions of Phases 2 to 6B, fixed before any result of this phase. kind:
+#   gain       the estimate is above zero, and "size" says whether it stays above the practical threshold
+#   decline    the estimate is below zero
+#   not_shown  the study could not show a useful gain
+#   statement  a stated property holds in every relevant scenario
+conclusions:
+  P2-slope: {phase: "2", kind: decline, text: "Mean MTD falls in the development cohort (M3: -0.14 dB/year)", assumes: [missing at random given recorded exams, visit times unrelated to unrecorded worsening, straight course, normal effects, constant noise, cohort rules], checks: [r1, r2, r3, r4, r5, r6]}
+  P2-timing: {phase: "2", kind: gain, text: "Exams come sooner after a fall in MTD", assumes: [final waits left out, log-linear link], checks: [r3]}
+  P2-gain-m0: {phase: "2, C1", kind: gain, threshold: 0.10, text: "M3 forecasts better than the mean of earlier exams (development 0.096 dB; protected 0.161 dB)", assumes: [eyes with a target resemble those without, constant noise, cohort rules, one landmark per eye], checks: [r1, r2, r3, r4, r5, r6]}
+  P2-gain-m1: {phase: "2, C1", kind: gain, threshold: 0.10, text: "M3 forecasts better than a line per eye", assumes: [as P2-gain-m0], checks: [r1, r2, r3, r4, r5, r6]}
+  P2-reliability: {phase: "2", kind: statement, text: "Slopes from two to three years of follow-up are mostly noise", assumes: [noise SD and spread of true slopes from M3], checks: [r2, r4]}
+  P3-skew: {phase: "3", kind: statement, text: "Eye slopes are skewed towards fast loss by more than the noise models studied can produce", assumes: [constant normal noise in M4, normal true slopes in the comparison], checks: [r4]}
+  P3-size: {phase: "3", kind: statement, text: "The size of the mean slope does not depend on the model (M3 -0.140, M4 -0.169, M5 -0.194)", assumes: [shape of slopes, noise model], checks: [r4]}
+  P3-h2: {phase: "3, C1", kind: not_shown, threshold: 0.05, text: "M4 was not shown to forecast better than M3", assumes: [eyes with a target resemble those without, constant noise, cohort rules], checks: [r1, r2, r3, r5, r6]}
+  P4-beta-star: {phase: "4A", kind: gain, threshold: 0.10, text: "Thicker baseline RNFL goes with slower loss at equal true baseline sensitivity (0.178)", assumes: [link of level and change estimated from few exams, no RNFL error, missing at random, constant noise], checks: [r1, r4, r6, rnfl]}
+  P4-b3: {phase: "4A", kind: not_shown, threshold: 0.10, text: "The association at equal age and pressure alone is inconclusive (0.067)", assumes: [as P4-beta-star], checks: [r1, r4, r6, rnfl]}
+  P4-later: {phase: "4A", kind: gain, threshold: 0.10, text: "The association on later exams at equal observed baseline is positive (0.140)", assumes: [as P4-beta-star, observed baseline carries noise], checks: [r1, r4, r6, rnfl]}
+  P5-h3: {phase: "5, C1", kind: not_shown, threshold: 0.05, text: "Baseline age, MTD and PSD were not shown to predict later slopes usefully (development R2 0.038; protected 0.045)", assumes: [eyes with later slopes resemble those without, equal weight for noisy slopes, cohort rules], checks: [r1, r3, r5, r6, risk]}
+  P5-damaged: {phase: "5", kind: not_shown, threshold: 0.05, text: "Prediction almost vanishes in eyes at -4 dB or worse (R2 0.009)", assumes: [as P5-h3], checks: [r5, risk]}
+  P5-intervals: {phase: "5", kind: statement, text: "Model-based intervals of H3 are too narrow if noise grows with damage", assumes: [size of the growth], checks: [risk]}
+  P6A-size: {phase: "6A", kind: statement, text: "About 450 patients per arm give 80% power without enrichment (30% slowing, mixed model)", assumes: [noise, dropout, spread of slopes, effect], checks: [trials, enrichment]}
+  P6A-clustered: {phase: "6A, 6B", kind: statement, text: "Exams clustered at the start and end need no more patients than even ones", assumes: [noise independent between visits, straight course], checks: [cited]}
+  P6B-fewer: {phase: "6B", kind: statement, text: "Selecting on the weak score lowers the number randomised", assumes: [score accuracy after correction for noisy slopes, proportional benefit], checks: [enrichment]}
+  P6B-exams: {phase: "6B", kind: statement, text: "Selecting on the weak score does not lower the total number of exams", assumes: [as P6B-fewer, two screening fields per eye], checks: [enrichment]}
+  P6B-constant: {phase: "6B", kind: statement, text: "If benefit is the same for everyone, enrichment does not reduce the number randomised", assumes: [constant benefit in dB], checks: [enrichment]}
+  P6B-mixed-error: {phase: "6B", kind: statement, text: "The mixed model can declare an inactive drug effective if more treated fast progressors leave", assumes: [dropout depends on the true rate], checks: [trials]}
+  P6B-two-stage: {phase: "6B", kind: statement, text: "Two-stage slopes keep their false positive rate under the dropout patterns studied", assumes: [patterns studied], checks: [trials]}
+  P6B-bias: {phase: "6B", kind: statement, text: "Dropout that depends on the true rate makes the mixed model understate a real effect", assumes: [both arms leave alike], checks: [trials]}
+  P6B-endpoint: {phase: "6B", kind: statement, text: "Multiplicity correction cannot repair an endpoint test that is biased by dropout", assumes: [dropout depends on the true rate], checks: [trials]}
+  P6B-gap: {phase: "6B", kind: statement, text: "A separate baseline shortly after screening does not remove regression to the mean if noise persists", assumes: [strength and duration of persistent noise], checks: [gap]}
