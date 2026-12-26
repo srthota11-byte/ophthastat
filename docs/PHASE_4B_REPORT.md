@@ -30,9 +30,9 @@ Private repository [srthota11-byte/ophthastat](https://github.com/srthota11-byte
 |---|---|
 | `6f682df` | Phase 7 closed; checksums of all accepted results listed |
 | `6ba1d4e` | Specification, settings, code and tests, **before the production run**, which used this commit |
-| COMPLETION | Results, reports and updated documents |
+| `ceb7194` | **Completion commit**: results, reports and updated documents |
 
-CI_STATUS
+**GitHub Actions ran no test.** All six jobs for `ceb7194` were marked failed within seconds, with the message that recent account payments have failed or the spending limit needs to be increased. No billing setting was touched. The tests in section 15 ran locally on Linux only.
 
 ## 3. Phase 7 closure
 
