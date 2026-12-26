@@ -196,7 +196,7 @@ def visits_job(c: Context, kind: str, r: int) -> list[dict]:
     rows.append(
         {
             "check": check,
-            "method": "hazard ratio per dB of last change",
+            "method": "hazard ratio per 5 dB of last change",
             "estimate": model.set_index("term").hazard_ratio["last_change"],
             "truth": np.nan,
             "se": np.nan,

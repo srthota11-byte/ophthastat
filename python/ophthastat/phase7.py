@@ -15,7 +15,7 @@ from importlib.metadata import version
 import numpy as np
 import pandas as pd
 
-from . import conclusions, phase7_figures, risk_synthetic
+from . import conclusions, phase7_figures, phase7_posthoc, risk_synthetic
 from . import enrichment_data as enrichment
 from . import enrichment_sensitivity as enrich
 from . import risk_sensitivity as risk
@@ -44,6 +44,7 @@ STAGES = (
     "trials",
     "enrichment",
     "gap",
+    "posthoc",
     "conclusions",
     "figures",
 )
@@ -644,6 +645,11 @@ def run_gap(project, settings, jobs):
         "failed",
     ]
     save(project, d[keep].rename(columns={"sd": "noise_sd"}), "gap", "trials")
+
+
+def run_posthoc(project, settings, jobs):
+    rows = jobs.rows([(phase7_posthoc.visit_timing,), (phase7_posthoc.first_exams,)])
+    save(project, rows, "posthoc", "development")
 
 
 def run_conclusions(project, settings, jobs):

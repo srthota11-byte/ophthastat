@@ -190,7 +190,7 @@ def longitudinal(e: Evidence):
             e.add(
                 "P2-timing",
                 "R3",
-                f"{r['predictors']} predictors, log hazard ratio per dB of fall",
+                f"{r['predictors']} predictors, log hazard ratio per 5 dB of fall",
                 "sap" if r["predictors"] == "plan" else "extension",
                 -r["log_hazard_ratio"],
                 -np.log(r["hazard_ratio_high"]),
