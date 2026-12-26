@@ -1,0 +1,93 @@
+# Phase 4B: joint model of fields and RNFL. SYNTHETIC DATA ONLY, not clinical evidence.
+# docs/PHASE_4B_SPECIFICATION.md gives the reasons. Committed before the production run.
+version: "1.0"
+sap_version: "1.0"
+
+run:
+  seed: 20271227                  # changed after the trial runs, so no trial cohort is reused
+  bootstrap: 4000                 # resamples of synthetic people for LEI-SFD intervals
+  interval: 0.95
+  thresholds: {mae_db: 0.10}      # same pragmatic size as H1, not clinically validated
+
+lei:
+  variants:                       # noise already in the published files
+    reliable: "Few field errors"
+    reliable_gve: "Few field errors, one visit shifted by 2 dB"
+    unreliable: "More field errors"
+    unreliable_gve: "More field errors, one visit shifted by 2 dB"
+  stable: [stable_reliable, stable_reliable_gve, stable_unreliable, stable_unreliable_gve]   # nobody changes
+  expected: {people: 114, eyes: 162, visits: 10, locations: 52, sectors: 6}
+  folds: 5
+  partitions: 20                  # repeated divisions of the people into folds
+  broken_links: 200               # scans dealt out again among people: no link can remain
+  added_noise:                    # extra noise on top of the file "reliable": our assumption, not LEI-SFD's
+    draws: 100
+    sizes: {small: {field_db: 0.5, scan_um: 2.0}, large: {field_db: 1.0, scan_um: 4.0}}
+    kinds: [independent, shared, shared_lasting]
+    persistence: 0.5              # correlation one year apart, shared_lasting only
+
+forecast:
+  landmark_visits: [3, 5, 7]      # one, two and three years of history
+  ahead_years: 1.5                # main target
+  last_years: 4.5                 # second target: the last visit
+  coverage: [0.50, 0.80, 0.95]
+  worst_share: 0.10               # eyes with the fastest true loss
+
+schedules:                        # visits kept in the history up to visit 7; the target is the last visit
+  fields_7_scans_7: {fields: [1, 2, 3, 4, 5, 6, 7], scans: [1, 2, 3, 4, 5, 6, 7]}
+  fields_7_scans_4: {fields: [1, 2, 3, 4, 5, 6, 7], scans: [1, 3, 5, 7]}
+  fields_7_scans_2: {fields: [1, 2, 3, 4, 5, 6, 7], scans: [1, 7]}
+  fields_4_scans_7: {fields: [1, 3, 5, 7], scans: [1, 2, 3, 4, 5, 6, 7]}
+  fields_4_scans_4: {fields: [1, 3, 5, 7], scans: [1, 3, 5, 7]}
+  fields_3_scans_7: {fields: [1, 4, 7], scans: [1, 2, 3, 4, 5, 6, 7]}
+  fields_2_scans_7: {fields: [1, 7], scans: [1, 2, 3, 4, 5, 6, 7]}
+
+simulation:
+  replicates: 1000
+  training: {one_eye: 66, two_eyes: 48}       # as in LEI-SFD
+  test: {one_eye: 116, two_eyes: 84}
+  visits: 10
+  visit_years: 0.5
+  schedule_scenarios: [none, moderate, strong]
+  base:                           # round numbers near LEI-SFD's known truth, except the field noise
+    means: {field_level: -2.5, field_rate: -0.25, scan_level: 85.0, scan_rate: -0.6}
+    sds: {field_level: 4.0, field_rate: 0.35, scan_level: 16.0, scan_rate: 0.85}
+    patient_share: 0.5            # part of every variance that both eyes of a person share
+    field_level_with_rate: 0.4
+    rate_link: 0.0
+    level_link: 0.0
+    noise: {field_db: 1.0, scan_um: 2.0}      # LEI-SFD's fields are quieter, about 0.4 dB
+    noise_link: 0.0
+    persistence: 0.0
+  scenarios:
+    none: {name: "No link", control: no_information}
+    none_other_days: {name: "No link, scans on other days", control: no_information, scan_offset_years: 0.25}
+    none_skewed: {name: "No link, skewed rates", control: no_information, skewed_rates: true}
+    none_many: {name: "No link, 500 people", control: no_information, training: {one_eye: 290, two_eyes: 210}}
+    none_shared_noise: {name: "No link, shared noise", control: shared_noise, noise_link: 0.5}
+    none_lasting_noise: {name: "No link, shared lasting noise", control: shared_noise, noise_link: 0.5, persistence: 0.5}
+    levels_only: {name: "Only levels linked", control: levels, level_link: 0.5}
+    weak: {name: "Weak link", rate_link: 0.2}
+    moderate: {name: "Moderate link", rate_link: 0.4}
+    strong: {name: "Strong link", rate_link: 0.7}
+    moderate_levels: {name: "Moderate link, levels linked too", rate_link: 0.4, level_link: 0.5}
+    moderate_many: {name: "Moderate link, 500 people", rate_link: 0.4, training: {one_eye: 290, two_eyes: 210}}
+    moderate_shared_noise: {name: "Shared noise", rate_link: 0.4, noise_link: 0.5}
+    moderate_lasting: {name: "Lasting noise, not shared", rate_link: 0.4, persistence: 0.5}
+    moderate_lasting_noise: {name: "Shared lasting noise", rate_link: 0.4, noise_link: 0.5, persistence: 0.5}
+    moderate_severity: {name: "Field noise grows with damage", rate_link: 0.4, severity: {at_zero_db: 0.6, per_db: 0.15, most_db: 3.0}}
+    moderate_floor: {name: "RNFL floor at 65 um", rate_link: 0.4, scan_floor_um: 65.0}
+    moderate_skewed: {name: "Skewed rates", rate_link: 0.4, skewed_rates: true}
+    moderate_quiet: {name: "Quiet fields, 0.5 dB", rate_link: 0.4, noise: {field_db: 0.5, scan_um: 2.0}}
+    moderate_noisy: {name: "Noisy fields, 2 dB", rate_link: 0.4, noise: {field_db: 2.0, scan_um: 2.0}}
+    moderate_noisy_scans: {name: "Noisy scans, 5 um", rate_link: 0.4, noise: {field_db: 1.0, scan_um: 5.0}}
+    moderate_uneven: {name: "Unequal follow-up", rate_link: 0.4, training_visits: [4, 6, 8, 10]}
+    moderate_small: {name: "Rates hardly differ", rate_link: 0.4, sds: {field_level: 4.0, field_rate: 0.10, scan_level: 16.0, scan_rate: 0.25}}
+    moderate_yearly_scans: {name: "Scans once a year", rate_link: 0.4, scan_visits: [1, 3, 5, 7, 9]}
+    moderate_yearly_fields: {name: "Fields once a year", rate_link: 0.4, field_visits: [1, 3, 5, 7, 9]}
+
+rules:                            # fixed before the run; a miss is shown as "flagged"
+  bias: {mean_db_per_year: 0.02, mean_um_per_year: 0.05, sd_percent: 10, link: 0.05}
+  coverage95: [0.92, 0.98]
+  not_converged_most: 0.05
+  zero_link_false_alarm_most: 0.08

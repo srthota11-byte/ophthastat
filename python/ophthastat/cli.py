@@ -15,6 +15,8 @@ from .phase3 import STAGES as BAYES_STAGES
 from .phase3 import phase3
 from .phase4a import STAGES as BIOMARKER_STAGES
 from .phase4a import phase4a
+from .phase4b import STAGES as JOINT_STAGES
+from .phase4b import phase4b
 from .phase5 import STAGES as RISK_STAGES
 from .phase5 import phase5
 from .phase6a import STAGES, phase6a
@@ -60,6 +62,10 @@ def main(argv=None) -> int:
         "--scale", type=float, default=1.0, help="share of the replicates; outcomes are then invented"
     )
     robust.add_argument("--stages", nargs="+", choices=SENSITIVITY_STAGES, default=SENSITIVITY_STAGES)
+    joint = steps.add_parser("phase4b", help="joint model of fields and RNFL, synthetic data only (needs R)")
+    joint.add_argument("--workers", type=int, help="processes; does not change any result")
+    joint.add_argument("--scale", type=float, default=1.0, help="share of the replicates, for a quick trial")
+    joint.add_argument("--stages", nargs="+", choices=JOINT_STAGES, default=JOINT_STAGES)
     baseline = steps.add_parser("phase4a", help="baseline RNFL and later change in GRAPE (needs R)")
     baseline.add_argument(
         "--scale", type=float, default=1.0, help="share of the replicates, for a quick trial"
@@ -77,7 +83,7 @@ def main(argv=None) -> int:
     write.add_argument(
         "--check", action="store_true", help="only compare the finished report with its sources"
     )
-    for phase in (models, trials, enrich, robust, baseline, bayes, write, risk):
+    for phase in (models, trials, enrich, robust, joint, baseline, bayes, write, risk):
         phase.add_argument(
             "--output",
             choices=OUTPUTS,
@@ -130,6 +136,10 @@ def main(argv=None) -> int:
         if args.step == "phase7":
             phase7(project, args.workers, args.scale, args.stages, args.output)
             print("phase7: done")
+            return 0
+        if args.step == "phase4b":
+            phase4b(project, args.workers, args.scale, args.stages, args.output)
+            print("phase4b: done")
             return 0
         for name in STEPS if args.step == "all" else [args.step]:
             STEPS[name][0](project)
