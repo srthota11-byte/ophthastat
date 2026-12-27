@@ -31,6 +31,18 @@
 
 **Robustness.** Of `r v("n_conclusions")` conclusions, `r v("n_robust")` are robust, `r v("n_sensitive")` sensitive, `r v("n_reversed")` reversed in at least one scenario and `r v("n_unresolved")` unresolved ([register](docs/CONCLUSION_ROBUSTNESS_REGISTER.md)).
 
+## Dashboard
+
+The folder [`dashboard/`](dashboard/README.md) holds a static website of these finished results: the protected test, forecasting, the retinal measurement, an explorer of the simulated trials, all robustness checks and the methods. It reads aggregate files only and adds no analysis. **It is private and not deployed**; run it on your own computer with Node 22:
+
+```
+cd dashboard
+npm ci
+npm run dev
+```
+
+![Overview page of the dashboard](docs/dashboard/screenshots/overview-desktop.png)
+
 ## How it works
 
 ```mermaid
@@ -88,12 +100,13 @@ Rscript -e "renv::restore(prompt = FALSE)"
 | `phase7` | Robustness; run `phase2`, `phase3`, `phase4a` and `phase5` first on the same computer | 2.5 h |
 | `confirm rehearse` | Protected evaluation on made-up data | 10 min |
 | `final`, then `quarto render report/final_report.qmd --output-dir ../docs` (also `final_supplement`, `final_brief`, `final_portfolio`), then `final --finish` | Final documents, this README and the claim register | 2 min |
+| `dashboard` | Export finished results for the website; `--check` compares only | seconds |
 
 **On Windows** R uses one core, so `phase2` took 82 minutes on the test computer, and `phase4a` may take 9 to 10 hours (an estimate).
 
 Full runs write to `results/` and need committed code. **Shortened runs** (`--scale`, `--replicates`) write to `scratch/smoke/`, cannot replace results, and do not reproduce the study. The real protected evaluation is finished, and its gate refuses another run.
 
-**Tools.** Python 3.13 (NumPy, pandas, SciPy, Matplotlib, pytest), R 4.6 (`lme4`, testthat), Stan, Quarto.
+**Tools.** Python 3.13 (NumPy, pandas, SciPy, Matplotlib, pytest), R 4.6 (`lme4`, testthat), Stan, Quarto; React, TypeScript, Vite and Playwright for the dashboard.
 
 **Hosted checks.** GitHub Actions has not started any job for recent phases because of an account billing limit, so no hosted result exists for them. Local results and gaps are in the [reproducibility audit](docs/REPRODUCIBILITY_AUDIT.md).
 
@@ -104,6 +117,7 @@ Full runs write to `results/` and need committed code. **Shortened runs** (`--sc
 | `python/`, `r/`, `stan/` | Pipeline, simulations, models |
 | `config/` | Settings, seeds, frozen hypotheses and checksums |
 | `results/` | Aggregate tables and figures, by phase |
+| `dashboard/` | Website of the finished results, private |
 | `report/`, `docs/` | Document sources; finished documents, plans, specifications |
 | `governance/` | Access log of the protected data, checksums of accepted results |
 | `tests/` | Python tests; R tests are in `r/ophthastat/tests` |
@@ -117,6 +131,8 @@ Full runs write to `results/` and need committed code. **Shortened runs** (`--sc
 | [Final brief](docs/FINAL_RESEARCH_BRIEF.md) ([PDF](docs/FINAL_RESEARCH_BRIEF.pdf)), [portfolio summary](docs/FINAL_PORTFOLIO_SUMMARY.md) | Short versions |
 | [Claim register](docs/CLAIM_EVIDENCE_REGISTER.md), [audit of the final report](docs/FINAL_REPORT_AUDIT.md) | Source of each number; how numbers and references were checked |
 | [Reproducibility audit](docs/REPRODUCIBILITY_AUDIT.md), [public release readiness](docs/PUBLIC_RELEASE_READINESS.md) | What was rebuilt elsewhere; what blocks a public release |
+| [Phase 8 report](docs/PHASE_8_REPORT.md), [specification](docs/DASHBOARD_SPECIFICATION.md) | The dashboard: content, checks, limits |
+| Dashboard: [data](docs/dashboard/DATA_PROVENANCE.md), [testing](docs/dashboard/TESTING.md), [deployment](docs/dashboard/DEPLOYMENT.md) | Source of its numbers; test results; how to publish it once authorised |
 
 **Earlier milestones and phase documents**
 
@@ -153,6 +169,6 @@ Full runs write to `results/` and need committed code. **Shortened runs** (`--sc
 | [Specification](docs/PROJECT_SPEC.md), [architecture](docs/ARCHITECTURE.md) | Scope and design |
 | [Roadmap](docs/IMPLEMENTATION_ROADMAP.md), [acceptance criteria](docs/ACCEPTANCE_CRITERIA.md), [risks](docs/RISK_REGISTER.md) | Order of work |
 | [Dataset audit](docs/DATASET_AUDIT.md), [literature review](docs/LITERATURE_REVIEW.md), [references](docs/REFERENCES.md) | Phase 0 |
-| [Closures](docs/PHASE_C1_CLOSURE.md): [6B](docs/PHASE_6B_CLOSURE.md), [7](docs/PHASE_7_CLOSURE.md), [4B](docs/PHASE_4B_CLOSURE.md) | Records of acceptance |
+| [Closures](docs/PHASE_C1_CLOSURE.md): [6B](docs/PHASE_6B_CLOSURE.md), [7](docs/PHASE_7_CLOSURE.md), [4B](docs/PHASE_4B_CLOSURE.md), [9](docs/PHASE_9_CLOSURE.md) | Records of acceptance |
 
 A license for this project's own code has not been chosen yet. Author names are undecided.

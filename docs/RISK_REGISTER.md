@@ -39,7 +39,7 @@ Updated 27 December 2026, with Phase 9. L = likelihood and I = impact (H high, M
 | P2 | R, Stan and Python differ between machines | L for R and Python, M for Stan | M | Lock files; tolerances; Windows first | Fits differ beyond tolerance |
 | P6 | An application deadline tempts early opening of protected data | M | H | Initial report uses development results only | Request to unlock before all three are frozen |
 | P3 | Work repeats published studies | H | M | State this; focus on comparison and transparency | "Novel" appears in a draft |
-| P4 | Findings read as medical advice | L | H | Research-only notice; no individual predictions | Dashboard request for patient input |
+| P4 | Findings read as medical advice | L | H | Research-only notice; no individual predictions | A request to add patient input to the dashboard |
 | P5 | Re-identification | L | H | No linkage to outside data; demographic cells under 10 suppressed; UWHVF duplicate check uses its own records only | Request to join datasets by person |
 | S22 | A quick run overwrites validated results | **Fixed**: it could happen in Phases 2, 4A and 6A | H | Separate output folders; production refuses shortened runs and uncommitted code; tests compare every file | A changed file under `results/` after a test run |
 | S23 | A number in the report drifts from its source | L | H | Numbers read from the claims table; `ophthastat report --check`; tests | The check reports a problem |
@@ -72,6 +72,9 @@ Updated 27 December 2026, with Phase 9. L = likelihood and I = impact (H high, M
 | P9 | Two protected runs start at the same moment | L: found and fixed on 25 December | H | One lock from the checks to the release, shared by all working copies; folder reserved on shared storage for other machines | More than one `granted` entry |
 | P10 | The temporary machine dies during the protected run | L | H | Log copied out every half second by `scripts/protected_run.sh`; no rerun without a new approval | Copied log without `released` |
 | S25 | A resume or brief is read as clinical or confirmatory evidence | M | H | Evidence labels; a "not to be claimed" list; evidence table | "Validated" or "predicts" in an application |
+| P11 | The website shows other numbers than the accepted results | L | H | Export by program, checksums, comparison byte for byte | `ophthastat dashboard --check` reports a problem |
+| P12 | The website goes public before the owner decides | L | H | Automatic deployment off; Pages workflow outside `.github/workflows`; no document links by default | A deployment or a new workflow file |
+| S26 | A visitor reads a simulated trial size as advice | M | H | Label on every design, notice on the page, no estimate between designs | A size quoted without "hypothetical" |
 
 ## Blockers
 

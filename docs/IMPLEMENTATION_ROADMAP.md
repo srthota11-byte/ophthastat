@@ -18,8 +18,8 @@ Updated 27 December 2026. **A phase starts only after the project owner authoris
 | 10 | 6B | Enrichment and advanced simulations | **Conditionally accepted** at documentation-review level, 26 December 2026; completion commit `d5b3c0d`: [closure](PHASE_6B_CLOSURE.md) |
 | 11 | 7 | Robustness and sensitivity analysis | **Conditionally accepted** at documentation-review level, 26 December 2026; completion commit `59ee489`: [closure](PHASE_7_CLOSURE.md). Moved ahead of 4B by the owner |
 | 12 | 4B | Joint model on **synthetic** data | **Conditionally accepted** at documentation-review level, 26 December 2026; completion commit `ceb7194`: [closure](PHASE_4B_CLOSURE.md) |
-| 13 | 9 | Final report and reproducibility audit | **Ready for review**, 27 December 2026: [report](FINAL_RESEARCH_REPORT.md), [audit](FINAL_REPORT_AUDIT.md). No new analysis |
-| 14 | 8 | Dashboard | Optional, not authorised. Recommended scope: section 14 of the [audit](FINAL_REPORT_AUDIT.md) |
+| 13 | 9 | Final report and reproducibility audit | **Conditionally accepted** at documentation-review level, 27 December 2026; completion commit `9341123`: [closure](PHASE_9_CLOSURE.md) |
+| 14 | 8 | Dashboard | **Ready for review**, 27 December 2026: [report](PHASE_8_REPORT.md). Private, not deployed |
 | 15 | 10 | Public release | Optional, not authorised. Blockers: [readiness](PUBLIC_RELEASE_READINESS.md) |
 
 **Two consequences of this order**
@@ -123,12 +123,16 @@ Recorded at the owner's request. Phase 3 has studied F1 to F4 in part. **The oth
 ## Phase 9: full report and audit
 
 - **Work:** final [report](FINAL_RESEARCH_REPORT.md), [supplement](SCIENTIFIC_SUPPLEMENT.md), [brief](FINAL_RESEARCH_BRIEF.md) and [portfolio](FINAL_PORTFOLIO_SUMMARY.md); a [register](CLAIM_EVIDENCE_REGISTER.md) of every quoted result; check of references; rebuild on a second machine; audit for a public release.
-- **Ready for review.** What was rebuilt and what was not is in the [reproducibility audit](REPRODUCIBILITY_AUDIT.md). No model was added and no protected data were opened.
+- **Conditionally accepted ([closure](PHASE_9_CLOSURE.md)).** What was rebuilt and what was not is in the [reproducibility audit](REPRODUCIBILITY_AUDIT.md). No model was added and no protected data were opened.
 - **Open:** the full Bayesian run on another machine, macOS, and hosted checks.
 
-## Phases 8 and 10 (optional)
+## Phase 8: dashboard
 
-- A viewer of finished results, only for a named audience, with no patient input.
+- **Ready for review.** A static site of finished results for recruiters and researchers, with no patient input: [report](PHASE_8_REPORT.md), [specification](DASHBOARD_SPECIFICATION.md).
+- **Open:** a real phone, other browsers, a screen reader, and any deployment.
+
+## Phase 10 (optional)
+
 - Public release: licence, citation file, licence check of every file, retraction check of references. Needs separate authorisation.
 
 ## Dependencies

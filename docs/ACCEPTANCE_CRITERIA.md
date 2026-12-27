@@ -1,6 +1,6 @@
 # Acceptance criteria
 
-Updated 27 December 2026, with Phase 9. Where a row says that protected outcomes are "unopened", read: protected measurements were processed for structural verification, but protected predictive performance and confirmatory results were not examined ([audit](PROTECTED_DATA_AUDIT.md)). A criterion is met only with the evidence named. **A negative or null scientific result never fails a phase.** Missing, hidden or unreproducible work does.
+Updated 27 December 2026, with Phase 8. Where a row says that protected outcomes are "unopened", read: protected measurements were processed for structural verification, but protected predictive performance and confirmatory results were not examined ([audit](PROTECTED_DATA_AUDIT.md)). A criterion is met only with the evidence named. **A negative or null scientific result never fails a phase.** Missing, hidden or unreproducible work does.
 
 ## Phase 0
 
@@ -335,15 +335,31 @@ The first three were planned; all come from the owner's authorisation.
 | 7.14 | Results reproduce from documented commands | **Met on Linux**. Windows and macOS untested | Report, section 24 |
 | 7.15 | Patient-level outputs stay outside Git | **Met** | `artifacts/` is ignored by Git; `test_phase7_run.py` |
 
-## Phase 8 (optional)
+## Phase 8
 
-1. A named audience and need are recorded.
-2. Displayed values match `results/` in an automated test.
-3. There is no patient data entry, and a research-only notice is visible.
+**Ready for the owner's review**, 27 December 2026: [report](PHASE_8_REPORT.md). The criteria come from the owner's authorisation; the three earlier ones (audience recorded, values compared by a test, no patient input) are included in them and in the [specification](DASHBOARD_SPECIFICATION.md).
+
+| # | Criterion | Result | Evidence |
+|---|---|---|---|
+| 8.1 | A static dashboard builds | **Met** | `npm run build`; [testing](dashboard/TESTING.md) |
+| 8.2 | The principal findings are represented accurately | **Met** | [Report](PHASE_8_REPORT.md), section 7 |
+| 8.3 | Every displayed value comes from existing aggregate outputs | **Met** | [Provenance](dashboard/DATA_PROVENANCE.md); `test_dashboard_export.py` |
+| 8.4 | Confirmatory decisions are unchanged | **Met** | Compared with `result.json` in two test suites |
+| 8.5 | Simulated scenarios are labelled hypothetical | **Met** | Label on every section, chart and design; browser tests |
+| 8.6 | Real and synthetic results are separated | **Met** | Own section and label; [specification](DASHBOARD_SPECIFICATION.md), section 4 |
+| 8.7 | Trial filters expose only available scenarios | **Met** | `explorer.test.ts`, `site.spec.ts` |
+| 8.8 | Failed methods stay visible | **Met** | Forecasting, trial and robustness pages; tests |
+| 8.9 | All 24 robustness conclusions are included | **Met**: 7, 10, 5 and 2 | Tests of export and page |
+| 8.10 | Desktop and mobile layouts are verified | **Met** in emulated sizes; no real phone | [Testing](dashboard/TESTING.md); [screenshots](dashboard/screenshots) |
+| 8.11 | Frontend tests pass | **Met locally**: 50 and 105 tests. No hosted run | [Testing](dashboard/TESTING.md) |
+| 8.12 | No patient-level information is included | **Met** | Allow-list, field test and scan of the built site |
+| 8.13 | Production results are unchanged | **Met** | Checksums; `test_results_unchanged.py` |
+| 8.14 | No protected evaluation is rerun | **Met** | One granted entry in the access log; the gate refuses |
+| 8.15 | Free static deployment is prepared, not activated | **Met**; the prepared settings have never run at a host | [Deployment](dashboard/DEPLOYMENT.md) |
 
 ## Phase 9
 
-**Ready for the owner's review**, 27 December 2026. Completed at commit `9341123`. Criteria 9.5 to 9.19 were set when the phase was authorised; 9.1 to 9.4 are the earlier ones.
+**Conditionally accepted by the owner on 27 December 2026** (documentation review). Completed at commit `9341123`: [closure](PHASE_9_CLOSURE.md). Criteria 9.5 to 9.19 were set when the phase was authorised; 9.1 to 9.4 are the earlier ones.
 
 | # | Criterion | Result | Evidence |
 |---|---|---|---|

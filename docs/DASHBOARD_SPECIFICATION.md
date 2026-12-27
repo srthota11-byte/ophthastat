@@ -1,6 +1,6 @@
 # Dashboard specification (Phase 8)
 
-Version 1.0, 27 December 2026. Written before the site was built. **The dashboard presents finished aggregate results. It fits no model, opens no patient data and reruns nothing.** It is private: nothing is deployed in this phase.
+Version 1.1, 27 December 2026. Written before the site was built; version 1.1 corrects one library (section 2). **The dashboard presents finished aggregate results. It fits no model, opens no patient data and reruns nothing.** It is private: nothing is deployed in this phase.
 
 ## 1. Readers and purpose
 
@@ -25,7 +25,7 @@ dashboard/dist/                                 static files, not committed
 ```
 
 - No backend, account, database, key, language model, GPU or paid service. The browser loads only files of the site itself.
-- Libraries at run time: React, wouter (routing by the part of the address after `#`, so any static host works), visx scales and axes (charts drawn as SVG), and the Atkinson Hyperlegible fonts, served by the site.
+- Libraries at run time: React, visx scales and axes (charts drawn as SVG), and the Atkinson Hyperlegible fonts, served by the site. Pages follow the part of the address after `#`, so any static host works. Version 1.0 named the library wouter for this; 30 lines of own code (`src/router.ts`) proved enough.
 - Each page and its data load when opened.
 
 ## 3. Data rules
