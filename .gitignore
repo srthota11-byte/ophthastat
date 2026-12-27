@@ -1,5 +1,6 @@
 # Raw and derived data are never committed (see docs/ARCHITECTURE.md)
 data/
+!dashboard/public/data/
 artifacts/
 # Quick trials and development runs (config.py)
 scratch/
@@ -17,3 +18,9 @@ _quarto/
 Thumbs.db
 _figures/
 _figures_final/
+# Dashboard
+node_modules/
+dashboard/dist/
+dashboard/test-results/
+dashboard/playwright-report/
+dashboard/.vite/

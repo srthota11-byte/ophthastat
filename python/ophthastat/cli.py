@@ -3,7 +3,7 @@
 import argparse
 import sys
 
-from . import confirm_cli, confirmatory, final_report, pipeline
+from . import confirm_cli, confirmatory, dashboard_export, final_report, pipeline
 from .acquire import ChecksumError, acquire
 from .biomarker_inputs import CohortError
 from .config import OUTPUTS, Project
@@ -88,6 +88,8 @@ def main(argv=None) -> int:
     final.add_argument(
         "--check", action="store_true", help="only compare the finished documents with their sources"
     )
+    site = steps.add_parser("dashboard", help="write the static data of the dashboard from accepted results")
+    site.add_argument("--check", action="store_true", help="only compare the data with the results")
     for phase in (models, trials, enrich, robust, joint, baseline, bayes, write, risk, final):
         phase.add_argument(
             "--output",
@@ -113,6 +115,14 @@ def main(argv=None) -> int:
             for problem in (problems := check_report(project)):
                 print(problem, file=sys.stderr)
             print(f"report: {len(problems)} problems")
+            return 1 if problems else 0
+        if args.step == "dashboard":
+            if not args.check:
+                print(f"dashboard: data written to {dashboard_export.build(project.root)}")
+                return 0
+            for problem in (problems := dashboard_export.check(project.root)):
+                print(problem, file=sys.stderr)
+            print(f"dashboard: {len(problems)} problems")
             return 1 if problems else 0
         if args.step == "final":
             if args.check:

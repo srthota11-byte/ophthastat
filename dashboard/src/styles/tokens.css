@@ -1,0 +1,78 @@
+/*
+ * Colors, type and spacing.
+ * The three series colors pass the checks for color-blind readers, for lightness and for contrast
+ * against their panel, in each theme separately (docs/dashboard/TESTING.md).
+ */
+:root {
+  color-scheme: light;
+  --page: #f3f6f9;
+  --panel: #ffffff;
+  --inset: #f3f6f9;
+  --text: #0b1f3a;
+  --soft: #4a5a70;
+  --rule: #d3dbe5;
+  --edge: #7d8ca1;
+  --accent: #0b6e66;
+  --accent-wash: #e3f1ef;
+  --on-accent: #ffffff;
+  --series-1: #008a7b;
+  --series-2: #b4570c;
+  --series-3: #3f5fcb;
+  --quiet: #66768c;
+  --invented: #974707;
+  --warn: #9a3412;
+  --warn-wash: #fdf1e9;
+  --nav: #0b1f3a;
+  --nav-text: #dbe4ef;
+  --nav-soft: #a9b8cc;
+  --nav-on: #ffffff;
+  --nav-mark: #4cc4b6;
+  --sans: "Atkinson Hyperlegible Next Variable", "Segoe UI", system-ui, sans-serif;
+  --mono: "Atkinson Hyperlegible Mono Variable", ui-monospace, Consolas, monospace;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0a1729;
+  --panel: #10213a;
+  --inset: #0a1729;
+  --text: #e8eef6;
+  --soft: #a9b8cc;
+  --rule: #2a3d5a;
+  --edge: #6f83a0;
+  --accent: #4cc4b6;
+  --accent-wash: #13353f;
+  --on-accent: #0a1729;
+  --series-1: #23a396;
+  --series-2: #c47a2c;
+  --series-3: #5f86e0;
+  --quiet: #8597b0;
+  --invented: #d9924a;
+  --warn: #f2a978;
+  --warn-wash: #33281f;
+  --nav: #071120;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #0a1729;
+    --panel: #10213a;
+    --inset: #0a1729;
+    --text: #e8eef6;
+    --soft: #a9b8cc;
+    --rule: #2a3d5a;
+    --edge: #6f83a0;
+    --accent: #4cc4b6;
+    --accent-wash: #13353f;
+    --on-accent: #0a1729;
+    --series-1: #23a396;
+    --series-2: #c47a2c;
+    --series-3: #5f86e0;
+    --quiet: #8597b0;
+  --invented: #d9924a;
+    --warn: #f2a978;
+    --warn-wash: #33281f;
+    --nav: #071120;
+  }
+}

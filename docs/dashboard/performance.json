@@ -1,0 +1,184 @@
+{
+ "build": {
+  "assets/Biomarker.js": {
+   "kB": 12.3,
+   "gzip_kB": 4.4
+  },
+  "assets/Documents.js": {
+   "kB": 1.9,
+   "gzip_kB": 1
+  },
+  "assets/Forecasting.js": {
+   "kB": 13.2,
+   "gzip_kB": 4.6
+  },
+  "assets/Methods.js": {
+   "kB": 9.8,
+   "gzip_kB": 3.7
+  },
+  "assets/Panel.js": {
+   "kB": 1,
+   "gzip_kB": 0.5
+  },
+  "assets/Robustness.js": {
+   "kB": 7.7,
+   "gzip_kB": 3
+  },
+  "assets/Trials.js": {
+   "kB": 44.4,
+   "gzip_kB": 15.4
+  },
+  "assets/atkinson-hyperlegible-mono-extra-wght-normal.woff2": {
+   "kB": 4.5,
+   "gzip_kB": 4.5
+  },
+  "assets/atkinson-hyperlegible-mono-latin-ext-wght-normal.woff2": {
+   "kB": 10,
+   "gzip_kB": 10
+  },
+  "assets/atkinson-hyperlegible-mono-latin-wght-normal.woff2": {
+   "kB": 17.1,
+   "gzip_kB": 17.1
+  },
+  "assets/atkinson-hyperlegible-next-extra-wght-normal.woff2": {
+   "kB": 7.2,
+   "gzip_kB": 7.2
+  },
+  "assets/atkinson-hyperlegible-next-latin-ext-wght-normal.woff2": {
+   "kB": 18.4,
+   "gzip_kB": 18.4
+  },
+  "assets/atkinson-hyperlegible-next-latin-wght-normal.woff2": {
+   "kB": 33.3,
+   "gzip_kB": 33.3
+  },
+  "assets/csv.js": {
+   "kB": 0.4,
+   "gzip_kB": 0.3
+  },
+  "assets/index.css": {
+   "kB": 15.4,
+   "gzip_kB": 4.1
+  },
+  "assets/index.js": {
+   "kB": 274.6,
+   "gzip_kB": 88.4
+  },
+  "data/biomarker.json": {
+   "kB": 13.8,
+   "gzip_kB": 2.4
+  },
+  "data/claims.json": {
+   "kB": 24.1,
+   "gzip_kB": 5.4
+  },
+  "data/confirmatory.json": {
+   "kB": 2.2,
+   "gzip_kB": 1
+  },
+  "data/documents.json": {
+   "kB": 7,
+   "gzip_kB": 2.7
+  },
+  "data/forecasting.json": {
+   "kB": 36.9,
+   "gzip_kB": 6.9
+  },
+  "data/joint.json": {
+   "kB": 34.2,
+   "gzip_kB": 4.5
+  },
+  "data/manifest.json": {
+   "kB": 8,
+   "gzip_kB": 3.1
+  },
+  "data/methods.json": {
+   "kB": 8.4,
+   "gzip_kB": 2.2
+  },
+  "data/robustness.json": {
+   "kB": 25.4,
+   "gzip_kB": 7.5
+  },
+  "data/robustness_evidence.json": {
+   "kB": 113,
+   "gzip_kB": 12.9
+  },
+  "data/trial_power.json": {
+   "kB": 179,
+   "gzip_kB": 41.6
+  },
+  "data/trial_stress.json": {
+   "kB": 53.7,
+   "gzip_kB": 6.4
+  },
+  "data/trials.json": {
+   "kB": 277.5,
+   "gzip_kB": 49.6
+  },
+  "icon.svg": {
+   "kB": 0.2,
+   "gzip_kB": 0.2
+  },
+  "index.html": {
+   "kB": 0.9,
+   "gzip_kB": 0.5
+  },
+  "theme.js": {
+   "kB": 0.3,
+   "gzip_kB": 0.2
+  }
+ },
+ "load": {
+  "desktop /": {
+   "first_paint_ms": 88,
+   "largest_paint_ms": 104,
+   "layout_shift": 0,
+   "script_kB": 89,
+   "total_kB": 153.9
+  },
+  "desktop /trials": {
+   "first_paint_ms": 68,
+   "largest_paint_ms": 392,
+   "layout_shift": 0,
+   "script_kB": 105.8,
+   "total_kB": 265.4
+  },
+  "phone /": {
+   "first_paint_ms": 920,
+   "largest_paint_ms": 1176,
+   "layout_shift": 0,
+   "script_kB": 89,
+   "total_kB": 153.9
+  },
+  "phone /trials": {
+   "first_paint_ms": 920,
+   "largest_paint_ms": 1456,
+   "layout_shift": 0,
+   "script_kB": 105.8,
+   "total_kB": 265.4
+  }
+ },
+ "interaction": {
+  "desktop": {
+   "filter_ms": {
+    "median": 22,
+    "slowest": 26
+   },
+   "chart_ms": {
+    "median": 12,
+    "slowest": 13
+   }
+  },
+  "phone": {
+   "filter_ms": {
+    "median": 139,
+    "slowest": 267
+   },
+   "chart_ms": {
+    "median": 51,
+    "slowest": 104
+   }
+  }
+ }
+}

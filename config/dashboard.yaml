@@ -1,0 +1,230 @@
+# Words shown on the dashboard. No result belongs here: numbers come from the files listed in
+# python/ophthastat/dashboard_export.py.
+names:
+  methods:
+    mixed: Mixed model
+    two_stage: Two-stage slopes
+    leaving_adjusted: Two-stage slopes adjusted for leaving time (exploratory)
+    event: Log-rank test of time to progression
+    welch: Two-stage slopes, one endpoint
+    hochberg: Hochberg procedure
+    both: Both tests at 5%
+    joint: Hotelling joint test
+    mixed_events_set_aside: Mixed model, exams after surgery or stopping set aside
+    pooled_regression: 'Wrong on purpose: differences in rate ignored'
+    eyes_as_patients: 'Wrong on purpose: eyes counted as patients'
+    either_unadjusted: 'Wrong on purpose: two tests without correction'
+  endpoints:
+    md: Rate of change of mean deviation (MD)
+    event: Progression event on MD
+    md_of_two: MD rate, in a trial that also measures RNFL
+    rnfl: RNFL rate (synthetic; not a clinical benefit)
+    either: At least one of MD and RNFL
+    claim_md: MD claim after correction for two endpoints
+    claim_rnfl: RNFL claim after correction for two endpoints
+    both: Both MD and RNFL
+    joint: Any difference in MD or RNFL, not named
+  schedules:
+    even_9_24: 9 exams, evenly spaced, 24 months
+    clustered_9_24: 9 exams, clustered at start and end, 24 months
+    even_5_24: 5 exams, evenly spaced, 24 months
+    clustered_5_24: 5 exams, clustered at start and end, 24 months
+    even_9_18: 9 exams, evenly spaced, 18 months
+    clustered_9_18: 9 exams, clustered at start and end, 18 months
+    even_5_18: 5 exams, evenly spaced, 18 months
+    clustered_5_18: 5 exams, clustered at start and end, 18 months
+    ukgts_16_24: 16 exams, timing of the UKGTS trial, 24 months
+    annual_3_24: 3 exams, yearly, 24 months
+    even_9_24_moved: 9 exams, each up to 30 days early or late, 24 months
+  strategies:
+    none: No enrichment
+    random: Random selection (negative control)
+    severity: Worse baseline MD
+    low_variability: Low test-retest variability
+    runin_12: Steepest decline in a 12-month run-in
+    runin_24: Steepest decline in a 24-month run-in
+    risk_none: Risk score without information (negative control)
+    risk_pessimistic: Risk score, accuracy found in more damaged eyes
+    risk_weak: Weak risk score, accuracy found in Phase 5
+    risk_weak_low: Weak risk score, lower limit of its accuracy
+    risk_weak_high: Weak risk score, upper limit of its accuracy
+    risk_weak_uncorrected: Weak risk score, no correction for noisy slopes
+    risk_protected_context: Weak risk score, accuracy in the protected test (context only)
+    risk_moderate: Moderate risk score (hypothetical)
+    risk_strong: Strong risk score (hypothetical)
+    risk_oracle: Perfect risk score (not achievable)
+  effects:
+    none: No effect on this endpoint
+    slowing_20: 20% slower loss
+    slowing_30: 30% slower loss
+    slowing_50: 50% slower loss
+    constant: Same benefit for everyone, 30% of the average rate
+    responders: 30% of patients fully halted
+    responders_slow: 30% fully halted, less often in fast progressors
+    delayed_6: 30% slower loss after 6 months
+    delayed_12: 30% slower loss after 12 months
+    md30_rnfl30: MD and RNFL both 30% slower
+    md30_rnfl0: MD 30% slower, RNFL unchanged
+    md0_rnfl30: RNFL 30% slower, MD unchanged
+    md30_rnfl15: MD 30% slower, RNFL 15% slower
+  dropouts:
+    none: No dropout
+    random_10: 10% at random
+    random_20: 20% at random
+    random_10_skipped: 10% at random, and 10% of single visits missed
+    random_10_30: 'At random: 10% control, 30% treated'
+    observed_20: 20%, more after observed worsening
+    latent_10: 10%, more in true fast progressors
+    latent_20: 20%, more in true fast progressors
+    latent_10_30: 'More in true fast progressors: 10% control, 30% treated'
+  patterns:
+    none: No dropout
+    random_20: 20% at random
+    random_10_30: 'At random: 10% control, 30% treated'
+    observed_20: 20%, more after observed worsening
+    observed_10_30: 'More after observed worsening: 10% control, 30% treated'
+    latent_20: 20%, more in true fast progressors
+    latent_10_30: 'More in true fast progressors: 10% control, 30% treated'
+    latent_opposed: '20%: slow progressors leave control, fast ones leave treatment'
+    latent_strong: 'Strong link to the true rate: 10% control, 30% treated'
+  two_endpoint_changes:
+    sf_correlated: Noise of MD and RNFL correlated 0.30
+    sf_floor: RNFL stops falling at a floor
+    sf_low_correlation: Rates of MD and RNFL correlated 0.40
+    sf_independent: Rates of MD and RNFL unrelated
+  courses:
+    accelerating: Accelerating
+    decelerating: Decelerating
+    episodic: One sudden loss, no steady
+documents:
+- stem: docs/FINAL_RESEARCH_REPORT
+  group: Start here
+  title: Final research report
+  purpose: 'The full manuscript: questions, methods, results and limits.'
+  endings:
+  - pdf
+  - html
+  - md
+- stem: docs/FINAL_RESEARCH_BRIEF
+  group: Start here
+  title: Two-page research brief
+  purpose: The main findings on two pages.
+  endings:
+  - pdf
+  - md
+- stem: docs/SCIENTIFIC_SUPPLEMENT
+  group: Start here
+  title: Scientific supplement
+  purpose: Equations, priors, settings, failed validations and scenarios.
+  endings:
+  - md
+- stem: docs/CLAIM_EVIDENCE_REGISTER
+  group: Checks and audits
+  title: Claim-to-evidence register
+  purpose: The source file and rows behind each quoted number.
+  endings:
+  - md
+- stem: docs/REPRODUCIBILITY_AUDIT
+  group: Checks and audits
+  title: Reproducibility audit
+  purpose: What was rebuilt elsewhere, what agreed and what did not.
+  endings:
+  - md
+- stem: docs/FINAL_REPORT_AUDIT
+  group: Checks and audits
+  title: Audit of the final report
+  purpose: How numbers, wording and references were checked.
+  endings:
+  - md
+- stem: docs/CONCLUSION_ROBUSTNESS_REGISTER
+  group: Checks and audits
+  title: Conclusion robustness register
+  purpose: All 24 conclusions with their checks.
+  endings:
+  - md
+- stem: results/confirmatory/REPORT
+  group: Plan and protected test
+  title: Released protected result
+  purpose: The record written by the one approved run.
+  endings:
+  - md
+- stem: docs/STATISTICAL_ANALYSIS_PLAN
+  group: Plan and protected test
+  title: Statistical analysis plan 1.0
+  purpose: Hypotheses, cohorts, models and rules, with one amendment.
+  endings:
+  - md
+- stem: docs/FROZEN_HYPOTHESES
+  group: Plan and protected test
+  title: Frozen hypotheses
+  purpose: H1, H2 and H3 as fixed before the protected test.
+  endings:
+  - md
+- stem: docs/PROTECTED_EVALUATION_SPECIFICATION
+  group: Plan and protected test
+  title: Protected evaluation specification
+  purpose: How the gate, the seal and the single run work.
+  endings:
+  - md
+- stem: docs/PHASE_1_REPORT
+  group: Phase reports
+  title: 'Phase 1: data foundation'
+  purpose: Acquisition, quality checks, cohorts and the split.
+  endings:
+  - md
+- stem: docs/PHASE_2_REPORT
+  group: Phase reports
+  title: 'Phase 2: mixed models'
+  purpose: Forecasting models, slopes and noise.
+  endings:
+  - md
+- stem: docs/PHASE_3_REPORT
+  group: Phase reports
+  title: 'Phase 3: Bayesian models'
+  purpose: Calibration, slopes and forecasts, with the model that failed.
+  endings:
+  - md
+- stem: docs/PHASE_4A_REPORT
+  group: Phase reports
+  title: 'Phase 4A: baseline RNFL'
+  purpose: The retinal measurement and later change.
+  endings:
+  - md
+- stem: docs/PHASE_4B_REPORT
+  group: Phase reports
+  title: 'Phase 4B: joint model'
+  purpose: Fields and scans together, on synthetic data only.
+  endings:
+  - md
+- stem: docs/PHASE_5_REPORT
+  group: Phase reports
+  title: 'Phase 5: risk model'
+  purpose: Predicting later slopes from baseline.
+  endings:
+  - md
+- stem: docs/PHASE_6A_REPORT
+  group: Phase reports
+  title: 'Phase 6A: trial simulator'
+  purpose: Validation, power and sample size.
+  endings:
+  - md
+- stem: docs/PHASE_6B_REPORT
+  group: Phase reports
+  title: 'Phase 6B: enrichment'
+  purpose: Selection of patients, screening burden and the correction.
+  endings:
+  - md
+- stem: docs/PHASE_7_REPORT
+  group: Phase reports
+  title: 'Phase 7: robustness'
+  purpose: Missing data, noise, cohorts, dropout and enrichment.
+  endings:
+  - md
+- stem: docs/INITIAL_RESEARCH_REPORT
+  group: Earlier milestone
+  title: Initial research report
+  purpose: State before the Bayesian, confirmatory and later phases.
+  endings:
+  - pdf
+  - html
+  - md

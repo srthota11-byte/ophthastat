@@ -1,0 +1,166 @@
+{
+ "note": "Aggregate results only. Made by `ophthastat dashboard` from the files listed here.",
+ "files": {
+  "claims.json": {
+   "sha256": "0f38e9586c494a26c325590d3e30c57218d46f275a2ed8164bb905af8e46e262",
+   "bytes": 24053,
+   "sources": [
+    "results/final/claims.csv"
+   ]
+  },
+  "confirmatory.json": {
+   "sha256": "94bf0743018a97b04f25dd4b0925c6d616d568f99adc8f8d1916a04984728be8",
+   "bytes": 2184,
+   "sources": [
+    "results/confirmatory/result.json"
+   ]
+  },
+  "forecasting.json": {
+   "sha256": "70b50cf8d3723248b24296404aa17fb71ffb8c634774b39c679f03c0d8558664",
+   "bytes": 36863,
+   "sources": [
+    "results/phase2/cv_differences.csv",
+    "results/phase2/cv_performance.csv",
+    "results/phase2/slope_reliability_observed.csv",
+    "results/phase3/acceptance.csv",
+    "results/phase3/cv_differences.csv",
+    "results/phase3/cv_performance.csv"
+   ]
+  },
+  "biomarker.json": {
+   "sha256": "2a0f680a9d06fb193ad0258b547157d313299dd65ec6b8f4e77788398db0011e",
+   "bytes": 13769,
+   "sources": [
+    "results/phase3/grape_estimates.csv",
+    "results/phase4a/estimates.csv",
+    "results/phase7/rnfl_checks.csv",
+    "results/phase7/rnfl_intervals.csv",
+    "results/phase7/rnfl_simex.csv"
+   ]
+  },
+  "joint.json": {
+   "sha256": "e4504d300781a294c3bb5cbea1eda7af856263e4354f557f20e533417ba4b435",
+   "bytes": 34223,
+   "sources": [
+    "config/joint_models.yaml",
+    "results/phase4b/gains.csv",
+    "results/phase4b/lei_gains.csv",
+    "results/phase4b/zero_link_controls.csv"
+   ]
+  },
+  "trials.json": {
+   "sha256": "e001b18b3a9bc3719a87097d305dceab94365d2a6610198cfac33ab50afca35f",
+   "bytes": 277477,
+   "sources": [
+    "config/dashboard.yaml",
+    "config/enrichment_scenarios.yaml",
+    "config/trial_scenarios.yaml",
+    "results/phase6a/estimation.csv",
+    "results/phase6a/sample_size.csv",
+    "results/phase6a/scenarios.csv",
+    "results/phase6a/type_i_error.csv",
+    "results/phase6b/efficiency.csv",
+    "results/phase6b/estimation.csv",
+    "results/phase6b/sample_size.csv",
+    "results/phase6b/scenarios.csv",
+    "results/phase6b/two_field_screening.csv",
+    "results/phase6b/type_i_error.csv"
+   ]
+  },
+  "trial_power.json": {
+   "sha256": "6550ef4c95dd82efa82e5f15ea61a225d1711e97bc7f7bc57dd83d8637e3c29c",
+   "bytes": 179043,
+   "sources": [
+    "results/phase6a/power.csv",
+    "results/phase6b/power.csv"
+   ]
+  },
+  "trial_stress.json": {
+   "sha256": "79c77cfdebd381162e2d7f16c9c951b3fd738424d4f5e3df3c598764072436ef",
+   "bytes": 53718,
+   "sources": [
+    "config/dashboard.yaml",
+    "config/sensitivity_scenarios.yaml",
+    "results/phase6b/two_field_screening.csv",
+    "results/phase7/trial_dropout.csv"
+   ]
+  },
+  "robustness.json": {
+   "sha256": "7611d9658d719ff1b9906f35f4ac8772aa23ba12ed3ff498d845323144403585",
+   "bytes": 25430,
+   "sources": [
+    "report/register_text.yaml",
+    "results/phase7/conclusions.csv"
+   ]
+  },
+  "robustness_evidence.json": {
+   "sha256": "5d76de8732fa925e893e8361b53ebc86858c64464b01ea538f17769e0929492c",
+   "bytes": 113006,
+   "sources": [
+    "results/phase7/conclusion_evidence.csv"
+   ]
+  },
+  "methods.json": {
+   "sha256": "7a8663ce16d91318b235e68efd2cbb97ddb284996b381b63fd0ce24271565e13",
+   "bytes": 8416,
+   "sources": [
+    "config/datasets.yaml",
+    "docs/REPRODUCIBILITY_AUDIT.md",
+    "results/cohort_flow.csv",
+    "results/counts.csv",
+    "results/partition_counts.csv"
+   ]
+  },
+  "documents.json": {
+   "sha256": "18cebe0db9c94e3dd0889812a39c90d35c2cf04982018f86803b61a5be2b7b81",
+   "bytes": 6964,
+   "sources": [
+    "config/dashboard.yaml"
+   ]
+  }
+ },
+ "sources": {
+  "config/dashboard.yaml": "9839cbdc7a179b8d13148829719df65f9b186fddceba19fd842631edfacb1ffc",
+  "config/datasets.yaml": "7ac704cfabb376f690bb2193a9368ce465cb65f9b4dee48bdc1e1a571907ddab",
+  "config/enrichment_scenarios.yaml": "7fd1e36039617a4621b923c744f7799a559b61559f10f659a9b9cf924c57d479",
+  "config/joint_models.yaml": "73ba76792ca1c303079e28f8a5a64c15dfd2b23fa70e93dbcce2dc53e7c52ba9",
+  "config/sensitivity_scenarios.yaml": "03dc7247f9bc5071a657d8f9018f30453463350882bce54aef8ed10077938bd0",
+  "config/trial_scenarios.yaml": "bbc0b2dd4a69c217bcac36705f7403bc607750c14cb94b80f3b6de5c611738de",
+  "docs/REPRODUCIBILITY_AUDIT.md": "aed9a78a9b391ef08dc56dee3556310cb5262f16571f94bf688c7a0287b5888c",
+  "report/register_text.yaml": "b7c350200e7c9ca6c7bfd2501cea050c9a2e8bdaccf7ab1c4624c1f492146501",
+  "results/cohort_flow.csv": "81632854395995955a3cc52a0ecaca1be5550f17379b7b501bc3cd82291cd66b",
+  "results/confirmatory/result.json": "7bef6c4ab8e73316cb86b72f6be4328701269886ad20b8896a5b4ff837b7532d",
+  "results/counts.csv": "32bdf03259f3d1c4f32985ba66be65fd0f9b51fd3215b81190ec842102148ed0",
+  "results/final/claims.csv": "0ded09b80ff4379ab3145ddd5ab8e308dbea2a1f45d565664548a4fe650a94b2",
+  "results/partition_counts.csv": "e689a72482946552fb4f61a695ff114aef1c37552352eb2888686bc09b746a0f",
+  "results/phase2/cv_differences.csv": "b920a043983c63478b46837c2ab83abbe74b2f9a52b64a445af2b8009b4f2c12",
+  "results/phase2/cv_performance.csv": "b6e0a78572455aabcc5d7ef8de9f6e3e47235fa2b90ce4a4aca9db076f9eb844",
+  "results/phase2/slope_reliability_observed.csv": "9e722bddb8fc28600d8a422b68270c61d6659a831090237de660422d60755e1f",
+  "results/phase3/acceptance.csv": "dea2ce4ba5b22a211d3efdc3175f3cd22141f56c7533c63099a958eb12897ad5",
+  "results/phase3/cv_differences.csv": "f7766d89a9eb9ab20333db92390a6af70332cb4371c9115dd62f3d01d22dca12",
+  "results/phase3/cv_performance.csv": "30a1623a79171cec55de7784b1a38c897c40a554d4fae45322eb2a63fd610c14",
+  "results/phase3/grape_estimates.csv": "a1a64ad0925fe8761c8e6287adbe477a51010e635fca8b9bc6992dd045d4cb04",
+  "results/phase4a/estimates.csv": "f1fa901145a7d9ac7b21e941a1f99836b3c297a34594b94c2ddb2f9327df53c0",
+  "results/phase4b/gains.csv": "e6bd8e56aa82b67c4774bca91771552f48902ebdc44cef368a365e07edb057f1",
+  "results/phase4b/lei_gains.csv": "797c02928e3e2dbff8fcbc8f9670ca14e6cdee7a9d380e89ca6830aa673407ca",
+  "results/phase4b/zero_link_controls.csv": "d97f2d466107a8f202d73d020563c395fe30f3d57aa6f9461bca1270b3ecbf1d",
+  "results/phase6a/estimation.csv": "730d141ba7cb7718c60649c08436d5dc71d52e9b85e1d96adfca79e453b43702",
+  "results/phase6a/power.csv": "811747a80c2db13dfbfec7ff37868cc474e83d90c64d13b0f30a7aeb2d1f71a9",
+  "results/phase6a/sample_size.csv": "53aa16f0803fd5f6662aed4d68cd1af09354c6114ec48c078d3be7012fef17b6",
+  "results/phase6a/scenarios.csv": "0bcd205285bf631e321e07335af233a63216daa6493fed1b0c95143c125e28a9",
+  "results/phase6a/type_i_error.csv": "41b4c92287f01c6197915bcb35833f2799c8f482d54a9533b5db155d03fcf7d4",
+  "results/phase6b/efficiency.csv": "8de67c6ae1796e63552f6e8f79a5d0015efe7ca5ac000a955aff1ffb3edf2303",
+  "results/phase6b/estimation.csv": "666cc41473f575f55e4498f2e8e5f797996a7c7a204730c07356b5e6232d4ef1",
+  "results/phase6b/power.csv": "0db81f95f10a507c7919c156dcbe563863f25feb929953d555c0639b96acf6c5",
+  "results/phase6b/sample_size.csv": "21d585453e2a8c7b70cb110c216299f9b12b3b1f9c7afbeb859bdce63d00e65a",
+  "results/phase6b/scenarios.csv": "74a6cefffffc7117f62c4e8fc92a78e4bbba811f19208784d280400ae4603c7e",
+  "results/phase6b/two_field_screening.csv": "13633fb1c638a2ba1522f62f6dc35cf56f3a215cbdaec84da4bfaac3a2c5f79f",
+  "results/phase6b/type_i_error.csv": "8fdd3ee6031ca880261392c17902c7b553f973f5f76837aef7d16970a7994a9f",
+  "results/phase7/conclusion_evidence.csv": "cab2ed1402a9435912d6fe6f798a211af5d7ce3e47a24a51eaef936bf0626d4d",
+  "results/phase7/conclusions.csv": "fa6ebc111a3d1724ab216e9230661645447dfdcf1cec4edc213b455c8c2ad056",
+  "results/phase7/rnfl_checks.csv": "f096a5a89330232b74230b64c66a70b6382aa9fc9318571c458cd237d7ccd462",
+  "results/phase7/rnfl_intervals.csv": "7fb19ce2844c7c679ee20e72cbf7db7eebf2c48af2995bc01fb95a6634c66324",
+  "results/phase7/rnfl_simex.csv": "8ccbf92d43ecc1544b197260f6fbbf57858db373f9d4f2c3f1c95d6794e2fe3c",
+  "results/phase7/trial_dropout.csv": "3af8cc422bf43230981338581507261d5f1859cd36e969d4265ae7d3370f2736"
+ }
+}
