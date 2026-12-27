@@ -8,13 +8,13 @@
 - **The confirmatory results are unchanged.** H1 is supported with uncertain practical size. H2 and H3 are not shown.
 - **271 results are quoted, and each is inserted by program** from a committed file. The checks find no mismatch.
 - **All 52 references match a record.** Three published corrections could not be opened.
-- **A second physical machine rebuilt the study's data, split and cohorts exactly, and Phases 2, 4B and 6A within the limits fixed beforehand, except for 37 cells of simulated data. The Bayesian models, the RNFL analysis and the robustness phase were not rebuilt there in full.**
+- **A second physical machine rebuilt the study's data, split and cohorts exactly, and Phases 2, 4B, 5, 6A and 6B within the limits fixed beforehand, except for 37 cells of simulated data. The Bayesian models, the RNFL analysis and the robustness phase were not rebuilt there in full.**
 - **Hosted checks still do not run,** because GitHub starts no job on this account.
 - **The repository is not ready to be public.** Six points are open, mainly the license and the author's name.
 
 ## 2. Completion commit
 
-`9341123` completes the phase. The commit after it only adds this number.
+`9341123` completes the phase. Later commits only add this number and the last two Windows rebuilds, Phases 5 and 6B.
 
 ## 3. Structure of the manuscript
 
@@ -106,9 +106,9 @@ All are drawn by `final_figures.py` from committed tables, and each names its ev
 | Data, split, cohorts | Exact | Exact |
 | Phase 2, real patients | Exact | All tables from real patients agree; 13 of 9,493 cells outside, all from simulated data |
 | Phase 4B, synthetic | Exact | 24 of 129,102 cells outside |
-| Phase 5, risk model | Exact | Running when this was written |
+| Phase 5, risk model | Exact | All 24 tables agree |
 | Phase 6A, simulator | Not rebuilt | All 18 tables agree |
-| Phase 6B, enrichment | Not rebuilt | Running when this was written |
+| Phase 6B, enrichment | Not rebuilt | All 24 tables agree |
 | Phases 3, 4A, 7 | Not rebuilt in full | Not rebuilt in full; shortened tests pass, except that Phase 7's test on real data was skipped |
 | Protected evaluation | Never rebuilt | Never rebuilt; rehearsal on made-up data passes 31 of 31 scenarios |
 

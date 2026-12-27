@@ -347,7 +347,7 @@ The first three were planned; all come from the owner's authorisation.
 
 | # | Criterion | Result | Evidence |
 |---|---|---|---|
-| 9.1 | The report rebuilds from raw data on the second machine within tolerance | **Partly met.** Data and cohorts are exact on Windows. Phases 2, 4B and 6A agree except for 37 cells of simulated data. Phases 3, 4A and 7 were not rebuilt in full | [Reproducibility audit](REPRODUCIBILITY_AUDIT.md) |
+| 9.1 | The report rebuilds from raw data on the second machine within tolerance | **Partly met.** Data and cohorts are exact on Windows. Phases 2, 4B, 5, 6A and 6B agree except for 37 cells of simulated data. Phases 3, 4A and 7 were not rebuilt in full | [Reproducibility audit](REPRODUCIBILITY_AUDIT.md) |
 | 9.2 | Every number traces to a file in `results/` | **Met** | [Register](CLAIM_EVIDENCE_REGISTER.md); `ophthastat final --check` |
 | 9.3 | All plan deviations and failed models are listed | **Met** | [Audit](FINAL_REPORT_AUDIT.md), section 11; [supplement](SCIENTIFIC_SUPPLEMENT.md), section 7 |
 | 9.4 | TRIPOD+AI and ADEMP items are completed | **Partly met.** ADEMP is followed in the report. The TRIPOD+AI checklist was not filled in | Report, section 2.16 |

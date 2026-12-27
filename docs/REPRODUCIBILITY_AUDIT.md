@@ -59,13 +59,15 @@ A cell that fits none of the first three is **outside** and is listed and explai
 | Data, cohorts, description | 12 | **Exact** | **Exact** |
 | 2, mixed models on real data | 28 | **Exact** (24 minutes) | **27 of 28 agree**: 8 exact, 18 numerical, 1 statistical. **1 has cells outside** (82 minutes) |
 | 4B, joint models, synthetic | 20 | **Exact** (33 minutes) | **17 of 20 agree**: 5 exact, 12 numerical. **3 have cells outside** (20 minutes) |
-| 5, risk model | 24 | **Exact** (43 minutes) | Running when this was written |
+| 5, risk model | 24 | **Exact** (43 minutes) | **All 24 agree**: 12,293 cells exact, 2 numerical (about 2 hours, one core) |
 | 6A, trial simulator | 18 | Untested in full in this clone | **All 18 agree**: 17 exact, 1 numerical (24 minutes) |
-| 6B, enrichment | 24 | Untested in full in this clone | Running when this was written |
+| 6B, enrichment | 24 | Untested in full in this clone | **All 24 agree**: 160,655 cells exact, 1 numerical (101 minutes) |
 | 4A, baseline RNFL | | Untested in full | Untested in full |
 | 7, robustness | | Untested in full | Untested in full |
 | 3, Bayesian models (11.5 hours) | | Untested in full | Untested in full |
 | Protected evaluation | | **Not rebuilt, on purpose** | **Not rebuilt, on purpose** |
+
+**On Windows, 362,744 of 362,781 compared cells (126 tables) are within the limits, and 37 are not.** Some runs there overlapped, so the times are not clean benchmarks.
 
 "Untested in full" does not mean untested code: the tests below run each of these phases in a shortened form (level 4, partial). **A shortened run shows that the code works. It does not show that the results are the same.**
 
