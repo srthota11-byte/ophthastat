@@ -1,0 +1,178 @@
+---
+title: "Portfolio summary: OphthaStat"
+format:
+  gfm:
+    output-file: FINAL_PORTFOLIO_SUMMARY.md
+    wrap: none
+execute:
+  echo: false
+  warning: false
+---
+
+```{r}
+source("_shared_final.R")
+```
+
+Four versions of the same project for four kinds of role: [biostatistics](#biostatistics-and-clinical-development), [computational biology](#computational-biology-and-bioinformatics), [AI and machine learning](#ai-and-machine-learning) and [software engineering](#general-software-engineering). Use one, not all four.
+
+**Before you use this**
+
+- Every number is inserted from a results file and listed in the [claim register](CLAIM_EVIDENCE_REGISTER.md).
+- Use a bullet only if you can explain it without notes. Change any verb that does not describe your own part. If you are asked how the work was done, say so plainly, including the use of AI coding tools.
+- Keep the two hypotheses that were not shown. They are the first thing a careful interviewer will ask about.
+- "Statistical analyses" are not trials. Several methods analyze the same simulated trial. No patient was enrolled, and no treatment was studied.
+- **Never say:** clinically validated, regulatory grade, peer reviewed, published, preregistered, "predicts glaucoma", "proves that RNFL causes progression", "OCT improves forecasting in patients", or that any company was involved.
+
+---
+
+## Biostatistics and clinical development
+
+**Resume bullets**
+
+1. Tested three prespecified hypotheses once in protected patients with Holm correction: a nested mixed model lowered forecast error by `r v("h1_m1_only")` dB against per-eye regression and `r v("h1_m0_only")` dB against the historical mean (`r v("c_patients")` patients, adjusted p = `r v("h1_holm")`); the other two hypotheses were not supported.
+2. Simulated two-arm glaucoma trials with hypothetical effects and showed that weak prognostic enrichment randomized `r v("e_w50_fewer")` to `r v("e_w25_fewer")` fewer patients but needed `r v("x_w50")` to `r v("x_w25")` times the exams once screening was counted.
+3. Compared trial analyses under informative dropout and found false-positive rates up to `r v("f_opp_mixed")` for mixed models and `r v("f_obs_two")` for two-stage slopes, each in a different dropout pattern.
+4. Detected that a planned estimator was biased by `r v("recovery_plan_mcse")` Monte Carlo standard errors on synthetic data and amended the analysis plan before fitting real outcomes.
+
+**Project description.** A biostatistics study of visual field progression on open data: a frozen analysis plan, hierarchical longitudinal models, one protected confirmatory evaluation, three estimands for a retinal biomarker, and trial simulations of enrichment, schedules and dropout.
+
+**30 seconds.** "Glaucoma trials are slow because the main vision test is noisy. I compared hierarchical models with simple rules on open data, wrote the analysis plan first, and tested three hypotheses once in patients I had set aside. One held up and two did not. Then I simulated trials. Enrichment with a weak risk score saved patients but not exams, and which analysis was safe depended on why patients dropped out."
+
+**Two minutes.** "The study has one confirmatory part and several exploratory ones. For the confirmatory part I split patients once, by person, and fitted models on the development group only. The primary model is a mixed model with level and slope varying between patients and between eyes. H1 needed it to beat both the historical mean and a regression per eye. In `r v("c_patients")` protected patients it did, by `r v("h1_m0_only")` and `r v("h1_m1_only")` dB. The first gain has an interval that crosses my 0.10 dB practical threshold, so I say that its size is uncertain. H2, skewed slopes, and H3, baseline predictors, were not shown. H3 had a raw p-value of `r v("h3_p")` and `r v("h3_holm")` after Holm, and I report it as not shown.
+
+For the trial work I used the ADEMP structure and checked Type I error before power. With a hypothetical 30% slowing, the unenriched trial needed `r v("e_plain")` patients. Selecting the best quarter on a weak score needed `r v("e_w25")`, but `r v("e_w25_screened")` people had to be screened. If the benefit is the same for everyone in decibels, enrichment makes the trial larger. With dropout, the mixed model failed when leaving depended on the unseen true rate, and two-stage slopes failed when more treated patients left after an observed loss. So I would plan a primary analysis together with explicit missing-data sensitivity analyses."
+
+**Interview questions**
+
+| Question | Answer |
+|:----|:--------|
+| Why Holm and not no correction? | Three hypotheses were tested together. Holm controls the chance of any false claim and is never less powerful than Bonferroni |
+| H3 had a raw p below 0.05. Why "not shown"? | The rule was fixed first and uses the adjusted value, `r v("h3_holm")`. Changing it afterwards would defeat its purpose |
+| Is H2 evidence that the models are equal? | No. No equivalence margin or test was planned, and power at the development gain was `r v("h2_power_seen")` |
+| What is an estimand, and why three for RNFL? | The exact quantity to be estimated. Holding true baseline, observed baseline or neither fixed asks three different questions. The estimates were `r v("beta_star_only")`, `r v("later_only")` and an inconclusive one |
+| Why did you amend the plan? | The planned estimator dropped random effects when a fit was singular, and that removed a term of the estimand. Synthetic data showed the bias before real outcomes were fitted |
+| How did you choose sample size? | By simulated power on a grid with 2,000 trials per point, a fitted curve and fresh trials to confirm. The interval shows Monte Carlo error only |
+| Which analysis is robust to dropout? | None of those I tested in every pattern. Assumptions about missing data have to be stated and varied |
+| What is regression to the mean here? | People selected for a bad screening result tend to look better next time. Reusing screening as baseline distorted the control decline by `r v("rtm_reuse")` |
+| Was this preregistered? | Not externally. The plan was frozen in version control, and its history can be checked |
+| What would a real trial need that this lacks? | Validated endpoints, a justified effect, recruitment and cost data, intercurrent events, and clinical and regulatory input |
+
+---
+
+## Computational biology and bioinformatics
+
+**Resume bullets**
+
+1. Built a reproducible Python and R pipeline over three open ophthalmic datasets (`r v("uw_exams")` visual fields in the largest), with pinned versions, checksums and schema validation.
+2. Found `r v("uw_pairs")` suspected repeated people from identical exams and kept linked records, both eyes and all visits in one partition to prevent leakage.
+3. Estimated the association of baseline RNFL thickness with later visual field change in `r v("e1_patients")` patients under three estimands, and reported it as suggestive and unstable after `r v("singular_star")` of bootstrap refits were singular.
+4. Showed on synthetic structure-function data that adding repeated scans to a pooled model changed forecast error by only `r v("j_cb")` dB, although comparison with per-eye regression suggested a gain of `r v("j_ca")` dB.
+
+**Project description.** A leakage-controlled analysis of longitudinal visual fields and retinal thickness from open datasets, with synthetic ground truth used to test each method before it was applied to patients.
+
+**30 seconds.** "I worked with longitudinal eye data: noisy visual fields over years, and one retinal scan per eye. I built the pipeline, found hidden duplicate people, and modeled how vision changes. Sharing information across patients clearly improved forecasts in held-out patients. The retinal scan was associated with later change, but the estimate was unstable, so I describe it as a lead and not a biomarker."
+
+**Two minutes.** "The first problem was the data. Record numbers in the main dataset are not verified people, and I found identical exams under different numbers. I linked those and split by person. I also avoided pooling datasets, because their instruments report different quantities.
+
+For the biomarker I used a second dataset with `r v("e1_eyes")` eyes and one scan per eye. Thicker RNFL went with slower loss at equal true baseline, `r v("beta_star")` dB a year for ten micrometres. Without baseline adjustment it was inconclusive. That is not a contradiction: eyes with thicker RNFL also start better, and in this dataset better-starting eyes declined faster. Many bootstrap refits were singular, so the variance structure is weakly identified.
+
+Real repeated scans were not available, so I studied the joint model on synthetic data where the truth is known. The right comparison is the joint model against a model that already pools fields. That gain was close to zero. If you compare against per-eye regression, you credit the scans with what pooling did. I also showed that shared measurement noise can look like shared biology: false links appeared in `r v("j_false_lasting")` of cohorts when the noise lasted between visits."
+
+**Interview questions**
+
+| Question | Answer |
+|:----|:--------|
+| How did you find duplicate people? | By identical exams under different record numbers. They are suspected repeats only. I did not try to identify anyone |
+| How do you prevent leakage? | One split by person, both eyes and all visits together, population values from other people, and tests that fail if a rule is broken |
+| Is RNFL a biomarker of progression here? | It was associated with later change in one small dataset. That is not validation and not causation |
+| Why does adjustment change the answer? | It changes the question. RNFL is related to baseline sensitivity, and baseline is related to the rate |
+| What is a singular fit? | A variance or correlation estimated at the edge of its range, a sign that the data cannot support every term |
+| Did scans improve forecasts? | Not in the synthetic dataset, and only slightly with a strong assumed link. In patients it was not studied |
+| Why use synthetic data? | Real records never contain the true rate. Known truth is the only way to measure bias and coverage |
+| How did you treat missing scans? | Main analysis without them, and multiple imputation as a sensitivity analysis: `r v("mi_star")` |
+| Why not pool the datasets? | Different instruments and outcomes. Mean total deviation and mean sensitivity are not the same quantity |
+| What data would you want next? | Repeated scans and fields in the same patients, with treatment, from several clinics |
+
+---
+
+## AI and machine learning
+
+**Resume bullets**
+
+1. Evaluated forecasting models for sparse, noisy time series on `r v("c_patients")` protected patients with sealed predictions, where a hierarchical model reduced error by `r v("h1_m1_only")` dB against per-series regression and `r v("h1_m0_only")` dB against a mean baseline.
+2. Benchmarked regularized regression and gradient boosting against a three-variable model for later decline; the best cross-validated R² was `r v("r2_boost")`, and the prespecified model was not confirmed in protected data.
+3. Validated Bayesian models in Stan by simulation-based calibration, passing two models on 1,000 synthetic datasets each and rejecting a third after `r v("sbc_m5_share")` of its fits failed.
+4. Stress-tested `r v("n_conclusions")` conclusions with fixed rules and reported that `r v("n_robust")` were robust and `r v("n_reversed")` changed direction in at least one scenario.
+
+**Project description.** Probabilistic forecasting for short, noisy medical time series, with strong simple baselines, grouped validation, calibration checks, and one sealed test evaluation.
+
+**30 seconds.** "I forecast noisy medical time series with only a few points per series. The interesting result is about baselines. A hierarchical model crushed a per-patient regression, but a plain average was hard to beat. I tested it once on sealed patients, and it held. Adding complexity, such as skewed slopes or boosting on baseline features, was not shown to help."
+
+**Two minutes.** "Each eye has a handful of tests, and one test has noise of one to two decibels while a typical eye changes by a tenth of a decibel a year. So the signal in one series is tiny. A hierarchical model learns a population distribution of levels and slopes and shrinks each eye toward it.
+
+I validated with folds grouped by patient, then ran one evaluation on protected patients. Predictions were hashed before the outcomes were opened. The gain was `r v("h1_m1_only")` dB against a regression per eye and `r v("h1_m0_only")` against the historical mean. Distributional forecasts were scored with CRPS. The 95% intervals covered `r v("b_cover95")`, but 50% intervals covered `r v("b_cover50")`, so the center of the distribution is too wide.
+
+I also tried to predict who will decline fast from baseline features. Boosting reached an R² of `r v("r2_boost")` in cross-validation. The labels are themselves noisy slopes, so I estimated that even a perfect predictor would reach only `r v("s_ceiling")`. The simple model had an R² of `r v("h3_r2_only")` on protected data, which did not pass the corrected test."
+
+**Interview questions**
+
+| Question | Answer |
+|:----|:--------|
+| Why not deep learning? | A few points per series and one summary value leave little to learn beyond level and slope. Boosting did not clearly beat three variables: the difference was `r v("r2_boost_gap")` |
+| Why is the mean such a strong baseline? | Most eyes change slowly compared with test noise, so averaging removes noise at little cost |
+| What is partial pooling? | Each eye's estimate is a weighted average of its own data and the population. Noisy eyes move more |
+| What is CRPS? | A score for a whole predictive distribution. For a point forecast it equals absolute error |
+| How was the test set protected? | A gate required approval, frozen file checksums and clean code. Predictions were sealed first. It ran once |
+| Was the test set ever touched before? | Its measurements were read for validation and cohort building, and pooled summaries informed eligibility rules. No prediction or score was computed on it |
+| What does simulation-based calibration check? | That the sampler and model code recover parameters drawn from the prior. It does not show that the model fits patients |
+| What happened to the failed model? | It was reported and not used. I did not keep tuning until it passed |
+| What did AUROC show for fast decline? | `r v("auroc")` in development, for a noisy label with a prevalence of `r v("r_fast")`. It is weak discrimination |
+| What would improve the forecast most? | Less noisy measurements or more of them. Model changes moved error far less than the noise in the target itself |
+
+---
+
+## General software engineering
+
+**Resume bullets**
+
+1. Designed a command-line research pipeline in Python, R and Stan with locked environments, schema and checksum validation, and an automated test suite that runs without patient data.
+2. Built an audited one-time evaluation workflow with an approval gate, sealed predictions, an access log and atomic release of results, and rehearsed it on `r v("rehearsed")` synthetic scenarios.
+3. Wrote a batched mixed-model solver that matched the reference library in `r v("lme4_match")` test cases and used it for `r v("n_6b")` statistical analyses of simulated data with no failed fits.
+4. Automated report generation so that every published number is inserted from a versioned results file, checked for rounding, and listed in a claim register.
+
+**Project description.** A reproducible scientific pipeline with strict separation of test and production output, deterministic random streams, tamper-evident evaluation, and documents generated from data.
+
+**30 seconds.** "I built the software for a statistical study. It downloads open datasets, verifies them, splits patients, fits models in three languages, runs millions of simulated analyses, and writes the reports. The part I like most is the one-time evaluation: a gate that refuses to run without approval, seals predictions by hash, and only then opens the outcomes."
+
+**Two minutes.** "There is one command-line program with a step for each phase. Settings are versioned files, and each result carries the code version and seeds that made it. Every simulation gets its own random stream derived from a key, so the number of worker processes cannot change a result.
+
+Quick trial runs write to a scratch folder. That rule exists because I once saw the risk of a short run overwriting production results. For the protected evaluation I wrote a gate that checks approval, code version, checksums and an access log. Predictions are written and hashed before outcomes are opened, and results are released in one atomic move. I rehearsed failures such as crashes and altered files on made-up data first.
+
+Reports are templates. Numbers come from one table that records source file, stored value and rounding, and a check recomputes everything and compares it with the finished documents. Hosted CI did not start for recent commits because of an account billing limit, so I verified locally on Linux and in a fresh copy on a Windows computer, and I say so in the documentation."
+
+**Interview questions**
+
+| Question | Answer |
+|:----|:--------|
+| Why three languages? | Python for pipeline and simulation, R because `lme4` is the reference for mixed models, Stan for Bayesian models. They exchange files with checked schemas |
+| How do you make simulation deterministic in parallel? | One random stream per scenario and replicate, derived from a hashed key, and fixed work blocks |
+| How do you test numerical code? | Closed forms, an independent library, synthetic data with known truth, and deliberately wrong versions that must fail |
+| What does the gate protect against? | Accidental or repeated use of the test set, changed models, and uncommitted code. A determined owner could still bypass it, which is why the log and commit history matter |
+| How do you stop quick runs from harming results? | Shortened runs go to another folder, and production runs refuse uncommitted code or settings |
+| Did CI pass? | Hosted jobs did not start for recent phases because of a billing limit. I ran the same tests locally and never report those jobs as passed |
+| What would you change? | Fewer documents, and a smaller core with plugins for each phase. The repository grew with the study |
+| How do you handle sensitive data? | Patient-level data stay outside version control, tests check that, and only aggregates are committed |
+| How fast is your solver? | It analyzes many simulated trials at once from per-patient sums and avoids refitting them one by one. I quote agreement with `lme4`, not a speed benchmark |
+| What was the hardest bug? | A counting error: one screening exam per eye where the score needs two. It made enrichment look cheaper by `r v("x_wrong")`. I corrected it, kept the wrong table and recorded the change |
+
+## Evidence for statements without a number
+
+| Statement | Evidence |
+|:------|:---|
+| Checksums and schema checks | [provenance](../results/provenance.json), [data quality](../results/data_quality.csv) |
+| People stay in one partition | [split](../results/split.json), [leakage tests](../tests/python/test_split_and_access.py) |
+| Plan amended before real outcomes | [amendment log](STATISTICAL_ANALYSIS_PLAN.md#17-amendment-log) |
+| Gate, sealing and single run | [specification](PROTECTED_EVALUATION_SPECIFICATION.md), [closure](PHASE_C1_CLOSURE.md) |
+| Rehearsed failures | [rehearsal report](PROTECTED_REHEARSAL_REPORT.md) |
+| Checks on Windows and hosted CI status | [reproducibility audit](REPRODUCIBILITY_AUDIT.md) |
+| Numbers checked by program | [final_report.py](../python/ophthastat/final_report.py), [tests](../tests/python/test_final_report.py) |

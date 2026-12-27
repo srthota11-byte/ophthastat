@@ -1,0 +1,523 @@
+---
+title: "Longitudinal Visual Field Modeling and Ophthalmic Clinical Trial Design: A Hierarchical Statistical Analysis, Confirmatory Evaluation, and Simulation Study"
+subtitle: "OphthaStat: final research report"
+date: 2026-12-27
+date-format: "D MMMM YYYY"
+bibliography: final_references.bib
+link-citations: true
+filters: [typst_final.lua]
+format:
+  gfm:
+    output-file: FINAL_RESEARCH_REPORT.md
+    wrap: none
+  html:
+    output-file: FINAL_RESEARCH_REPORT.html
+    embed-resources: true
+    toc: true
+    toc-depth: 2
+    theme: cosmo
+    html-math-method: mathml
+    css: report.css
+  typst:
+    output-file: FINAL_RESEARCH_REPORT.pdf
+    papersize: us-letter
+    margin: {x: 0.8in, y: 0.8in}
+    fontsize: 10pt
+    include-in-header: tables_final.typ
+    citeproc: true
+execute:
+  echo: false
+  warning: false
+---
+
+```{r}
+source("_shared_final.R")
+```
+
+> **Research report, not peer reviewed.** It has not been submitted to or accepted by any journal, and no authors are named yet. Nothing in it is clinically validated or suitable for a regulatory submission. Real patient data, synthetic data and simulated trials are kept apart throughout. Every treatment effect is hypothetical.
+
+## Abstract
+
+**Background.** Visual field tests used to follow glaucoma are noisy, and most eyes change slowly. This makes it hard to forecast later fields, to estimate how fast one eye is getting worse, and to run trials of affordable size.
+
+**Objectives.** To compare hierarchical models with simple rules for forecasting visual fields, and to confirm the main findings once in patients set aside for that purpose. Also to estimate how baseline retinal nerve fiber layer (RNFL) thickness relates to later change, and to study by simulation how enrichment, exam schedules and dropout affect trials.
+
+**Methods.** *Real data:* the open UWHVF dataset (`r v("uw_exams")` exams) was divided by person into development and protected partitions. The analysis plan was frozen inside the project before any outcome model was fitted. It was not registered externally. Mixed and Bayesian hierarchical models were developed on development patients only. Three hypotheses, H1 to H3, were then evaluated once in protected patients with Holm's correction. The RNFL analysis used `r v("e1_patients")` people from the open GRAPE dataset. *Synthetic data:* each estimator was tested against known answers. A joint model of repeated structural and functional measurements was studied on synthetic data only. *Simulation:* two-arm trials were simulated with hypothetical effects.
+
+**Principal results.** *Confirmatory, real data.* **H1 was supported:** the hierarchical model had a lower forecast error than the mean of an eye's history, by `r v("h1_m0_short")` dB, and than a line fitted to each eye, by `r v("h1_m1_short")` dB (Holm p = `r v("h1_holm")`; `r v("c_patients")` patients). Whether the first gain reaches the 0.10 dB set as useful is uncertain. **H2 was not shown:** skewed slopes changed the forecast score by `r v("h2_gain_short")` dB (Holm p = `r v("h2_holm")`). **H3 was not shown:** baseline age, mean deviation and pattern deviation explained `r v("h3_r2")` of the variance in later slopes (R²; Holm p = `r v("h3_holm")`). *Observational, real data.* RNFL thicker by 10 µm went with a yearly change that was `r v("beta_star")` dB/year more favorable at equal true baseline sensitivity. The estimate depends on the model and is unstable. *Synthetic.* Adding repeated scans to a pooled model of fields changed the forecast error by `r v("j_cb")` dB. *Simulated trials.* Selecting patients with a weak risk score reduced the number randomized by `r v("e_w50_fewer")` to `r v("e_w25_fewer")` and multiplied total exams by `r v("x_w50")` to `r v("x_w25")`. No analysis method kept its false-positive rate under every dropout pattern.
+
+**Conclusions.** Pooling information across patients improved forecasts in patients the model had never seen. More complex models, baseline risk factors and, in synthetic data, repeated scans added little or were not shown to help. Of `r v("n_conclusions")` conclusions tested for robustness, `r v("n_robust")` held in every relevant scenario. The results describe methods on open data and support no claim about clinical benefit.
+
+## 1. Introduction
+
+**Progression is slow and measurement is noisy.** Untreated open-angle glaucoma progresses at a median of 0.40 dB/year, while the mean is 1.08 dB/year because a minority of patients decline quickly [@heijl2009]. Under routine care the median rate is close to zero [@chauhan2014]. A single visual field varies by about 1 dB to 2 dB between tests [@montesano2024; @chauhan2008]. The noise grows as sensitivity falls [@russell2012], and all locations of one field can shift together on one day [@bryan2015]. New test takers also improve with practice [@heijl1996]. Several years of tests are therefore needed before the rate of one eye is known with useful precision.
+
+**Hierarchical models share information.** Mixed models borrow strength across patients [@laird1982] and respect the correlation between a person's two eyes, which should not be treated as independent [@murdoch1998; @ying2017]. Bayesian versions have been used for visual fields before, with better estimates from short series [@murata2014] and earlier detection of progression, though prediction error was similar between methods [@montesano2021]. More elaborate regressions for single locations have not always predicted better than a plain line [@bryan2013]. Normal models also shrink the fastest rates toward the average [@swaminathan2022].
+
+**Structure and function are related but not interchangeable.** The relation of RNFL thickness to sensitivity is curved, with a floor below which thickness stops falling [@hood2007; @mwanza2015]. *Change* in RNFL is associated with later field loss [@swaminathan2021]. One well-known joint model improved estimates of progression [@medeiros2012]. It was compared with separate regression for each eye, so the benefit of structure cannot be told apart from the benefit of pooling.
+
+**Trials pay for the noise.** Lowering eye pressure slows field loss [@heijl2002; @garwayheath2015], but trials with event endpoints need many patients. Slope endpoints need fewer in simulations [@wu2019trend]. Published simulations disagree on whether adding structural imaging helps [@wu2019combined; @montesano2026], and imaging is not an accepted surrogate for vision [@medeiros2017].
+
+**Prognostic enrichment** means enrolling patients who are more likely to have the event or decline of interest [@temple2010; @fda2019]. It has already been simulated for glaucoma, including with the dataset used here [@chen2022; @montesano2021power; @wang2024]. Those studies report fewer patients in the trial. The people screened and the exams made before randomization are a further cost.
+
+**Missing data can change the answer.** If patients leave because of a decline that was not recorded, standard analyses can be biased [@diggle1994; @wubailey1989]. If visits depend on the disease, the available methods each need their own assumptions [@pullenayegum2016].
+
+**Purpose.** These points are established. This project contributes a reproducible, leakage-controlled evaluation on open data in which methods are tested on known answers first and failures are reported. It asks four questions:
+
+1. Do hierarchical models forecast visual fields better than simple rules, and does added complexity help?
+2. Can baseline measurements predict how fast an eye will lose sensitivity?
+3. How is baseline RNFL associated with later change, and could repeated scans improve forecasts?
+4. When do enrichment, clustered exams and the choice of analysis make a simulated trial more efficient, and when do they fail?
+
+No claim of novelty is made. The literature search was targeted and not systematic.
+
+## 2. Methods
+
+### 2.1 Data sources and provenance
+
+| Dataset | Content | Use here | License |
+|:-----|:--------|:------|:---|
+| UWHVF [@montesano2022] | Real. `r v("uw_records")` record numbers, `r v("uw_eyes")` eyes, `r v("uw_exams")` Humphrey fields from one US academic clinic | Forecasts, progression, H1 to H3 | BSD 3-Clause |
+| GRAPE [@huang2023] | Real. `r v("gr_patients")` patients, `r v("gr_eyes")` eyes, `r v("gr_exams")` Octopus fields, with **one** baseline scan | RNFL association | CC0 |
+| LEI-SFD [@turpin2026] | **Synthetic.** `r v("j_people")` people, `r v("j_eyes")` eyes, `r v("j_visits")` visits each, with known true rates | Joint model | BSD 3-Clause |
+
+: Datasets. {#tbl-data tbl-colwidths="[15,45,24,16]"}
+
+UWHVF records no diagnosis, treatment or eye pressure. Its patients are therefore not described as having glaucoma. Files were downloaded at fixed versions and verified by checksum. Raw and patient-level data stay outside the repository.
+
+### 2.2 Inclusion and exclusion criteria
+
+- **UWHVF.** Adults; eyes with at least two retained exams; average mean total deviation (MTD) of the first two exams at −2 dB or worse. Single exams with MTD above +5 dB and same-day repeats were removed. The *rate cohort* needs three exams over at least one year (`r v("f_8")` record numbers, `r v("f_8_eyes")` eyes). The *forecasting cohort* also needs an exam 1 to 3 years after the landmark (`r v("f_forecast")`, `r v("f_forecast_eyes")` eyes). The *risk cohort* needs four later exams over at least two years (`r v("f_risk")`, `r v("f_risk_eyes")` eyes).
+- **GRAPE.** Open-angle glaucoma with a baseline RNFL value: `r v("e1_patients")` patients, `r v("e1_eyes")` eyes, `r v("e1_exams")` exams, median follow-up `r v("e1_followup")` years.
+
+![**Study workflow and cohorts.** Blue: real data, UWHVF development. Black: real data, UWHVF protected, scored once. Orange: real data, GRAPE. Green: synthetic data and simulation. *Units:* counts of record numbers, patients, eyes and exams. The columns answer different questions and are never pooled.](../results/final/figures/1_cohorts.png){#fig-cohorts}
+
+### 2.3 Suspected repeated people
+
+UWHVF record numbers are not verified unique people. Some shared identical exams, which suggested `r v("uw_pairs")` repeated people. These are **suspected** repeats, not confirmed by the dataset's authors, and others may remain. Linked records were kept in one partition, and one record number of each pair was left out.
+
+### 2.4 Harmonized measurements
+
+Every exam was stored in one format with patient, eye, time since the first exam and value. The two real datasets use different instruments and were never pooled.
+
+- **UWHVF outcome:** MTD in dB, the average difference from age-normal values. It is *not* the instrument's mean deviation (MD), which weights locations.
+- **GRAPE outcome:** mean sensitivity in dB over 59 locations. It is not corrected for age.
+- **RNFL:** mean thickness in µm from one scan at the first visit.
+
+### 2.5 Development and protected partitions
+
+People, not eyes or exams, were divided once by a seeded random ranking, with about 30% protected: `r v("dev_records")` record numbers for development and `r v("protected_records")` protected. Both eyes, all visits and all linked records of a person stay together.
+
+**Disclosure.** Protected measurements were processed for structural verification: reading, validation, detection of identical exams, and building of cohorts. Before the split, summaries over all patients helped to set eligibility limits. Protected predictive performance and confirmatory results were not examined before the one approved run.
+
+### 2.6 Statistical analysis plan
+
+The statistical analysis plan (SAP) was written and frozen in version control before any outcome model was fitted. **It is an internal plan and not an external preregistration.** It has one amendment, which concerns the RNFL estimator (section 2.10) and was logged before any model was fitted to GRAPE outcomes. Later phases each had a specification that was committed before the production run. Deviations and post hoc analyses are labeled.
+
+### 2.7 Frequentist longitudinal models
+
+For patient *i*, eye *j* and exam *k* at time $t_{ijk}$ in years, the main model M3 is
+
+$$
+y_{ijk} = (\beta_0 + u_{0i} + v_{0ij}) + (\beta_1 + u_{1i} + v_{1ij})\, t_{ijk} + \varepsilon_{ijk}
+$$
+
+$$
+(u_{0i}, u_{1i}) \sim N(0, \Sigma_P), \qquad (v_{0ij}, v_{1ij}) \sim N(0, \Sigma_E), \qquad \varepsilon_{ijk} \sim N(0, \sigma^2)
+$$
+
+Here $y$ is MTD, $\beta_0$ and $\beta_1$ are the population level and slope, $u$ and $v$ are departures of a patient and of an eye within a patient, $\Sigma_P$ and $\Sigma_E$ are their covariance matrices, and $\sigma$ is the measurement noise. Models were fitted by restricted maximum likelihood in `lme4` [@bates2015].
+
+| Model | Forecast | Fitted by |
+|:---|:-----|:----|
+| M0 | Mean of the eye's earlier exams | None needed |
+| M1 | Least-squares line of that eye alone, extended | Least squares |
+| M2 | Common slope, own level for each eye | REML |
+| M3 | Nested mixed model, as above | REML and Bayesian |
+| M4 | M3 with skewed patient slopes | Bayesian |
+| M7 | M3 with curved time in the population (exploratory) | REML |
+
+: Main forecasting models. {#tbl-models tbl-colwidths="[12,63,25]"}
+
+### 2.8 Bayesian hierarchical models
+
+M3 was refitted in Stan [@carpenter2017] with weakly informative priors (supplement, section 2). M4 lets some patients decline much faster than the rest. It adds $\lambda(1 - w_i)$ to the patient slope, with $w_i$ exponential with mean 1 and $\lambda \ge 0$, so the average is unchanged and the tail points toward faster loss. Two richer models were tried: M5, in which noise depends on the level, and M6, which uses each test location. A fit was used only if every R-hat was below 1.01, every effective sample size above 400, and there were no divergent transitions [@vehtari2021]. Bayesian intervals are 95% posterior intervals and are not confidence intervals.
+
+### 2.9 Simulation-based calibration
+
+Parameters were drawn from the priors, data were generated from them, and each model was fitted to the result. If the program is right, the rank of the true value among posterior draws is uniform [@talts2018]. M3 was fitted to `r v("sbc_m3")`; M4 to `r v("sbc_m4")`; and M5 to `r v("sbc_m5")`. More than 5% failed fits counted as failure of the model.
+
+### 2.10 RNFL association models
+
+Mean sensitivity in GRAPE was modeled as in M3, with baseline RNFL (R, per 10 µm), age and eye pressure, each with its product with time:
+
+$$
+y_{ijk} = b_0 + b_1 R_{ij} + (b_2 + b_3 R_{ij})\, t_{ijk} + \text{(age and pressure terms)} + \text{(patient and eye effects)} + \varepsilon_{ijk}
+$$
+
+Three quantities were defined, following the estimand idea [@kahan2024]. Positive values mean slower loss with thicker RNFL.
+
+| Estimand | Compares eyes with equal | Role |
+|:----|:------|:---|
+| $\beta^* = b_3 - \gamma b_1$ | age, eye pressure and **true** baseline sensitivity | Primary |
+| Later exams | age, eye pressure and **observed** first sensitivity; later exams are the outcome | Alternative adjustment |
+| $b_3$ | age and eye pressure only | No baseline adjustment |
+
+: The RNFL estimands. {#tbl-estimands tbl-colwidths="[24,52,24]"}
+
+$\gamma$ is the slope of the regression of an eye's true rate on its true baseline level, computed from $\Sigma_P + \Sigma_E$. The planned estimator dropped random effects whenever a fit was singular. It failed on synthetic data, and **Amendment 1** keeps the full structure. An estimate is called *unstable* if more than 5% of its bootstrap refits are singular or fail.
+
+### 2.11 Prognostic regression
+
+The risk model for H3 predicts an eye's later slope $s_{ij}$ from three baseline values: $s_{ij} = \alpha_0 + \alpha_1\,\text{age}_i + \alpha_2\,\text{MTD}_{ij} + \alpha_3\,\text{PSD}_{ij} + a_i + e_{ij}$. PSD is pattern standard deviation, $a_i$ is a patient effect that is unknown for a new patient, and $e$ is residual error. MTD and PSD are means of the first two exams, and the later slope uses only exams after them. It is a noisy measurement and not the true rate. Ridge regression and gradient boosting [@friedman2001] were exploratory comparators. The measure is out-of-sample $R^2$, the share of squared error removed relative to one constant, the development mean.
+
+### 2.12 Grouped cross-validation
+
+Ten-fold cross-validation kept both eyes and all visits of a person in one fold. A new patient's forecast uses population values from other people and that person's own exams up to the landmark, never later ones. Forecasts were scored with mean absolute error (MAE) and the continuous ranked probability score (CRPS), which scores the whole forecast distribution [@gneiting2007]. Each patient has equal weight. The plan set gains of 0.10 dB in MAE and 0.05 dB in CRPS as practically useful before any result was seen. These limits are pragmatic and not clinically validated.
+
+### 2.13 Protected confirmatory evaluation
+
+| | Claim | Loss | Useful size |
+|:--|:------|:---|:--|
+| **H1** | M3 forecasts better than **both** M0 and M1 | Absolute error (dB) | 0.10 dB |
+| **H2** | M4 forecasts better than M3 | CRPS (dB) | 0.05 dB |
+| **H3** | Age, MTD and PSD predict the later slope better than the development mean | Squared error | R² of 0.05 |
+
+: The three hypotheses, fixed before the protected run. {#tbl-hypotheses tbl-colwidths="[8,56,20,16]"}
+
+For each patient the gain is the loss of the comparator minus the loss of the model, averaged over that patient's eyes and targets. A two-sided one-sample t-test asks whether the mean gain is zero, and a gain of zero or less counts as p = 1. For H1 the larger of the two p-values is used. Intervals come from 10,000 resamples of patients, with all models held fixed. A sign-flip permutation test is a check on the t-test. It assumes that gains are symmetric around zero under the null, which skewed gains can violate.
+
+**Workflow.** All models were fitted to development patients and frozen by checksum. A gate refused to run without the owner's written approval, a clean and tagged code version, and matching files. Predictions were written and sealed by checksum before any outcome table was opened. The program was rehearsed on made-up data, where `r v("rehearsed")` scenarios behaved as specified. The owner approved one run. It was carried out once, and no rerun has been made.
+
+### 2.14 Multiple testing
+
+Holm's step-down method [@holm1979] controls the family-wise error of H1 to H3 at 0.05. Exploratory results carry no adjusted p-values and are not described as significant.
+
+**A known weakness, disclosed before the run.** The t-test is approximate for skewed gains. In rehearsal the family-wise false-positive rate was at most `r v("fw_dev")` with gains shaped like those in development. If the skew were reversed, it reached `r v("fw_mirror")`, above the nominal level in `r v("fw_mirror_over")` settings.
+
+### 2.15 Synthetic structural-functional models
+
+Field F and scan S at the same visit follow two linked equations of the form of M3:
+
+$$
+F_{ijt} = (\beta_1 + u_{1i} + v_{1ij}) + (\beta_2 + u_{2i} + v_{2ij})\,t + e_{ijt}, \qquad S_{ijt} = (\beta_3 + u_{3i} + v_{3ij}) + (\beta_4 + u_{4i} + v_{4ij})\,t + d_{ijt}
+$$
+
+The four patient effects share one covariance matrix and the four eye effects another. This carries **shared biological progression**. The errors $e$ and $d$ of one visit have correlation $\rho$, which carries **shared measurement error**. Model A is a line per eye, model B pools the fields alone, and model C is the full joint model. **C against B is the comparison that measures what scans add.** C against A also contains the benefit of pooling.
+
+### 2.16 Clinical trial simulation
+
+The simulations are described with the ADEMP scheme [@morris2019].
+
+| Part | Choice |
+|:---|:------|
+| **Aims** | Compare endpoints, analyses, exam schedules, enrichment and dropout |
+| **Data** | True MD of a patient: baseline plus rate times time, with a mean decline of 0.377 dB/year, noise of 0.94 dB, 9 exams in 24 months and 10% dropout in the base case [@montesano2024]. Treated patients decline more slowly by an assumed amount, 30% in the base case |
+| **Estimand** | Difference between arms in mean slope over 24 months, all randomized patients |
+| **Methods** | Mixed model of all exams; two-stage slopes, meaning one line per patient and then a comparison of means; time to a published progression event |
+| **Performance** | Type I error, power, bias, coverage, sample size, people screened and exams used |
+
+: Simulation design. {#tbl-ademp tbl-colwidths="[17,83]"}
+
+**Enrichment.** People are screened, scored and selected if the score passes a fixed limit. They are then randomized 1:1, and a *new* baseline exam is taken. The *weak* score has the accuracy found in development for H3, corrected for noise in the later slopes to `r v("weak_latent")` of true variance. A score without information has equal standing, because H3 was not shown. Selected patients are a different population, so each strategy has its own estimand.
+
+**Exams counted.** Screening counts both eyes of everyone screened, and the trial counts one study eye. The risk score averages two baseline exams, so screening needs two fields per eye. The first calculation counted one. That error made enrichment appear to save `r v("x_wrong")` of exams. It was found after the results were seen, corrected and recorded, and the wrong tables are kept and labeled.
+
+**Multiple endpoints** were tested with Hochberg's [@hochberg1988] and Holm's methods. **Monte Carlo error** describes how precisely a simulation answers its own question. It says nothing about whether the assumptions are right.
+
+### 2.17 Sensitivity and robustness analyses
+
+Six planned checks and further labeled scenarios covered unrecorded exams, length of follow-up, visit timing, noise models, cohort rules, one eye per patient, RNFL error, risk-model error, trial dropout and enrichment calibration. Rules committed before the analyses gave each of `r v("n_conclusions")` conclusions a label. *Robust* means the same reading in every relevant scenario. *Sensitive* means that size or certainty changes. *Reversed* means that at least one relevant scenario changes the direction. *Unresolved* means that a needed check cannot be done. RNFL scan error was studied by simulation-extrapolation [@cook1994], with assumed errors, one of them near a published test-retest value [@mwanza2010].
+
+### 2.18 Reproducibility
+
+Code is in Python, R and Stan under version control with locked package versions. Each result file is stored with its settings, seeds and code version. Every result in this report is inserted by program from a committed file. The [claim register](CLAIM_EVIDENCE_REGISTER.md) lists source, stored value and rounding for each one. The [reproducibility audit](REPRODUCIBILITY_AUDIT.md) reports what was rebuilt from a fresh copy and what was not.
+
+## 3. Results: real visual field data, development patients
+
+*Evidence type: real data, internal cross-validation. Not confirmatory.*
+
+### 3.1 Forecasting
+
+Models were trained on `r v("train_patients")` patients (`r v("train_eyes")` eyes, `r v("train_exams")` exams). Forecasts were scored in `r v("cv_patients")` patients (`r v("cv_eyes")` eyes).
+
+```{r}
+#| label: tbl-forecast
+#| tbl-cap: "Forecast error in development cross-validation, with the gain of M3 over each model. Brackets are 95% patient-bootstrap intervals."
+show(data.frame(Model = c("M0, mean of history", "M1, line per eye", "M2, common slope", "**M3, nested mixed model**", "M7, curved time"),
+  `MAE (dB)` = c(v("mae_m0"), v("mae_m1"), v("mae_m2"), v("mae_m3"), v("mae_m7")),
+  `Gain of M3 (dB)` = c(v("gain_m0"), v("gain_m1"), v("gain_m2"), "", v("gain_m7")), check.names = FALSE), align = "lrr")
+```
+
+- **M3 had the lowest error of the planned models.** Its gain over a line per eye was large. Its gain over the mean of history was small, and the interval lay on both sides of 0.10 dB.
+- **An eye's own history carries most of the information.** Without it the error was `r v("mae_population")` dB. The other eye's exams did not help: `r v("gain_other_eye")` dB.
+- **Curved time added nothing.**
+
+![**Forecasting performance.** *Evidence type:* real data, UWHVF development patients, internal cross-validation. Left: error of each model. Right: gain of M3 over each other model. *Units:* dB of MTD. Lines are 95% patient-bootstrap intervals. *Limitations:* only people who returned can be scored, and the result is not confirmatory.](../results/final/figures/2_forecasting.png){#fig-forecast}
+
+### 3.2 Agreement of frequentist and Bayesian estimates
+
+The mean slope was `r v("slope_mean")` dB/year in `lme4` and `r v("b_slope")` in Stan. The difference of `r v("b_slope_gap")` dB/year was far below the `r v("b_slope_limit")` accepted in advance. This shows that two programs fit the same model to the same patients in the same way. It is not independent replication. The slope describes a clinic population under unrecorded care and is neither natural history nor a treatment effect.
+
+### 3.3 Skewed slopes
+
+M4 estimated a skewness of true slopes of `r v("m4_skew")` and a mean slope of `r v("m4_rate")` dB/year. **This is not confirmed evidence of a fast-progressing group,** because noise that grows with damage can produce part of the skew (section 9). M4 did not forecast better in development: its CRPS gain was `r v("dev_h2")` dB.
+
+### 3.4 Forecast uncertainty
+
+The 95% intervals of M3 covered `r v("b_cover95")` of later exams, but the 50% intervals covered `r v("b_cover50")` and the 80% intervals `r v("b_cover80")`. The middle of the forecast distribution is therefore too wide. The 95% intervals were `r v("b_width95")` dB wide on average, much wider than the differences between models. In the worst-covered group of damaged eyes, coverage fell to `r v("cover_m3_damaged")`.
+
+### 3.5 Measurement noise and reliability of progression rates
+
+- **Noise is not constant.** The residual SD rose from `r v("noise_mild")` dB in the mildest eyes to `r v("noise_severe")` dB in severe damage. Tails were heavy, and errors of the two eyes on one day were correlated (`r v("same_day")`).
+- **One eye's slope is unreliable for years.** The median share of variation that reflects true differences was `r v("reliability_2")` with 2 to 3 years of follow-up, `r v("reliability_3")` with 3 to 5 years, and `r v("reliability_8")` beyond 8 years. These values are implied by M3 and depend on its noise assumptions.
+- **Few slopes can be told from zero.** In the Bayesian M3, `r v("slope_zero")` of eyes had a 95% slope interval that included zero. The median width was `r v("slope_width")` dB/year.
+
+### 3.6 Predicting later slopes
+
+In `r v("r_patients")` development patients (`r v("r_eyes")` eyes) the H3 model reached an R² of `r v("r2_dev")`. Most of this came from age: `r v("r_age")` dB/year for each 10 years. Baseline severity alone gave `r v("r2_severity")`. Gradient boosting reached `r v("r2_boost")`, and the difference from the H3 model was `r v("r2_boost_gap")`. For later slopes below −1 dB/year, the area under the ROC curve was `r v("auroc")`. Later slopes are noisy, so even a perfect predictor of true rates could reach only an estimated R² of `r v("s_ceiling")`.
+
+## 4. Results: protected confirmatory evaluation
+
+*Evidence type: real data, UWHVF patients never used to build the models. This is the only confirmatory part of the study.*
+
+```{r}
+#| label: tbl-confirm
+#| tbl-cap: "The one protected evaluation of H1, H2 and H3. Brackets are 95% patient-bootstrap intervals with models held fixed. The decision uses the Holm-adjusted p."
+show(data.frame(Hypothesis = c("**H1:** M3 against the historical mean", "**H1:** M3 against a line per eye", "**H2:** skewed slopes (M4) against M3", "**H3:** baseline age, MTD and PSD"),
+  Patients = c(v("c_patients"), v("c_patients"), v("c_patients"), v("c_risk_patients")),
+  Result = c(paste0(v("h1_m0"), " dB"), paste0(v("h1_m1"), " dB"), paste0(v("h2_gain"), " dB CRPS"), paste0("R² ", v("h3_r2"))),
+  `Useful size` = c(paste0(v("h1_threshold"), " dB"), paste0(v("h1_threshold"), " dB"), paste0(v("h2_threshold"), " dB"), v("h3_threshold")),
+  `Holm p` = c(v("h1_holm"), "same test", v("h2_holm"), v("h3_holm")),
+  Decision = c("**Supported**", "**Supported**", "**Not shown**", "**Not shown**"), check.names = FALSE), align = "lrrrrl")
+```
+
+![**Confirmatory results.** *Evidence type:* real data, protected UWHVF patients, evaluated once. Points are estimates, lines are 95% patient-bootstrap intervals, and dashed lines are the sizes fixed in advance as useful. *Units:* dB of absolute error (H1), dB of CRPS (H2), share of variance (H3). *Limitation:* intervals do not include uncertainty from fitting the models.](../results/final/figures/3_confirmatory.png){#fig-confirm}
+
+**H1 is supported.** M3 forecast better than both comparators in `r v("c_patients")` patients and `r v("c_eyes")` eyes. The gain over a line per eye clearly exceeds 0.10 dB. The gain over the historical mean is estimated above 0.10 dB, but its interval reaches below, so **its practical size remains uncertain.**
+
+**H2 is not shown.** The estimate is close to zero, and the interval stays below the useful size of 0.05 dB. No equivalence test was planned, so this is not a claim that the two models are equal.
+
+**H3 is not shown.** The unadjusted p-value was `r v("h3_p")` and the Holm-adjusted value `r v("h3_holm")`. The plan's decision rests on the adjusted value. The estimate lies near the useful size of 0.05, and the interval runs from almost nothing to twice that size. This is **not** evidence that baseline measurements carry no information.
+
+**Limited power was stated in advance.** For H1, power was `r v("h1_power")` if both true gains were exactly 0.10 dB, and `r v("h1_power_seen")` if the development gains were true. For H2 it was `r v("h2_power_seen")` at the gain seen in development. For H3 it was `r v("h3_power_seen")` at the development R² and `r v("h3_power_limit")` at an R² of 0.05.
+
+**Influence of extreme patients.** These checks are descriptive and change no decision.
+
+- **H1 against the mean:** `r v("d_m0_share")` of patients had a better forecast. The four most extreme patients account for `r v("d_m0_extreme")` of the variation in gains. Without the 1% of patients with the largest gains, the average gain was `r v("d_m0_without")` dB. One further patient with a loss of `r v("d_m0_break")` dB would have brought the unadjusted p above 0.05. The 99th percentile of such values in development was `r v("d_m0_loss99")` dB.
+- **H1 against the line:** `r v("d_m1_share")` of patients had a better forecast, and `r v("d_m1_zero")` patients would have to be removed to bring the average to zero.
+- **H2:** removing `r v("d_h2_zero")` patient brings the average gain to zero.
+- **H3:** removing `r v("d_h3_zero")` patients brings the average gain to zero.
+
+**Checks on the test.** Sign-flip tests agreed with every decision (Holm p `r v("h1_flip")`, `r v("h2_flip")` and `r v("h3_flip")`). Gains in H1 and H2 were skewed toward large gains (skewness `r v("d_skew_m0")` for H1 against the mean, `r v("d_skew_h2")` for H2), as in development, and those in H3 were mildly skewed the other way (`r v("d_skew_h3")`). The shape that inflated false positives in rehearsal was therefore not seen for H1. This is weak reassurance, because the null distribution itself cannot be observed.
+
+## 5. Results: baseline RNFL in GRAPE
+
+*Evidence type: real data, observational association in one dataset. Not causal. RNFL was measured once per eye.*
+
+```{r}
+#| label: tbl-rnfl
+#| tbl-cap: "Association of baseline RNFL with yearly change in mean sensitivity, in dB/year for each 10 µm of thicker RNFL. The widened interval was enlarged until it covered 95% in synthetic data. The Bayesian analysis uses the same patients and is not a replication."
+show(data.frame(Estimand = c("$\\beta^*$: equal true baseline (primary)", "Later exams: equal observed baseline", "$b_3$: equal age and pressure only"),
+  `Original (95% bootstrap)` = c(v("beta_star"), v("later"), v("b3")), `Widened interval` = c(v("g_wide"), v("g_wide_later"), v("g_wide_b3")),
+  `Bayesian (95% posterior)` = c(v("bg_star"), v("bg_later"), v("bg_b3")), check.names = FALSE), align = "lrrr")
+```
+
+**The association is suggestive, depends on the model and is statistically unstable.** Among eyes with equal true baseline sensitivity, thinner RNFL went with faster loss. Without baseline adjustment the result is inconclusive. An interval that includes zero does not show that there is no association.
+
+**Why adjustment changes the estimand.** Eyes with thicker RNFL started `r v("b1")` dB higher for each 10 µm, and eyes that started higher declined faster. The two patterns partly cancel unless baseline is held fixed. The adjusted and unadjusted numbers therefore answer different questions, and neither corrects the other. Why higher-starting eyes declined faster is unknown. Possible reasons are less room to decline in damaged eyes, a dB scale that is not linear, and stronger treatment of sicker eyes.
+
+![**RNFL association and its sensitivity.** *Evidence type:* real data, observational, `r v("e1_patients")` GRAPE patients. *Units:* dB/year of mean sensitivity for 10 µm of thicker baseline RNFL. Lines are 95% intervals. *Limitations:* RNFL was measured once, treatment is not recorded, and all analyses share the same patients, so agreement between them is not replication.](../results/final/figures/4_rnfl.png){#fig-rnfl}
+
+- **Unstable covariance.** `r v("singular_star")` of bootstrap refits for the primary estimate were singular, and `r v("singular_later")` for later exams, against a limit of 5%.
+- **Intervals too narrow.** In two synthetic checks the nominal 95% interval for the primary estimand covered the truth in `r v("cover_star")` of data sets, and in `r v("g_cover")` in a later, separate check.
+- **One eye per patient.** With one random eye the estimate was `r v("g_one_eye")`, and the interval includes zero.
+- **Noise models.** It was `r v("g_level")` when noise grew with damage, `r v("g_heavy")` with heavy tails and `r v("g_serial")` when noise lasted between visits.
+- **RNFL measurement error.** Correction for an *assumed* scan error of 1.7 µm gave `r v("g_simex1")`, and for 5 µm `r v("g_simex5")`. The dataset has no repeated scans, so the real error is unknown.
+
+## 6. Results: synthetic verification of methods
+
+*Evidence type: data generated with a known answer. It shows how methods behave, not how patients do.*
+
+**What passed.** M3 and M4 passed simulation-based calibration (smallest adjusted p `r v("sbc_p34")`). The amended RNFL estimator was biased by only `r v("recovery_full")` dB/year per 10 µm. The trial simulator matched `r v("closed_form")` closed-form comparisons, `r v("lme4_match")` fits of `lme4`, and `r v("proudfoot")` published detectable differences from one paper [@proudfoot2021].
+
+**What failed or fell short.**
+
+- **The original RNFL estimator failed,** with a bias of `r v("recovery_plan_mcse")` Monte Carlo standard errors. It was replaced before it was used on real outcomes.
+- **M5 failed:** `r v("sbc_m5_share")` of its calibration fits failed. Its forecasts are not used as evidence.
+- **M6 was not feasible:** `r v("m6_attempts")` attempts met the computational criteria.
+- **The fastest eyes are hard to describe.** In synthetic data the 95% slope intervals covered the truth in `r v("fast_cover_m3")` of the fastest 5% of eyes with M3, `r v("fast_cover_m4")` with M4 and `r v("fast_cover_m1")` with a line per eye.
+- **Weights for visit timing failed.** With a moderate link between visits and disease, the weighted population slope had a bias of `r v("s_weight_bias")` dB/year, and its interval covered the truth `r v("s_weight_cover")` of the time.
+- **Some published results were not reproduced.** For a registered trial planned with 180 patients per arm the simulator gave `r v("registry")`, depending on the number of fields per visit.
+
+## 7. Results: joint structural-functional forecasting
+
+*Evidence type: entirely synthetic. The real datasets used here contain no repeated scans, so **this study does not establish whether repeated OCT improves forecasts in real patients.***
+
+**Known-truth dataset (LEI-SFD).** Pooling fields across people (B) beat a line per eye (A) by `r v("j_ba")` dB. Adding scans (C) changed the error by `r v("j_cb")` dB, although the true rates of field and RNFL had a correlation of `r v("j_corr")`. No gain was seen in `r v("j_files")` files. Comparing C with A alone would have given `r v("j_ca")` dB and credited scans with the benefit of pooling.
+
+**Invented cohorts.** The gain of C over B in MAE depended on the assumed link between the two rates.
+
+```{r}
+#| label: tbl-joint
+#| tbl-cap: "Gain from adding scans to pooled fields, invented cohorts. Brackets are 95% Monte Carlo intervals. They do not describe uncertainty about patients."
+show(data.frame(`True link and noise` = c("No link", "Correlation 0.4", "Correlation 0.7", "Correlation 0.4, noise shared by field and scan", "Correlation 0.4, shared noise that lasts between visits"),
+  `Gain in MAE (dB)` = c(v("j_0"), v("j_4"), v("j_7"), v("j_shared"), v("j_lasting")), check.names = FALSE), align = "lr")
+```
+
+- **Even the strongest link gave a gain far below 0.10 dB,** because the target exam itself is noisy. The hidden rate improved more: its squared error fell by `r v("j_7_rate")` at a correlation of 0.7 and `r v("j_4_rate")` at 0.4.
+- **Controls without shared information passed:** `r v("j_controls")` checks. With no link, scans made forecasts slightly worse.
+- **Parameters were recovered** with `r v("j_r_range")` coverage of the link in the main scenarios. Over all scenarios `r v("j_met")` recovery checks were met.
+- **Shared biology and shared error can be confused.** When noise was shared and lasted between visits, a link that did not exist was declared in `r v("j_false_lasting")` of cohorts, against `r v("j_false")` with independent noise. Lasting noise that was not shared hid part of a real link: an estimate of `r v("j_r_lasting")` for a true value of 0.4.
+
+## 8. Results: simulated clinical trials
+
+*Evidence type: simulation with hypothetical treatment effects. No treatment was studied. Sample sizes hold under the stated assumptions only and are not enrollment recommendations.*
+
+### 8.1 Endpoint, noise and schedule
+
+In the base case the mixed model needed `r v("size_base")` patients per arm for 80% power, two-stage slopes `r v("size_base_two_stage")`, and time to a progression event `r v("size_base_event")`. Brackets are simulation error only.
+
+![**Trial size, power and schedule.** *Evidence type:* simulation with a hypothetical slowing of decline. *Units:* patients per arm, or power in percent. Intervals show Monte Carlo error only. *Limitation:* decline is assumed to be straight, which favors exams grouped at the start and end.](../results/final/figures/5_trial_size.png){#fig-trials}
+
+- **Assumed effect.** A 20% slowing needed `r v("size_20")` per arm, and a 50% slowing `r v("size_50")`.
+- **Noise.** At 1.97 dB of noise the mixed model needed `r v("size_197")` per arm. Both noise values come from one publication [@montesano2024].
+- **Schedule.** Grouping exams at the start and end of follow-up lowered the size to `r v("sched_ratio")` of that with even spacing, and it needed fewer patients in `r v("sched_good")` comparisons. Such a schedule cannot show whether decline was straight.
+- **A population like UWHVF** would need `r v("size_uwhvf")` per arm, because it changes slowly and its measurements are noisy.
+
+### 8.2 Enrichment and screening burden
+
+```{r}
+#| label: tbl-enrich
+#| tbl-cap: "Enrichment with a hypothetical 30% proportional slowing (first four rows). Mixed model, 80% power, corrected screening count of two fields per eye. All patients are totals for both arms."
+show(data.frame(Strategy = c("No enrichment", "Best 50% on the weak score", "Best 25% on the weak score", "Best 25% on a score **without information**", "Best 25% on the weak score, **same benefit in dB for everyone**"),
+  Screened = c("", v("e_w50_screened"), v("e_w25_screened"), v("e_n25_screened"), ""), Randomized = c(v("e_plain"), v("e_w50"), v("e_w25"), v("e_n25"), v("e_const")),
+  `Total exams, relative` = c("1", v("x_w50"), v("x_w25"), v("x_n25"), v("x_const")), check.names = FALSE), align = "lrrr")
+```
+
+**Enrichment traded randomized patients for exams.** The weak score reduced the number randomized by `r v("e_w50_fewer")` (best half) and `r v("e_w25_fewer")` (best quarter). Total exams did not fall: they were multiplied by `r v("x_w50")` and `r v("x_w25")`.
+
+![**Enrichment and screening burden.** *Evidence type:* simulation with hypothetical effects. *Units:* patients in both arms and total exams relative to no enrichment. *Limitation:* everyone eligible is assumed to take part, and no costs are assigned.](../results/final/figures/6_enrichment.png){#fig-enrich}
+
+- **Enrichment can fail.** With a score that carries no information, almost as many patients were needed and exams rose to `r v("x_n25")` times. H3 was not shown, so this case cannot be set aside.
+- **It can increase enrollment.** If the drug gives everyone the same benefit in dB, selecting the best quarter needed `r v("e_const")` patients. Without enrichment that trial needed `r v("e_const_none")`.
+- **It favors itself by assumption.** A proportional effect gives fast progressors the largest benefit in dB. Whether they would respond better is unknown.
+- **Accuracy needed.** Total exams break even at a true R² of about `r v("even25")` for the best quarter and `r v("even50")` for the best half.
+- **Regression to the mean.** Reusing the screening exam as the baseline distorted the control group's decline by `r v("rtm_reuse")`. Single-arm comparisons with screening wrongly showed success in `r v("rtm_single")` of trials of an inactive drug. A separate baseline exam avoids most of this [@barnett2005].
+
+### 8.3 Dropout
+
+```{r}
+#| label: tbl-dropout
+#| tbl-cap: "False-positive rate for an inactive drug under four dropout patterns. The nominal level is 5%. Values far above it mean that the analysis fails."
+show(data.frame(`Who leaves` = c("More treated patients after an *observed* loss", "More treated patients whose *unseen true* decline is fast", "The same, with a stronger link", "Fast treated patients and slow control patients"),
+  `Mixed model` = c(v("f_obs_mixed"), v("f_lat_mixed"), v("f_strong_mixed"), v("f_opp_mixed")), `Two-stage slopes` = c(v("f_obs_two"), v("f_lat_two"), "", v("f_opp_two")), check.names = FALSE), align = "lrr")
+```
+
+![**Informative dropout.** *Evidence type:* simulation. *Units:* percent of trials of an inactive drug that wrongly show an effect, and bias in percent of a true hypothetical effect. *Limitation:* the strength of the link between dropout and the true rate is assumed and cannot be checked in data.](../results/final/figures/7_dropout.png){#fig-dropout}
+
+**No analysis was safe in every pattern.** The mixed model kept its level when leaving followed recorded values and failed when it followed the unseen true rate. Two-stage slopes did the opposite, and were slightly above their level in the last pattern. Dropout also biased real effects: by `r v("k_lat_mixed")` for the mixed model when both arms lost fast progressors, and by `r v("k_obs_two")` for two-stage slopes in the pattern of the first row. None of these estimators solves missing-not-at-random data without further assumptions.
+
+### 8.4 Two endpoints
+
+Hochberg's procedure kept false claims at 5.5% or less in `r v("mult_ok")` settings. Correction for multiplicity cannot repair a biased endpoint test: with dropout linked to the true rate, a false RNFL effect was found in `r v("f_rnfl")` of trials.
+
+### 8.5 Simulation error and input uncertainty
+
+For the unenriched trial, simulation error alone gives `r v("u_mc")` patients per arm. The choice of analysis, noise and population gives `r v("u_model")`, and uncertainty about the assumed effect gives `r v("u_effect")`. **The narrow interval says how well the computer answered the question, not how many patients a trial needs.** Over all inputs together, the best quarter needed fewer exams in `r v("x_fewer25")` of draws and the best half in `r v("x_fewer50")`.
+
+Across Phases 6A and 6B, `r v("analyses")` and `r v("n_6b")` statistical analyses were run. These are neither patients nor distinct trials, because several methods analyze the same simulated trial.
+
+## 9. Results: robustness
+
+*Evidence type: sensitivity analyses of development data, GRAPE and simulations. No protected patient was used.*
+
+Of `r v("n_conclusions")` conclusions, `r v("n_robust")` were **robust**, `r v("n_sensitive")` **sensitive**, `r v("n_reversed")` **reversed** in at least one relevant scenario, and `r v("n_unresolved")` **unresolved**. All rows are in the [register](CONCLUSION_ROBUSTNESS_REGISTER.md) and in the [supplement](SCIENTIFIC_SUPPLEMENT.md). **These labels do not overturn the confirmatory decisions.** They say how far a reading depends on assumptions.
+
+![**Robustness of the conclusions.** *Evidence type:* sensitivity analyses. Labels follow rules committed before the analyses. *Limitation:* "robust" covers the scenarios tested and is not proof.](../results/final/figures/8_robustness.png){#fig-robust}
+
+```{r}
+#| label: tbl-robust
+#| tbl-cap: "Main findings of the robustness analyses."
+#| tbl-colwidths: [23, 77]
+show(data.frame(Topic = c("Missing outcomes", "Follow-up selection", "Early exams", "Informative timing", "Noise models", "Persistent noise", "One eye per patient", "Risk prediction", "RNFL", "Trial analysis", "Enrichment"),
+  Finding = c(
+   paste0("The gain over the historical mean was ", v("s_gain_centred3"), " dB if unrecorded exams followed M3 and ", v("s_gain_centred0"), " dB if they equaled the eye's own past mean. No data can decide between the two. H1 stands for people with a later exam."),
+   paste0("The mean slope was ", v("s_early"), " dB/year in people followed for less than three years and ", v("s_late"), " in the others. Averaged over both it was ", v("s_average"), "."),
+   paste0("Without the first exam the mean slope was ", v("s_first1"), ", without the first two ", v("s_first2"), ". Practice effects and a changed cohort both contribute."),
+   paste0("Eyes with a level 5 dB better had a hazard ratio of ", v("s_visit_level"), " for the next exam. Weighting did not recover the truth in synthetic data and is not used."),
+   paste0("Across five noise models the gain over the mean was ", v("s_noise_gain"), " dB, the gain over a line ", v("s_noise_gain1"), " dB, and the mean slope ", v("s_noise_slope"), " dB/year. Noise that grows with damage explains part, probably not all, of the skew in slopes."),
+   "With about one exam a year, lasting noise can hardly be told from true change. In synthetic data it also creates false links between field and scan.",
+   paste0("The gain over the mean was ", v("s_one_gain"), " dB, and the R² of the H3 model ", v("s_one_r2"), "."),
+   paste0("In eyes at −4 dB or worse the R² was ", v("s_cut4_r2"), ". Without the first two exams it was ", v("s_first2_r2"), " in ", v("s_first2_n"), " patients. That is one favorable scenario of many, and a lead for new data only."),
+   "The direction held in every counted scenario. Certainty did not: see section 5.",
+   paste0("When more treated fast progressors left, the mixed model declared an inactive drug effective in ", v("t_flag"), " of trials in Phase 6B. Phase 7 showed that two-stage slopes fail in other patterns."),
+   "Results depend on the calibration of the score, the form of the effect and the share selected."), check.names = FALSE))
+```
+
+## 10. Discussion
+
+**Principal findings.** One confirmatory hypothesis was supported and two were not shown. A hierarchical model forecast later fields better than the mean of history and much better than a line per eye, in patients it had never seen. Skewed slopes and baseline risk factors were not shown to improve prediction by the planned criteria. In synthetic data repeated scans added little to a model that already pooled fields. In simulation, enrichment lowered the number randomized but not the number of exams.
+
+**Comparison with the literature.** That individual regression forecasts poorly from few exams agrees with earlier Bayesian work, in which the advantage of pooling faded with longer series [@murata2014]. That richer models forecast about as well as simpler ones agrees with a large multicenter analysis [@montesano2021] and with single-location models [@bryan2013]. The broad noise and the effect of severity agree with published estimates [@russell2012; @montesano2024]. An association of older age with progression is known from a trial cohort [@leske2007]. Two earlier studies of enrichment by predicted decline or low variability found substantially smaller trials [@chen2022; @montesano2021power]. The present simulations agree on the number randomized and add screening exams, where the advantage disappears for a weak score. Error measures of different studies are not directly comparable, because outcomes, horizons and cohorts differ.
+
+**Why pooling improves forecasts.** A line through three noisy points mostly extends noise. The hierarchical model shrinks each eye's slope toward the population by an amount that depends on how much the data say. This also explains why the plain mean is hard to beat. Most eyes in this clinic changed slowly, so the recent past already describes the next exam well. *Methodological reading:* a model compared only with individual regression will look better than it is.
+
+**Why more complexity did not guarantee a benefit.** The skew in slopes may be partly real, but it concerns few eyes and is hard to see in short, noisy series. The forecast error of one exam is dominated by its own noise, which no model of rates can remove. In synthetic data with truly skewed slopes, M4 gained only `r v("skew_gain")` dB in CRPS. The two richest Bayesian models could not be validated or fitted.
+
+**Measurement variability and rates.** At 2 to 3 years most of the variation in observed slopes is noise. This limits any use of single-eye slopes, whether for counting fast progressors, for training prediction models or for selecting trial patients. Shrinkage improves the average but understates the fastest decline.
+
+**Limits of baseline prediction.** Age carried most of the small signal. The outcome is noisy, which lowers the best R² that anyone could observe. Even so, the estimate leaves little room for a strong predictor among the three variables tested. Better prediction may need other information, such as repeated scans, eye pressure and treatment, which UWHVF does not record.
+
+**Uncertainty in the structure-function association.** The direction agrees with published work on RNFL *change* [@swaminathan2021], which is a different exposure. Three estimands gave different readings, the variance structure could not be estimated firmly, and scan error is unknown. The finding is a hypothesis for a larger dataset with repeated scans.
+
+**Enrichment is conditional.** It helps the number randomized if the score is informative *and* the effect is proportional to decline. It wastes screening if the score is uninformative, and it enlarges the trial if the benefit is the same for everyone. A smaller randomized trial is not by itself an efficient one.
+
+**Missing-data assumptions decide the inference.** The two common analyses failed in opposite patterns, and data cannot show which pattern holds. This supports planning the assumptions and the sensitivity analyses together with the primary analysis [@carpenter2013], and continuing to examine patients who stop treatment. It does not support calling any single estimator robust.
+
+**Implications for methodological studies.** (1) Compare longitudinal models with the mean of history as well as with individual regression. (2) Compare joint structure-function models with a pooled model of fields. (3) Test estimators on known answers that resemble the real data before use. Here this caught an estimator that removed the term that defined its own target. (4) Count screening exams when enrichment is evaluated. (5) Report a hypothesis that was not shown with the same prominence as one that was.
+
+## 11. Limitations
+
+```{r}
+#| label: tbl-limits
+#| tbl-cap: "Consolidated limitations."
+#| tbl-colwidths: [31, 69]
+show(data.frame(Limitation = c(
+  "Single clinic (UWHVF)", "Diagnosis and treatment not recorded", "Selection of people who returned", "Visual field noise", "Possible learning effects", "Informative visit timing", "Limited generalizability", "No repeated scans in the real cohorts", "Size of GRAPE", "Covariance instability", "Limited confirmatory power", "Model misspecification", "Failed Bayesian extensions", "Failed weighting for visit timing", "Synthetic structural-functional assumptions", "Hypothetical treatment effects", "Informative dropout", "Earlier structural processing of protected data", "No external preregistration", "No peer review", "Reproducibility"),
+  Consequence = c(
+  "Development and protected patients share instruments, staff and referral. H1 is confirmed for new patients of this clinic, not for other clinics.",
+  "UWHVF patients cannot be called glaucoma patients, and rates are neither natural history nor treatment effects. Some repeated people may be undetected.",
+  "Forecasts can be scored only in people with a later exam. The gain over the mean could vanish in the others under one plausible assumption.",
+  "Single-eye slopes are unreliable for years. Noise changes with damage, which the main model ignores.",
+  "First exams may be too low. Removing them makes decline steeper and changes who qualifies.",
+  "Exams may come sooner when an eye is worse. The size of the bias is unknown.",
+  "Different populations, instruments and test strategies were not studied. There is no external validation.",
+  "Whether repeated OCT improves forecasts in patients was not studied.",
+  paste0(v("e1_patients"), " patients with short follow-up. The RNFL result needs a larger and separate dataset."),
+  "Many bootstrap refits of the RNFL model were singular, and its original intervals were too narrow.",
+  "Power was low for H1 at its useful size, for H2 at the development gain and for H3. \"Not shown\" is not \"absent\".",
+  "Straight courses, constant noise and normal effects are approximations. 50% forecast intervals were too wide.",
+  "Models with noise that depends on level, with test locations, with heavy tails and with shared visit effects failed or were not feasible.",
+  "The method did not recover known truths, so the effect of visit timing on the slope is not resolved.",
+  "Links, noise and visits were chosen or taken from one generator. Real data could be better or worse for the joint model.",
+  "No result shows that a treatment works. Sample sizes depend strongly on assumed inputs.",
+  "The mechanisms simulated cannot be verified in real data, and no analysis was safe in all of them.",
+  "Protected measurements were read for validation and cohort building, and pooled summaries informed eligibility limits before the split. No protected forecast or test was computed before the approved run.",
+  "The plan was frozen inside the project only. Readers must rely on the version history.",
+  "No independent expert has reviewed the analysis.",
+  "Not every phase was rerun on a second computer, macOS is untested, and hosted automated tests did not start. See the reproducibility audit."), check.names = FALSE))
+```
+
+## 12. Conclusions
+
+In protected patients from one clinic, a hierarchical model forecast later visual fields better than two simple rules. The gain over individual regression was large. The gain over the average of an eye's history was smaller, and its practical size is uncertain. Two other planned hypotheses were not shown. Baseline RNFL thickness was associated with later change in one small dataset, with an estimate that depends on the model. In synthetic data and simulated trials, the benefit of repeated scans, enrichment and particular analyses depended on assumptions that data of this kind cannot verify. The code, frozen plans, failed attempts and aggregate results are kept so that each statement can be checked.
+
+## Data, code and supporting documents
+
+The analysis plan, phase specifications, phase reports, [scientific supplement](SCIENTIFIC_SUPPLEMENT.md), [claim register](CLAIM_EVIDENCE_REGISTER.md) and [reproducibility audit](REPRODUCIBILITY_AUDIT.md) are in the project repository, which is private at the time of writing. The three datasets can be downloaded from their original sources and are not redistributed. Authors, affiliations, funding and a code license have not been decided. The depth to which each reference was read is recorded in the [audit of this report](FINAL_REPORT_AUDIT.md).
+
+## References
+
+::: {#refs}
+:::

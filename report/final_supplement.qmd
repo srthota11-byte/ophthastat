@@ -1,0 +1,277 @@
+---
+title: "Scientific supplement"
+subtitle: "Longitudinal Visual Field Modeling and Ophthalmic Clinical Trial Design"
+date: 2026-12-27
+date-format: "D MMMM YYYY"
+bibliography: final_references.bib
+link-citations: true
+format:
+  gfm:
+    output-file: SCIENTIFIC_SUPPLEMENT.md
+    wrap: none
+execute:
+  echo: false
+  warning: false
+---
+
+```{r}
+source("_shared_final.R")
+yes <- function(x) ifelse(x %in% c("True", "TRUE"), "Yes", "**No**")
+```
+
+> Supports the [final research report](FINAL_RESEARCH_REPORT.md). Not peer reviewed. The phase specifications and reports listed in section 12 remain the detailed record. Where they differ from this summary, they and the [frozen analysis plan](STATISTICAL_ANALYSIS_PLAN.md) decide.
+
+**Contents.** 1 Model equations · 2 Priors · 3 Fitting procedures · 4 Computational settings · 5 Synthetic calibration · 6 Parameter recovery · 7 Failed validations · 8 Sensitivity analyses · 9 Trial scenarios · 10 Joint model scenarios · 11 Assumptions · 12 Reproduction and supporting documents
+
+## 1. Model equations
+
+Indices: patient *i*, eye *j*, exam *k*, time $t$ in years since the first retained exam. All random effects are independent between patients.
+
+### 1.1 Forecasting models
+
+| Model | Equation for MTD | Forecast for a new eye at time $t^*$ |
+|:---|:-------|:------|
+| M0 | None | $\bar y_{ij}$, the mean of the exams up to the landmark |
+| M1 | $y = a_{ij} + b_{ij}t + \varepsilon$ | $\hat a_{ij} + \hat b_{ij}t^*$ by least squares |
+| M2 | $y = (\beta_0 + u_{0i} + v_{0ij}) + \beta_1 t + \varepsilon$ | Conditional mean given the eye's exams |
+| M3 | $y = (\beta_0 + u_{0i} + v_{0ij}) + (\beta_1 + u_{1i} + v_{1ij})t + \varepsilon$ | The same |
+| M4 | M3 with patient slope $u_{1i} + \lambda(1 - w_i)$, $w_i \sim \text{Exp}(1)$ | Mixture over posterior draws |
+| M5 | M4 with noise SD that depends on the true level, and a learning term | Failed validation, not used |
+| M6 | One line per test location with censoring at 0 dB | Not feasible |
+| M7 | M3 with curved population time | Conditional mean |
+
+For M3 let $y$ be the vector of the eye's history, $X$ and $Z$ its design matrices for fixed and random effects, $G = \Sigma_P + \Sigma_E$, and $V = ZGZ^T + \sigma^2 I$. The forecast at $x^{*} = (1, t^{*})$ is
+
+$$
+\hat y^{*} = x^{*}\hat\beta + x^{*}G Z^T V^{-1}(y - X\hat\beta), \qquad
+\operatorname{Var} = x^{*}(G - GZ^TV^{-1}ZG)x^{*T} + \sigma^2 .
+$$
+
+In M4, $\operatorname{skew} = -2\lambda^3 / (\tau_1^2 + \lambda^2)^{3/2}$, where $\tau_1^2$ is the normal part of the slope variance of patients and eyes together.
+
+**Reliability** of an eye's least-squares slope is $\tau^2/(\tau^2 + \sigma^2/S_{tt})$, with $\tau^2$ the variance of true slopes and $S_{tt}$ the sum of squared deviations of its exam times.
+
+### 1.2 Association model for RNFL
+
+$$
+y_{ijk} = b_0 + b_1R_{ij} + (b_2 + b_3R_{ij})t + c_1A_i + c_2A_it + d_1P_{ij} + d_2P_{ij}t + (u_{0i} + v_{0ij}) + (u_{1i} + v_{1ij})t + \varepsilon_{ijk}
+$$
+
+$R$ is baseline RNFL in units of 10 µm, $A$ age, $P$ eye pressure, and $y$ mean sensitivity in dB. With $G = \Sigma_P + \Sigma_E$, $\gamma = G_{12}/G_{11}$ and the primary estimand is $\beta^* = b_3 - \gamma b_1$. For the later-exam estimand the first exam leaves the outcome and enters as a covariate with its product with time.
+
+### 1.3 Risk model for H3
+
+$$
+s_{ij} = \alpha_0 + \alpha_1\frac{\text{age}_i - 60}{10} + \alpha_2\frac{\text{MTD}_{ij} + 6}{5} + \alpha_3\frac{\text{PSD}_{ij} - 4}{3} + a_i + e_{ij}, \qquad a_i \sim N(0,\tau_a^2),\ e_{ij}\sim N(0,\sigma_e^2)
+$$
+
+$s_{ij}$ is the least-squares slope of the exams after the two baseline exams. A forecast for a new patient uses the fixed effects only. $R^2 = 1 - L_{\text{model}}/L_{\text{mean}}$, where $L$ is the squared error averaged over a patient's eyes and then over patients.
+
+### 1.4 Joint model of fields and scans (synthetic data only)
+
+The equations are in section 2.15 of the report. Patient effects $(u_1,u_2,u_3,u_4) \sim N(0,P)$ and eye effects $(v_1,\dots,v_4) \sim N(0,E)$, and errors of one visit $(e,d) \sim N(0,R)$ with SDs $\sigma_F$, $\sigma_S$ and correlation $\rho$. The **link** between the rates of an eye is
+
+$$
+r = \frac{P_{24} + E_{24}}{\sqrt{(P_{22} + E_{22})(P_{44} + E_{44})}} .
+$$
+
+Model B is the first equation alone. Model A is a least-squares line per eye.
+
+### 1.5 Trial model
+
+True MD of a patient at time $t$ is $B + S t + r\,h(t)$. $B$ is the baseline, $S \le 0$ the yearly rate, $h(t)$ the time under an active effect, and $r$ the benefit in treated patients: $0.30\,|S|$ for a proportional 30% slowing, or the same 0.113 dB/year for everyone under a constant benefit. Observed MD adds noise and, where stated, learning. The analysis models are
+
+- **Mixed model:** $y = \theta_0 + \theta_1 t + \theta_2 T_i + \theta_3 T_i t + u_{0i} + u_{1i}t + \varepsilon$, with treatment $T_i$ and a test of $\theta_3$ using Satterthwaite degrees of freedom.
+- **Two-stage slopes:** a least-squares slope for each patient with three or more exams, then Welch's t-test.
+- **Event:** log-rank test of the time to a negative slope with P < 0.05 at two visits in a row.
+
+## 2. Priors
+
+| Parameter | Prior | Origin |
+|:----|:----|:---|
+| Mean level (dB) | N(−7, 5) | Added in the Phase 3 specification |
+| Mean slope (dB/year) | N(−0.3, 0.5) | Analysis plan |
+| Residual SD (dB) | Half-normal(2) | Analysis plan |
+| SD of slopes, patients and eyes (dB/year) | Half-normal(0.5) | Analysis plan |
+| SD of levels, patients and eyes (dB) | Half-normal(5) | Added |
+| Correlations of level and slope | LKJ(2) [@lewandowski2009] | Added |
+| λ of M4 (dB/year) | Half-normal(0.5) | Added |
+
+Halving and doubling the slope, noise and slope-SD priors is reported in the [Phase 3 report](PHASE_3_REPORT.md).
+
+## 3. Fitting procedures
+
+- **Mixed models.** Restricted maximum likelihood in `lme4`. M3 is never simplified automatically in the frozen test. A second R package and a separate Python likelihood checked the estimates.
+- **Bayesian models.** Hamiltonian Monte Carlo in CmdStan with non-centered effects: 4 chains, 1,000 warm-up and 1,000 kept draws each, target acceptance 0.95, maximum tree depth 12. Required: R-hat below 1.01, effective sample size above 400, no divergent transitions. One repeat with longer chains was allowed.
+- **RNFL.** REML without simplification, then a percentile bootstrap of `r v("e1_resamples")` patient resamples. Singular refits are kept and counted.
+- **Risk model.** REML with fixed predictors and no tuning. Ridge regression and boosting were tuned inside each training fold.
+- **Joint model.** Latent values integrated out exactly; restricted likelihood with an exact gradient and up to three starting points; no priors.
+- **Trials.** A batched REML routine, accepted because it matched `lme4` on `r v("lme4_match")` data sets.
+- **Uncertainty of forecasts.** Patients are resampled with both eyes and all targets. Models are held fixed.
+
+## 4. Computational settings
+
+| Item | Setting |
+|:---|:-----|
+| Languages | Python 3.13, R 4.6, Stan (CmdStan 2.39.0) |
+| Locked packages | `uv.lock` and `renv.lock` |
+| Seeds | In the settings file of each phase, under `config/` |
+| Random numbers | One stream for each scenario and replicate. The number of workers cannot change a result |
+| Replicates | 10,000 null trials and 2,000 trials per power point; 40,000 fresh trials for any method outside 4.5% to 5.5% |
+| Hardware | 4 CPU cores. No GPU, paid service or commercial software |
+
+Failed fits are never dropped silently. They count as failures or as "not significant" and are listed. The main trial studies had `r v("analyses_failed")` and `r v("n_6b_failed")` failed analyses.
+
+## 5. Synthetic calibration
+
+![**Calibration of the Bayesian models and their forecasts.** *Evidence type:* synthetic data, except forecast coverage, which uses real development patients. *Limitation:* uniform ranks show that a program is right for data from its own model, not that the model fits patients.](../results/final/figures/s1_bayesian_calibration.png){#fig-s1}
+
+```{r}
+#| label: tbl-acceptance
+#| tbl-cap: "Acceptance rules of the Bayesian phase, fixed before the runs. M5_tails and M5_visit are extensions with heavy tails and shared visit effects."
+d <- read("phase3/acceptance")
+show(data.frame(Rule = d$rule, Result = gsub("(?<![A-Za-z0-9])-(?=[0-9])", "\u2212", d$value, perl = TRUE), Limit = d$limit, Met = yes(d$met), check.names = FALSE))
+```
+
+M4's forecast gain when slopes really are skewed was `r v("skew_gain")` dB CRPS, `r v("skew_gain_extreme")` with extreme rates and `r v("skew_gain_none")` with normal slopes.
+
+## 6. Parameter recovery
+
+![**Methods against known answers.** *Evidence type:* synthetic data. *Limitation:* recovery holds for the scenarios generated, which are simpler than real data.](../results/final/figures/s2_known_answers.png){#fig-s2}
+
+```{r}
+#| label: tbl-recovery
+#| tbl-cap: "Frequentist M3 on synthetic data: mean slope, its coverage, and coverage for the true slope of one eye."
+d <- read("phase2/simulation_recovery")
+show(data.frame(Scenario = gsub("_", " ", d$scenario), `Data sets` = num(d$replicates, 0), `True slope` = num(d$true_slope), Bias = num(d$slope_bias, 4), `Coverage of the mean slope` = paste0(num(100 * as.numeric(d$slope_coverage), 1), "%"), `Coverage of one eye's slope` = paste0(num(100 * as.numeric(d$conditional_slope_coverage), 1), "%"), Simplified = paste0(num(100 * as.numeric(d$simplified), 0), "%"), check.names = FALSE), align = "lrrrrrr")
+```
+
+- **RNFL.** In the acceptance scenario (`r v("recovery_replicates")` data sets, no true association, realistic confounding) the original estimator was biased by `r v("recovery_plan")` dB/year per 10 µm and the amended one by `r v("recovery_full")`. Coverage of the nominal 95% bootstrap interval was `r v("cover_star")` for the primary estimand, `r v("cover_b3")` without baseline adjustment and `r v("cover_later")` for later exams.
+- **Trials.** `r v("recovery_sim")` generated quantities matched their settings. Type I error of both slope methods was `r v("type_i_range")` in all Phase 6A designs.
+- **Joint model.** Estimated links were `r v("j_r2")`, `r v("j_r4")` and `r v("j_r7")` for true values of 0.2, 0.4 and 0.7.
+
+## 7. Failed and incomplete validations
+
+| What | Result | Consequence |
+|:----|:------|:-----|
+| Original RNFL estimator | Bias of `r v("recovery_plan_mcse")` Monte Carlo standard errors. It had simplified the model in `r v("recovery_simplified")` of data sets and lost the term that the estimand needs | Replaced by Amendment 1 before real outcomes were fitted |
+| M5, noise by level | `r v("sbc_m5")` | Not validated; never used as evidence |
+| Heavy-tailed and shared-visit extensions of M5 | No accepted validation; the shared-visit version also missed predictive checks | Dropped |
+| M6, pointwise model | `r v("m6_attempts")` attempts met the computational criteria | Dropped |
+| Weighting for visit timing | Bias `r v("s_weight_bias")` dB/year, coverage `r v("s_weight_cover")` | Shown, not counted as evidence |
+| Joint-model recovery | `r v("j_flagged")` checks flagged, most of them with lasting noise, a floor or skewed rates | Shown; conclusions limited to scenarios that passed |
+| False links with shared noise | `r v("j_false_lasting")` of cohorts if it lasts, `r v("j_false_ignored")` if it is shared and the model ignores it | A link between rates can come from noise |
+| Event endpoint, first null check | `r v("type_i_exception")`; repeat with new trials `r v("type_i_recheck")` | Both reported |
+| Mixed model with unequal informative dropout | False positives `r v("t_flag")` in Phase 6B and up to `r v("f_opp_mixed")` in Phase 7 | No power reported for flagged designs |
+| Two-stage slopes when treated patients leave after an observed loss | False positives `r v("f_obs_two")` | The earlier reading that this method was safe was withdrawn |
+| Published trial sizes | A registered trial: `r v("registry")` per arm, against 180 published | Not explained |
+| Screening count, first version | Counted one field and not two, a false saving of `r v("x_wrong")` of exams | Corrected; old tables kept and labeled |
+
+## 8. Sensitivity analyses
+
+```{r}
+#| label: tbl-conclusions
+#| tbl-cap: "All conclusions tested for robustness, with the label given by the fixed rules."
+d <- read("phase7/conclusions")
+show(data.frame(Conclusion = gsub("(?<![A-Za-z0-9])-(?=[0-9])", "\u2212", d$text, perl = TRUE), Phase = d$phase, Label = paste0("**", d$classification, "**"), Reason = d$reason, Scenarios = d$scenarios, check.names = FALSE), align = "llllr")
+```
+
+The lowest and highest result for each conclusion is in the [register](CONCLUSION_ROBUSTNESS_REGISTER.md). Every scenario, with estimate and interval, is in [`conclusion_evidence.csv`](../results/phase7/conclusion_evidence.csv).
+
+**Unrecorded exams.** The mean slope would be zero only if unrecorded exams were better than expected by `r v("s_tip8")` dB (8-year horizon) to `r v("s_tip5")` dB (5-year horizon).
+
+**Noise by level.** The SD is estimated at `r v("s_level_noise")` dB at −24 dB and −2 dB. Across noise models the 95% forecast intervals covered `r v("s_noise_cover")`, and the median reliability of a slope from 2 to 3 years was `r v("s_noise_reliability")`.
+
+**RNFL.** Further checks of the primary estimate: `r v("floor_star")` in `r v("floor_eyes")` eyes above 60 µm, `r v("mi_star")` with missing RNFL imputed, `r v("g_imputed")` with unrecorded exams imputed, and `r v("loo_star")` when any one patient is left out.
+
+## 9. Clinical trial scenarios
+
+**Every effect is hypothetical.** Settings are in [`trial_scenarios.yaml`](../config/trial_scenarios.yaml) and [`enrichment_scenarios.yaml`](../config/enrichment_scenarios.yaml).
+
+```{r}
+#| label: tbl-scenarios
+#| tbl-cap: "The Phase 6A designs and patients per arm for 80% power. An empty cell means that no size was found in the simulated range or that the method was not used."
+d <- read("phase6a/scenarios"); z <- read("phase6a/sample_size"); z <- z[z$target_power == "0.8", ]
+size <- function(m) vapply(d$scenario, function(s) { x <- z$per_arm[z$scenario == s & z$method == m]; if (length(x) != 1 || is.na(x)) "" else num(x, 0) }, "")
+show(data.frame(Design = d$name, `True difference (dB/year)` = num(d$true_difference_per_year, 3), Exams = num(d$exams, 0), `Mixed model` = size("mixed"), `Two-stage` = size("two_stage"), Event = size("event"), check.names = FALSE), align = "lrrrrr")
+```
+
+**Enrichment (Phase 6B).** Strategies: none, random choice, worse baseline damage, a risk score of six accuracies, a run-in of 12 or 24 months, and low variability. Shares enrolled: 10% to 100%. Effects: proportional 20%, 30% and 50%, constant, responders, responders less common among fast progressors, and effects delayed by 6 or 12 months. Populations: literature, unequal noise, damage linked to rate, high noise, lasting noise, noise by severity, and UWHVF.
+
+```{r}
+#| label: tbl-two-field
+#| tbl-cap: "Enrichment by risk score with the corrected count of two screening fields per eye. Mixed model, 80% power. The ratio compares all exams, screening included, with a trial without enrichment. 'Yes' marks a design whose false-positive rate was too high, so its size must not be used."
+d <- read("phase6b/two_field_screening"); d <- d[d$method == "mixed" & d$target_power == "0.8", ]
+show(data.frame(Design = gsub("_", " ", d$design), Population = gsub("_", " ", d$population), Effect = gsub("_", " ", d$effect), Randomized = num(d$patients_randomised, 0), Screened = num(d$patients_screened, 0), `Exam ratio` = num(d$ratio_two_fields), Flagged = ifelse(d$type_i_flag %in% c("True", "TRUE"), "Yes", ""), check.names = FALSE), align = "lllrrrl")
+```
+
+```{r}
+#| label: tbl-dropout-all
+#| tbl-cap: "Phase 7: false-positive rate (inactive drug), and bias and coverage for a true 30% slowing, by dropout pattern and method. If a first check of 10,000 trials fell outside 4.5% to 5.5%, the value is from 40,000 new trials."
+d <- read("phase7/trial_dropout"); d <- d[d$method %in% c("mixed", "two_stage", "leaving_adjusted", "inverse_probability") & is.na(d$delta_treated), ]
+a <- rbind(d[d$purpose == "recheck", ], d[d$purpose == "type_i", ]); b <- d[d$purpose == "estimation", ]
+key <- paste(b$pattern, b$method); a <- a[match(key, paste(a$pattern, a$method)), ]
+patterns <- c(none = "No dropout", random_20 = "20% at random", random_10_30 = "At random, 10% against 30%", observed_20 = "20% after an observed loss", observed_10_30 = "After an observed loss, 10% against 30%", latent_20 = "20% by true rate", latent_10_30 = "By true rate, 10% against 30%", latent_opposed = "By true rate, opposite in the arms", latent_strong = "By true rate, stronger link, unequal")
+methods <- c(mixed = "Mixed model", two_stage = "Two-stage", leaving_adjusted = "Adjusted for leaving time", inverse_probability = "Inverse-probability weights")
+show(data.frame(Pattern = patterns[b$pattern], Method = methods[b$method], `False positives` = ifelse(is.na(a$rejected_share), "", paste0(num(100 * as.numeric(a$rejected_share), 1), "%")), Bias = ifelse(is.na(b$bias_percent), "", paste0(sub("^\u2212?0$", "0", num(b$bias_percent, 0)), "%")), Coverage = paste0(num(100 * as.numeric(b$coverage), 0), "%"), check.names = FALSE), align = "llrrr")
+```
+
+No method is acceptable in every row. Settings were chosen by assumption, and real data cannot show which pattern applies.
+
+## 10. Joint model scenarios
+
+![**Joint model of fields and scans.** *Evidence type:* entirely synthetic. *Units:* dB of mean absolute error. *Limitation:* gains hold for the links and noise that were assumed. They say nothing about OCT in patients.](../results/final/figures/s3_joint_model.png){#fig-s3}
+
+```{r}
+#| label: tbl-controls
+#| tbl-cap: "Zero-link controls without shared information. The gain is that of the joint model over pooled fields, in dB, except for the false-link rows, which are shares of cohorts."
+d <- read("phase4b/zero_link_controls"); d <- d[d$control == "no_information", ]
+show(data.frame(Scenario = gsub("_", " ", d$scenario), Check = d$check, Value = num(d$value, 4), `Limit` = d$limit, Result = d$verdict, check.names = FALSE), align = "llrrl")
+```
+
+**Fewer fields.** With four fields and not seven, forecasts from pooled fields were worse by `r v("j_four")` dB. Seven scans gave back `r v("j_back")` dB of this at a link of 0.4. Scans did not replace fields.
+
+## 11. Assumptions
+
+| Analysis | Main assumptions | What is known about them |
+|:---|:------|:------|
+| M3, M4 | Straight courses; constant, independent noise; normal effects (M4: skewed patient slopes); missing at random; visits unrelated to unrecorded change | Noise depends on level and has heavy tails; visits follow severity |
+| H1 to H3 | Gains of patients are independent; the t-test is accurate enough for skewed gains | Checked by simulation; fails modestly if the skew is reversed |
+| RNFL | Linear association; one scan represents baseline structure; no unmeasured confounding is *claimed* to be absent | Treatment is not recorded; scan error is unknown |
+| Risk model | Additive linear effects; the later slope stands for progression | The later slope is mostly noise in short series |
+| Joint model | As M3 for both measures; errors of different visits independent | Broken on purpose in some scenarios, with false links as a result |
+| Trials | Published rate and noise; effect chosen by us; no intercurrent events except where stated; everyone eligible takes part | Effects are unknown. Real screening would be harder |
+
+## 12. Reproduction and supporting documents
+
+```bash
+git clone https://github.com/srthota11-byte/ophthastat.git && cd ophthastat
+uv sync --locked                      # Python packages
+Rscript -e 'install.packages("renv", repos = "https://cloud.r-project.org"); renv::restore(prompt = FALSE)'
+uv run ophthastat all                 # download, verify, split and build the cohorts
+uv run ophthastat phase2              # then phase3, phase4a, phase4b, phase5, phase6a, phase6b, phase7
+uv run ophthastat final               # numbers and figures of the final documents
+uv run ophthastat final --check       # compare the finished documents with the result files
+uv run pytest -m "not needs_r and not real_data"
+```
+
+A shortened run (`--scale` below 1) writes to `scratch/` and never replaces production results. It checks that the program works and does **not** reproduce the production study. The protected evaluation is finished and is **not** part of reproduction: its gate refuses, and `ophthastat confirm rehearse` runs the same program on made-up data.
+
+| Phase | Specification | Report |
+|:---|:----|:----|
+| Plan | [Analysis plan](STATISTICAL_ANALYSIS_PLAN.md) | [Dataset audit](DATASET_AUDIT.md) |
+| 1 Data | [Leakage prevention](LEAKAGE_PREVENTION.md) | [Phase 1](PHASE_1_REPORT.md) |
+| 2 Mixed models | [Specification](PHASE_2_SPECIFICATION.md) | [Phase 2](PHASE_2_REPORT.md) |
+| 3 Bayesian models | [Specification](PHASE_3_SPECIFICATION.md) | [Phase 3](PHASE_3_REPORT.md) |
+| 4A RNFL | [Specification](PHASE_4A_SPECIFICATION.md) | [Phase 4A](PHASE_4A_REPORT.md) |
+| 4B Joint model | [Specification](PHASE_4B_SPECIFICATION.md) | [Phase 4B](PHASE_4B_REPORT.md) |
+| 5 Risk | [Specification](PHASE_5_SPECIFICATION.md) | [Phase 5](PHASE_5_REPORT.md) |
+| 6A Trials | [Specification](PHASE_6A_SPECIFICATION.md) | [Phase 6A](PHASE_6A_REPORT.md) |
+| 6B Enrichment | [Specification](PHASE_6B_SPECIFICATION.md) | [Phase 6B](PHASE_6B_REPORT.md) |
+| 7 Robustness | [Specification](PHASE_7_SPECIFICATION.md) | [Phase 7](PHASE_7_REPORT.md) |
+| Confirmatory | [Specification](PROTECTED_EVALUATION_SPECIFICATION.md), [frozen hypotheses](FROZEN_HYPOTHESES.md) | [Result](../results/confirmatory/REPORT.md), [closure](PHASE_C1_CLOSURE.md) |
+
+## References
+
+::: {#refs}
+:::

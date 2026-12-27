@@ -1,0 +1,70 @@
+---
+title: "Forecasting vision loss and stress-testing glaucoma trial designs"
+subtitle: "OphthaStat: research brief"
+format:
+  gfm:
+    output-file: FINAL_RESEARCH_BRIEF.md
+    wrap: none
+  typst:
+    output-file: FINAL_RESEARCH_BRIEF.pdf
+    papersize: us-letter
+    margin: {x: 0.75in, y: 0.6in}
+    fontsize: 9.5pt
+    include-in-header: tables_final.typ
+filters: [typst_final.lua]
+execute:
+  echo: false
+  warning: false
+---
+
+```{r}
+source("_shared_final.R")
+```
+
+*Independent computational research on open data, for research use only. Not peer reviewed, not clinically validated, and not affiliated with or endorsed by any company.*
+
+**Why it matters.** Glaucoma takes vision slowly, and the standard visual field test is noisy. For the first years most of the apparent change in one eye is measurement error. That makes it hard to forecast vision, to find who is getting worse, and to run a trial of affordable size.
+
+**What was done.** Hierarchical (mixed-effects and Bayesian) models were compared with simple rules on `r v("uw_exams")` real visual field exams from one US clinic. Patients were divided by person into a development group and a protected group. The analysis plan was frozen inside the project first. Three hypotheses were then tested **once** in the protected patients, with correction for multiple testing. Computer-generated data were used to test every method against known answers and to simulate clinical trials with assumed treatment effects.
+
+## Main result: forecasts for patients the model had never seen
+
+```{r}
+#| tbl-colwidths: [47, 29, 11, 13]
+show(data.frame(Hypothesis = c("**H1.** The hierarchical model forecasts better than the average of past exams", "**H1.** … and better than a trend line for each eye", "**H2.** Letting some patients decline much faster improves forecasts", "**H3.** Age and two baseline field measures predict later decline"),
+  `Result (95% interval)` = c(paste0(v("h1_m0_short"), " dB less error"), paste0(v("h1_m1_short"), " dB less error"), paste0(v("h2_gain_short"), " dB better score"), paste0("explains ", v("h3_r2"), " of variance")),
+  `Adjusted p` = c(v("h1_holm"), "same test", v("h2_holm"), v("h3_holm")), Decision = c("**Supported**", "**Supported**", "Not shown", "Not shown"), check.names = FALSE), align = "llrl")
+```
+
+Based on `r v("c_patients")` patients (H1, H2) and `r v("c_risk_patients")` patients (H3). The gain over a trend line is large. The gain over a plain average is smaller, and it is uncertain whether it reaches the 0.10 dB fixed in advance as useful. "Not shown" does not mean "no effect": power for H3 was limited.
+
+![Confirmatory results in protected patients. Dashed lines mark the size fixed in advance as useful.](../results/final/figures/3_confirmatory.png){width=80%}
+
+## Simulated trials: fewer patients is not the same as less work
+
+*Every treatment effect here is hypothetical, and the sizes are not enrollment advice.*
+
+- **Selecting likely progressors** with a realistic, weak risk score cut the patients randomized by `r v("e_w50_fewer")` to `r v("e_w25_fewer")`. Once screening was counted, total exams *rose* by a factor of `r v("x_w50")` to `r v("x_w25")`. If the score carries no information, exams rise to `r v("x_n25")` times.
+- **Grouping exams** at the start and end of follow-up needed about `r v("sched_ratio")` of the patients of an even schedule, if decline is straight.
+- **Dropout can create false results.** Under some dropout patterns an inactive drug looked effective in up to `r v("f_opp_mixed")` of trials with a mixed model, and in up to `r v("f_obs_two")` with two-stage slopes. No method was safe in every pattern.
+
+![Selection of patients in simulated trials: patients randomized (left) and all exams including screening (right), relative to a trial without selection.](../results/final/figures/6_enrichment.png){width=74%}
+
+## Retinal imaging: a lead, not a finding
+
+In `r v("e1_patients")` people with glaucoma from a second open dataset, a thicker retinal nerve fiber layer (RNFL) at baseline went with slower later loss: a difference of `r v("beta_star")` dB/year for each 10 µm. The estimate depends on how the starting level is handled, the model was statistically unstable, and RNFL was measured once. It is not causal. In a *synthetic* study, adding repeated scans to a model that already pools patients changed the forecast error by only `r v("j_cb")` dB. Whether repeated scans help real patients was not studied.
+
+## How the work was checked
+
+- **Leakage control.** Both eyes, all visits and `r v("uw_pairs")` suspected repeated people were kept in one group. Forecasts were sealed by checksum before outcomes were opened.
+- **Known answers first.** One planned estimator failed its synthetic test and was replaced before it met real outcomes. One Bayesian model failed validation, another could not be fitted reliably, and both were dropped.
+- **Robustness.** `r v("n_conclusions")` conclusions were stress-tested by fixed rules: `r v("n_robust")` robust, `r v("n_sensitive")` sensitive, `r v("n_reversed")` reversed in at least one scenario, `r v("n_unresolved")` unresolved.
+- **Traceable numbers.** Every result in this brief is inserted from a results file and checked by program.
+
+![Robustness labels. They describe how far a reading depends on assumptions and do not change the confirmatory decisions.](../results/final/figures/8_robustness.png){width=64%}
+
+**Main limits.** One clinic, no recorded diagnosis or treatment in the main dataset, forecasts scored only in people who returned, no external validation.
+
+**Tools.** Python (pandas, NumPy, SciPy, Matplotlib, pytest), R (`lme4`, testthat), Stan, Quarto, Git, locked environments. All free software on ordinary computers.
+
+**Repository.** `srthota11-byte/ophthastat` on GitHub, private at the time of writing. It holds the code, frozen plan, [full report](FINAL_RESEARCH_REPORT.md), [supplement](SCIENTIFIC_SUPPLEMENT.md) and [claim register](CLAIM_EVIDENCE_REGISTER.md).

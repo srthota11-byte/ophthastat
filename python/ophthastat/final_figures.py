@@ -232,7 +232,7 @@ def trial_size(t):
 
 
 def enrichment(t):
-    """6. Patients randomised and all exams, relative to the trial without enrichment."""
+    """6. Patients randomized and all exams, relative to the trial without enrichment."""
     two = t("phase6b/two_field_screening").query("method == 'mixed' and target_power == 0.8")
     two = two.set_index("design")
     every = t("phase6b/efficiency").query("method == 'mixed' and target_power == 0.8").set_index("design")
@@ -256,7 +256,7 @@ def enrichment(t):
             ax.hlines(i, 1, value, color=color, linewidth=2)
             ax.plot(value, i, "o", color=color, markersize=8, markeredgecolor="white")
             _note(ax, f"\u00d7{value:.2f}", max(value, 1), i, 8)
-    for ax, title in ((a, "Patients randomised"), (b, "All exams, screening included")):
+    for ax, title in ((a, "Patients randomized"), (b, "All exams, screening included")):
         ax.axvline(1, color=INK, linewidth=1)
         ax.set_xlim(0, 3.3)
         _rows(ax, [r[0] for r in rows])
@@ -325,7 +325,7 @@ SHORT = {
     "P4-beta-star": "RNFL association at equal true baseline",
     "P4-later": "RNFL association on later exams",
     "P6A-size": "About 450 patients per arm",
-    "P6B-fewer": "A weak score lowers the number randomised",
+    "P6B-fewer": "A weak score lowers the number randomized",
     "P6B-exams": "A weak score does not lower total exams",
     "P6B-two-stage": "Two-stage slopes keep their error rate",
     "P6B-bias": "Dropout linked to the true rate hides effects",
