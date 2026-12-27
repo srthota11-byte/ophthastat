@@ -11,7 +11,7 @@ for (const [path, entry] of Object.entries(packages).sort(([a], [b]) => (a < b ?
   if (!path || entry.dev || entry.devOptional || entry.optional || name.startsWith("@types/")) continue;
   const folder = join(root, path);
   const files = readdirSync(folder).filter((f) => /^(licen[cs]e|copying|unlicense|notice)/i.test(f) && !f.endsWith(".js"));
-  const texts = files.map((f) => readFileSync(join(folder, f), "utf8").trim());
+  const texts = files.map((f) => readFileSync(join(folder, f), "utf8").replaceAll("\r\n", "\n").trim());
   if (existsSync(join(folder, "vendor-licenses"))) texts.push("See vendor-licenses in the package.");
   if (!texts.length) without.push(name);
   const { homepage, repository, author } = JSON.parse(readFileSync(join(folder, "package.json"), "utf8"));
