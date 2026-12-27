@@ -144,7 +144,7 @@ M5, M6 and GRAPE: **M5 completed but not validated; M6 failed its feasibility te
 
 ## Phase 4B
 
-**Finished 26 December 2026, awaits the owner's review.** Synthetic data only, not clinical evidence. Tables are in `results/phase4b/`. The first three criteria were planned; the others come from the owner's authorisation.
+**Conditionally accepted by the owner on 26 December 2026** (documentation review). Completed at commit `ceb7194`: [closure](PHASE_4B_CLOSURE.md). Synthetic data only, not clinical evidence. Tables are in `results/phase4b/`. The first three criteria were planned; the others come from the owner's authorisation.
 
 | # | Criterion | Result | Evidence |
 |---|---|---|---|

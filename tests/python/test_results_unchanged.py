@@ -6,7 +6,12 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).parents[2]
-LISTS = {"results_after_phase6b.sha256": 264, "results_after_phase7.sha256": 319}
+LISTS = {
+    "results_after_phase6b.sha256": 264,
+    "results_after_phase7.sha256": 319,
+    "results_after_phase4b.sha256": 347,
+    "initial_report.sha256": 7,
+}
 
 
 @pytest.mark.parametrize("name", LISTS)

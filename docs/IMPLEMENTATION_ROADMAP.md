@@ -17,7 +17,7 @@ Updated 26 December 2026. **A phase starts only after the project owner authoris
 | 9 | C0, C1 | Protected evaluation of H1, H2 and H3: build, rehearse, one run | **Accepted** at documentation-review level, 25 December 2026; run at `c427c13`: [closure](PHASE_C1_CLOSURE.md) |
 | 10 | 6B | Enrichment and advanced simulations | **Conditionally accepted** at documentation-review level, 26 December 2026; completion commit `d5b3c0d`: [closure](PHASE_6B_CLOSURE.md) |
 | 11 | 7 | Robustness and sensitivity analysis | **Conditionally accepted** at documentation-review level, 26 December 2026; completion commit `59ee489`: [closure](PHASE_7_CLOSURE.md). Moved ahead of 4B by the owner |
-| 12 | 4B | Joint model on **synthetic** data | **Finished 26 December 2026**, awaits review: [report](PHASE_4B_REPORT.md) |
+| 12 | 4B | Joint model on **synthetic** data | **Conditionally accepted** at documentation-review level, 26 December 2026; completion commit `ceb7194`: [closure](PHASE_4B_CLOSURE.md) |
 | 13 | 9 | Full report and reproducibility audit | Not authorised |
 | 14 | 8, 10 | Dashboard and public release | Optional |
 
@@ -89,7 +89,7 @@ Recorded at the owner's request. Phase 3 has studied F1 to F4 in part. **The oth
 - **Work:** joint model on LEI-SFD against a pooled field-only model; repeat with correlated noise.
 - **Tests:** recovery with zero and non-zero structure-function correlation.
 - **Limitations:** a method check, not clinical evidence.
-- **Finished, awaits review.** See the [report](PHASE_4B_REPORT.md) and the [specification](PHASE_4B_SPECIFICATION.md). The joint model passes its zero-link controls and recovers a known link, but hardly improves forecasts over pooled fields. Noise that lasts between visits misleads it. This was the last modelling phase.
+- **Conditionally accepted** by the owner on 26 December 2026 ([closure](PHASE_4B_CLOSURE.md)). See the [report](PHASE_4B_REPORT.md) and the [specification](PHASE_4B_SPECIFICATION.md). The joint model passes its zero-link controls and recovers a known link, but hardly improves forecasts over pooled fields. Noise that lasts between visits misleads it. This was the last modelling phase.
 
 ## Phase 5: risk stratification
 
