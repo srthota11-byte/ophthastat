@@ -1,0 +1,35 @@
+# DRAFT, not active. GitHub reads only a file named CITATION.cff in the main folder.
+# Before use, the owner fills in every value in capital letters and decides on the license.
+cff-version: 1.2.0
+message: "If you use this software, please cite it and the datasets listed under references."
+title: "OphthaStat: longitudinal visual field modeling and ophthalmic clinical trial design"
+type: software
+authors:
+  - family-names: "AUTHOR FAMILY NAME"
+    given-names: "AUTHOR GIVEN NAME"
+    # orcid: "https://orcid.org/YOUR-ID"
+    # affiliation: "ONLY IF THE OWNER WANTS ONE"
+version: "VERSION OF THE RELEASE"
+date-released: "YYYY-MM-DD"
+# license: "SPDX ID, FOR EXAMPLE MIT, ONCE CHOSEN"
+repository-code: "https://github.com/srthota11-byte/ophthastat"
+abstract: >-
+  Hierarchical models of visual field progression on open data, one protected
+  confirmatory evaluation, and simulated glaucoma trials with hypothetical effects.
+  For research only. Not peer reviewed and not clinically validated.
+references:
+  - type: article
+    title: "UWHVF: A Real-World, Open Source Dataset of Perimetry Tests From the Humphrey Field Analyzer at the University of Washington"
+    authors: [{family-names: Montesano, given-names: Giovanni}, {name: "and others"}]
+    year: 2022
+    doi: 10.1167/tvst.11.1.1
+  - type: article
+    title: "GRAPE: A multi-modal dataset of longitudinal follow-up visual field and fundus images for glaucoma management"
+    authors: [{family-names: Huang, given-names: Xiaoling}, {name: "and others"}]
+    year: 2023
+    doi: 10.1038/s41597-023-02424-4
+  - type: article
+    title: "A Structure–Function Dataset With Known Rates of Glaucomatous Progression"
+    authors: [{family-names: Turpin, given-names: Andrew}, {name: "and others"}]
+    year: 2026
+    doi: 10.1167/tvst.15.2.28

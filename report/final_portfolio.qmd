@@ -106,7 +106,7 @@ Real repeated scans were not available, so I studied the joint model on syntheti
 
 **Project description.** Probabilistic forecasting for short, noisy medical time series, with strong simple baselines, grouped validation, calibration checks, and one sealed test evaluation.
 
-**30 seconds.** "I forecast noisy medical time series with only a few points per series. The interesting result is about baselines. A hierarchical model crushed a per-patient regression, but a plain average was hard to beat. I tested it once on sealed patients, and it held. Adding complexity, such as skewed slopes or boosting on baseline features, was not shown to help."
+**30 seconds.** "I forecast noisy medical time series with only a few points per series. The interesting result is about baselines. A hierarchical model beat a regression per eye by a wide margin, but a plain average was hard to beat. I tested it once on sealed patients, and it held. Adding complexity, such as skewed slopes or boosting on baseline features, was not shown to help."
 
 **Two minutes.** "Each eye has a handful of tests, and one test has noise of one to two decibels while a typical eye changes by a tenth of a decibel a year. So the signal in one series is tiny. A hierarchical model learns a population distribution of levels and slopes and shrinks each eye toward it.
 
@@ -146,7 +146,7 @@ I also tried to predict who will decline fast from baseline features. Boosting r
 
 **Two minutes.** "There is one command-line program with a step for each phase. Settings are versioned files, and each result carries the code version and seeds that made it. Every simulation gets its own random stream derived from a key, so the number of worker processes cannot change a result.
 
-Quick trial runs write to a scratch folder. That rule exists because I once saw the risk of a short run overwriting production results. For the protected evaluation I wrote a gate that checks approval, code version, checksums and an access log. Predictions are written and hashed before outcomes are opened, and results are released in one atomic move. I rehearsed failures such as crashes and altered files on made-up data first.
+Quick trial runs write to a scratch folder. That rule was added after a review showed that a short run could overwrite production results. For the protected evaluation I wrote a gate that checks approval, code version, checksums and an access log. Predictions are written and hashed before outcomes are opened, and results are released in one atomic move. I first rehearsed failures, such as altered files and a model that does not converge, on made-up data.
 
 Reports are templates. Numbers come from one table that records source file, stored value and rounding, and a check recomputes everything and compares it with the finished documents. Hosted CI did not start for recent commits because of an account billing limit, so I verified locally on Linux and in a fresh copy on a Windows computer, and I say so in the documentation."
 

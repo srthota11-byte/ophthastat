@@ -1,0 +1,53 @@
+key,doi,read,crossref,pubmed,correction,support,note
+barnett2005,10.1093/ije/dyh299,Abstract,"record matches, no retraction notice",no retraction notice,"Listed: Int J Epidemiol 2015;44(5):1748, 10.1093/ije/dyv161. Text not opened",Yes,Separate baseline reduces regression to the mean; correction not opened
+bates2015,10.18637/jss.v067.i01,Record,"record matches, no retraction notice",not listed,none listed,"Standard source, text not read",Software reference
+bryan2013,10.1167/iovs.12-11185,Abstract,"record matches, no retraction notice",no retraction notice,none listed,Yes,Linear regression was not beaten consistently
+bryan2015,10.1167/iovs.15-16691,Abstract,"record matches, no retraction notice",no notice,none listed,Yes,Global visit effects
+carpenter2013,10.1080/10543406.2013.834911,Abstract,"record matches, no retraction notice",no retraction notice,none listed,Yes,Assumptions and sensitivity analysis stated with the primary analysis
+carpenter2017,10.18637/jss.v076.i01,Abstract,"record matches, no retraction notice",not checked,none listed,Yes,Software reference
+chauhan2008,10.1136/bjo.2007.135012,Summary,"record matches, no retraction notice",no notice,none listed,Yes,"Assumes SDs of 0.5, 1 and 2 dB; an assumption, not an estimate"
+chauhan2014,10.1167/iovs.14-14643,Abstract,"record matches, no retraction notice",no notice,none listed,Yes,Median near zero is in the abstract
+chen2022,10.1016/j.ajo.2022.07.013,Full,"record matches, no retraction notice",no retraction notice,none listed,Yes,Simulated enrichment by predicted decline
+cook1994,10.2307/2290994,Record,"record matches, no retraction notice",not checked,none listed,"Standard source, text not read",Source of the method
+diggle1994,10.2307/2986113,Record,"record matches, no retraction notice",not listed,none listed,"Standard source, text not read",Standard work on informative dropout
+fda2019,,Landing page,no DOI,not checked,none listed,"Standard source, text not read",Guidance on enrichment; title and landing page only
+friedman2001,10.1214/aos/1013203451,Record,"record matches, no retraction notice",not checked,none listed,"Standard source, text not read",Source of the method
+garwayheath2015,10.1016/S0140-6736(14)62111-5,Abstract,"record matches, no retraction notice",no notice,"Listed: Lancet 2015;386:136, 10.1016/S0140-6736(15)61242-9. Text not opened",Yes,Treatment preserved fields; correction not opened
+gneiting2007,10.1198/016214506000001437,Record,"record matches, no retraction notice",not checked,none listed,"Standard source, text not read","Scoring rules, CRPS"
+heijl1996,10.1001/archopht.1996.01100130017003,Abstract,"record matches, no retraction notice",no retraction notice,none listed,Yes,Practice effect in people new to the test
+heijl2002,10.1001/archopht.120.10.1268,Abstract,"record matches, no retraction notice",no notice,none listed,Yes,Treatment slowed progression
+heijl2009,10.1016/j.ophtha.2009.06.042,Abstract,"record matches, no retraction notice",no notice,none listed,Yes,Median and mean rates of untreated patients are in the abstract
+hochberg1988,10.1093/biomet/75.4.800,Record,"record matches, no retraction notice",not checked,none listed,"Standard source, text not read",Source of the method
+holm1979,,Record,no DOI,not checked,none listed,"Standard source, text not read",Source of the method
+hood2007,10.1016/j.preteyeres.2007.08.001,Abstract,"record matches, no retraction notice",no notice,none listed,Yes,Curved relation with a floor
+huang2023,10.1038/s41597-023-02424-4,Full,"record matches, no retraction notice",no notice,none listed,Yes,Source of GRAPE
+kahan2024,10.1136/bmj-2023-076316,Abstract,"record matches, no retraction notice",no notice,none listed,Yes,Estimand framework
+laird1982,10.2307/2529876,Abstract,"record matches, no retraction notice",no notice,none listed,Yes,Defines the model
+leske2007,10.1016/j.ophtha.2007.03.016,Abstract,"record matches, no retraction notice",no retraction notice,none listed,Yes,Older age is a progression factor (hazard ratios 1.51 to 2.12)
+lewandowski2009,10.1016/j.jmva.2009.04.008,Record,"record matches, no retraction notice",not checked,none listed,"Standard source, text not read",Source of the LKJ prior
+medeiros2012,10.1016/j.ajo.2011.11.015,Full,"record matches, no retraction notice",no notice,none listed,Yes,Joint model beat least squares per eye; no field-only hierarchical comparator
+medeiros2017,10.1167/iovs.17-21987,Abstract,"record matches, no retraction notice",no notice,none listed,Yes,Imaging is not a validated surrogate
+montesano2021,10.1167/tvst.10.12.4,Abstract,"record matches, no retraction notice",no retraction notice,none listed,Yes,"Earlier detection, similar prediction error"
+montesano2021power,10.1016/j.ajo.2021.04.008,Summary,"record matches, no retraction notice",no retraction notice,none listed,Yes,Simulated selection by variability and other factors
+montesano2022,10.1167/tvst.11.1.1,Abstract,"record matches, no retraction notice",no notice,none listed,Yes,Source of the UWHVF
+montesano2024,10.1167/tvst.13.4.15,Full,"record matches, no retraction notice",no notice,none listed,Yes,"Residuals of 0.94 and 1.97 dB, mean rate -0.377 dB/year"
+montesano2026,10.1016/j.ogla.2026.01.010,Summary,"record matches, no retraction notice",no notice,none listed,Yes,Reaches a less favourable result than Wu 2019
+morris2019,10.1002/sim.8086,Abstract,"record matches, no retraction notice",no notice,none listed,Yes,ADEMP scheme
+murata2014,10.1167/iovs.14-14625,Abstract,"record matches, no retraction notice",no retraction notice,none listed,Yes,"Error 1.9 against 6.2 dB from 3 fields and 1.2 against 1.2 from 9, so the advantage fades"
+murdoch1998,10.1136/bjo.82.8.971,Abstract,"record matches, no retraction notice",no notice,none listed,Yes,Two eyes are not independent
+mwanza2010,10.1167/iovs.10-5222,Abstract,"record matches, no retraction notice",no retraction notice,none listed,Yes,"Test-retest error of average RNFL, Cirrus"
+mwanza2015,10.1167/iovs.15-17248,Abstract,"record matches, no retraction notice",no notice,none listed,Yes,Residual thickness (floor)
+proudfoot2021,10.1001/jamaophthalmol.2021.1812,Summary,"record matches, no retraction notice",no notice,none listed,Yes,Published detectable differences
+pullenayegum2016,10.1177/0962280214536537,Abstract,"record matches, no retraction notice",no retraction notice,none listed,Yes,No one method handles all visit processes; assumptions differ
+russell2012,10.1167/iovs.12-10428,Abstract,"record matches, no retraction notice",no notice,none listed,Yes,Noise grows as sensitivity falls
+swaminathan2021,10.1016/j.ajo.2021.03.019,Abstract,"record matches, no retraction notice",no notice,none listed,Yes,Change in RNFL and later field loss
+swaminathan2022,10.1167/tvst.11.2.16,Full,"record matches, no retraction notice",no notice,none listed,Yes,Normal model underestimates the fastest rates
+talts2018,,Abstract,arXiv record,not checked,none listed,Yes,"Simulation-based calibration, uniform ranks"
+temple2010,10.1038/clpt.2010.233,Abstract,"record matches, no retraction notice",no retraction notice,none listed,Yes,Defines prognostic enrichment
+turpin2026,10.1167/tvst.15.2.28,Full,"record matches, no retraction notice",no notice,none listed,Yes,Source of LEI-SFD
+vehtari2021,10.1214/20-BA1221,Record,"record matches, no retraction notice",not checked,none listed,"Standard source, text not read",Source of the R-hat rule
+wang2024,10.1016/j.ogla.2024.01.005,Abstract,"record matches, no retraction notice",no retraction notice,none listed,Yes,Simulated trials with predicted progression
+wu2019combined,10.1038/s41598-019-55345-x,Full,"record matches, no retraction notice",no notice,none listed,Yes,Adding imaging reduced sample sizes
+wu2019trend,10.1016/j.ogla.2019.01.004,Summary,"record matches, no retraction notice",no notice,none listed,Yes,"277 against 1,924 participants per group"
+wubailey1989,10.2307/2531694,Abstract,"record matches, no retraction notice",no retraction notice,"Listed: Biometrics 1990;46(3):889, 10.2307/2532126. Text not opened",Yes,Informative right censoring biases slopes
+ying2017,10.1080/09286586.2016.1259636,Abstract,"record matches, no retraction notice",no notice,none listed,Yes,Two eyes are not independent

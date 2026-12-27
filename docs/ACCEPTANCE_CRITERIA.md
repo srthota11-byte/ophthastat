@@ -1,6 +1,6 @@
 # Acceptance criteria
 
-Updated 25 December 2026, with the final checks before the protected run. Where a row says that protected outcomes are "unopened", read: protected measurements were processed for structural verification, but protected predictive performance and confirmatory results were not examined ([audit](PROTECTED_DATA_AUDIT.md)). A criterion is met only with the evidence named. **A negative or null scientific result never fails a phase.** Missing, hidden or unreproducible work does.
+Updated 27 December 2026, with Phase 9. Where a row says that protected outcomes are "unopened", read: protected measurements were processed for structural verification, but protected predictive performance and confirmatory results were not examined ([audit](PROTECTED_DATA_AUDIT.md)). A criterion is met only with the evidence named. **A negative or null scientific result never fails a phase.** Missing, hidden or unreproducible work does.
 
 ## Phase 0
 
@@ -343,10 +343,29 @@ The first three were planned; all come from the owner's authorisation.
 
 ## Phase 9
 
-1. The report rebuilds from raw data on the second machine within tolerance.
-2. Every number traces to a file in `results/`.
-3. All SAP deviations and failed models are listed.
-4. TRIPOD+AI and ADEMP items are completed.
+**Ready for the owner's review**, 27 December 2026. Criteria 9.5 to 9.19 were set when the phase was authorised; 9.1 to 9.4 are the earlier ones.
+
+| # | Criterion | Result | Evidence |
+|---|---|---|---|
+| 9.1 | The report rebuilds from raw data on the second machine within tolerance | **Partly met.** Data and cohort tables are exact on Windows; longer runs are not finished | [Reproducibility audit](REPRODUCIBILITY_AUDIT.md) |
+| 9.2 | Every number traces to a file in `results/` | **Met** | [Register](CLAIM_EVIDENCE_REGISTER.md); `ophthastat final --check` |
+| 9.3 | All plan deviations and failed models are listed | **Met** | [Audit](FINAL_REPORT_AUDIT.md), section 11; [supplement](SCIENTIFIC_SUPPLEMENT.md), section 7 |
+| 9.4 | TRIPOD+AI and ADEMP items are completed | **Partly met.** ADEMP is followed in the report. The TRIPOD+AI checklist was not filled in | Report, section 2.16 |
+| 9.5 | All completed phases are represented accurately | **Met** | [Report](FINAL_RESEARCH_REPORT.md), sections 3 to 9 |
+| 9.6 | Official confirmatory results are unchanged | **Met** | Checksums; `test_results_unchanged.py`; four-decimal values compared in `test_final_report.py` |
+| 9.7 | Every numerical claim is traceable | **Met**: 271 quoted, 411 defined | [Register](CLAIM_EVIDENCE_REGISTER.md) |
+| 9.8 | Negative findings and failed models stay visible | **Met** | Report, sections 4, 6, 8.3 and 9; supplement, section 7 |
+| 9.9 | Clinical, synthetic and hypothetical evidence are separated | **Met** | Each results section and figure names its evidence type |
+| 9.10 | References are verified or marked unresolved | **Met**: 52 checked; the text of three published corrections could not be opened | [Checks](../report/final_reference_checks.csv) |
+| 9.11 | The final report renders | **Met**: Markdown, HTML and PDF (20 pages) | `docs/FINAL_RESEARCH_REPORT.*` |
+| 9.12 | The brief is readable and accurate | **Met**: 2 pages, 3 figures | [Brief](FINAL_RESEARCH_BRIEF.pdf) |
+| 9.13 | Resume claims are backed by evidence | **Met** | [Portfolio](FINAL_PORTFOLIO_SUMMARY.md), last section; register |
+| 9.14 | Second-machine reproduction as far as feasible, gaps disclosed | **Met** | [Reproducibility audit](REPRODUCIBILITY_AUDIT.md) |
+| 9.15 | Existing production artifacts are unchanged | **Met**: 347 checksums | `test_results_unchanged.py` |
+| 9.16 | No protected evaluation is rerun | **Met** | Access log unchanged; the gate refuses |
+| 9.17 | No patient-level data are committed | **Met** | [Release audit](PUBLIC_RELEASE_READINESS.md) |
+| 9.18 | Blockers of a public release are documented | **Met**: six | [Release audit](PUBLIC_RELEASE_READINESS.md) |
+| 9.19 | All automated consistency checks pass | **Met** | `ophthastat final --check`, `ophthastat report --check`, `test_final_report.py` |
 
 ## Phase 10
 

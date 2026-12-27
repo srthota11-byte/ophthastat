@@ -50,7 +50,9 @@ python/ophthastat/    config, acquire, schema, readers, linkage, split, access,
                       single_run (one run at a time), confirm_models, confirmatory,
                       gain_diagnostics (descriptive), confirm_report, confirm_cli;
                       rehearsal, rehearsal_scenarios, multiplicity (made-up data);
-                      Report: evidence, report_figures
+                      Report: evidence, report_figures (initial report, unchanged);
+                      final_claims (every number), final_figures, final_report (build,
+                      README and register, checks); reproduce (compares two result folders)
 r/ophthastat/         R package: development data access, models, forecasts, folds
 r/phase2.R            fits and forecasts, called by the Python command
 r/phase6a.R           lme4 reference fits that check the Python mixed model

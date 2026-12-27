@@ -1,6 +1,6 @@
 # Implementation roadmap
 
-Updated 26 December 2026. **A phase starts only after the project owner authorises it.** Pass and fail conditions are in [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md).
+Updated 27 December 2026. **A phase starts only after the project owner authorises it.** Pass and fail conditions are in [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md).
 
 ## Order of work
 
@@ -18,8 +18,9 @@ Updated 26 December 2026. **A phase starts only after the project owner authoris
 | 10 | 6B | Enrichment and advanced simulations | **Conditionally accepted** at documentation-review level, 26 December 2026; completion commit `d5b3c0d`: [closure](PHASE_6B_CLOSURE.md) |
 | 11 | 7 | Robustness and sensitivity analysis | **Conditionally accepted** at documentation-review level, 26 December 2026; completion commit `59ee489`: [closure](PHASE_7_CLOSURE.md). Moved ahead of 4B by the owner |
 | 12 | 4B | Joint model on **synthetic** data | **Conditionally accepted** at documentation-review level, 26 December 2026; completion commit `ceb7194`: [closure](PHASE_4B_CLOSURE.md) |
-| 13 | 9 | Full report and reproducibility audit | Not authorised |
-| 14 | 8, 10 | Dashboard and public release | Optional |
+| 13 | 9 | Final report and reproducibility audit | **Ready for review**, 27 December 2026: [report](FINAL_RESEARCH_REPORT.md), [audit](FINAL_REPORT_AUDIT.md). No new analysis |
+| 14 | 8 | Dashboard | Optional, not authorised. Recommended scope: section 14 of the [audit](FINAL_REPORT_AUDIT.md) |
+| 15 | 10 | Public release | Optional, not authorised. Blockers: [readiness](PUBLIC_RELEASE_READINESS.md) |
 
 **Two consequences of this order**
 
@@ -121,7 +122,9 @@ Recorded at the owner's request. Phase 3 has studied F1 to F4 in part. **The oth
 
 ## Phase 9: full report and audit
 
-- **Work:** full Quarto report; rebuild from raw data on a second machine; check every claim against its result.
+- **Work:** final [report](FINAL_RESEARCH_REPORT.md), [supplement](SCIENTIFIC_SUPPLEMENT.md), [brief](FINAL_RESEARCH_BRIEF.md) and [portfolio](FINAL_PORTFOLIO_SUMMARY.md); a [register](CLAIM_EVIDENCE_REGISTER.md) of every quoted result; check of references; rebuild on a second machine; audit for a public release.
+- **Ready for review.** What was rebuilt and what was not is in the [reproducibility audit](REPRODUCIBILITY_AUDIT.md). No model was added and no protected data were opened.
+- **Open:** the full Bayesian run on another machine, macOS, and hosted checks.
 
 ## Phases 8 and 10 (optional)
 
