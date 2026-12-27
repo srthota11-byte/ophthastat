@@ -3,7 +3,7 @@
 import argparse
 import sys
 
-from . import confirm_cli, confirmatory, pipeline
+from . import confirm_cli, confirmatory, final_report, pipeline
 from .acquire import ChecksumError, acquire
 from .biomarker_inputs import CohortError
 from .config import OUTPUTS, Project
@@ -83,7 +83,12 @@ def main(argv=None) -> int:
     write.add_argument(
         "--check", action="store_true", help="only compare the finished report with its sources"
     )
-    for phase in (models, trials, enrich, robust, joint, baseline, bayes, write, risk):
+    final = steps.add_parser("final", help="numbers, figures, README and claim register of the final report")
+    final.add_argument("--finish", action="store_true", help="write the README and the claim register")
+    final.add_argument(
+        "--check", action="store_true", help="only compare the finished documents with their sources"
+    )
+    for phase in (models, trials, enrich, robust, joint, baseline, bayes, write, risk, final):
         phase.add_argument(
             "--output",
             choices=OUTPUTS,
@@ -109,6 +114,19 @@ def main(argv=None) -> int:
                 print(problem, file=sys.stderr)
             print(f"report: {len(problems)} problems")
             return 1 if problems else 0
+        if args.step == "final":
+            if args.check:
+                for problem in (problems := final_report.check(project)):
+                    print(problem, file=sys.stderr)
+                print(f"final: {len(problems)} problems")
+                return 1 if problems else 0
+            if args.finish:
+                final_report.finish(project)
+                print("final: README and claim register written")
+                return 0
+            final_report.build(project, args.output)
+            print("final: numbers and figures written. Next: quarto render, final --finish, final --check")
+            return 0
         if args.step == "phase2":
             phase2(project, args.replicates, args.output)
             print("phase2: done")
