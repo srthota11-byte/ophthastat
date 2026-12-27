@@ -10,6 +10,8 @@ LISTS = {
     "results_after_phase6b.sha256": 264,
     "results_after_phase7.sha256": 319,
     "results_after_phase4b.sha256": 347,
+    "results_after_phase9.sha256": 360,
+    "phase9_documents.sha256": 30,
     "initial_report.sha256": 7,
 }
 
