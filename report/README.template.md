@@ -10,7 +10,7 @@
 |---|---|
 | Two-page brief | [PDF](docs/FINAL_RESEARCH_BRIEF.pdf) |
 | Full research report | [PDF](docs/FINAL_RESEARCH_REPORT.pdf), [Markdown](docs/FINAL_RESEARCH_REPORT.md), [supplement](docs/SCIENTIFIC_SUPPLEMENT.md) |
-| Interactive website | Source in [`dashboard/`](dashboard/README.md); the address is added when it is published |
+| Interactive website | [ophthastat.vercel.app](https://ophthastat.vercel.app), with its source in [`dashboard/`](dashboard/README.md) |
 | Everything else | [Index of all documents](docs/INDEX.md) |
 
 ![Overview page of the website](docs/dashboard/screenshots/overview-desktop.png)

@@ -20,7 +20,7 @@ Updated 27 December 2026. **A phase starts only after the project owner authoris
 | 12 | 4B | Joint model on **synthetic** data | **Conditionally accepted** at documentation-review level, 26 December 2026; completion commit `ceb7194`: [closure](PHASE_4B_CLOSURE.md) |
 | 13 | 9 | Final report and reproducibility audit | **Conditionally accepted** at documentation-review level, 27 December 2026; completion commit `9341123`: [closure](PHASE_9_CLOSURE.md) |
 | 14 | 8 | Dashboard | **Conditionally accepted** at documentation-review level, 27 December 2026; completion commit `3a2e5f5`: [closure](PHASE_8_CLOSURE.md) |
-| 15 | 10 | Public release, the last phase | **Prepared; waits for the owner's privacy approval**: [report](PHASE_10A_REPORT.md), [checklist](RELEASE_CHECKLIST.md) |
+| 15 | 10 | Public release, the last phase | **Approved by the owner; release in progress**: [report](PHASE_10A_REPORT.md), [checklist](RELEASE_CHECKLIST.md) |
 
 **Two consequences of this order**
 

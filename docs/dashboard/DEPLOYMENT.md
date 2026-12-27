@@ -1,6 +1,6 @@
 # How the website is published
 
-The host is Vercel, as the owner decided. **Nothing is deployed before the owner approves the [publication inventory](../PUBLICATION_INVENTORY.md).** Settings, terms and what to do when something goes wrong are in [release and rollback](../RELEASE_AND_ROLLBACK.md).
+The host is Vercel, as the owner decided. The address is [ophthastat.vercel.app](https://ophthastat.vercel.app). The owner approved the [publication inventory](../PUBLICATION_INVENTORY.md) on 27 December 2026. Settings, terms and what to do when something goes wrong are in [release and rollback](../RELEASE_AND_ROLLBACK.md).
 
 ## Two kinds of build
 

@@ -3,7 +3,7 @@ Suhas Thota
 
 Four versions of the same project for four kinds of role: [biostatistics](#biostatistics-and-clinical-development), [computational biology](#computational-biology-and-bioinformatics), [AI and machine learning](#ai-and-machine-learning) and [software engineering](#general-software-engineering). Use one, not all four.
 
-**Links:** [code and documents](https://github.com/srthota11-byte/ophthastat), interactive results website (address added when it is published).
+**Links:** [code and documents](https://github.com/srthota11-byte/ophthastat), [interactive results website](https://ophthastat.vercel.app).
 
 **Before you use this**
 

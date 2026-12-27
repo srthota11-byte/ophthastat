@@ -6,7 +6,7 @@ Phase 10, 27 December 2026. It covers everything that becomes visible when the r
 
 ## Findings
 
-| # | Where | What becomes public | Needed? | Recommended action | Effect of removal on reproducibility | Owner's approval |
+| # | Where | What becomes public | Needed? | Recommended action | Effect of removal on reproducibility | Approval needed before release |
 |---|---|---|---|---|---|---|
 | 1 | Tag `sap-v1.0`, the tagger field | **The owner's personal email address** and account name | No | **Remove.** Replace the tag with one of the same name, at the same commit `3eca4b5`, with the same message and date and without the address | None. The tag still marks the same frozen plan. Its own identifier changes, and no file refers to that | **Required**, because a tag is replaced |
 | 2 | README, documents, website, citation, licenses, PDF metadata | "Suhas Thota", "undergraduate student at UC San Diego" | Yes, as attribution | Keep | None | Given on 27 December 2026; confirm with the inventory |
@@ -22,6 +22,10 @@ Phase 10, 27 December 2026. It covers everything that becomes visible when the r
 | 12 | `renv.lock`, `dashboard/public/licenses.txt` | Names and addresses of the authors of packages, as they published them | Yes, for licenses | Keep | Would break license notices | No |
 
 **Not found:** keys, tokens, passwords, cookies, private keys, environment files, phone numbers, or personal data in screenshots and image metadata. PDF files name only the author and the title. The website needs no secret and sets no cookie. It stores the chosen color theme in the visitor's own browser and sends nothing.
+
+## Owner's approval
+
+On 27 December 2026 at 23:34 UTC the owner chose "Approve with recommended cleanup" for this audit and the [publication inventory](PUBLICATION_INVENTORY.md). The approval covers all findings above: the email address is removed from the tag, the old branch is deleted, documents are licensed under CC BY 4.0, and the repository and the website are published with the full original history.
 
 ## Why the history should stay
 

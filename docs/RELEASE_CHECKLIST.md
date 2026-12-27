@@ -1,6 +1,6 @@
 # Release checklist for 1.0.0
 
-**State: prepared, waiting for the owner's approval.** Steps under "After approval" have not been done.
+**State: approved by the owner on 27 December 2026.** A step is ticked only after it was checked.
 
 ## Before approval
 
@@ -12,11 +12,11 @@
 - [x] Website built and tested with the settings of the host
 - [x] Python, R, unit and browser tests on one Linux computer: [report](PHASE_10A_REPORT.md)
 - [x] Release notes, changelog, inventory, rollback plan
-- [ ] **Owner approves the [inventory](PUBLICATION_INVENTORY.md), the [privacy findings](FINAL_PRIVACY_AUDIT.md) and CC BY 4.0 for documents**
+- [x] **Owner approves the [inventory](PUBLICATION_INVENTORY.md), the [privacy findings](FINAL_PRIVACY_AUDIT.md) and CC BY 4.0 for documents**
 
 ## After approval, in this order
 
-1. [ ] Compare all checksums again at the release candidate
+1. [x] Compare all checksums again at the release candidate
 2. [ ] Replace the tag `sap-v1.0` without the email address, at the same commit; delete the branch `phase2-r-environment`
 3. [ ] Push `confirm-v1` at `c427c136c2455bd97ddf41af4d14a38f957e1cd0`
 4. [ ] Set description, topics and visibility of the repository to public

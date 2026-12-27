@@ -8,7 +8,7 @@
 |---|---|
 | Author and attribution | Suhas Thota. Independent research project; undergraduate student at UC San Diego |
 | Code license | MIT, if the dependencies allow it |
-| License of documents and figures | CC BY 4.0 is prepared as the recommended option. **Needs the owner's approval** |
+| License of documents and figures | CC BY 4.0, approved by the owner on 27 December 2026 |
 | Repository | `srthota11-byte/ophthastat`, public after privacy approval |
 | Website | Vercel, 0 USD a month, no custom domain, not offered to search engines at first |
 | Version | 1.0.0 |

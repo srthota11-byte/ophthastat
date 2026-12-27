@@ -391,8 +391,8 @@ From the owner's authorisation of 27 December 2026. State at the end of the prep
 |---|---|---|---|
 | 10.1 | All planned research phases remain documented | **Met** | [Index](INDEX.md), [roadmap](IMPLEMENTATION_ROADMAP.md) |
 | 10.2 | Official confirmatory results are unchanged | **Met** | Checksums; [security audit](FINAL_SECURITY_AUDIT.md) |
-| 10.3 | Final privacy approval is recorded | Open | Waits for the owner |
-| 10.4 | Licensing is complete | Open | Files are ready; CC BY 4.0 needs approval |
+| 10.3 | Final privacy approval is recorded | **Met** | [Privacy audit](FINAL_PRIVACY_AUDIT.md), 27 December 2026 |
+| 10.4 | Licensing is complete | **Met** | MIT for code, CC BY 4.0 for documents, both approved |
 | 10.5 | Author attribution is accurate | **Met** | Documents, website, metadata |
 | 10.6 | Patient-data and credential scans pass | **Met** | [Security audit](FINAL_SECURITY_AUDIT.md) |
 | 10.7 | Confirmatory execution provenance is preserved | **Met** locally; the tag is still missing on GitHub | [Security audit](FINAL_SECURITY_AUDIT.md) |
@@ -400,7 +400,7 @@ From the owner's authorisation of 27 December 2026. State at the end of the prep
 | 10.9 | The website builds for production | **Met** | [Testing](dashboard/TESTING.md) |
 | 10.10 | Automated tests are documented | **Met** | [Report](PHASE_10A_REPORT.md) |
 | 10.11 | Public GitHub access is verified | Open | After approval |
-| 10.12 | The Vercel deployment is verified | Open | After approval |
+| 10.12 | The Vercel deployment is verified | Open | Project exists; not deployed yet |
 | 10.13 | All seven live pages work | Open | After approval |
 | 10.14 | Approved documents are accessible | Open | After approval |
 | 10.15 | Search indexing is disabled on the website | Prepared | To be checked on the live site |
