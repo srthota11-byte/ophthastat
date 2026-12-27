@@ -14,7 +14,7 @@
 
 ## 2. Completion commit
 
-The commit named *Complete Phase 9: final report, audits and reproduction results*. Its number is given in [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md#phase-9) by the commit after it, because a file cannot contain the number of its own commit.
+`9341123` completes the phase. The commit after it only adds this number.
 
 ## 3. Structure of the manuscript
 

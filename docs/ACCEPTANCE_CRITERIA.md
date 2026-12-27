@@ -343,7 +343,7 @@ The first three were planned; all come from the owner's authorisation.
 
 ## Phase 9
 
-**Ready for the owner's review**, 27 December 2026. Criteria 9.5 to 9.19 were set when the phase was authorised; 9.1 to 9.4 are the earlier ones.
+**Ready for the owner's review**, 27 December 2026. Completed at commit `9341123`. Criteria 9.5 to 9.19 were set when the phase was authorised; 9.1 to 9.4 are the earlier ones.
 
 | # | Criterion | Result | Evidence |
 |---|---|---|---|
