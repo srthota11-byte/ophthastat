@@ -19,9 +19,9 @@ Private repository [srthota11-byte/ophthastat](https://github.com/srthota11-byte
 |---|---|
 | `cb6de74` | Phase 9 closed; specification of the dashboard, before it was built |
 | `7e12b26` | Site, data export and tests |
-| `COMPLETION` | **Completion commit**: documentation, screenshots in the README, updated plans |
+| `90c53fb`, `3a2e5f5` | Documentation and updated plans; README. **`3a2e5f5` is the completion commit**; the commit after it only fills in this section and the test count |
 
-CI_STATUS
+**GitHub Actions ran no test.** All six jobs for `3a2e5f5` were marked failed within seconds, with the message that recent account payments have failed or the spending limit needs to be increased. No billing setting was touched, and no hosted result is claimed.
 
 ## 3. Architecture
 
@@ -85,7 +85,7 @@ Sixteen pictures are in [`docs/dashboard/screenshots/`](dashboard/screenshots): 
 | Vitest | 50 passed |
 | Playwright, 21 tests at each of five sizes | 105 passed |
 | Python: export and unchanged results | 23 passed |
-| Python: the whole test suite | PYTEST_RESULT |
+| Python: the whole test suite | 588 passed, on made-up data and committed files |
 
 Sizes: 1440 × 900, 1024 × 768, 768 × 1024, 390 × 844 and 360 × 740. The first browser run found two accessibility faults, which were corrected. Coverage by requirement: [testing](dashboard/TESTING.md).
 
