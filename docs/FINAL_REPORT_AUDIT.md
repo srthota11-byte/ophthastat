@@ -8,13 +8,13 @@
 - **The confirmatory results are unchanged.** H1 is supported with uncertain practical size. H2 and H3 are not shown.
 - **271 results are quoted, and each is inserted by program** from a committed file. The checks find no mismatch.
 - **All 52 references match a record.** Three published corrections could not be opened.
-- **On a second physical machine the data, split and cohort tables were rebuilt exactly, and all tests with R and Stan pass. Longer rebuilds are still running.**
+- **A second physical machine rebuilt the study's data, split and cohorts exactly, and Phases 2, 4B and 6A within the limits fixed beforehand, except for 37 cells of simulated data. The Bayesian models, the RNFL analysis and the robustness phase were not rebuilt there in full.**
 - **Hosted checks still do not run,** because GitHub starts no job on this account.
 - **The repository is not ready to be public.** Six points are open, mainly the license and the author's name.
 
 ## 2. Completion commit
 
-To be named when the last rebuild is finished.
+The commit named *Complete Phase 9: final report, audits and reproduction results*. Its number is given in [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md#phase-9) by the commit after it, because a file cannot contain the number of its own commit.
 
 ## 3. Structure of the manuscript
 
@@ -101,7 +101,16 @@ All are drawn by `final_figures.py` from committed tables, and each names its ev
 
 ## 8. Independent machine
 
-Windows 11 desktop, fresh clone: packages restored, data checksums correct, same split, 12 of 12 cohort tables exact, R and Stan tests pass, and the rehearsal on made-up data behaves as expected. Phase 2 and Phase 4B are still running there. In a second Linux clone both are exact.
+| Rebuilt in full | Second Linux clone | Windows 11 desktop, second physical machine |
+|---|---|---|
+| Data, split, cohorts | Exact | Exact |
+| Phase 2, real patients | Exact | All tables from real patients agree; 13 of 9,493 cells outside, all from simulated data |
+| Phase 4B, synthetic | Exact | 24 of 129,102 cells outside |
+| Phase 5, risk model | Exact | Running when this was written |
+| Phase 6A, simulator | Not rebuilt | All 18 tables agree |
+| Phase 6B, enrichment | Not rebuilt | Running when this was written |
+| Phases 3, 4A, 7 | Not rebuilt in full | Not rebuilt in full; shortened tests pass, except that Phase 7's test on real data was skipped |
+| Protected evaluation | Never rebuilt | Never rebuilt; rehearsal on made-up data passes 31 of 31 scenarios |
 
 Details, levels and gaps: [reproducibility audit](REPRODUCIBILITY_AUDIT.md).
 
@@ -122,7 +131,19 @@ To resume: settle the billing under *Settings, Billing and plans*, then rerun th
 
 ## 10. Tests
 
-See section 2 of the [reproducibility audit](REPRODUCIBILITY_AUDIT.md).
+| Where | Passed | Failed | Skipped |
+|---|---|---|---|
+| Linux, final code: Python without R | 537 | 0 | 0 |
+| Linux, final code: end to end with R and CmdStan | 32 | 0 | 0 |
+| Linux: R package | 247 | 0 | 0 |
+| Windows, commit `0ea4501`: Python without R, before data were present | 506 | 0 | 6 |
+| Windows: end to end with R | 25 | 0 | 7, all run later with CmdStan and passed |
+| Windows: tests on real data | 2 | 0 | 1 |
+| Windows: R package | 247 | 0 | 0 |
+| macOS | | | **Not run** |
+| GitHub Actions | | | **Not run**, no job started |
+
+`final --check`, `report --check` and `ruff` report no problem. The 23 tests of the final documents were written after the Windows clone was made and ran on Linux only.
 
 ## 11. Remaining scientific limitations
 
@@ -149,7 +170,13 @@ The TRIPOD+AI checklist, named in an early plan, was not filled in.
 
 ## 12. Remaining limits of reproducibility
 
-Listed under "Not verified" in the [reproducibility audit](REPRODUCIBILITY_AUDIT.md).
+- **macOS is untested.**
+- **Phase 3 (Bayesian, 11.5 hours), Phase 4A and Phase 7** were rebuilt in full on no other machine. Their shortened tests show that the code runs, not that the results are the same. Phase 7 also depends on files of Phase 3 that are kept outside Git.
+- **Some counts of simulated fits differ slightly between Linux and Windows,** probably at convergence limits. The cause was not tested.
+- **No hosted check** has confirmed the code since Phase 5 began.
+- **The protected evaluation** ran once and was not repeated. Its files are unchanged by checksum.
+- **Documents were rendered on Linux only.**
+- **All rebuilds used the same code,** so they cannot reveal an error in it.
 
 ## 13. Blockers of a public release
 

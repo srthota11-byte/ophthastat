@@ -85,11 +85,11 @@ Rscript -e "renv::restore(prompt = FALSE)"
 | `phase4b` | Synthetic joint model | 40 min |
 | `phase5` | Risk model | 40 min |
 | `phase6a`, `phase6b` | Trial simulator, enrichment | 40 min, 90 min |
-| `phase7` | Robustness | 2.5 h |
+| `phase7` | Robustness; run `phase2`, `phase3`, `phase4a` and `phase5` first on the same computer | 2.5 h |
 | `confirm rehearse` | Protected evaluation on made-up data | 10 min |
 | `final`, then `quarto render report/final_report.qmd --output-dir ../docs` (also `final_supplement`, `final_brief`, `final_portfolio`), then `final --finish` | Final documents, this README and the claim register | 2 min |
 
-**On Windows** R uses one core, so `phase2` takes about 2 hours and `phase4a` roughly half a day (an estimate, not measured).
+**On Windows** R uses one core, so `phase2` took 82 minutes on the test computer, and `phase4a` may take 9 to 10 hours (an estimate).
 
 Full runs write to `results/` and need committed code. **Shortened runs** (`--scale`, `--replicates`) write to `scratch/smoke/`, cannot replace results, and do not reproduce the study. The real protected evaluation is finished, and its gate refuses another run.
 

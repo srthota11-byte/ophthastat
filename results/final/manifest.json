@@ -73,7 +73,7 @@
       "phase4b/zero_link_controls.csv"
     ]
   },
-  "report_code_commit": "cd288bf310f0294278cc5c49f6f38192b246f3cf",
+  "report_code_commit": "2d22c0b306537f583d4287559b5fc3d810e4c948",
   "result_files": {
     "results/cohort_flow.csv": "81632854395995955a3cc52a0ecaca1be5550f17379b7b501bc3cd82291cd66b",
     "results/confirmatory/result.json": "7bef6c4ab8e73316cb86b72f6be4328701269886ad20b8896a5b4ff837b7532d",

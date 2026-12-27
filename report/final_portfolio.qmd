@@ -70,7 +70,7 @@ For the trial work I used the ADEMP structure and checked Type I error before po
 
 **Project description.** A leakage-controlled analysis of longitudinal visual fields and retinal thickness from open datasets, with synthetic ground truth used to test each method before it was applied to patients.
 
-**30 seconds.** "I worked with longitudinal eye data: noisy visual fields over years, and one retinal scan per eye. I built the pipeline, found hidden duplicate people, and modeled how vision changes. Sharing information across patients clearly improved forecasts in held-out patients. The retinal scan was associated with later change, but the estimate was unstable, so I describe it as a lead and not a biomarker."
+**30 seconds.** "I worked with longitudinal eye data: noisy visual fields over years, and one retinal scan per eye. I built the pipeline, found records that look like repeated people, and modeled how vision changes. Sharing information across patients clearly improved forecasts in held-out patients. The retinal scan was associated with later change, but the estimate was unstable, so I describe it as a lead and not a biomarker."
 
 **Two minutes.** "The first problem was the data. Record numbers in the main dataset are not verified people, and I found identical exams under different numbers. I linked those and split by person. I also avoided pooling datasets, because their instruments report different quantities.
 
@@ -138,7 +138,7 @@ I also tried to predict who will decline fast from baseline features. Boosting r
 1. Designed a command-line research pipeline in Python, R and Stan with locked environments, schema and checksum validation, and an automated test suite that runs without patient data.
 2. Built an audited one-time evaluation workflow with an approval gate, sealed predictions, an access log and atomic release of results, and rehearsed it on `r v("rehearsed")` synthetic scenarios.
 3. Wrote a batched mixed-model solver that matched the reference library in `r v("lme4_match")` test cases and used it for `r v("n_6b")` statistical analyses of simulated data with no failed fits.
-4. Automated report generation so that every published number is inserted from a versioned results file, checked for rounding, and listed in a claim register.
+4. Automated report generation so that every reported number is inserted from a versioned results file, checked for rounding, and listed in a claim register.
 
 **Project description.** A reproducible scientific pipeline with strict separation of test and production output, deterministic random streams, tamper-evident evaluation, and documents generated from data.
 
