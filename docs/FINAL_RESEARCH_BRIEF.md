@@ -1,7 +1,7 @@
 # Forecasting vision loss and stress-testing glaucoma trial designs
+Suhas Thota
 
-
-*Independent computational research on open data, for research use only. Not peer reviewed, not clinically validated, and not affiliated with or endorsed by any company.*
+*Independent research on open data by an undergraduate student at UC San Diego. For research use only: not peer reviewed, not clinically validated, not endorsed by any company or university.*
 
 **Why it matters.** Glaucoma takes vision slowly, and the standard visual field test is noisy. For the first years most of the apparent change in one eye is measurement error. That makes it hard to forecast vision, to find who is getting worse, and to run a trial of affordable size.
 
@@ -45,6 +45,6 @@ In 128 people with glaucoma from a second open dataset, a thicker retinal nerve 
 
 **Main limits.** One clinic, no recorded diagnosis or treatment in the main dataset, forecasts scored only in people who returned, no external validation.
 
-**Tools.** Python (pandas, NumPy, SciPy, Matplotlib, pytest), R (`lme4`, testthat), Stan, Quarto, Git, locked environments. All free software on ordinary computers.
+**Tools.** Python (pandas, NumPy, SciPy, Matplotlib, pytest), R (`lme4`, testthat), Stan, Quarto, Git. All free software.
 
-**Repository.** `srthota11-byte/ophthastat` on GitHub, private at the time of writing. It holds the code, frozen plan, [full report](FINAL_RESEARCH_REPORT.md), [supplement](SCIENTIFIC_SUPPLEMENT.md) and [claim register](CLAIM_EVIDENCE_REGISTER.md).
+**Code, plan and documents.** [GitHub: srthota11-byte/ophthastat](https://github.com/srthota11-byte/ophthastat), with the [full report](FINAL_RESEARCH_REPORT.md), [supplement](SCIENTIFIC_SUPPLEMENT.md) and [claim register](CLAIM_EVIDENCE_REGISTER.md).

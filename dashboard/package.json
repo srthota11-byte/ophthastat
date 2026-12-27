@@ -2,6 +2,9 @@
   "name": "ophthastat-dashboard",
   "private": true,
   "version": "1.0.0",
+  "description": "Static website of the finished OphthaStat results",
+  "license": "MIT",
+  "author": "Suhas Thota",
   "type": "module",
   "engines": {
     "node": ">=22.12"
@@ -9,6 +12,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
+    "build:release": "tsc --noEmit && vite build --mode release && node scripts/copy-documents.mjs",
+    "licenses": "node scripts/licenses.mjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",

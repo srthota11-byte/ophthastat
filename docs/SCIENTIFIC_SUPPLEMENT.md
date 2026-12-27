@@ -1,5 +1,5 @@
 # Scientific supplement
-
+Suhas Thota
 27 December 2026
 
 > Supports the [final research report](FINAL_RESEARCH_REPORT.md). Not peer reviewed. The phase specifications and reports listed in section 12 remain the detailed record. Where they differ from this summary, they and the [frozen analysis plan](STATISTICAL_ANALYSIS_PLAN.md) decide.

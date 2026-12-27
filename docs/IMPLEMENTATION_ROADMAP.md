@@ -19,8 +19,8 @@ Updated 27 December 2026. **A phase starts only after the project owner authoris
 | 11 | 7 | Robustness and sensitivity analysis | **Conditionally accepted** at documentation-review level, 26 December 2026; completion commit `59ee489`: [closure](PHASE_7_CLOSURE.md). Moved ahead of 4B by the owner |
 | 12 | 4B | Joint model on **synthetic** data | **Conditionally accepted** at documentation-review level, 26 December 2026; completion commit `ceb7194`: [closure](PHASE_4B_CLOSURE.md) |
 | 13 | 9 | Final report and reproducibility audit | **Conditionally accepted** at documentation-review level, 27 December 2026; completion commit `9341123`: [closure](PHASE_9_CLOSURE.md) |
-| 14 | 8 | Dashboard | **Ready for review**, 27 December 2026: [report](PHASE_8_REPORT.md). Private, not deployed |
-| 15 | 10 | Public release | Optional, not authorised. Blockers: [readiness](PUBLIC_RELEASE_READINESS.md) |
+| 14 | 8 | Dashboard | **Conditionally accepted** at documentation-review level, 27 December 2026; completion commit `3a2e5f5`: [closure](PHASE_8_CLOSURE.md) |
+| 15 | 10 | Public release, the last phase | **Prepared; waits for the owner's privacy approval**: [report](PHASE_10A_REPORT.md), [checklist](RELEASE_CHECKLIST.md) |
 
 **Two consequences of this order**
 
@@ -128,12 +128,13 @@ Recorded at the owner's request. Phase 3 has studied F1 to F4 in part. **The oth
 
 ## Phase 8: dashboard
 
-- **Ready for review.** A static site of finished results for recruiters and researchers, with no patient input: [report](PHASE_8_REPORT.md), [specification](DASHBOARD_SPECIFICATION.md).
-- **Open:** a real phone, other browsers, a screen reader, and any deployment.
+- **Accepted.** A static site of finished results for recruiters and researchers, with no patient input: [report](PHASE_8_REPORT.md), [specification](DASHBOARD_SPECIFICATION.md).
+- **Open:** a real phone, Safari and a screen reader.
 
-## Phase 10 (optional)
+## Phase 10: public release
 
-- Public release: licence, citation file, licence check of every file, retraction check of references. Needs separate authorisation.
+- Attribution, licenses, citation, audits, website, release 1.0.0: [specification](PHASE_10_SPECIFICATION.md).
+- **No phase follows.** After the release: corrections, security updates and hosting only. The register below lists questions for possible later studies, each needing its own authorisation.
 
 ## Dependencies
 

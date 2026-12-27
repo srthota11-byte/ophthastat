@@ -143,15 +143,14 @@ describe("documents", () => {
     const { container } = await open("/documents");
     for (const d of index) expect(container.textContent).toContain(d.title);
     expect(container.querySelectorAll("main article a")).toHaveLength(0);
-    expect(container.textContent).toContain("not public yet");
+    expect(container.textContent).toContain("has no document links");
     vi.unstubAllEnvs();
   });
   it("get links only in a mode that allows them", () => {
-    expect(documentUrl("docs/A.md", undefined, undefined)).toBeNull();
-    expect(documentUrl("docs/A.md", "off", "https://example.org")).toBeNull();
-    expect(documentUrl("docs/A.md", "released", undefined)).toBeNull();
-    expect(documentUrl("docs/A.md", "released", "http://example.org")).toBeNull();
-    expect(documentUrl("docs/A.md", "released", "https://example.org/x/")).toBe("https://example.org/x/docs/A.md");
+    expect(documentUrl("docs/A.md", undefined)).toBeNull();
+    expect(documentUrl("docs/A.pdf", "off")).toBeNull();
+    expect(documentUrl("docs/A.md", "released")).toBe("https://github.com/srthota11-byte/ophthastat/blob/main/docs/A.md");
+    expect(documentUrl("docs/A.pdf", "released")).toBe("./documents/docs/A.pdf");
     expect(documentUrl("docs/A.md", "local")).toBe("/documents/docs/A.md");
   });
 });

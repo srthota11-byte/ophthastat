@@ -142,6 +142,18 @@ documents:
   purpose: All 24 conclusions with their checks.
   endings:
   - md
+- stem: docs/REPORTING_CHECKLIST
+  group: Checks and audits
+  title: Reporting checklists
+  purpose: The study against TRIPOD+AI and the ADEMP scheme, item by item.
+  endings:
+  - md
+- stem: docs/DATA_SOURCES
+  group: Checks and audits
+  title: Data sources
+  purpose: Origin, version, license and citation of each dataset.
+  endings:
+  - md
 - stem: results/confirmatory/REPORT
   group: Plan and protected test
   title: Released protected result

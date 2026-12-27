@@ -180,7 +180,7 @@ def test_no_document_overclaims(name):
 def test_each_portfolio_version_is_complete():
     body = (REPO / "report" / "final_portfolio.qmd").read_text(encoding="utf-8")
     blocks = re.findall(r"(?s)\*\*Resume bullets\*\*\n\n(.*?)\n\n", body)
-    assert [len(b.splitlines()) for b in blocks] == [4, 4, 4, 4]
+    assert [len(b.splitlines()) for b in blocks] == [5, 5, 4, 5]
     for part in ("**Project description.**", "**30 seconds.**", "**Two minutes.**"):
         assert body.count(part) == 4, part
 

@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it and the datasets listed under references. It has not been peer reviewed and is for research only."
+title: "OphthaStat"
+type: software
+authors:
+  - family-names: Thota
+    given-names: Suhas
+version: 1.0.0
+date-released: 2026-12-27
+license: MIT
+repository-code: "https://github.com/srthota11-byte/ophthastat"
+abstract: >-
+  Longitudinal visual field modeling and ophthalmic clinical trial design:
+  hierarchical models of visual field progression on open data, one protected
+  confirmatory evaluation, and simulated glaucoma trials with hypothetical effects.
+  Independent research project. For research only. Not peer reviewed and not
+  clinically validated.
+keywords:
+  - biostatistics
+  - ophthalmology
+  - longitudinal analysis
+  - clinical trials
+  - Monte Carlo simulation
+references:
+  - type: report
+    title: "Longitudinal Visual Field Modeling and Ophthalmic Clinical Trial Design: A Hierarchical Statistical Analysis, Confirmatory Evaluation, and Simulation Study"
+    authors:
+      - family-names: Thota
+        given-names: Suhas
+    year: 2026
+    notes: "Research report in this repository, docs/FINAL_RESEARCH_REPORT.pdf. Not peer reviewed."
+  - type: article
+    title: "UWHVF: A Real-World, Open Source Dataset of Perimetry Tests From the Humphrey Field Analyzer at the University of Washington"
+    authors: [{family-names: Montesano, given-names: Giovanni}, {name: "and others"}]
+    year: 2022
+    doi: 10.1167/tvst.11.1.1
+  - type: article
+    title: "GRAPE: A multi-modal dataset of longitudinal follow-up visual field and fundus images for glaucoma management"
+    authors: [{family-names: Huang, given-names: Xiaoling}, {name: "and others"}]
+    year: 2023
+    doi: 10.1038/s41597-023-02424-4
+  - type: article
+    title: "A Structure–Function Dataset With Known Rates of Glaucomatous Progression"
+    authors: [{family-names: Turpin, given-names: Andrew}, {name: "and others"}]
+    year: 2026
+    doi: 10.1167/tvst.15.2.28

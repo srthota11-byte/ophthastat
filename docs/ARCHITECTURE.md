@@ -13,7 +13,7 @@ Updated 25 December 2026. The data foundation, frequentist and Bayesian models, 
 | Bayesian engine | Stan programs run by `cmdstanr`, CmdStan 2.39.0 | One engine to validate. The plan named `brms`; the models here need code of their own (skewed slopes, effects integrated out), so `brms` is not used |
 | Workflow | One command, `ophthastat`, with steps `acquire`, `build`, `explore`, `all`, `phase2`, `phase6a`, `phase6b`, `phase4a`, `phase3`, `phase5` or `report` | Works on Windows and macOS. `make` is not standard on Windows |
 | Report | Quarto | Runs both languages and builds HTML and PDF |
-| Dashboard | Static site: React, TypeScript, Vite | Phase 8. Reads exported aggregate results only: [specification](DASHBOARD_SPECIFICATION.md). Not deployed |
+| Dashboard | Static site: React, TypeScript, Vite | Phase 8. Reads exported aggregate results only: [specification](DASHBOARD_SPECIFICATION.md). Deployment: [release and rollback](RELEASE_AND_ROLLBACK.md) |
 
 **Left out unless a need appears:** PyMC and ArviZ, XGBoost, Plotly, Streamlit, Docker, workflow servers, databases and cloud storage. scikit-learn supplies the one boosting benchmark (Phase 5).
 

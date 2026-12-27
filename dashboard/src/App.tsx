@@ -1,6 +1,7 @@
 import { Component, lazy, Suspense, useState, type ReactNode } from "react";
 import { ClaimsProvider } from "./components/Claim";
 import { Loading, Notice, Page } from "./components/Page";
+import { isReleased, REPOSITORY } from "./config";
 import { useData } from "./lib/data";
 import Overview from "./pages/Overview";
 import { href, useRoute } from "./router";
@@ -138,10 +139,20 @@ export default function App() {
           </Guard>
           <footer className="site-foot stack">
             <p>
-              OphthaStat is an independent research project. It has no link to, or endorsement from, any company,
-              hospital or data provider. The analysis has not been peer reviewed, and it was not registered outside the
-              project.
+              OphthaStat is an independent research project by Suhas Thota, an undergraduate student at UC San Diego. No
+              university, company, hospital or data provider sponsored, supervised or endorsed it. The analysis has not
+              been peer reviewed, and it was not registered outside the project.
             </p>
+            <ul className="plain row">
+              {isReleased() && (
+                <li>
+                  <a href={REPOSITORY}>Code and results on GitHub</a>
+                </li>
+              )}
+              <li>
+                <a href="./licenses.txt">Licenses of the software and fonts on this site</a>
+              </li>
+            </ul>
           </footer>
         </main>
       </div>

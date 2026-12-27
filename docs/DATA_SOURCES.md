@@ -35,4 +35,4 @@ Full details, including every checksum, are in [`config/datasets.yaml`](../confi
 
 ## Code
 
-The project's own code has no licence yet, so all rights are reserved. Dependencies are listed in `uv.lock` and `renv.lock` with their own licences. No third-party source code is copied into this repository.
+The project's own code is under the [MIT License](../LICENSE), and its documents and figures are under [CC BY 4.0](../LICENSE-DOCUMENTS.md). Neither covers the datasets above, which keep the licences of their owners. Dependencies are listed in `uv.lock`, `renv.lock` and `dashboard/package-lock.json` and keep their own licences: see [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).

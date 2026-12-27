@@ -1,5 +1,9 @@
 {
  "build": {
+  "404.html": {
+   "kB": 0.4,
+   "gzip_kB": 0.3
+  },
   "assets/Biomarker.js": {
    "kB": 12.3,
    "gzip_kB": 4.4
@@ -58,11 +62,11 @@
   },
   "assets/index.css": {
    "kB": 15.4,
-   "gzip_kB": 4.1
+   "gzip_kB": 4.2
   },
   "assets/index.js": {
-   "kB": 274.6,
-   "gzip_kB": 88.4
+   "kB": 276.4,
+   "gzip_kB": 88.9
   },
   "data/biomarker.json": {
    "kB": 13.8,
@@ -77,8 +81,8 @@
    "gzip_kB": 1
   },
   "data/documents.json": {
-   "kB": 7,
-   "gzip_kB": 2.7
+   "kB": 7.5,
+   "gzip_kB": 2.9
   },
   "data/forecasting.json": {
    "kB": 36.9,
@@ -116,6 +120,26 @@
    "kB": 277.5,
    "gzip_kB": 49.6
   },
+  "documents/docs/FINAL_RESEARCH_BRIEF.pdf": {
+   "kB": 469.3,
+   "gzip_kB": 413.3
+  },
+  "documents/docs/FINAL_RESEARCH_REPORT.html": {
+   "kB": 3968.5,
+   "gzip_kB": 2013.7
+  },
+  "documents/docs/FINAL_RESEARCH_REPORT.pdf": {
+   "kB": 1473.8,
+   "gzip_kB": 1159.2
+  },
+  "documents/docs/INITIAL_RESEARCH_REPORT.html": {
+   "kB": 3343.7,
+   "gzip_kB": 1580.5
+  },
+  "documents/docs/INITIAL_RESEARCH_REPORT.pdf": {
+   "kB": 1115.1,
+   "gzip_kB": 827.8
+  },
   "icon.svg": {
    "kB": 0.2,
    "gzip_kB": 0.2
@@ -124,6 +148,14 @@
    "kB": 0.9,
    "gzip_kB": 0.5
   },
+  "licenses.txt": {
+   "kB": 46.5,
+   "gzip_kB": 4.2
+  },
+  "robots.txt": {
+   "kB": 0.2,
+   "gzip_kB": 0.2
+  },
   "theme.js": {
    "kB": 0.3,
    "gzip_kB": 0.2
@@ -131,53 +163,53 @@
  },
  "load": {
   "desktop /": {
-   "first_paint_ms": 88,
-   "largest_paint_ms": 104,
+   "first_paint_ms": 56,
+   "largest_paint_ms": 92,
    "layout_shift": 0,
-   "script_kB": 89,
-   "total_kB": 153.9
+   "script_kB": 89.6,
+   "total_kB": 154.5
   },
   "desktop /trials": {
-   "first_paint_ms": 68,
-   "largest_paint_ms": 392,
+   "first_paint_ms": 64,
+   "largest_paint_ms": 356,
    "layout_shift": 0,
-   "script_kB": 105.8,
-   "total_kB": 265.4
+   "script_kB": 106.4,
+   "total_kB": 266
   },
   "phone /": {
-   "first_paint_ms": 920,
-   "largest_paint_ms": 1176,
-   "layout_shift": 0,
-   "script_kB": 89,
-   "total_kB": 153.9
+   "first_paint_ms": 872,
+   "largest_paint_ms": 1160,
+   "layout_shift": 0.016,
+   "script_kB": 89.6,
+   "total_kB": 154.5
   },
   "phone /trials": {
-   "first_paint_ms": 920,
-   "largest_paint_ms": 1456,
+   "first_paint_ms": 892,
+   "largest_paint_ms": 1396,
    "layout_shift": 0,
-   "script_kB": 105.8,
-   "total_kB": 265.4
+   "script_kB": 106.4,
+   "total_kB": 266
   }
  },
  "interaction": {
   "desktop": {
    "filter_ms": {
-    "median": 22,
-    "slowest": 26
+    "median": 21,
+    "slowest": 24
    },
    "chart_ms": {
-    "median": 12,
-    "slowest": 13
+    "median": 15,
+    "slowest": 16
    }
   },
   "phone": {
    "filter_ms": {
-    "median": 139,
-    "slowest": 267
+    "median": 109,
+    "slowest": 133
    },
    "chart_ms": {
-    "median": 51,
-    "slowest": 104
+    "median": 39,
+    "slowest": 41
    }
   }
  }

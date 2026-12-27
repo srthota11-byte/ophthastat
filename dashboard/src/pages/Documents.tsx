@@ -51,13 +51,16 @@ export default function Documents() {
     <Page
       name="Documents"
       title="Documents of the study"
-      lead={<p>The report, its supplement, the audits and the report of every phase.</p>}
+      lead={<p>
+          The report, its supplement, the audits and the report of every phase. Start with the two-page brief. None of
+          them has been peer reviewed.
+        </p>}
     >
       {!linked && (
         <Notice>
           <p>
-            <strong>The documents are not public yet.</strong> The repository is private, so this page lists what exists and
-            offers no links. They can be switched on when the owner releases the study.
+            <strong>This copy of the site has no document links.</strong> It lists what exists. The published site links to
+            each file.
           </p>
         </Notice>
       )}

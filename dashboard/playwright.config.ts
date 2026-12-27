@@ -1,6 +1,6 @@
 import { defineConfig } from "@playwright/test";
 
-/** Checks the production build in Chromium at five screen sizes. Run `npm run build` first. */
+/** Checks the production build in Chromium at five screen sizes. Run `npm run build:release` first. */
 const SIZES = { desktop: [1440, 900], laptop: [1024, 768], tablet: [768, 1024], phone: [390, 844], small: [360, 740] } as const;
 
 export default defineConfig({

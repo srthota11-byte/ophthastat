@@ -73,6 +73,8 @@ Updated 27 December 2026, with Phase 9. L = likelihood and I = impact (H high, M
 | P10 | The temporary machine dies during the protected run | L | H | Log copied out every half second by `scripts/protected_run.sh`; no rerun without a new approval | Copied log without `released` |
 | S25 | A resume or brief is read as clinical or confirmatory evidence | M | H | Evidence labels; a "not to be claimed" list; evidence table | "Validated" or "predicts" in an application |
 | P11 | The website shows other numbers than the accepted results | L | H | Export by program, checksums, comparison byte for byte | `ophthastat dashboard --check` reports a problem |
+| P12 | Private information becomes public with the release | L | H | [Privacy audit](FINAL_PRIVACY_AUDIT.md), owner's approval first, [rollback plan](RELEASE_AND_ROLLBACK.md) | Any finding after publication |
+| P13 | A public site is read as a clinical tool | L | H | Notice on every page; no patient input; simulated effects labeled | Questions about own results from visitors |
 | P12 | The website goes public before the owner decides | L | H | Automatic deployment off; Pages workflow outside `.github/workflows`; no document links by default | A deployment or a new workflow file |
 | S26 | A visitor reads a simulated trial size as advice | M | H | Label on every design, notice on the page, no estimate between designs | A size quoted without "hypothetical" |
 

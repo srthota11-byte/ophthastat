@@ -33,17 +33,29 @@ function localDocuments(): Plugin {
   };
 }
 
-/** The preview sends the headers that the prepared host would send, so the browser tests run under them. */
-const hosting = JSON.parse(readFileSync(resolve(import.meta.dirname, "vercel.json"), "utf8")) as {
-  headers: { source: string; headers: { key: string; value: string }[] }[];
-};
-const headers = Object.fromEntries(hosting.headers[0]!.headers.map((h) => [h.key, h.value]));
+/** The preview sends the headers of vercel.json, so the browser tests run under the settings of the host. */
+function hostingHeaders(): Plugin {
+  const hosting = JSON.parse(readFileSync(resolve(import.meta.dirname, "vercel.json"), "utf8")) as {
+    headers: { source: string; headers: { key: string; value: string }[] }[];
+  };
+  const rules = hosting.headers.map((rule) => ({ ...rule, matches: new RegExp(`^${rule.source}$`) }));
+  return {
+    name: "hosting-headers",
+    configurePreviewServer(server) {
+      server.middlewares.use((request, response, next) => {
+        const path = (request.url ?? "/").split("?")[0]!;
+        for (const rule of rules) if (rule.matches.test(path)) for (const h of rule.headers) response.setHeader(h.key, h.value);
+        next();
+      });
+    },
+  };
+}
 
 export default defineConfig({
   base: "./", // works in any folder of any static host
-  plugins: [react(), localDocuments()],
+  plugins: [react(), localDocuments(), hostingHeaders()],
   server: { host: "127.0.0.1", port: 5173 },
-  preview: { host: "127.0.0.1", port: 4173, headers },
+  preview: { host: "127.0.0.1", port: 4173 },
   build: { target: "es2022", sourcemap: false },
   test: {
     environment: "jsdom",

@@ -1,0 +1,4 @@
+# Crawlers may read the pages, because only then do they see the instruction not to list them:
+# the X-Robots-Tag header and the robots line in index.html. This is not access control.
+User-agent: *
+Allow: /

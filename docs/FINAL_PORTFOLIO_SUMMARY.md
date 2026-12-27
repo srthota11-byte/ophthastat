@@ -1,12 +1,14 @@
 # Portfolio summary: OphthaStat
-
+Suhas Thota
 
 Four versions of the same project for four kinds of role: [biostatistics](#biostatistics-and-clinical-development), [computational biology](#computational-biology-and-bioinformatics), [AI and machine learning](#ai-and-machine-learning) and [software engineering](#general-software-engineering). Use one, not all four.
+
+**Links:** [code and documents](https://github.com/srthota11-byte/ophthastat), interactive results website (address added when it is published).
 
 **Before you use this**
 
 - Every number is inserted from a results file and listed in the [claim register](CLAIM_EVIDENCE_REGISTER.md).
-- Use a bullet only if you can explain it without notes. Change any verb that does not describe your own part. If you are asked how the work was done, say so plainly, including the use of AI coding tools.
+- Use a bullet only if you can explain it without notes. Change any verb that does not describe your own part. If you are asked how the work was done, describe it plainly and completely.
 - Keep the two hypotheses that were not shown. They are the first thing a careful interviewer will ask about.
 - “Statistical analyses” are not trials. Several methods analyze the same simulated trial. No patient was enrolled, and no treatment was studied.
 - **Never say:** clinically validated, regulatory grade, peer reviewed, published, preregistered, “predicts glaucoma”, “proves that RNFL causes progression”, “OCT improves forecasting in patients”, or that any company was involved.
@@ -17,10 +19,11 @@ Four versions of the same project for four kinds of role: [biostatistics](#biost
 
 **Resume bullets**
 
-1.  Tested three prespecified hypotheses once in protected patients with Holm correction: a nested mixed model lowered forecast error by 0.875 dB against per-eye regression and 0.161 dB against the historical mean (323 patients, adjusted p = 0.0027); the other two hypotheses were not supported.
+1.  Tested three prespecified hypotheses once in protected patients with Holm correction: a nested mixed model lowered forecast error by 0.875 dB against per-eye regression and 0.161 dB against the historical mean (323 patients, 556 eyes, adjusted p = 0.0027); the other two hypotheses were not supported.
 2.  Simulated two-arm glaucoma trials with hypothetical effects and showed that weak prognostic enrichment randomized 33% to 45% fewer patients but needed 1.05 to 1.28 times the exams once screening was counted.
 3.  Compared trial analyses under informative dropout and found false-positive rates up to 44.8% for mixed models and 18.4% for two-stage slopes, each in a different dropout pattern.
-4.  Detected that a planned estimator was biased by 16.5 Monte Carlo standard errors on synthetic data and amended the analysis plan before fitting real outcomes.
+4.  Ran about 18.4 million statistical analyses of simulated trials across the two core simulation phases to study power, sample size and enrichment. Several analyses share one simulated trial.
+5.  Detected that a planned estimator was biased by 16.5 Monte Carlo standard errors on synthetic data and amended the analysis plan before fitting real outcomes.
 
 **Project description.** A biostatistics study of visual field progression on open data: a frozen analysis plan, hierarchical longitudinal models, one protected confirmatory evaluation, three estimands for a retinal biomarker, and trial simulations of enrichment, schedules and dropout.
 
@@ -54,7 +57,8 @@ For the trial work I used the ADEMP structure and checked Type I error before po
 1.  Built a reproducible Python and R pipeline over three open ophthalmic datasets (28,943 visual fields in the largest), with pinned versions, checksums and schema validation.
 2.  Found 21 suspected repeated people from identical exams and kept linked records, both eyes and all visits in one partition to prevent leakage.
 3.  Estimated the association of baseline RNFL thickness with later visual field change in 128 patients under three estimands, and reported it as suggestive and unstable after 28.6% of bootstrap refits were singular.
-4.  Showed on synthetic structure-function data that adding repeated scans to a pooled model changed forecast error by only −0.004 (−0.010 to 0.002) dB, although comparison with per-eye regression suggested a gain of 0.193 (0.146 to 0.239) dB.
+4.  Checked the pipeline on Linux and in a fresh copy on Windows: 362,744 of 362,781 compared values agreed within tolerances fixed beforehand, and the 37 others are listed.
+5.  Showed on synthetic structure-function data that adding repeated scans to a pooled model changed forecast error by only −0.004 (−0.010 to 0.002) dB, although comparison with per-eye regression suggested a gain of 0.193 (0.146 to 0.239) dB.
 
 **Project description.** A leakage-controlled analysis of longitudinal visual fields and retinal thickness from open datasets, with synthetic ground truth used to test each method before it was applied to patients.
 
@@ -126,7 +130,8 @@ I also tried to predict who will decline fast from baseline features. Boosting r
 1.  Designed a command-line research pipeline in Python, R and Stan with locked environments, schema and checksum validation, and an automated test suite that runs without patient data.
 2.  Built an audited one-time evaluation workflow with an approval gate, sealed predictions, an access log and atomic release of results, and rehearsed it on 31 of 31 synthetic scenarios.
 3.  Wrote a batched mixed-model solver that matched the reference library in 40 of 40 test cases and used it for 12.9 million statistical analyses of simulated data with no failed fits.
-4.  Automated report generation so that every reported number is inserted from a versioned results file, checked for rounding, and listed in a claim register.
+4.  Automated report generation so that every reported number is inserted from a versioned results file and checked for rounding (411 verified numerical claims).
+5.  Built a static results website in React and TypeScript with an explorer of 577 precomputed design-analysis combinations, exported by program from checksummed files and tested in five screen sizes.
 
 **Project description.** A reproducible scientific pipeline with strict separation of test and production output, deterministic random streams, tamper-evident evaluation, and documents generated from data.
 

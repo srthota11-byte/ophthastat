@@ -10,7 +10,7 @@ const RULES = {
   "patient-level field": /["'](patient|eye|person|subject|record|visit)_?(id|key|number)["']/i,
   "patient-level file": /(data\/(raw|interim|processed|protected|private)|artifacts\/|\.parquet|\.rds)\b/i,
 };
-const ENDINGS = new Set(["html", "js", "css", "json", "svg", "woff2"]);
+const ENDINGS = new Set(["html", "js", "css", "json", "svg", "woff2", "txt", "pdf"]);
 
 export function scan(folder) {
   const problems = [];
@@ -19,10 +19,12 @@ export function scan(folder) {
     const name = relative(folder, file);
     const ending = name.split(".").pop();
     if (!ENDINGS.has(ending)) problems.push(`${name}: unexpected kind of file`);
-    if (ending === "woff2") continue;
+    if (ending === "woff2" || ending === "pdf") continue;
     const text = readFileSync(file, "utf8");
     for (const [what, pattern] of Object.entries(RULES)) {
       const found = text.match(pattern);
+      // License texts are quoted in full, with the addresses their authors put there.
+      if (what === "email address" && name === "licenses.txt") continue;
       if (found) problems.push(`${name}: ${what}: ${found[0].slice(0, 60)}`);
     }
   }

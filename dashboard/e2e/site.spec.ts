@@ -121,9 +121,32 @@ test("the color choice lasts", async ({ page }) => {
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 });
 
-test("the production build links to no document and is not indexed", async ({ page }) => {
+test("the published documents open, and nothing asks to be indexed", async ({ page, request }) => {
   await open(page, "documents");
-  await expect(page.getByText("The documents are not public yet.")).toBeVisible();
-  await expect(page.locator("main article a")).toHaveCount(0);
+  const links = await page.locator("main article a").evaluateAll((all) => all.map((a) => a.getAttribute("href")!));
+  const own = links.filter((l) => l.startsWith("./documents/"));
+  expect(own.length).toBeGreaterThanOrEqual(5);
+  expect(links.filter((l) => !own.includes(l) && !/^https:\/\/github\.com\/srthota11-byte\/ophthastat\/blob\/main\/.+\.md$/.test(l))).toEqual([]);
+  for (const link of own) {
+    const answer = await request.get(link);
+    expect(answer.status(), link).toBe(200);
+    expect(answer.headers()["x-robots-tag"]).toContain("noindex");
+    expect((await answer.body()).length).toBeGreaterThan(50_000);
+  }
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+  const robots = await (await request.get("robots.txt")).text();
+  expect(robots).not.toMatch(/^Disallow: \//m);
+});
+
+test("the report opens as a web page under its own strict policy", async ({ page }) => {
+  const problems = watch(page);
+  await page.goto("documents/docs/FINAL_RESEARCH_REPORT.html");
+  await expect(page.getByRole("heading", { level: 1 }).first()).toContainText("Longitudinal Visual Field Modeling");
+  expect(problems).toEqual([]);
+});
+
+test("the footer names the author and the licenses", async ({ page, request }) => {
+  await open(page, "");
+  await expect(page.locator("footer")).toContainText("Suhas Thota, an undergraduate student at UC San Diego");
+  expect(await (await request.get("licenses.txt")).text()).toContain("SIL OPEN FONT LICENSE");
 });

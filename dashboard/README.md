@@ -1,6 +1,6 @@
 # OphthaStat dashboard
 
-A static website that presents the finished, aggregate results of OphthaStat. React, TypeScript and Vite; no server, account, database, key or paid service. **It is private and has not been deployed.**
+A static website that presents the finished, aggregate results of OphthaStat. React, TypeScript and Vite; no server, account, database, key or paid service.
 
 It is for research only. It is not a diagnostic tool, it makes no predictions about a person, and it does not recommend treatment.
 
@@ -11,7 +11,8 @@ Needs Node 22.12 or later. Run all commands in this folder. They are the same in
 ```
 npm ci              # install the locked packages
 npm run dev         # http://127.0.0.1:5173, with links to the documents on this computer
-npm run build       # type check, then the production site in dist/
+npm run build       # type check, then the production site in dist/, without document links
+npm run build:release   # the same with document links, as published
 npm run preview     # http://127.0.0.1:4173, the production site
 ```
 
@@ -26,7 +27,7 @@ npm run measure     # sizes and speed, written to docs/dashboard/performance.jso
 npm run screenshots # pictures, written to docs/dashboard/screenshots/
 ```
 
-Build before `scan`, `e2e`, `measure` and `screenshots`: they test `dist/`.
+Run `npm run build:release` before `scan`, `e2e`, `measure` and `screenshots`: they test `dist/`.
 
 ## Refresh the data
 
@@ -47,8 +48,8 @@ uv run ophthastat dashboard --check    # compare them without writing
 | `src/lib/` | Rounding, scenario filters, data loading |
 | `src/styles/` | Colors, type and layout |
 | `e2e/`, `scripts/` | Browser tests; scan, measurements, screenshots |
-| `vercel.json`, `deploy/` | Hosting settings, inactive |
+| `vercel.json`, `deploy/` | Hosting settings; unused template for GitHub Pages |
 
 Read more: [specification](../docs/DASHBOARD_SPECIFICATION.md), [where the data come from](../docs/dashboard/DATA_PROVENANCE.md), [testing](../docs/dashboard/TESTING.md), [deployment](../docs/dashboard/DEPLOYMENT.md), [phase report](../docs/PHASE_8_REPORT.md).
 
-The fonts are Atkinson Hyperlegible Next and Mono, under the SIL Open Font License 1.1.
+The code is under the [MIT License](../LICENSE). The fonts are Atkinson Hyperlegible Next and Mono, under the SIL Open Font License 1.1. Packages and fonts in the site: [licenses](public/licenses.txt), written by `npm run licenses`.

@@ -1,6 +1,6 @@
 # Acceptance criteria
 
-Updated 27 December 2026, with Phase 8. Where a row says that protected outcomes are "unopened", read: protected measurements were processed for structural verification, but protected predictive performance and confirmatory results were not examined ([audit](PROTECTED_DATA_AUDIT.md)). A criterion is met only with the evidence named. **A negative or null scientific result never fails a phase.** Missing, hidden or unreproducible work does.
+Updated 27 December 2026, with Phase 10. Where a row says that protected outcomes are "unopened", read: protected measurements were processed for structural verification, but protected predictive performance and confirmatory results were not examined ([audit](PROTECTED_DATA_AUDIT.md)). A criterion is met only with the evidence named. **A negative or null scientific result never fails a phase.** Missing, hidden or unreproducible work does.
 
 ## Phase 0
 
@@ -337,7 +337,7 @@ The first three were planned; all come from the owner's authorisation.
 
 ## Phase 8
 
-**Ready for the owner's review**, 27 December 2026: [report](PHASE_8_REPORT.md). The criteria come from the owner's authorisation; the three earlier ones (audience recorded, values compared by a test, no patient input) are included in them and in the [specification](DASHBOARD_SPECIFICATION.md).
+**Conditionally accepted by the owner on 27 December 2026** (documentation review): [closure](PHASE_8_CLOSURE.md), [report](PHASE_8_REPORT.md). The criteria come from the owner's authorisation; the three earlier ones (audience recorded, values compared by a test, no patient input) are included in them and in the [specification](DASHBOARD_SPECIFICATION.md).
 
 | # | Criterion | Result | Evidence |
 |---|---|---|---|
@@ -385,7 +385,27 @@ The first three were planned; all come from the owner's authorisation.
 
 ## Phase 10
 
-1. The licence of every included file is confirmed.
-2. A scan finds no patient-level data or secrets.
-3. A clean install works from the README alone.
-4. The release is authorised by the owner.
+From the owner's authorisation of 27 December 2026. State at the end of the preparation: [report](PHASE_10A_REPORT.md).
+
+| # | Criterion | Result | Evidence |
+|---|---|---|---|
+| 10.1 | All planned research phases remain documented | **Met** | [Index](INDEX.md), [roadmap](IMPLEMENTATION_ROADMAP.md) |
+| 10.2 | Official confirmatory results are unchanged | **Met** | Checksums; [security audit](FINAL_SECURITY_AUDIT.md) |
+| 10.3 | Final privacy approval is recorded | Open | Waits for the owner |
+| 10.4 | Licensing is complete | Open | Files are ready; CC BY 4.0 needs approval |
+| 10.5 | Author attribution is accurate | **Met** | Documents, website, metadata |
+| 10.6 | Patient-data and credential scans pass | **Met** | [Security audit](FINAL_SECURITY_AUDIT.md) |
+| 10.7 | Confirmatory execution provenance is preserved | **Met** locally; the tag is still missing on GitHub | [Security audit](FINAL_SECURITY_AUDIT.md) |
+| 10.8 | Statistical results remain traceable | **Met** | [Claim register](CLAIM_EVIDENCE_REGISTER.md); `ophthastat final --check` |
+| 10.9 | The website builds for production | **Met** | [Testing](dashboard/TESTING.md) |
+| 10.10 | Automated tests are documented | **Met** | [Report](PHASE_10A_REPORT.md) |
+| 10.11 | Public GitHub access is verified | Open | After approval |
+| 10.12 | The Vercel deployment is verified | Open | After approval |
+| 10.13 | All seven live pages work | Open | After approval |
+| 10.14 | Approved documents are accessible | Open | After approval |
+| 10.15 | Search indexing is disabled on the website | Prepared | To be checked on the live site |
+| 10.16 | Hosting stays on the free plan | Open | After approval |
+| 10.17 | Scientific and reproducibility limits remain visible | **Met** | README, report, website |
+| 10.18 | The v1.0.0 release exists | Open | After approval |
+| 10.19 | Public portfolio links are recorded | Open | After approval |
+| 10.20 | No additional statistical research was started | **Met** | No result file changed |

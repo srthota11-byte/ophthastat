@@ -42,9 +42,9 @@ export default function Overview() {
       lead={
         <>
           <p>
-            OphthaStat is a biostatistics study of glaucoma-related vision tests. It asks which statistical models
-            forecast an eye's next visual fields, whether baseline measurements predict faster loss, and how such models
-            would change the design of a clinical trial.
+            Glaucoma slowly takes away side vision. Doctors follow it with visual field tests, which are so noisy that real
+            change is hard to see for years. OphthaStat is a statistical study of that problem. It uses open data to ask how
+            well future tests can be forecast, and what the noise means for clinical trials of new treatments.
           </p>
           <p className="small soft">
             For research only. This is not a diagnostic tool, it makes no predictions about a person, and it does not
@@ -53,6 +53,38 @@ export default function Overview() {
         </>
       }
     >
+      <Section title="What the study does">
+        <dl className="findings about">
+          <div className="finding">
+            <dt>Follows vision over time</dt>
+            <dd>
+              It compares simple rules with <strong>mixed-effects models</strong>, which combine an eye's own few tests with
+              what many other patients show.
+            </dd>
+          </div>
+          <div className="finding">
+            <dt>States how sure a forecast is</dt>
+            <dd>
+              <strong>Bayesian models</strong> give a range of plausible outcomes for each forecast, and the study checks
+              whether those ranges are honest.
+            </dd>
+          </div>
+          <div className="finding">
+            <dt>Looks at the retina</dt>
+            <dd>
+              It asks whether a thicker nerve fiber layer, measured by a scan, goes with slower loss of vision later.
+            </dd>
+          </div>
+          <div className="finding">
+            <dt>Plays out clinical trials</dt>
+            <dd>
+              <strong>Monte Carlo simulation</strong> runs thousands of invented trials on a computer to compare how many
+              people must be screened, enrolled and tested, and how often a trial reaches the right answer.
+            </dd>
+          </div>
+        </dl>
+      </Section>
+
       <Section
         title="Three questions, tested once on patients set aside"
         intro={

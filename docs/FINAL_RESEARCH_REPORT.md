@@ -1,8 +1,8 @@
 # Longitudinal Visual Field Modeling and Ophthalmic Clinical Trial Design: A Hierarchical Statistical Analysis, Confirmatory Evaluation, and Simulation Study
-
+Suhas Thota
 27 December 2026
 
-> **Research report, not peer reviewed.** It has not been submitted to or accepted by any journal, and no authors are named yet. Nothing in it is clinically validated or suitable for a regulatory submission. Real patient data, synthetic data and simulated trials are kept apart throughout. Every treatment effect is hypothetical.
+> **Research report, not peer reviewed.** It has not been submitted to or accepted by any journal. It is an independent project. Suhas Thota is an undergraduate student at UC San Diego. The university has not sponsored, supervised or endorsed this work. Nothing in it is clinically validated or suitable for a regulatory submission. Real patient data, synthetic data and simulated trials are kept apart throughout. Every treatment effect is hypothetical.
 
 ## Abstract
 
@@ -615,7 +615,7 @@ In protected patients from one clinic, a hierarchical model forecast later visua
 
 ## Data, code and supporting documents
 
-The analysis plan, phase specifications, phase reports, [scientific supplement](SCIENTIFIC_SUPPLEMENT.md), [claim register](CLAIM_EVIDENCE_REGISTER.md) and [reproducibility audit](REPRODUCIBILITY_AUDIT.md) are in the project repository, which is private at the time of writing. The three datasets can be downloaded from their original sources and are not redistributed. Authors, affiliations, funding and a code license have not been decided. The depth to which each reference was read is recorded in the [audit of this report](FINAL_REPORT_AUDIT.md).
+The analysis plan, phase specifications, phase reports, [scientific supplement](SCIENTIFIC_SUPPLEMENT.md), [claim register](CLAIM_EVIDENCE_REGISTER.md) and [reproducibility audit](REPRODUCIBILITY_AUDIT.md) are in the [project repository](https://github.com/srthota11-byte/ophthastat), which also states the licenses. The three datasets can be downloaded from their original sources and are not redistributed. The depth to which each reference was read is recorded in the [audit of this report](FINAL_REPORT_AUDIT.md).
 
 ## References
 

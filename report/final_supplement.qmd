@@ -1,6 +1,7 @@
 ---
 title: "Scientific supplement"
 subtitle: "Longitudinal Visual Field Modeling and Ophthalmic Clinical Trial Design"
+author: "Suhas Thota"
 date: 2026-12-27
 date-format: "D MMMM YYYY"
 bibliography: final_references.bib
