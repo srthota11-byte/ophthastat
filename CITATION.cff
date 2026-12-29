@@ -6,7 +6,7 @@ authors:
   - family-names: Thota
     given-names: Suhas
 version: 1.0.0
-date-released: 2026-12-27
+date-released: 2026-12-29
 license: MIT
 repository-code: "https://github.com/srthota11-byte/ophthastat"
 url: "https://ophthastat.vercel.app"
