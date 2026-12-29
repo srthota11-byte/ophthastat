@@ -113,9 +113,9 @@ npm run dev
 
 **Tools.** Python 3.13 (NumPy, pandas, SciPy, Matplotlib, pytest), R 4.6 (`lme4`, testthat), Stan, Quarto; React, TypeScript, Vite and Playwright for the website.
 
-**What was reproduced.** On a second computer 362,744 of 362,781 compared values agreed within limits fixed beforehand. The other 37 are listed. Phases 3, 4A and 7 were not rebuilt in full there, macOS is untested, and the protected evaluation was not repeated. It was the same code each time, so this is not independent validation. Details: [reproducibility audit](docs/REPRODUCIBILITY_AUDIT.md).
+**What was reproduced.** On a second computer 362,744 of 362,781 compared values agreed within limits fixed beforehand. The other 37 are listed. Phases 3, 4A and 7 were not rebuilt in full there, nothing was rebuilt on macOS, and the protected evaluation was not repeated. It was the same code each time, so this is not independent validation. Details: [reproducibility audit](docs/REPRODUCIBILITY_AUDIT.md).
 
-**Hosted checks.** GitHub Actions has not started any job since Phase 5 because of an account billing limit, so no hosted result exists for later phases. Tests are run locally.
+**Hosted checks.** From Phase 5 until the public release, GitHub Actions started no job because of an account billing limit, and tests ran locally. They run again since the release and pass on Linux and Windows. On macOS one of 552 tests fails: a fit to made-up data misses its convergence limit. See the [results](https://github.com/srthota11-byte/ophthastat/actions) and the [Phase 10 report](docs/PHASE_10_REPORT.md#hosted-checks).
 
 ## Layout
 

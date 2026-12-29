@@ -104,11 +104,11 @@ function Reproduction({ data }: { data: Data }) {
         </li>
         <li>
           <strong>The project as a whole has not been independently reproduced.</strong> Phases 3, 4A and 7 were not rebuilt
-          in full, macOS is untested, and both runs were made within this project.
+          in full, nothing was rebuilt on macOS, and both runs were made within this project.
         </li>
         <li>
-          <strong>Hosted checks have not passed since Phase 5.</strong> GitHub Actions stopped starting jobs because of a
-          billing limit. Later code was tested only outside GitHub.
+          <strong>From Phase 5 until the public release, no hosted check ran.</strong> GitHub Actions started no jobs
+          because of a billing limit, so that code was tested outside GitHub. The checks run again since the release.
         </li>
       </ul>
     </Panel>

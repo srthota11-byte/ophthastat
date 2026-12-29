@@ -20,7 +20,7 @@ Updated 27 December 2026. **A phase starts only after the project owner authoris
 | 12 | 4B | Joint model on **synthetic** data | **Conditionally accepted** at documentation-review level, 26 December 2026; completion commit `ceb7194`: [closure](PHASE_4B_CLOSURE.md) |
 | 13 | 9 | Final report and reproducibility audit | **Conditionally accepted** at documentation-review level, 27 December 2026; completion commit `9341123`: [closure](PHASE_9_CLOSURE.md) |
 | 14 | 8 | Dashboard | **Conditionally accepted** at documentation-review level, 27 December 2026; completion commit `3a2e5f5`: [closure](PHASE_8_CLOSURE.md) |
-| 15 | 10 | Public release, the last phase | **Approved by the owner; release in progress**: [report](PHASE_10A_REPORT.md), [checklist](RELEASE_CHECKLIST.md) |
+| 15 | 10 | Public release, the last phase | **Complete.** Version 1.0.0 was published on 29 December 2026: [report](PHASE_10_REPORT.md), [checklist](RELEASE_CHECKLIST.md) |
 
 **Two consequences of this order**
 
@@ -124,7 +124,7 @@ Recorded at the owner's request. Phase 3 has studied F1 to F4 in part. **The oth
 
 - **Work:** final [report](FINAL_RESEARCH_REPORT.md), [supplement](SCIENTIFIC_SUPPLEMENT.md), [brief](FINAL_RESEARCH_BRIEF.md) and [portfolio](FINAL_PORTFOLIO_SUMMARY.md); a [register](CLAIM_EVIDENCE_REGISTER.md) of every quoted result; check of references; rebuild on a second machine; audit for a public release.
 - **Conditionally accepted ([closure](PHASE_9_CLOSURE.md)).** What was rebuilt and what was not is in the [reproducibility audit](REPRODUCIBILITY_AUDIT.md). No model was added and no protected data were opened.
-- **Open:** the full Bayesian run on another machine, macOS, and hosted checks.
+- **Not done:** the full Bayesian run on another machine and any rebuild on macOS. Hosted tests run since the public release.
 
 ## Phase 8: dashboard
 

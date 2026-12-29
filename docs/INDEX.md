@@ -9,7 +9,7 @@ Every document of the project, newest first within each group. Phase reports are
 | [Final brief](FINAL_RESEARCH_BRIEF.md) ([PDF](FINAL_RESEARCH_BRIEF.pdf)), [portfolio summary](FINAL_PORTFOLIO_SUMMARY.md) | Short versions |
 | [Claim register](CLAIM_EVIDENCE_REGISTER.md), [audit of the final report](FINAL_REPORT_AUDIT.md) | Source of each number; how numbers and references were checked |
 | [Reproducibility audit](REPRODUCIBILITY_AUDIT.md), [public release readiness](PUBLIC_RELEASE_READINESS.md) | What was rebuilt elsewhere; what blocked a public release on 27 December 2026, before Phase 10 |
-| [Phase 10 report A](PHASE_10A_REPORT.md), [specification](PHASE_10_SPECIFICATION.md) | Preparation of the public release |
+| [Phase 10 report](PHASE_10_REPORT.md), [report of the preparation](PHASE_10A_REPORT.md), [specification](PHASE_10_SPECIFICATION.md) | The public release: what was checked and where |
 | [Publication inventory](PUBLICATION_INVENTORY.md), [release checklist](RELEASE_CHECKLIST.md), [release and rollback](RELEASE_AND_ROLLBACK.md) | What is published, in what state, and how to undo it |
 | [Reporting checklists](REPORTING_CHECKLIST.md) | TRIPOD+AI and ADEMP, item by item |
 | [Privacy audit](FINAL_PRIVACY_AUDIT.md), [security audit](FINAL_SECURITY_AUDIT.md), [license audit](DEPENDENCY_LICENSE_AUDIT.md) | Checks before the release |

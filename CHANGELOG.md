@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0
+## 1.0.0, 29 December 2026
 
 First public release. The research is finished, and its results are frozen.
 

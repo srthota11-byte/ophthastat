@@ -27,6 +27,8 @@ Phase 10, 27 December 2026. It covers everything that becomes visible when the r
 
 On 27 December 2026 at 23:34 UTC the owner chose "Approve with recommended cleanup" for this audit and the [publication inventory](PUBLICATION_INVENTORY.md). The approval covers all findings above: the email address is removed from the tag, the old branch is deleted, documents are licensed under CC BY 4.0, and the repository and the website are published with the full original history.
 
+**Done on 29 December 2026.** The tag was replaced and the branch deleted before the repository became public. A copy cloned without signing in shows only the no-reply addresses, in all commits and tags. GitHub may keep the replaced tag object for a while. It has no link, and its identifier is written nowhere in this repository.
+
 ## Why the history should stay
 
 A rewritten or freshly started public repository would remove findings 5 and 6. It would also cost the main evidence of the study:

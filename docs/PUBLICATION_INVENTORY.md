@@ -1,8 +1,8 @@
 # Publication inventory for version 1.0.0
 
-Written by program on 27 December 2026. **Privacy approval: Approved by the owner on 27 December 2026, 23:34 UTC ("Approve with recommended cleanup")**
+Written by program on 27 December 2026. **Privacy approval: Approved by the owner on 27 December 2026, 23:34 UTC ("Approve with recommended cleanup"); released 29 December 2026**
 
-Everything below becomes public together. The whole repository is published: 786 files, all branches and tags that remain, and the complete history. This page lists the documents one by one and the rest by folder. Addresses: `https://github.com/srthota11-byte/ophthastat/blob/main/<file>`; files marked "website" are also served there at `/documents/<file>`.
+Everything below becomes public together. The whole repository is published: 788 files, all branches and tags that remain, and the complete history. This page lists the documents one by one and the rest by folder. Addresses: `https://github.com/srthota11-byte/ophthastat/blob/main/<file>`; files marked "website" are also served there at `/documents/<file>`.
 
 The report is an independent research report that has not been peer reviewed. It is not a journal article.
 
@@ -31,7 +31,7 @@ Privacy findings for these folders, the history, tags and workflow logs: [privac
 | `docs/FINAL_RESEARCH_BRIEF.pdf` | GitHub, website | CC BY 4.0 | `0a2f61f5792492e27e9928a2d7fdccad588b032292aed0368932a93cc10cd139` |
 | `docs/FINAL_RESEARCH_BRIEF.md` | GitHub, linked from the website | CC BY 4.0 | `27a2a84f9ea973cfeb8a78bb939bc2403909dd4fc81967afcdbdd243856baf53` |
 | `docs/SCIENTIFIC_SUPPLEMENT.md` | GitHub, linked from the website | CC BY 4.0 | `e11f1dc8bfbce3ecc2686bd3e6c7628b970a8c06807e5dbf94f6a6163f3ad76b` |
-| `docs/FINAL_PORTFOLIO_SUMMARY.md` | GitHub | CC BY 4.0 | `1f431b0661a1f17b277df1866dd95021d960392b90c9b7189ae6905284c5eddf` |
+| `docs/FINAL_PORTFOLIO_SUMMARY.md` | GitHub | CC BY 4.0 | `c42a260b3198c76a94b7c30582bb4c893e1a1898dfb9b58bf0e580cfa22ef6f3` |
 
 ### Plan and confirmatory evaluation
 
@@ -89,6 +89,7 @@ Privacy findings for these folders, the history, tags and workflow logs: [privac
 | File | Public location | License | SHA-256 |
 |---|---|---|---|
 | `docs/PHASE_10A_REPORT.md` | GitHub | CC BY 4.0 | `d9766254e8e75486bcda447b08bb958f350478da7beec196d949b2546648f959` |
+| `docs/PHASE_10_REPORT.md` | GitHub | CC BY 4.0 | `5a693f5f0214a38a5ac093373606ac5200bf50febb0e6b56732f49fd444734eb` |
 | `docs/PHASE_10_SPECIFICATION.md` | GitHub | CC BY 4.0 | `cda114c2f5db87f0626723750d79347f02e4c14a91adc0a712ff55d243f6078f` |
 | `docs/PHASE_1_REPORT.md` | GitHub, linked from the website | CC BY 4.0 | `25c87a14aa6d4078a1d646acbb00a5c2095319798955ce64005b44ac79416b6b` |
 | `docs/PHASE_2_REPORT.md` | GitHub, linked from the website | CC BY 4.0 | `5a735162f48f2faf03f7ae0a077d9850074d9b1a16af9e385698834340062dc7` |
@@ -135,32 +136,32 @@ Privacy findings for these folders, the history, tags and workflow logs: [privac
 
 | File | Public location | License | SHA-256 |
 |---|---|---|---|
-| `docs/INDEX.md` | GitHub | CC BY 4.0 | `d700481d7dd2fbb37b43345ee118e43ee83ab04284359586bd5118667dd840eb` |
+| `docs/INDEX.md` | GitHub | CC BY 4.0 | `d3f1321d2d4f0604cca376e3b569cc7b9c99265e46674073c8869b8d4ddad677` |
 | `docs/PROJECT_SPEC.md` | GitHub | CC BY 4.0 | `749243fd630e79a710dd42cfad238c7af2466d87570880aaf388e81dc7bcb95e` |
 | `docs/ARCHITECTURE.md` | GitHub | CC BY 4.0 | `b7346816e8b3f73c54d61dae420deef22d7277acac7312905959e44e8bdf5e20` |
-| `docs/IMPLEMENTATION_ROADMAP.md` | GitHub | CC BY 4.0 | `f20bfb474a1a1d6c473c13dfe26c95ec484ea27c56d5e6cd50dc3f12b13e4397` |
-| `docs/ACCEPTANCE_CRITERIA.md` | GitHub | CC BY 4.0 | `9d45e221b4733348da2897b99f9c3e5e8162d1aae27e157fbb07ff3d9544e902` |
-| `docs/RISK_REGISTER.md` | GitHub | CC BY 4.0 | `5ce4f8262f5bd7e8ba4971c326263e09318f0f9c3e2bbce0494e95db71745e92` |
+| `docs/IMPLEMENTATION_ROADMAP.md` | GitHub | CC BY 4.0 | `ec85abc16a06c27277a73770a864e59858aea39067571d25fa5e1396cad57983` |
+| `docs/ACCEPTANCE_CRITERIA.md` | GitHub | CC BY 4.0 | `05f6a6b864a6e299a823301b21b4715ff7a042b3fe07dde310d045eab0b4627d` |
+| `docs/RISK_REGISTER.md` | GitHub | CC BY 4.0 | `7a3bc50e6ad7afc3b288f36a8d729c84d2b76c5bdb5b874f9fba1a73e72701d3` |
 | `docs/DASHBOARD_SPECIFICATION.md` | GitHub | CC BY 4.0 | `35a6a4a87116ac07a633e8ffb4905e18320605e8a7ec05a5f1b341aa1ec49e67` |
 | `docs/dashboard/DATA_PROVENANCE.md` | GitHub | CC BY 4.0 | `1bd9cc88da13aa37c992210c2f071ab678c4bdbe00594171598ec471a613faee` |
-| `docs/dashboard/TESTING.md` | GitHub | CC BY 4.0 | `7d089e3fe1d53b5a9b25ada53c405708101e2e0646e31a77710540fca3ebaa2e` |
-| `docs/dashboard/DEPLOYMENT.md` | GitHub | CC BY 4.0 | `601d621d0e40116f7a6acfbe82dd58d1424aed9c1bd7b2b7c3c30862cc4f8b7d` |
-| `docs/FINAL_PRIVACY_AUDIT.md` | GitHub | CC BY 4.0 | `6ffb05397cc82c64cb8a3a337261e1bae2099cc8b50412d522836eef1fb6ae32` |
-| `docs/FINAL_SECURITY_AUDIT.md` | GitHub | CC BY 4.0 | `192e42f439f8672ddea1d76b32c06e60f04d63f8c84eae1cf10d0313c3954b9a` |
+| `docs/dashboard/TESTING.md` | GitHub | CC BY 4.0 | `98662e4c0a18f6b320685bcbe9f03732f3e49aec72496c64f71bbea16a755225` |
+| `docs/dashboard/DEPLOYMENT.md` | GitHub | CC BY 4.0 | `879d5497c59f98931d4600815887324447ac245eaa0074f1d81f5b4aba98e8da` |
+| `docs/FINAL_PRIVACY_AUDIT.md` | GitHub | CC BY 4.0 | `fadfc633b2456387c286f05342609d461bc2b60799a925d979b757a2fba907db` |
+| `docs/FINAL_SECURITY_AUDIT.md` | GitHub | CC BY 4.0 | `1b644e2f2131a2376ae3e2781f293870cbec6c1cdb2a23c85e48ceebf7c8e0a7` |
 | `docs/DEPENDENCY_LICENSE_AUDIT.md` | GitHub | CC BY 4.0 | `9671556ff7933dcc0ebd42f65c11e838382ae0fdf6dc86fb19bb6f1d73dcaa27` |
-| `docs/RELEASE_CHECKLIST.md` | GitHub | CC BY 4.0 | `36f1c6c28053c642fd2912c3bbf20860ff251b2998d0e128d30e25e09fc80f0a` |
+| `docs/RELEASE_CHECKLIST.md` | GitHub | CC BY 4.0 | `09ea5b1e6e0cdd2e89534606ae28db228aa1049f44d1bc5f5e5d035e7e3b0b9c` |
 | `docs/RELEASE_AND_ROLLBACK.md` | GitHub | CC BY 4.0 | `ab663e8b8009286c6515792fa0ab73a21ea13fac102e7cbe953e12ef81af5f66` |
-| `docs/RELEASE_NOTES_v1.0.0.md` | GitHub | CC BY 4.0 | `5df26c6d5a774fac317c23573c123beedc73fe3d29a2d17a18b9988b486b3723` |
+| `docs/RELEASE_NOTES_v1.0.0.md` | GitHub | CC BY 4.0 | `4aacd4db1398acd4956093dc179c5666f01e99d78eba2ad4cd24837543bc5fab` |
 
 ### Files in the main folder
 
 | File | Public location | License | SHA-256 |
 |---|---|---|---|
-| `README.md` | GitHub | CC BY 4.0 | `1ab5bea776c979d1dbd1fe9268ccfb7e2715918ce97311d824bd9faeccd8d276` |
+| `README.md` | GitHub | CC BY 4.0 | `d073cd32c7dd96525b66e537da437c06cda901fcb58ae0cb4a602e25249b26f2` |
 | `LICENSE` | GitHub | MIT | `9950411374b9e8a2dc1551a7f95a268306b8b15fbc09aa8c1213e142905cb93f` |
 | `LICENSE-DOCUMENTS.md` | GitHub | own text | `00c9c1f5b17da82f42ea09b4d825dcce4f47696c1024f400fe56d2c260457e53` |
 | `THIRD_PARTY_NOTICES.md` | GitHub | CC BY 4.0 | `718640aa4efd7aebfa65e797ace785787a0e365832f592a0079fb23e793d72ad` |
-| `CITATION.cff` | GitHub | MIT | `9e1a116197ba7e68e03bdd79124ef0833b8558022fad6d5ed34c689bd1a6cc5f` |
-| `CHANGELOG.md` | GitHub | CC BY 4.0 | `729d1c37b975bad21baf35703ded9476798eeb9f50223fc88ed21e4020b4c752` |
+| `CITATION.cff` | GitHub | MIT | `a58bd4c47b9cd6302b74e8133daa576e7e4d211aef1d0c466dc686d4eb2c7bac` |
+| `CHANGELOG.md` | GitHub | CC BY 4.0 | `29d7d1c71346f8abd118f011822d8545e307812579a312ed7424ea401908bab5` |
 
 This page and later corrections of trackers are the only files whose checksum is not listed. The full list of accepted result files with checksums is in `governance/`.

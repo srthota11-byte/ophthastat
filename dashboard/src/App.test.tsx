@@ -131,7 +131,7 @@ describe("reproduction", () => {
     const { container } = await open("/methods");
     expect(container.textContent).toContain("37 of 362,781 values fell outside");
     expect(container.textContent).toContain("has not been independently reproduced");
-    expect(container.textContent).toContain("Hosted checks have not passed since Phase 5");
+    expect(container.textContent).toContain("From Phase 5 until the public release, no hosted check ran");
     expect(container.textContent).toContain("Untested");
   });
 });

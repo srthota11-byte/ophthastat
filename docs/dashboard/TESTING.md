@@ -1,6 +1,6 @@
 # How the dashboard was tested
 
-All checks ran on 27 December 2026 on one Linux computer, with Node 22.24, on the release build. **No hosted check ran.** Safari, real phones and screen readers were not tested.
+The checks ran on 27 December 2026 on one Linux computer, with Node 22.24, on the release build, and **again on 29 December at the public address**: 115 of 115 browser tests in Chromium, and the shorter script in Firefox and WebKitGTK, passed there. GitHub's hosted jobs do not include the website. Safari, real phones and screen readers were not tested.
 
 ## Results
 

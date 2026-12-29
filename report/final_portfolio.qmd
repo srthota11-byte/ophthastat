@@ -160,7 +160,7 @@ I also tried to predict who will decline fast from baseline features. Boosting r
 
 Quick trial runs write to a scratch folder. That rule was added after a review showed that a short run could overwrite production results. For the protected evaluation I wrote a gate that checks approval, code version, checksums and an access log. Predictions are written and hashed before outcomes are opened, and results are released in one atomic move. I first rehearsed failures, such as altered files and a model that does not converge, on made-up data.
 
-Reports are templates. Numbers come from one table that records source file, stored value and rounding, and a check recomputes everything and compares it with the finished documents. Hosted CI did not start for recent commits because of an account billing limit, so I verified locally on Linux and in a fresh copy on a Windows computer, and I say so in the documentation."
+Reports are templates. Numbers come from one table that records source file, stored value and rounding, and a check recomputes everything and compares it with the finished documents. Hosted CI did not start for a long time because of an account billing limit, so I verified locally on Linux and in a fresh copy on a Windows computer. When it ran again after the public release, it found two faults in the test setup that my own computers had hidden, and I say so in the documentation."
 
 **Interview questions**
 
@@ -171,7 +171,7 @@ Reports are templates. Numbers come from one table that records source file, sto
 | How do you test numerical code? | Closed forms, an independent library, synthetic data with known truth, and deliberately wrong versions that must fail |
 | What does the gate protect against? | Accidental or repeated use of the test set, changed models, and uncommitted code. A determined owner could still bypass it, which is why the log and commit history matter |
 | How do you stop quick runs from harming results? | Shortened runs go to another folder, and production runs refuse uncommitted code or settings |
-| Did CI pass? | Hosted jobs did not start for recent phases because of a billing limit. I ran the same tests locally and never report those jobs as passed |
+| Did CI pass? | Not at first. For the later phases no job started because of a billing limit, so I tested locally. The first hosted run after the release failed two tests: the copy on GitHub's computer had no Git history, and some figure copies are not in Git. Both were faults of the test setup, not of the results. After the correction Linux and Windows pass, and one of 552 tests fails on macOS, where a fit to made-up data misses its convergence limit. I left it visible instead of relaxing the test |
 | What would you change? | Fewer documents, and a smaller core with plugins for each phase. The repository grew with the study |
 | How do you handle sensitive data? | Patient-level data stay outside version control, tests check that, and only aggregates are committed |
 | How fast is your solver? | It analyzes many simulated trials at once from per-patient sums and avoids refitting them one by one. I quote agreement with `lme4`, not a speed benchmark |
@@ -186,5 +186,5 @@ Reports are templates. Numbers come from one table that records source file, sto
 | Plan amended before real outcomes | [amendment log](STATISTICAL_ANALYSIS_PLAN.md#17-amendment-log) |
 | Gate, sealing and single run | [specification](PROTECTED_EVALUATION_SPECIFICATION.md), [closure](PHASE_C1_CLOSURE.md) |
 | Rehearsed failures | [rehearsal report](PROTECTED_REHEARSAL_REPORT.md) |
-| Checks on Windows and hosted CI status | [reproducibility audit](REPRODUCIBILITY_AUDIT.md) |
+| Checks on Windows and hosted CI status | [reproducibility audit](REPRODUCIBILITY_AUDIT.md), [Phase 10 report](PHASE_10_REPORT.md) |
 | Numbers checked by program | [final_report.py](../python/ophthastat/final_report.py), [tests](../tests/python/test_final_report.py) |

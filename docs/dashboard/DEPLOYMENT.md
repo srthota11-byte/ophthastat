@@ -1,6 +1,6 @@
 # How the website is published
 
-The host is Vercel, as the owner decided. The address is [ophthastat.vercel.app](https://ophthastat.vercel.app). The owner approved the [publication inventory](../PUBLICATION_INVENTORY.md) on 27 December 2026. Settings, terms and what to do when something goes wrong are in [release and rollback](../RELEASE_AND_ROLLBACK.md).
+The host is Vercel, as the owner decided. The address is [ophthastat.vercel.app](https://ophthastat.vercel.app). The owner approved the [publication inventory](../PUBLICATION_INVENTORY.md) on 27 December 2026, and the site went online on 29 December. Settings, terms and what to do when something goes wrong are in [release and rollback](../RELEASE_AND_ROLLBACK.md).
 
 ## Two kinds of build
 
@@ -22,6 +22,8 @@ npm run build:release
 npm run scan
 npm run e2e -- --trace off
 ```
+
+After it, run the browser tests again at the public address: `SITE_URL=https://ophthastat.vercel.app/ npm run e2e -- --trace off`. `npm run screenshots` and `npm run measure` understand the same variable.
 
 If a document changed, run `uv run ophthastat dashboard` first. Otherwise the release build stops, because the checksum in the index is old.
 

@@ -385,7 +385,7 @@ The first three were planned; all come from the owner's authorisation.
 
 ## Phase 10
 
-From the owner's authorisation of 27 December 2026. State at the end of the preparation: [report](PHASE_10A_REPORT.md).
+From the owner's authorisation of 27 December 2026. State at the release: [report](PHASE_10_REPORT.md).
 
 | # | Criterion | Result | Evidence |
 |---|---|---|---|
@@ -395,17 +395,17 @@ From the owner's authorisation of 27 December 2026. State at the end of the prep
 | 10.4 | Licensing is complete | **Met** | MIT for code, CC BY 4.0 for documents, both approved |
 | 10.5 | Author attribution is accurate | **Met** | Documents, website, metadata |
 | 10.6 | Patient-data and credential scans pass | **Met** | [Security audit](FINAL_SECURITY_AUDIT.md) |
-| 10.7 | Confirmatory execution provenance is preserved | **Met** locally; the tag is still missing on GitHub | [Security audit](FINAL_SECURITY_AUDIT.md) |
+| 10.7 | Confirmatory execution provenance is preserved | **Met**; `confirm-v1` is on GitHub at the execution commit | [Security audit](FINAL_SECURITY_AUDIT.md) |
 | 10.8 | Statistical results remain traceable | **Met** | [Claim register](CLAIM_EVIDENCE_REGISTER.md); `ophthastat final --check` |
 | 10.9 | The website builds for production | **Met** | [Testing](dashboard/TESTING.md) |
-| 10.10 | Automated tests are documented | **Met** | [Report](PHASE_10A_REPORT.md) |
-| 10.11 | Public GitHub access is verified | Open | After approval |
-| 10.12 | The Vercel deployment is verified | Open | Project exists; not deployed yet |
-| 10.13 | All seven live pages work | Open | After approval |
-| 10.14 | Approved documents are accessible | Open | After approval |
-| 10.15 | Search indexing is disabled on the website | Prepared | To be checked on the live site |
-| 10.16 | Hosting stays on the free plan | Open | After approval |
+| 10.10 | Automated tests are documented | **Met** | [Report](PHASE_10_REPORT.md) |
+| 10.11 | Public GitHub access is verified | **Met** | Cloned without signing in, 29 December 2026 |
+| 10.12 | The Vercel deployment is verified | **Met** | [ophthastat.vercel.app](https://ophthastat.vercel.app); [report](PHASE_10_REPORT.md) |
+| 10.13 | All seven live pages work | **Met** | 115 browser tests at the public address |
+| 10.14 | Approved documents are accessible | **Met** | Same tests; [inventory](PUBLICATION_INVENTORY.md) |
+| 10.15 | Search indexing is disabled on the website | **Met** | Header, page and `robots.txt` read at the public address |
+| 10.16 | Hosting stays on the free plan | **Met** | Vercel reports the plan Hobby, 0 USD a month |
 | 10.17 | Scientific and reproducibility limits remain visible | **Met** | README, report, website |
-| 10.18 | The v1.0.0 release exists | Open | After approval |
-| 10.19 | Public portfolio links are recorded | Open | After approval |
+| 10.18 | The v1.0.0 release exists | **Met** when this file is read at the tag `v1.0.0` | [Release](https://github.com/srthota11-byte/ophthastat/releases/tag/v1.0.0) |
+| 10.19 | Public portfolio links are recorded | **Met** | [Portfolio](FINAL_PORTFOLIO_SUMMARY.md) |
 | 10.20 | No additional statistical research was started | **Met** | No result file changed |

@@ -41,7 +41,7 @@ No key, token, password, cookie, private key or environment file was found in th
 | Frozen hypotheses, analysis plan, split | Unchanged since the execution commit |
 | Another run | Refused. `ophthastat confirm preflight` opens nothing and reports: no approval, already opened and released once, and tag not at the current commit |
 | Tag `confirm-v1` on this computer | At `c427c136c2455bd97ddf41af4d14a38f957e1cd0`, the execution commit |
-| Tag `confirm-v1` on GitHub | **Missing.** It will be pushed, without moving it, after the owner's approval |
+| Tag `confirm-v1` on GitHub | At the same commit since 29 December 2026 |
 
 ## Website
 
@@ -50,7 +50,7 @@ No key, token, password, cookie, private key or environment file was found in th
 | Content Security Policy | Only files of the site itself; no frames, plugins or form targets |
 | Report pages (`/documents/`) | An own policy. These single files made by Quarto need scripts inside the page, and may load nothing from anywhere |
 | Other headers | `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, `Permissions-Policy` without camera, microphone, location, payment or USB |
-| HTTPS | Provided by Vercel. To be checked on the real address |
+| HTTPS | Confirmed at the public address on 29 December 2026. Plain HTTP is redirected |
 | Requests to other servers | None, confirmed by a browser test on every page |
 | Input | Filters only. No field takes patient data, and there is no form, account, analytics or cookie |
 | Indexing | `noindex, nofollow` as a header on every file, PDF files included, and in each page of the site. `robots.txt` allows reading, because a crawler that may not read a page never sees the instruction |

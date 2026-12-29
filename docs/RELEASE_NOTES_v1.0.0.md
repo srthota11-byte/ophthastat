@@ -13,14 +13,14 @@ An independent computational biostatistics study of glaucoma-related vision test
 
 - Report, two-page brief, supplement, frozen analysis plan, and a register that traces every number to a result file
 - Python, R and Stan code with locked environments
-- An interactive website with 577 precomputed trial designs
+- An [interactive website](https://ophthastat.vercel.app) with 577 precomputed trial designs
 
 ## Known limits
 
 - One clinic, no external validation, diagnosis and treatment not recorded in the main dataset
-- 37 of 362,781 values rebuilt on a second computer fell outside the limits fixed beforehand. Phases 3, 4A and 7 were not rebuilt there in full, and macOS is untested
+- 37 of 362,781 values rebuilt on a second computer fell outside the limits fixed beforehand. Phases 3, 4A and 7 were not rebuilt there in full, and nothing was rebuilt on macOS
 - The analysis plan was frozen inside the project and not registered externally
-- GitHub Actions has not started jobs since Phase 5, so the tests of this version ran locally
+- From Phase 5 until this release GitHub Actions started no jobs, so most development was tested locally. The tests now pass there on Linux and Windows. On macOS one of 552 tests fails, because a fit to made-up data misses its convergence limit. See the [Phase 10 report](https://github.com/srthota11-byte/ophthastat/blob/v1.0.0/docs/PHASE_10_REPORT.md)
 
 ## Use
 

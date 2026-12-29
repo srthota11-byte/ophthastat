@@ -1,6 +1,6 @@
 # Release checklist for 1.0.0
 
-**State: approved by the owner on 27 December 2026.** A step is ticked only after it was checked.
+**State: complete.** Approved by the owner on 27 December 2026, published on 29 December.
 
 ## Before approval
 
@@ -17,12 +17,12 @@
 ## After approval, in this order
 
 1. [x] Compare all checksums again at the release candidate
-2. [ ] Replace the tag `sap-v1.0` without the email address, at the same commit; delete the branch `phase2-r-environment`
-3. [ ] Push `confirm-v1` at `c427c136c2455bd97ddf41af4d14a38f957e1cd0`
-4. [ ] Set description, topics and visibility of the repository to public
-5. [ ] Open the repository without signing in; look at the first hosted run, if one starts
-6. [ ] Deploy the website once; check the plan (Hobby) and the cost (0 USD)
-7. [ ] Check the public address: seven pages, filters, charts, downloads, document links, headers, HTTPS, `noindex`, desktop and phone sizes
-8. [ ] Add the address to README, website documents, portfolio and citation file; set the release date
-9. [ ] Tag that commit `v1.0.0` and publish the GitHub release with the [notes](RELEASE_NOTES_v1.0.0.md)
-10. [ ] Production screenshots, `PHASE_10_REPORT.md`, closure
+2. [x] Replace the tag `sap-v1.0` without the email address, at the same commit; delete the branch `phase2-r-environment`
+3. [x] Push `confirm-v1` at `c427c136c2455bd97ddf41af4d14a38f957e1cd0`
+4. [x] Set description, topics and visibility of the repository to public
+5. [x] Open the repository without signing in; look at the first hosted run, if one starts
+6. [x] Deploy the website once; check the plan (Hobby) and the cost (0 USD)
+7. [x] Check the public address: seven pages, filters, charts, downloads, document links, headers, HTTPS, `noindex`, desktop and phone sizes
+8. [x] Add the address to README, website documents, portfolio and citation file; set the release date
+9. [x] Tag that commit `v1.0.0` and publish the GitHub release with the [notes](RELEASE_NOTES_v1.0.0.md)
+10. [x] Production screenshots, `PHASE_10_REPORT.md`, closure
