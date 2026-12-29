@@ -94,6 +94,6 @@ for (const [name, device] of Object.entries(DEVICES)) {
 }
 await browser.close();
 site.close();
-const out = resolve(import.meta.dirname, "../../docs/dashboard/performance.json");
+const out = resolve(import.meta.dirname, `../../docs/dashboard/performance${process.env.SITE_URL ? "-live" : ""}.json`);
 writeFileSync(out, JSON.stringify(report, null, 1) + "\n");
 console.log(JSON.stringify({ load: report.load, interaction: report.interaction }, null, 1));

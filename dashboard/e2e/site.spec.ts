@@ -11,12 +11,14 @@ const PAGES = [
   ["Documents", "documents"],
 ] as const;
 
+const SITE = process.env.SITE_URL ?? "http://127.0.0.1:4173/";
+
 /** Every request must stay on the site, and nothing may fail or log an error. */
 function watch(page: Page) {
   const problems: string[] = [];
   page.on("console", (m) => m.type() === "error" && problems.push(m.text()));
   page.on("pageerror", (e) => problems.push(String(e)));
-  page.on("request", (r) => !/^(http:\/\/127\.0\.0\.1:4173\/|data:|blob:)/.test(r.url()) && problems.push(`outside: ${r.url()}`));
+  page.on("request", (r) => ![SITE, "data:", "blob:"].some((start) => r.url().startsWith(start)) && problems.push(`outside: ${r.url()}`));
   page.on("response", (r) => r.status() >= 400 && problems.push(`${r.status()} ${r.url()}`));
   return problems;
 }

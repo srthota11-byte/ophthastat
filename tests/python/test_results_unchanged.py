@@ -40,6 +40,8 @@ def test_every_accepted_result_is_unchanged(name):
         if name == "phase9_documents.sha256" and file in REPLACED:
             continue
         path = ROOT / file
+        if not path.is_file():  # Quarto's copies of the report figures are not in Git, their originals are
+            path = ROOT / file.replace("docs/_figures_final/", "results/final/figures/")
         if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
             changed.append(file)
     assert not changed
