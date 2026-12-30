@@ -144,6 +144,21 @@ def test_parameters_are_recovered(name):
         assert abs(value - known[k]) < 2.2 * (high - low) / 2, k  # more than four standard errors
 
 
+def test_a_later_start_that_converges_at_the_same_optimum_is_kept(monkeypatch):
+    """Rounding can stop the first start just short of the limit, on some processors only."""
+    c, _ = cohort("moderate", {"one_eye": 60, "two_eyes": 40})
+    minimize, sizes = jm.optimize.minimize, iter([2e-3, 5e-4])
+
+    def stalls_once(*args, **kwargs):
+        done = minimize(*args, **kwargs)
+        done.jac = np.full_like(done.jac, next(sizes))
+        return done
+
+    monkeypatch.setattr(jm.optimize, "minimize", stalls_once)
+    f = jm.fit(c, False)
+    assert f.converged and f.gradient == 5e-4
+
+
 def test_units_do_not_change_the_fit():
     c, _ = cohort("moderate", {"one_eye": 60, "two_eyes": 40})
     metres = jm.replace(c, scan=c.scan / 1000)

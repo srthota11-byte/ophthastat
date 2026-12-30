@@ -302,8 +302,11 @@ def fit(cohort: Cohort, joint: bool, noise_link: bool = True, start=None, tolera
         done = optimize.minimize(problem, s, jac=True, method="BFGS", options={"maxiter": 500, "gtol": 1e-4})
         steps += done.nit
         size = float(np.abs(done.jac).max())
-        if done.fun < PENALTY and (best is None or done.fun < best[1].fun - 1e-6):
-            best = (size, done)
+        if done.fun < PENALTY:
+            gain = np.inf if best is None else best[1].fun - done.fun
+            # Starts at the same optimum differ only by rounding: keep the one with the smaller gradient.
+            if gain > 1e-6 or (gain > -1e-6 and size < best[0]):
+                best = (size, done)
         if best is not None and best[0] < tolerance:
             break
     if best is None:
