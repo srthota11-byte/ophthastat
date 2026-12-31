@@ -4,7 +4,7 @@
 
 ## 1. Summary
 
-OphthaStat is public. The repository can be read and cloned without signing in, the website is online at no cost, and all accepted results are the same as before the release. No new analysis was made. After the release, GitHub's free computers ran the tests again for the first time since Phase 5. They found two faults in the test setup, which are corrected. **One test fails on macOS and is left as it is:** see [hosted checks](#hosted-checks).
+OphthaStat is public. The repository can be read and cloned without signing in, the website is online at no cost, and all accepted results are the same as before the release. No new analysis was made. After the release, GitHub's free computers ran the tests again for the first time since Phase 5. They found two faults in the test setup, which are corrected. One test failed on macOS in version 1.0.0. Its cause was found and corrected on 30 December: see [hosted checks](#hosted-checks).
 
 ## 2 to 5. Where it is
 
@@ -68,7 +68,9 @@ Since the repository is public, GitHub starts the jobs, free of charge.
 
 The first two failures were real and had been hidden on the project's own computers. One test looks for the commits that froze the hypotheses, and the hosted copy had no history. The other expected copies of eight figures that are deliberately not in Git; it now compares their originals, which are. No result file, model or conclusion was involved.
 
-**The failure on macOS is open.** It was the first run of the tests on that system. In one test of the joint model, on 2,000 made-up people without a link, the search for the best fit ends without meeting the convergence limit, so the program flags the fit as not converged, as it should. The values visible in the log agree with those on Linux to about eight digits. The test was not relaxed, and the model code was not changed, because the accepted results come from it. The whole workflow is therefore marked as failed on GitHub, although the five other jobs pass. The README shows no badge.
+**The failure on macOS was a fault in the code, corrected on 30 December 2026** in commit `323ba51`, after version 1.0.0. When the joint model is fitted, the search can stop just above the convergence limit because of rounding. The program then tries other starting points. In this test, on 2,000 made-up people without a link, a later start reached the same solution and met the limit, but it was discarded because its likelihood was not higher. Which start stops early depends on the processor: the failure was repeated on Linux by changing only the processor type used for the arithmetic. The program now keeps the start with the smaller gradient when the solutions are the same. The limit was not relaxed, and a new test covers the case. All six jobs pass at that commit, with 553 tests on macOS. The macOS job had to be started twice, because GitHub first had no free computer for it.
+
+**Accepted results are unchanged, and nothing was run again.** They come from the earlier code, which the tag `v1.0.0` keeps. The correction can only affect fits stored as not converged: 66 of 75,000 in the simulations and 21 of 14,400 on LEI-SFD. Those fits were counted openly and kept in the results. If Phase 4B is run again, some of them may be counted as converged, with estimates that differ only by rounding.
 
 Current results: [Actions](https://github.com/srthota11-byte/ophthastat/actions).
 
@@ -115,7 +117,7 @@ Vercel reports the plan **Hobby**, which costs **0 USD a month**. There is no cu
 
 ## 21. Engineering limits
 
-- 37 of 362,781 compared values fell outside the limits fixed beforehand. Phases 3, 4A and 7 were not rebuilt in full on a second computer, nothing was rebuilt on macOS, one test fails there, and every rebuild used the same code. The project as a whole has not been independently reproduced.
+- 37 of 362,781 compared values fell outside the limits fixed beforehand. Phases 3, 4A and 7 were not rebuilt in full on a second computer, nothing was rebuilt on macOS, and every rebuild used the same code. The project as a whole has not been independently reproduced.
 - The report of 27 December says that hosted tests did not start. That was true on its date.
 
 ## 22. How to reproduce

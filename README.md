@@ -115,7 +115,7 @@ npm run dev
 
 **What was reproduced.** On a second computer 362,744 of 362,781 compared values agreed within limits fixed beforehand. The other 37 are listed. Phases 3, 4A and 7 were not rebuilt in full there, nothing was rebuilt on macOS, and the protected evaluation was not repeated. It was the same code each time, so this is not independent validation. Details: [reproducibility audit](docs/REPRODUCIBILITY_AUDIT.md).
 
-**Hosted checks.** From Phase 5 until the public release, GitHub Actions started no job because of an account billing limit, and tests ran locally. They run again since the release and pass on Linux and Windows. On macOS one of 552 tests fails: a fit to made-up data misses its convergence limit. See the [results](https://github.com/srthota11-byte/ophthastat/actions) and the [Phase 10 report](docs/PHASE_10_REPORT.md#hosted-checks).
+**Hosted checks.** From Phase 5 until the public release, GitHub Actions started no job because of an account billing limit, and tests ran locally. They run again since the release and pass on Linux, Windows and macOS. In version 1.0.0 one test failed on macOS; the cause was a fault in the code, which is corrected since. See the [results](https://github.com/srthota11-byte/ophthastat/actions) and the [Phase 10 report](docs/PHASE_10_REPORT.md#hosted-checks).
 
 ## Layout
 
