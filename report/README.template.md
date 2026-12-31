@@ -115,7 +115,7 @@ npm run dev
 
 **What was reproduced.** On a second computer 362,744 of 362,781 compared values agreed within limits fixed beforehand. The other 37 are listed. Phases 3, 4A and 7 were not rebuilt in full there, nothing was rebuilt on macOS, and the protected evaluation was not repeated. It was the same code each time, so this is not independent validation. Details: [reproducibility audit](docs/REPRODUCIBILITY_AUDIT.md).
 
-**Hosted checks.** From Phase 5 until the public release, GitHub Actions started no job because of an account billing limit, and tests ran locally. They run again since the release and pass on Linux, Windows and macOS. In version 1.0.0 one test failed on macOS; the cause was a fault in the code, which is corrected since. See the [results](https://github.com/srthota11-byte/ophthastat/actions) and the [Phase 10 report](docs/PHASE_10_REPORT.md#hosted-checks).
+**Hosted checks.** From Phase 5 until the public release, GitHub Actions started no job because of an account billing limit, and tests ran locally. They run again since the release and pass on Linux, Windows and macOS. In version 1.0.0 one test failed on macOS; the cause was a fault in the code, corrected in 1.0.1. See the [results](https://github.com/srthota11-byte/ophthastat/actions) and the [Phase 10 report](docs/PHASE_10_REPORT.md#hosted-checks).
 
 ## Layout
 
@@ -133,6 +133,6 @@ npm run dev
 
 Suhas Thota. Independent research project; undergraduate student at UC San Diego. The university has not sponsored, supervised or endorsed it.
 
-To cite it, use [CITATION.cff](CITATION.cff) (on GitHub: "Cite this repository") and please also cite the three datasets named there. Report: Thota S. *Longitudinal Visual Field Modeling and Ophthalmic Clinical Trial Design.* OphthaStat research report, version 1.0.0, 2026. Not peer reviewed.
+To cite it, use [CITATION.cff](CITATION.cff) (on GitHub: "Cite this repository") and please also cite the three datasets named there. Report: Thota S. *Longitudinal Visual Field Modeling and Ophthalmic Clinical Trial Design.* OphthaStat research report, version 1.0.1, 2026. Not peer reviewed.
 
 Code: [MIT](LICENSE). Documents and figures: [CC BY 4.0](LICENSE-DOCUMENTS.md). Datasets and third-party software keep their own licenses: [notices](THIRD_PARTY_NOTICES.md). Changes: [CHANGELOG.md](CHANGELOG.md).

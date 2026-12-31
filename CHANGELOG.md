@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1, 31 December 2026
+
+Correction of one fault. Accepted results, the report and the website are unchanged. [Notes](docs/RELEASE_NOTES_v1.0.1.md).
+
+- The joint model keeps a later starting point that converges at the same solution. Before, it was discarded, which made one test fail on macOS.
+- All hosted checks pass on Linux, Windows and macOS.
+
 ## 1.0.0, 29 December 2026
 
 First public release. The research is finished, and its results are frozen.
